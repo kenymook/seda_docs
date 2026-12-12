@@ -1,0 +1,1 @@
+import{a as u,b as S}from"./chunk-P2NY2VGG.js";var r=u(S(),1),o="seda-lab-selection-v1:";function d(t){try{return sessionStorage.getItem(o+t)??""}catch{return""}}function a(t,e){try{sessionStorage.setItem(o+t,e)}catch{}}function g(t,e){let[s,i]=(0,r.useState)(()=>{let n=d(t);return e.find(c=>c===n)??e[0]});return[s,n=>{i(n),a(t,n)}]}export{d as a,a as b,g as c};
