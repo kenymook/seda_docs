@@ -225,6 +225,10 @@ Progress Bar следует [foundation/accessibility.md](../foundation/accessib
 - Нет отдельного token alias `progress-bar/fill/error`; текущий `state=error` мапится на `progress-bar/fill/danger`.
 - Не создавайте новые token names без system review и обновления Figma/code mapping.
 
+### Экспериментальная React-реализация
+
+`ProgressBar` из `@seda-ai/ui` реализует управляемое числовое значение, видимую подпись, `valueText`, `showValue` и состояния `default`, `success`, `error`, `disabled`. Для всех нестандартных состояний обязателен `statusText`; значение ограничивается диапазоном, а прогресс доступен через `role=progressbar`. Экспериментальный `compileComposition` проверяет диапазон, текст и применяемые цветовые токены, не подтверждая DOM. Нет indeterminate-режима, предупреждения или самостоятельной анимации. Track высотой 4/6/8/10 px, gap и radius пока экспериментальные, поскольку component tokens отсутствуют; полноценная визуальная и платформенная приёмка остаётся открытой.
+
 ---
 
 ## 9. Code mapping
@@ -327,3 +331,7 @@ Progress Bar следует [foundation/accessibility.md](../foundation/accessib
 - Передавать `success`, `error` или `disabled` только цветом.
 - Создавать custom fill colors вне component tokens.
 - Использовать Progress Bar как Button, retry control или navigation stepper.
+
+## Owner Design defaults
+
+Owner defaults адресуют native `size=s/m/l/xl` и state `default/success/error/disabled`. Части: root (padding/gap), heading (gap), label/value/status (typography), track (height/radius), fill (radius). Дизайн не задаёт ширину fill: она всегда вычисляется из value/min/max. role=progressbar, диапазон, statusText и числовое значение сохраняются.

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "D78-BUTTONGROUP-VERTICAL-HEIGHT",
+      "priority": "P1",
+      "kind": "geometry",
+      "owner": "SEDA UI ButtonGroup CSS",
+      "title": "equalWidth must not collapse vertical Button height",
+      "status": "open",
+      "implementationStatus": "fixed-awaiting-owner-review",
+      "scope": "shared",
+      "evidence": "native/before-capture.json; native/before-analysis.json; native/before-light.png; native/before-dark.png; 64 before/after native configurations in native/receipt.json",
+      "decision": "Apply flex equal distribution only on the horizontal axis; keep vertical width stretching and existing token/profile values",
+      "validation": "64 native configurations per version: mismatches 16 to 0; 32 Lab pairs; live Light/Dark M height 32 px; existing detector candidates 2 to 0",
+      "affectedConsumers": [
+        "installed-package/ButtonGroup",
+        "Studio ButtonGroup specimen"
+      ],
+      "afterEvidence": [
+        {
+          "path": "native/after-capture.json",
+          "sha256": "634883cf028a8a772740965b6bdb70ff914bb87def91a21a0d482f7ba234674b"
+        },
+        {
+          "path": "native/after-analysis.json",
+          "sha256": "edc90acbddb0716df0428606375328a5c43baca2c98ff52eced17c99e8d1cbeb"
+        },
+        {
+          "path": "group/result.json",
+          "sha256": "dae513f687567ca7dbc3873a178bd3ce4a4c607133166f9bc506293e3faec482"
+        },
+        {
+          "path": "runtime/live-smoke.json",
+          "sha256": "acb8de140054a5e0b2af446a741736ea57c5676ef66801017edadbdb4f96dce2"
+        }
+      ],
+      "next": "Owner review plus broader component/platform acceptance",
+      "exit": "Human decision recorded with exact evidence; do not accept the whole component from this defect fix",
+      "acceptedBy": null,
+      "independentHumanAcceptance": false,
+      "fullGoalComplete": false
+    },
+    {
+      "id": "D78-TOOLBAR-HOST-STRETCH",
+      "priority": "P2",
+      "kind": "composition",
+      "owner": "Lab StudioChromePreview host",
+      "title": "Compact InlineToolbar should hug its actual commands",
+      "status": "open",
+      "implementationStatus": "fixed-awaiting-owner-review",
+      "scope": "local",
+      "evidence": "observations/toolbar-fit-before/result.json: actual 320, occupied 114, unused 206 in Light/Dark",
+      "decision": "Set justifySelf start and maxWidth on the host specimen; preserve public toolbar and spacing tokens",
+      "validation": "fit/result.json and runtime/live-smoke.json: actual 114, occupied 114, unused 0 in Light/Dark",
+      "affectedConsumers": [
+        "Studio InlineToolbar specimen"
+      ],
+      "afterEvidence": [
+        {
+          "path": "fit/result.json",
+          "sha256": "0560ef98850bdcd445d61a9965f3e89552d55009afd625f02ef56033a9cb4b2b"
+        },
+        {
+          "path": "runtime/live-smoke.json",
+          "sha256": "acb8de140054a5e0b2af446a741736ea57c5676ef66801017edadbdb4f96dce2"
+        }
+      ],
+      "next": "Owner visual review; gather further independent cases before defining a generic detector",
+      "exit": "Human visual acceptance of the compact composition with exact before/after evidence",
+      "acceptedBy": null,
+      "independentHumanAcceptance": false,
+      "fullGoalComplete": false
+    }
+  ]
+}

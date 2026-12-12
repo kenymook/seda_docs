@@ -9,6 +9,14 @@
 
 ---
 
+### Состояние реализации
+
+Статус выше относится к спецификации, а не к полной реализации. Публичный React-примитив поддерживает `shape`, `animation`, `tone` и контекстные размеры через `style`. Он декоративный: доступное сообщение и `aria-busy` принадлежат загружаемой области. Примитив скрывается от assistive technologies и не принимает содержимое или интерактивные свойства.
+
+Параметры `size`, `phase`, `pattern` и `lines`, а также готовые композиции таблицы, списка и формы пока не реализованы. Геометрия и отсутствие layout shift проверяются в конкретной композиции; сам примитив не гарантирует эти свойства. Проверка перехода в content/empty/error выполняется на управляемом тестовом сценарии, не на реальном запросе.
+
+---
+
 ## 1. Key Principles
 
 ### Что это
@@ -325,3 +333,7 @@ Skeleton следует [foundation/accessibility.md](../foundation/accessibilit
 - Оставлять Skeleton после error или empty result.
 - Создавать одноразовые Skeleton colors вне component tokens.
 - Использовать Skeleton, чтобы скрыть медленное взаимодействие, которое нужно оптимизировать.
+
+## Owner Design defaults
+
+Owner defaults адресуют native shape `text/circle/rectangle/rounded`. `data-size=s/m/l/xl` наследуется от Provider только для выбора owner recipe; публичного Skeleton.size нет. `root` задаёт width/height и radius для text/rounded; circle остаётся квадратом с круглой маской, rectangle сохраняет прямые углы. Явная геометрия экземпляра через style имеет приоритет перед defaults; в Lab owner preview использует fallback CSS variables, чтобы изменения были видимы. Loading region продолжает владеть aria-busy и статусом; сам Skeleton декоративный.

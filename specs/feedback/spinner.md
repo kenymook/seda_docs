@@ -207,6 +207,10 @@ Spinner следует [foundation/accessibility.md](../foundation/accessibility
 - Не создавайте локальные colors, stroke widths или motion values без system review.
 - Размеры должны маппиться на Figma `size=s/m/l/xl` и foundation sizing rules.
 
+### Экспериментальная React-реализация
+
+`Spinner` из `@seda-ai/ui` поддерживает четыре размера и цветовых варианта, имя через обязательный `label` либо `decorative` для контекста, где статус сообщает родитель. При reduced motion анимация отключена. Диаметр следует значениям icon-size SEDA или параметрическому размеру иконки; ширина линии 2 px и 700 ms пока экспериментальные из-за отсутствия component tokens. Экспериментальный `compileComposition` проверяет API и шесть цветовых ролей, оставляя DOM и поведение reduced motion на браузерную проверку. Существующие Button и IconButton пока используют свои внутренние индикаторы и токены; единая композиция, проверка OS/AT и полная визуальная приёмка не заявлены.
+
 ---
 
 ## 9. Code mapping
@@ -301,3 +305,7 @@ Spinner следует [foundation/accessibility.md](../foundation/accessibility
 - Блокировать весь интерфейс из-за локальной операции.
 - Добавлять произвольные colors вместо documented Spinner component tokens.
 - Использовать motion без reduced-motion fallback.
+
+## Owner Design defaults
+
+Owner defaults адресуют native `size=s/m/l/xl` и `variant=default/neutral/inverse/disabled`. `root.iconSize` задаёт обе оси кольца; `root.borderWidth` — реальную толщину track/fill. Круглая форма, reduced-motion и доступное имя либо decorative-семантика сохраняются. Design defaults не задают прогресс и не заменяют loading state приложения.

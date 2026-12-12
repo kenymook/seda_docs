@@ -1,5 +1,25 @@
 # Color Picker
 
+## Validation messages
+
+Опциональные `warningText` и `successText` используют общую семантику TextField и существующие цветовые токены ColorPicker. Приоритет: disabled → ошибка некорректного authored draft → warning → success → helper. Ошибка блокирует native form submit; warning/success не меняют валидность и не объявляются как ошибка. В readOnly сообщение и его цвет сохраняются; focus ring остаётся отдельным. К 34 ролям D90 добавлены шесть `trigger/{surface,border}/{warning,success}` и `helper/{warning,success}`. Контракт моделирует переданные сообщения и принятое значение, но не может наблюдать локальный незавершённый draft — он проверяется в браузере. Поддержка оставшихся icon/placeholder токенов и platform/AT acceptance остаётся открытой.
+
+## D90 — optional panel (проверка интеграции выполняется)
+
+`picker?: 'native' | 'panel'` сохраняет native default. Режим `panel` использует реальные SEDA `Popover`, `Slider` и `NumberField`: R/G/B для HEX или L/C/H для OKLCH, плюс alpha при заданном `alphaLabel`. Панель редактирует тот же controlled `value`, не создаёт второй документ и не сохраняет данные самостоятельно. `panelLabels` позволяет локализовать title/close, каналы, numericSuffix и invalidChannel; `invalidColorMessage` задаёт ошибку authored input. Неизвестные и пустые labels отклоняются.
+
+Изменение канала сохраняет остальные каналы и alpha без промежуточного преобразования в RGB. Числовые поля допускают decimal/scientific numeric buffers по общему NumberField contract; invalid/incomplete buffers не попадают в callback. Blur возвращает принятое владельцем значение; Escape закрывает панель и отбрасывает незавершённый buffer. Уже принятые изменения Escape не откатывает. Фокус при открытии получает первое числовое поле, при закрытии — trigger; outside click оставляет фокус у внешней цели. При disabled/readOnly панель закрывается; authored readOnly input остаётся доступен для копирования.
+
+Положение Slider проецируется на шаг канала только для отображения. Например, alpha `128/255` не переписывается при открытии. Home/End устанавливают точные границы даже если проекция уже находилась на краю; изменение Slider квантует только явно редактируемый канал. Alpha OKLCH сериализуется с точностью прежней общей модели (до трёх знаков после запятой). Это не полный CSS Color editor: 2D spectrum, presets/recent colors, contrast/gamut validation, другие color spaces и nested Popover пока не предоставляются.
+
+На этапе D90 контракт панели использовал существующие `panel/{surface,border}`, `slider/{border,thumb,thumbBorder,thumbShadow}` и `swatch/border/selected`; тогда было заявлено 34 из 49 цветовых leaves. Track/fill/labels ползунков сохраняют общие Slider tokens. Неиспользованные leaves не считаются подключёнными. При перемещении в portal наследуются локальные ColorPicker tokens и Provider configuration. Source tokens.json не меняется.
+
+Исторические описания runtime ниже относятся к прежним версиям. Текущие ограничения и результаты D90: [review](../../docs/library/COLORPICKER-PANEL-D90-REVIEW.md). Наличие исторического `ready` не является независимой приёмкой runtime.
+
+## D89 — authored format (runtime acceptance pending)
+
+`format?: 'hex' | 'oklch'` defaults to `hex`. OKLCH `value` and callbacks preserve authored strings; alpha edits preserve L/C/H. Native RGB selection explicitly replaces color with an sRGB-derived value, retaining alpha. Viewing the native preview does not rewrite the value. The parser supports the existing workbench numeric subset, not all CSS Color syntax. See [D89 review](../../docs/library/COLORPICKER-OKLCH-D89-REVIEW.md).
+
 > **Category** · Inputs & Forms
 > **Version** · 1.0
 > **Status** · ready
@@ -7,6 +27,12 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [ColorPicker](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6386-423)
 > **Foundation** · [Accessibility](../../foundation/accessibility.md), [Color](../../foundation/color.md), [Content](../../foundation/content.md), [Tokens](../../foundation/tokens.md)
+
+> **Runtime, 2026-10-31:** экспериментальный ColorPicker поддерживает управляемый ввод `#RRGGBB` и `#RRGGBBAA`, валидацию и системный RGB picker с сохранением alpha. Необязательный `alphaLabel` включает SEDA Slider непрозрачности: 0–100% с шагом 1%, при изменении значение округляется до ближайшего 8-битного alpha. Само отображение процента не меняет исходную точность. OKLCH, произвольные CSS-форматы, presets, собственный spectrum/popover и контрастная оценка не реализованы. Исторический статус документа `ready` не является приёмкой runtime.
+> Незавершённый невалидный ввод не передаётся наружу и блокирует отправку формы. `Escape` или переход к визуальному выбору либо слайдеру возвращает последнее принятое значение; если внешний `value` сам невалиден, поле остаётся невалидным. Слайдер использует геометрию и цвета общего SEDA Slider; отдельные токены `color-picker/slider/*` пока не подключены.
+
+> **D65 · Цвета существующих состояний.** Текстовое поле использует `color-picker/trigger/surface/{hover,active,focus,readOnly}`, `trigger/border/{hover,active,focus,readOnly}` и `trigger/foreground/readOnly`; доступный native swatch использует `color-picker/swatch/border/hover`. Это привязки к настоящим pointer, keyboard и `readOnly` состояниям существующего API, без нового `state` prop. Токен `color-picker/focus/ring` управляет фокусной рамкой и текстового поля, и native swatch. Новые правила действуют при `forced-colors:none`; в forced colors сохраняется прежняя системная отрисовка полей и `Highlight` native swatch.
+> Disabled и ошибка имеют приоритет над hover/active/focus paint; read-only сохраняет свой фон, border и foreground при hover/focus, а клавиатурный focus ring остаётся видимым. Внутренняя валидация HEX/HEXA, сохранение alpha и принадлежность значения приложению не меняются. `warning`/`success`, custom panel/spectrum/preset selection и их резервные цветовые токены не добавлены. Контракт разрешает 27 реально используемых цветовых ролей; browser/platform/AT acceptance по-прежнему требует отдельных свидетельств.
 
 ---
 
@@ -389,3 +415,7 @@ AI не должен:
 - Смешивать presets, recent colors и semantic tokens без визуального разделения.
 - Открывать panel из `disabled` state.
 - Генерировать handoff без формата значения, alpha rules и commit behavior.
+
+## Owner Design defaults
+
+Owner defaults адресуют native size `s/m/l/xl` и реальные `picker=native/panel`. Outer root и portalled panel публикуют native size/picker scope. Части root/control/label/helper/swatch/swatchFill управляют owning composition и authored field; native alpha wrapper задаёт только padding. В panel доступны panel/header/title/body/channels/preview/previewSwatch/previewValue/channel: surface geometry, typography собственного текста и spacing. NumberField, Slider и close IconButton сохраняют самостоятельные recipes; размер основного authored field не превращается в inherited geometry каналов. Browser color UI не получает искусственные styling parts. Цветовые callbacks и неизменённые HEX/OKLCH каналы/alpha сохраняются; bounds, validation и buffer semantics остаются у native вложенных контролов.

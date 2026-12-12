@@ -7,6 +7,14 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [Stepper](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6658-45)
 
+## Experimental runtime — 2026-10-30
+
+Публичный React `Stepper` принимает `items`, `currentId`, `orientation`, `size`, а также явно разрешённые `navigableIds` и `onStepChange`. Flow владеет проверкой шагов, сохранением данных и переносом фокуса в panel. Статусы завершённого, ошибочного и недоступного шага требуют текстового пояснения; current определяется только `currentId`. В узком horizontal варианте список прокручивается. Исполняемый контракт проверяет модель и ссылки на цветовые токены; runtime и полная визуальная и platform-приёмка отдельно не подтверждены компилятором.
+
+Текущий шаг с `state="error"` сохраняет `aria-current="step"` и текст ошибки, а его индикатор и подпись используют error tokens. При исправлении ошибки flow обновляет состояние шага; компонент не делает это самостоятельно.
+
+В браузерной проверке `verify-stepper-narrow.mjs` вертикальный список с длинными названиями помещается в контейнер 200 px при масштабе 150%; горизонтальный доступен для прокрутки клавишами. Проверены обе темы в Chromium. Это не подтверждает поведение в остальных браузерах и с экранными дикторами.
+
 ---
 
 ## 1. Key Principles
@@ -288,3 +296,8 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 - Давать пользователю перейти дальше без validation, если flow заявлен как linear.
 - Менять порядок шагов после начала flow без объяснения.
 - Добавлять новые indicator colors, icons или connector styles без system review.
+
+
+## Owner Design defaults — D104
+
+Owner Design предоставляет отступы `root`, отступы и gap `list`, отступы/gap/minHeight/радиус `step` и gap текстовой группы. `label`, `description`, `status`, `indicator` имеют собственную типографику. Orientation служит variant scope. Размер indicator и connector topology не меняются: числовой marker и соединитель сохраняют native согласование. Current step, навигация и validation state принадлежат существующей модели flow.

@@ -2,10 +2,12 @@
 
 > **Category** · Navigation
 > **Version** · 1.0
-> **Status** · ready
+> **Status** · experimental / needs-review
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-05-29
+> **Last reviewed** · 2026-10-25 (React runtime; fresh Figma review pending)
 > **Figma** · [Sidebar](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=933-8891)
+
+> **D42 · Контракт навигации.** Проверка модели охватывает идентификаторы, ссылки, действия, выбранный пункт, раскрытие и loading. Фокус, видимость иконок, подсказки и переходы проверяются отдельно в работающем интерфейсе; состояние маршрута принадлежит приложению.
 
 ---
 
@@ -36,7 +38,7 @@ AI может помогать с анализом IA, группировкой 
 - **Persistent navigation** — Sidebar должен быть стабильной опорой, а не временным контейнером.
 - **Hierarchy is explicit** — sections, categories, selected item и disabled items описаны явно.
 - **Collapsed is still usable** — collapsed mode требует icons, tooltips или accessible labels.
-- **Tokens before visuals** — surface, item states, accent, icons и focus ring берутся из component tokens.
+- **Tokens before visuals** — surface, item states, icons и focus ring берутся из component tokens. Текущая реализация не рисует отдельную accent-полоску.
 - **AI assists, system governs** — AI может предложить группировку, но не придумывает новые variants, tokens или states.
 
 ---
@@ -52,7 +54,7 @@ AI может помогать с анализом IA, группировкой 
 | `item` | да | Навигационная ссылка или action. |
 | `itemIcon` | условно | Иконка пункта; обязательна для collapsed mode. |
 | `itemLabel` | да для full | Текст пункта в full mode. |
-| `itemAccent` | условно | Визуальный маркер selected item. |
+| `itemAccent` | не используется в текущем runtime | Исторический токен маркера; отдельная полоска selected item не рисуется. |
 | `footer` | опционально | Settings, help, collapse control или user controls. |
 
 ### Правила anatomy
@@ -71,6 +73,7 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 | Property | Default | Options | Назначение |
 | --- | --- | --- | --- |
 | `full` | `true` | `true`, `false` | Полный или collapsed режим. |
+| `surface` (Web) | `default` | `default`, `elevated` | Фон панели. Для панели на приподнятой поверхности укажите `elevated`. |
 | `size` | `m` | `s`, `m`, `l`, `xl` | Плотность пунктов и секций. |
 
 ### Boolean / slot properties
@@ -168,20 +171,22 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 | `$collections/components/$modes/Mode 1/sidebar/item/surface/default` | Item surface default | `color/transparent` |
 | `$collections/components/$modes/Mode 1/sidebar/item/surface/selected` | Item surface selected | `container/neutral/selected` |
 | `$collections/components/$modes/Mode 1/sidebar/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/default` | Item accent default | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/selected` | Item accent selected | `border/brand/default` |
+| `$collections/components/$modes/Mode 1/sidebar/item/accent/default` | Не используется текущим Sidebar | `border/brand/default` |
+| `$collections/components/$modes/Mode 1/sidebar/item/accent/selected` | Не используется текущим Sidebar | `border/brand/default` |
 | `$collections/components/$modes/Mode 1/sidebar/item/icon/default` | Item icon default | `icon/tertiary` |
 | `$collections/components/$modes/Mode 1/sidebar/item/icon/hover` | Item icon hover | `icon/secondary` |
 | `$collections/components/$modes/Mode 1/sidebar/item/icon/selected` | Item icon selected | `icon/primary` |
 | `$collections/components/$modes/Mode 1/sidebar/item/icon/disabled` | Item icon disabled | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/default` | System icon default | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/active` | System icon active | `text/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/icon/default` | System/disclosure icons default и hover | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/sidebar/icon/active` | Disclosure icons при transient pointer down; selected/expanded этим не подменяются | `text/primary` |
 | `$collections/components/$modes/Mode 1/sidebar/section-title/foreground` | Section title | `text/tertiary` |
 | `$collections/components/$modes/Mode 1/sidebar/border/default` | Border | `border/default` |
 | `$collections/components/$modes/Mode 1/sidebar/focus/ring` | Focus indicator | `focus/ring` |
 | `$collections/components/$modes/Mode 1/sidebar/sectionTitle/foreground` | Section title alias | `text/tertiary` |
 
 ### Token gaps
+
+Disclosure использует одинаковые state colors для ведущей иконки группы и стрелки: `icon/default` в покое/hover, `icon/active` при `:active`, `item/icon/disabled` при loading. Геометрия остаётся у настоящего Button, цвета принадлежат Sidebar. В collapsed режиме ведущая иконка скрыта, стрелка сохраняет тот же contract. Статичный section title не получает active state. Корневая поверхность использует `sidebar/surface/default` или `sidebar/surface/elevated` согласно свойству `surface`. Цвет заголовков задаёт `sidebar/section-title/foreground`. Исторический alias `sectionTitle/foreground` и токены `item/accent` сохранены в каталоге для совместимости.
 
 - Если нужен отдельный token для collapsed width или mobile surface, фиксируйте `Token gap`.
 - Не используйте raw colors для selected, hover или disabled states.
@@ -270,3 +275,28 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 - Удалять labels в collapsed mode из accessibility tree.
 - Смешивать navigation items и unrelated actions без группировки.
 - Добавлять custom item colors или nesting без system review.
+
+## React runtime — experimental, 25.10.2026
+
+`Sidebar`, `SidebarProps`, `SidebarSection`, `SidebarItem` экспортируются из установленного @seda-ai/ui. Реальные Files и Chat используют общий компонент вместо собственных ссылок/отступов/selected styles. Header/footer остаются слотами существующих account/search/new/chat/trash controls; ширина и показ всей панели принадлежат host layout. Мобильный Drawer не подразумевается.
+
+Required `label`, ordered `sections`; optional `selectedKey`, `full` (default true), `size` (provider или M вне него), header/footer и native aside attributes. Section: unique id, optional visible label/icon, ordered items; пустая группа требует emptyText. Группы — semantic sections внутри named nav; это не ARIA menu/tree. Deep nesting выполняется отдельным Tree, не неявными уровнями Sidebar. Динамические groups заменяют Figma category1/category2 toggles, сохраняя порядок IA.
+
+Item: globally unique id, string label, optional original icon, annotation, disabled, description. Discriminant kind=link требует реальный href, optional native anchor onClick/target(_self|_blank); kind=action требует handler настоящего Button и исключает href/target. selectedKey может указывать только на доступную ссылку. Route, permission, persistence, async ownership остаются приложению. Новые kind/annotation/description нужны, чтобы не выдавать команды создания проекта за route и сохранить существующий pending-reply индикатор. Не поддерживаются произвольные item colors/styles.
+
+`full=false` сохраняет labels в accessibility tree, требует icon у каждого item и использует настоящий Tooltip. Item frame остаётся квадратным по общей высоте; X не растягивает его, Y/size изменяют высоту по provider, как IconButton. Секция сохраняет программный label. Host передаёт подходящие compact header/footer, не скрытые библиотекой controls. Полный режим переносит длинные labels, не делает побуквенное скрытое ellipsis; native title содержит полный label/description. Annotation не заменяет название.
+
+Collapsible section требует label, expanded, onExpandedChange и локализованные expandLabel/collapseLabel. Это controlled расширение существующего поведения групп; section items остаются mounted с hidden. Выбор/scroll сохраняются при сворачивании. Если фокус оказался в скрытом/удалённом пункте, он возвращается к доступному disclosure/current/первому пункту своей навигации; внешний фокус не перехватывается. Нет roving tabindex или самодельной обработки стрелок: Tab следует нативному порядку.
+
+`loading=true` требует loadingLabel: named status вне busy nav, пункты и disclosure недоступны; previous rows/scroll остаются, current marker до завершения не рисуется. Header/footer actions принадлежат владельцам и не блокируются неявно. Нет фиктивной задержки или запроса внутри компонента.
+
+Геометрия использует foundation4/8 spacing и общую control height/radius/font/icon. Full item X=8+extraX, Y=4+extraY; minimum — common control height, текст может увеличить строку. Root не навязывает ширину. Scrollable header/footer ограничены40% панели каждый, центральная navigation имеет min32px и собственную прокрутку. Это experimental foundation fallback; отдельный instance contract/width token ещё не введён. Colors — существующие sidebar surface/item/text/icon/section-title/border/focus tokens без changes tokens.json. Токены item accent сохранены в данных, но компонент их сейчас не использует.
+
+Выбранный пункт показывает selected surface и более насыщенное начертание текста без цветной полоски; текущий маршрут также обозначается через `aria-current`. Закрытая группа с текущим маршрутом показывает selected surface. Клавиатурный фокус имеет отдельную рамку, а forced colors использует системный outline. В компактном режиме название пункта визуально скрыто, поэтому различимость выбора без опоры на цвет остаётся открытой задачей доступности; полная AT-приёмка не проведена.
+
+Свежая Figma сверка933:8891 пока недоступна из-за уже полученного service quota. Никакая архивная ready/score100 запись не подтверждает текущую React fidelity/AT/desktop приёмку. Runtime и реальные consumers требуют отдельных результатов SSR/Strict hydration/keyboard/routes/scroll/theme/density/визуального review; полный результат фиксируется отчётом текущего этапа.
+Закрытая группа с текущим маршрутом показывает selected group cue; disclosure получает aria-current=location и описание названием текущего route. Скрытая ссылка сохраняет свой page marker и выбор, при раскрытии group cue исчезает. Это не выбор action как страницы.
+
+## Проверка локального размера D58, 05.11.2026
+
+`size` Sidebar задаёт единые font-size и line-height для его ссылок и действий через существующий control profile, включая scale и X/Y. Ссылка не должна наследовать типографику внешнего provider, если у Sidebar явно выбран другой размер: при provider XL и Sidebar S масштаб 150% даёт пункту 18/24 px, как соседнему action и disclosure. Размеры без локального override сохраняют прежнюю типографику. Длинные labels продолжают переноситься внутри ширины host; выбор, route, disabled и keyboard contract остаются прежними. Проверка D58 использует свежую установленную сборку, Light/Dark, S/M/L/XL, scale 80/100/150, X24/Y12 и сравнение соседних link/action, включая узкую панель и видимый keyboard focus. Это runtime regression, не подтверждение Figma/AT-приёмки.

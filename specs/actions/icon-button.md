@@ -119,6 +119,8 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 - Icon size не масштабируется произвольно.
 - В Button Group все Icon Buttons используют один size.
 
+В Lab для каждого варианта и размера S–XL можно настроить минимальную высоту, радиус и толщину рамки, а также размер иконки в состояниях `default`, `selected`, `hover`, `focus`, `active` и `disabled`. Размер части `spinner` настраивается в состоянии `loading`. Кнопка сохраняет квадратную форму с учётом размера содержимого.
+
 ---
 
 ## 5. States / Состояния

@@ -1,5 +1,7 @@
 # Dropdown Menu
 
+Пункт `type: "checkbox"` передаёт `checked` и `onCheckedChange`. Пример — включение разметки слов в меню встречи. Выбор переключает состояние, оставляет меню открытым и озвучивается через `menuitemcheckbox` и `aria-checked`. Escape закрывает меню и возвращает фокус на его кнопку. В открытом Drawer список монтируется внутри диалога.
+
 > **Category** · Overlays & Layout
 > **Version** · 1.0
 > **Status** · ready
@@ -89,7 +91,7 @@ Figma component set: `DropdownMenu`. Variants: 20.
 | `grouped` | Есть смысловые группы. | Group title или separator должен помогать, а не шуметь. |
 | `danger` | Есть destructive action. | Danger item отделяется и требует confirmation rule при высоком риске. |
 
-Если нужны nested submenus, checkbox/radio menu, async menu items или permission-based visibility, пометьте как `Needs system review`, пока pattern не описан.
+В Lab переключатель можно добавить через **Properties → entries → Add checkbox**. Для вложенных подменю, radio menu, асинхронных пунктов и видимости по правам зафиксируйте `Needs system review`.
 
 ---
 
@@ -312,3 +314,59 @@ Handoff для Dropdown Menu должен включать:
 - Скрывать permission logic от handoff.
 - Делать disabled item без объяснимого контекста.
 - Генерировать список commands через AI без проверки владельца действия.
+
+## 14. React implementation — experimental
+
+Публичный `DropdownMenu` реализован в `packages/seda-ui`. Импорт из установленного `@seda-ai/ui`; CSS через `@seda-ai/ui/styles.css`. Это experimental реализация, а не подтверждение всей зрелости spec. DropdownMenu зарегистрирован девятым контрактом общего compiler (D28), подключён к действиям таблицы Lab. Integration proof девяти эталонных рабочих экранов ещё требуется.
+
+### API и ownership
+
+- `triggerLabel: string` и `items: readonly MenuEntry[]` обязательны. Компонент владеет trigger Button (secondary); для icon-only нужны `iconOnly`, `triggerIcon` и текстовое имя, используется IconButton ghost для контекстных действий. Это предотвращает вложенные кнопки и потерю ARIA-связей при произвольном trigger slot.
+- `MenuAction`: уникальные `id`, текстовый `label`, обязательный исполняемый `onSelect`; optional `description`, `icon`, `disabled`, `danger`, `shortcut`.
+- `MenuGroup`: `type:"group"`, `id`, `label`, `items: readonly MenuAction[]`. `MenuSeparator`: `type:"separator"`, `id`. ID уникальны во всём дереве; вложенные группы не поддерживаются.
+- `size` наследует ближайший SedaProvider; standalone fallback m. `variant` default menu и пять существующих spec values. Данные групп/иконок/shortcuts составляют композицию; with-icons резервирует колонку иконок.
+- `open` + `onOpenChange` — controlled; иначе `defaultOpen` и local state. Нельзя одновременно open/defaultOpen. Причины callback: trigger, escape, outside, focus-out, tab, select, unavailable.
+- `disabled` или пустой список действий блокирует trigger и скрывает поверхность; состояние open сбрасывается через unavailable request. При controlled rejection владелец сохраняет решение.
+- `side:top|bottom` default bottom; `align:start|end` default start. RTL учитывается. Placement переворачивается/ограничивается viewport.
+- `shortcutScope:menu|provider` default menu. Shortcut содержит настоящий key, массив модификаторов Control/Meta/Alt/Shift и видимый label. Provider scope требует командный модификатор и ближайший SedaProvider. Вложенные provider scopes изолированы; ввод в input/textarea/select/contenteditable, repeat/composition/AltGraph не запускает команды. Внешние application shortcuts и конфликты между меню требуют отдельного реестра команд.
+
+### Keyboard, focus и overlays
+
+Enter/Space/click открывает список; ArrowDown/ArrowUp на trigger открывают первый/последний item. Стрелки, Home/End и typeahead перемещают focus. Typeahead нормализует диакритику; повтор символа циклически перебирает совпадения, пауза 500 ms начинает новый поиск. Disabled item доступен стрелками для чтения причины, имеет aria-disabled и не активируется; в Tab order не входит.
+
+Escape закрывает верхнее меню с возвратом focus на trigger. Tab/Shift+Tab закрывает и продолжает DOM порядок относительно trigger. Pointer/focus outside закрывают без перехвата нового target. При выборе focus возвращается до вызова action, поэтому открытый host-диалог получает focus последним. Подтверждение destructive действия принадлежит приложению: danger сам по себе не подтверждает удаление.
+
+Surface размещается portal в ownerDocument.body и использует manual Popover top layer при наличии; fallback — fixed portal с document overlay stack. Это позволяет выходить за overflow/transform контейнер trigger. Тема, геометрия, направление и локальные common control CSS variables копируются из trigger scope, обновляются при resize/scroll и смене конфигурации. Private positioning adapter: gutter 8 px, gap 4 px, min width 192 px, max width 360 px, ограниченные viewport. Это реализационные ограничения, не новые canonical tokens.
+
+При прокрутке меню следует за видимой кнопкой. Когда кнопка полностью выходит за viewport или обрезающий контейнер, меню запрашивает закрытие с причиной `unavailable`. Если владелец controlled-состояния отклоняет запрос, поверхность остаётся скрытой и недоступной до повторного появления кнопки; частично видимая кнопка не закрывает меню.
+
+### Токены и границы проверки
+
+Menu colors используют существующие dropdown-menu component tokens. Geometry берётся из общего профиля. `focus-ring` и semantic `status-danger-text/container` используются явно как adapter: отдельных component tokens focus/danger в текущем DropdownMenu наборе нет (**Token gap**). Shadow производный от border; токены не добавлялись. Добавление отсутствующего used component token блокирует build вместо молчаливого fallback.
+
+Вложенные углы item и поверхности связаны: `itemRadius = max(0, surfaceRadius − surfacePadding − surfaceBorder)`. Текущий внутренний отступ поверхности равен `4 × presetBorderWidth`, граница — `presetBorderWidth`, поэтому item вычитает `5 × presetBorderWidth`. Изменение общего radius или локального `--seda-control-radius` сохраняет это отношение; это производная геометрия, а не новая шкала токенов. Размер строки, padding строки, типографика, gap и иконка при исправлении D61 не менялись.
+
+Из 20 существующих цветовых листьев DropdownMenu 14 подключены к поддержанным частям и состояниям. `item/foreground/selected`, `item/surface/selected`, `item/icon/selected`, `checkmark/default` и `checkmark/selected` остаются резервом для отдельно не реализованного checkable pattern; `groupTitle/foreground` — неиспользуемый дублирующий alias, тогда как runtime читает `group-title/foreground`. Не назначайте этим шести значениям поведение обычного command item. Это открытая граница полной настройки, а не доказанная готовность всех токенов.
+
+Installed tarball consumer проверяет React 18/19, SSR/hydration/StrictMode, API rejection, клавиатуру, disabled guards, реальные shortcuts, controlled rejection, focus repair/диалог, 16 profile/viewport комбинаций на runtime, наследование common geometry при открытом меню, fallback и cleanup. Фактические результаты находятся в verifier reports; наличие сценария в этом описании не означает успешный прогон.
+
+Непроверенное/неподдержанное: submenus, checkable items, async permission model, глобальный command registry, screen readers, Firefox/WebKit и native desktop shells. Длинные labels/descriptions переносятся; row может быть выше базового профиля. S/M не обещают touch target 44 px. Контраст и полноценная WCAG 2.2 AA приёмка не объявлены завершёнными. Figma variant соответствие требует отдельного визуального сравнения с component source.
+
+### Пример
+
+```tsx
+<DropdownMenu triggerLabel="Действия проекта" variant="grouped" items={[
+  { type: "group", id: "project", label: "Проект", items: [
+    { id: "open", label: "Открыть", onSelect: openProject },
+    { id: "share", label: "Поделиться", disabled: !canShare,
+      description: !canShare ? "Нужна роль редактора" : undefined, onSelect: shareProject },
+  ] },
+  { type: "separator", id: "danger-separator" },
+  { id: "delete", label: "Удалить проект", danger: true, onSelect: openDeleteConfirmation },
+]} />
+```
+
+
+## Owner Design defaults — D104
+
+`surface` управляет отступами, радиусом и границей portalled menu; `item` — отступами, gap, minHeight и радиусом строки. `label`, `description`, `shortcut`, `groupTitle` имеют отдельную типографику; `icon` меняет glyph, `separator` — высоту линии. Правила привязаны к реальной surface с `data-size` и `data-variant`, включая строки внутри group. Trigger остаётся Button/IconButton со своей recipe. Portal наследует реальный owning SedaProvider, а не геометрию trigger-кнопки.

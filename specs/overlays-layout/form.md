@@ -7,6 +7,8 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [Form](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6724-387)
 
+> **Runtime, 2026-11-03:** экспериментальный React Form — нативный `<form>` с раскладками `vertical` и `inline`; FormGroup группирует поля через `<fieldset>` и `<legend>`, FormErrorSummary выводит переданные ошибки со ссылками на поля. D48 регистрирует native layout contract и отдельные model/API audits вспомогательных exports. Валидация данных, момент объявления и фокуса, раскрытие вкладок, отправка и защита запросов принадлежат приложению. Полная приёмка не завершена; исторический статус документа `ready` не означает готовность runtime. [Проверки и открытые дефекты](../../docs/library/FORM-REVIEW.md).
+
 ---
 
 ## 1. Key Principles
@@ -216,19 +218,29 @@ Token gaps:
 
 ## 9. Code mapping
 
-| Design concept | Suggested prop / API | Правило |
+React API определён в [Form.types.ts](../../packages/seda-ui/src/components/Form/Form.types.ts). Таблицы Figma выше сохраняют design metadata: `state` и `size` не являются props React Form, а React default для `layout` — `vertical`, независимо от исторического Figma default `inline`.
+
+D48: `validateInstance('Form', props)` и `compileComposition('Form', props)` проверяют реальный API и разрешают общие layout gaps из foundation. Form использует layout aliases `verticalGap → Grid.lg`, `inlineGap → Grid.md`; изменение Form geometry, которое расходится с реальным владельцем CSS-переменных, отклоняется компилятором и сборкой. `validateFormGroupModel` и `validateFormErrorSummaryModel` проверяют авторские данные helpers отдельно; TypeScript audit `includeFormHelpers` читает их настоящие exports из того же модуля. Они не запускают вложенные controls или callback, не устанавливают существование DOM targets и не объявляют приложение валидным. Общие оси root Form описывают layout primitive; итоговую валидность и состояние отправки его opaque children они не моделируют.
+
+FormGroup legend использует `form/group-title/foreground`; summary — `form/errorSummary/{border,surface,foreground}`. Остальные исторические form color tokens не считаются применёнными только из-за их наличия в palette. Native disabled-fieldset блокирует control и исключает его из FormData, но унаследованное визуальное disabled-состояние отдельных SEDA controls ещё требует согласования — открытая запись FORM-VIS-01.
+
+| Компонент / назначение | Реальный prop / API | Правило |
 | --- | --- | --- |
-| Layout | `layout` | `vertical` или `inline`. |
-| Size | `size` | `s`, `m`, `l`, `xl`. |
-| State | `state` | `default` или `error` на уровне формы. |
-| Values | `values` | Объект data model формы. |
-| Initial values | `initialValues` | Источник dirty/reset behavior. |
-| Submit | `onSubmit` | Вызывает validation и отправку. |
-| Cancel | `onCancel` | Поведение явно описано. |
-| Reset | `onReset` | Не используется без unsaved changes rule. |
-| Validation | `validate`, `schema`, `errors` | Field/group/form/server errors разделены. |
-| Disabled | `disabled` | Блокирует всю форму или группу по явному правилу. |
-| Submitting | `isSubmitting` | Parent/app state; не является Form variant. |
+| Form / layout | `layout?: 'vertical' \| 'inline'` | Default — `vertical`; компонент задаёт раскладку нативного `<form>`. |
+| Form / native behavior | `FormHTMLAttributes<HTMLFormElement>`, `ref` | `action`, `method`, `noValidate`, `onSubmit`, `onReset`, `aria-*` и остальные нативные props передаются форме. Form не перехватывает submit/reset и не вызывает validation или запрос самостоятельно. |
+| Form / fields and values | `children`, вложенные controls, `FormData` | Значения принадлежат controls или приложению. `name` и native form association определяют состав `FormData`; отдельного `values` или `initialValues` у Form нет. |
+| FormGroup / grouping | `legend: ReactNode`, `children`, native fieldset props, `ref` | Связанные controls находятся в `<fieldset>` с `<legend>`. `disabled` относится к FormGroup; действуют нативные правила fieldset. |
+| FormErrorSummary / content | `title: string`, `errors: ReadonlyArray<{fieldId: string; message: string}>` | При пустом списке summary не рендерится. Summary не заменяет сообщения вложенных полей. |
+| FormErrorSummary / navigation | `onNavigate?: (fieldId: string) => void` | Без callback ссылка ищет элемент по ID, вызывает focus и scroll. Если поле нужно раскрыть, приложение через callback отвечает и за раскрытие, и за последующий focus. |
+| FormErrorSummary / focus and semantics | native section props, `ref` | Default `tabIndex` — `-1`, accessible name — `title`, если не передан `aria-label`. Когда фокусировать или объявлять summary, решает приложение. |
+
+### Владение сценарием приложения
+
+`validate`, `schema`, `values`, `initialValues`, `errors`, `isSubmitting` и `onCancel` не входят в API Form. `errors` — prop только FormErrorSummary; field-level сообщения передаются соответствующим controls. Native `disabled` отсутствует у `<form>`: приложение блокирует конкретные actions/controls или FormGroup по правилам сценария.
+
+Нативная constraint validation и отправка через `action`/`method` остаются доступны. Если приложение использует `onSubmit` для собственной отправки, оно само вызывает `preventDefault`, читает `FormData`, проверяет данные и выполняет запрос. `noValidate` лишь отключает нативную constraint validation при submit и не создаёт взамен другую проверку.
+
+Синхронная защита от повторной отправки, идентификатор текущего запроса, отмена, обработка позднего ответа, сохранение draft и dirty/reset policy принадлежат приложению. Form не добавляет контроллер отправки. Loading у submit Button блокирует её активацию, но нативный `form.requestSubmit(button)` обходит click-handler и вызывает `onSubmit`: защита должна работать и для этого пути. Эти гарантии проверяются на работающем сценарии приложения; наличие `onSubmit` само по себе их не доказывает.
 
 Contract rules:
 
@@ -244,7 +256,7 @@ Contract rules:
 Handoff для Form должен включать:
 
 - Figma component и node id: `6724:387`;
-- `layout`, `state`, `size`;
+- Figma `layout`, `state`, `size` и их явное соответствие реальному React API; плотность вложенных controls задаётся через их API или SedaProvider;
 - список fields: name, component, required, default value, validation, helper/error text;
 - field/group/form/server validation matrix;
 - submit, cancel, reset, dirty и unsaved changes behavior;
@@ -256,7 +268,7 @@ Handoff для Form должен включать:
 
 ### Acceptance criteria
 
-- Form использует только documented `layout`, `state`, `size`.
+- React Form использует documented `layout` и нативный API; design-only `state`/`size` не передаются как придуманные props.
 - Каждое поле имеет label, data name и validation owner.
 - Field-level errors показываются рядом с полями.
 - Form-level errors показываются через error summary, если ошибка относится ко всей форме.
@@ -307,3 +319,8 @@ Handoff для Form должен включать:
 - Очищать форму после server error.
 - Делать reset без confirmation при dirty state.
 - Добавлять поля или validation rules только потому, что AI предложил "полную форму".
+
+
+## Owner Design defaults — D104
+
+Owner Design использует наследуемый controlSize через native data-size и существующий layout vertical/inline, без нового public size prop. `root`, прямой `FormGroup`, его `content`, `legend` и прямой `FormErrorSummary` имеют собственные layout/typography slots; summaryTitle/summaryList/summaryLink выделены отдельно. Поля и Button внутри формы сохраняют независимые recipes. Семантические form/fieldset/legend, disabled propagation, browser validity, submission, error announcement, ссылки summary и вызов onNavigate не меняются. Standalone FormGroup/Summary вне Form не получают family default от отсутствующего Form root.

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "route": "/index.html",
+  "build": "v-558e7c2a-e625-46b1-8ee4-17e59e842b56",
+  "capturedAt": "2026-11-27T22:09:43.963Z",
+  "browser": "158.0.8127.38",
+  "platform": "win32",
+  "sourceTokensSha256": "fb5c200eb90995546c138955a57b5f189096eabdd63c622772855bdf133a4edc",
+  "tokenOverridesSha256": "de5c5fc9da76b8f7b2d10d045dc80326643c63cd94ac7523548f97a9dbd9f4ec",
+  "appliedCssSha256": "c739b95b7bb17a9a9f73d8c0ac2260f50a8f99f0ac07063448f21d1ce646a49b",
+  "data": {
+    "sha256": "aec75e7ecda6cd0d2d40ee8c127b6c1c6354fd629e3f65fc48677771161a38dd"
+  },
+  "tokenBindingProvenance": {
+    "method": "computed-style-resolved-role",
+    "packageCssSha256": "498bb5ef8b8ce3a5f50b8bb23dff1a97defba548f2f91b20817fe1bc168b744a",
+    "packageJsSha256": "de80d739a22bd83ee6aa506103789510c2dc970a057f92613a23dc31adc66771"
+  },
+  "captures": [
+    {
+      "config": {
+        "id": "dark-m-focus",
+        "theme": "dark",
+        "width": 1600,
+        "height": 1000,
+        "size": "m",
+        "scale": 100,
+        "airX": 0,
+        "airY": 0
+      },
+      "screenshot": "dark-m-focus.png",
+      "screenshotSha256": "303ec7b4f5437b0aa1d58bdffdf074e43c54a642e693c220fa18876fdb78de47",
+      "measurements": {
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "dpr": 1
+        },
+        "tokenBindingComparisons": [
+          {
+            "component": "select",
+            "region": "Projects filters",
+            "state": "focus",
+            "stateMode": "keyboard",
+            "property": "outline-color",
+            "componentToken": "components|Mode 1|select/focus/ring",
+            "semanticToken": "semantic|Dark|status/success/text",
+            "assignment": "existing-token",
+            "support": "public-owned-part",
+            "actual": [
+              181,
+              228,
+              199,
+              1
+            ],
+            "expected": [
+              181,
+              228,
+              199,
+              1
+            ],
+            "tolerance": {
+              "rgb": 0,
+              "alpha": 0
+            },
+            "expectedRoleProvenance": {
+              "kind": "fixture-assignment",
+              "path": "saved-assignments.json",
+              "sha256": "de5c5fc9da76b8f7b2d10d045dc80326643c63cd94ac7523548f97a9dbd9f4ec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "config": {
+        "id": "dark-l-focus",
+        "theme": "dark",
+        "width": 1600,
+        "height": 1000,
+        "size": "l",
+        "scale": 100,
+        "airX": 0,
+        "airY": 0
+      },
+      "screenshot": "dark-l-focus.png",
+      "screenshotSha256": "90390a491a9a74d9efac734bec9873a5c4d6cf76c1e2ee029f806b703d5e2662",
+      "measurements": {
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "dpr": 1
+        },
+        "tokenBindingComparisons": [
+          {
+            "component": "select",
+            "region": "Projects filters",
+            "state": "focus",
+            "stateMode": "keyboard",
+            "property": "outline-color",
+            "componentToken": "components|Mode 1|select/focus/ring",
+            "semanticToken": "semantic|Dark|status/success/text",
+            "assignment": "existing-token",
+            "support": "public-owned-part",
+            "actual": [
+              181,
+              228,
+              199,
+              1
+            ],
+            "expected": [
+              181,
+              228,
+              199,
+              1
+            ],
+            "tolerance": {
+              "rgb": 0,
+              "alpha": 0
+            },
+            "expectedRoleProvenance": {
+              "kind": "fixture-assignment",
+              "path": "saved-assignments.json",
+              "sha256": "de5c5fc9da76b8f7b2d10d045dc80326643c63cd94ac7523548f97a9dbd9f4ec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "config": {
+        "id": "light-m-focus",
+        "theme": "light",
+        "width": 1600,
+        "height": 1000,
+        "size": "m",
+        "scale": 100,
+        "airX": 0,
+        "airY": 0
+      },
+      "screenshot": "light-m-focus.png",
+      "screenshotSha256": "72561179c0f04a2b69a3fb2ecfd2b5cc110110c02785645c32dbe5f8c38bd581",
+      "measurements": {
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "dpr": 1
+        },
+        "tokenBindingComparisons": [
+          {
+            "component": "select",
+            "region": "Projects filters",
+            "state": "focus",
+            "stateMode": "keyboard",
+            "property": "outline-color",
+            "componentToken": "components|Mode 1|select/focus/ring",
+            "semanticToken": "semantic|Light|status/success/text",
+            "assignment": "existing-token",
+            "support": "public-owned-part",
+            "actual": [
+              54,
+              106,
+              77,
+              1
+            ],
+            "expected": [
+              54,
+              106,
+              77,
+              1
+            ],
+            "tolerance": {
+              "rgb": 0,
+              "alpha": 0
+            },
+            "expectedRoleProvenance": {
+              "kind": "fixture-assignment",
+              "path": "saved-assignments.json",
+              "sha256": "de5c5fc9da76b8f7b2d10d045dc80326643c63cd94ac7523548f97a9dbd9f4ec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "config": {
+        "id": "light-l-focus",
+        "theme": "light",
+        "width": 1600,
+        "height": 1000,
+        "size": "l",
+        "scale": 100,
+        "airX": 0,
+        "airY": 0
+      },
+      "screenshot": "light-l-focus.png",
+      "screenshotSha256": "08f119c336567cdf0591f50e9c4f48998d2d7a9183a9ebb202468556ce5f4aa3",
+      "measurements": {
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "dpr": 1
+        },
+        "tokenBindingComparisons": [
+          {
+            "component": "select",
+            "region": "Projects filters",
+            "state": "focus",
+            "stateMode": "keyboard",
+            "property": "outline-color",
+            "componentToken": "components|Mode 1|select/focus/ring",
+            "semanticToken": "semantic|Light|status/success/text",
+            "assignment": "existing-token",
+            "support": "public-owned-part",
+            "actual": [
+              54,
+              106,
+              77,
+              1
+            ],
+            "expected": [
+              54,
+              106,
+              77,
+              1
+            ],
+            "tolerance": {
+              "rgb": 0,
+              "alpha": 0
+            },
+            "expectedRoleProvenance": {
+              "kind": "fixture-assignment",
+              "path": "saved-assignments.json",
+              "sha256": "de5c5fc9da76b8f7b2d10d045dc80326643c63cd94ac7523548f97a9dbd9f4ec"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

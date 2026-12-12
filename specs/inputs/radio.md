@@ -96,6 +96,8 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 ## 5. States
 
+В Lab в `Design defaults` можно настроить строку варианта, диаметр и обводку круга, подпись и пояснение варианта по размеру и состоянию. Состояние выбора и фокус определяются для каждого пункта. Ошибка группы действует на доступные варианты, а отключённый пункт сохраняет своё состояние.
+
 | State | Значение | Правило |
 | --- | --- | --- |
 | `unselected` | Вариант не выбран. | Все варианты кроме selected. |
@@ -110,6 +112,7 @@ Figma component set: `radio`. Node id: `1082:14510`.
 ## 6. Behavior
 
 - Click по label выбирает соответствующий item.
+- `control/surface/active` применяется при нажатии к enabled unselected item без group validation error. Selected item сохраняет собственные surface и dot: общий neutral active не заменяет выбранное состояние. Group helper и описание каждого option используют собственный `radio/helper/default`, независимо от Checkbox.
 - `ArrowUp`/`ArrowDown` или `ArrowLeft`/`ArrowRight` перемещают выбор внутри группы по platform convention.
 - `Tab` входит в group и выходит из неё, не проходит все items как обычный список buttons.
 - Если группа required, submit без value показывает error.
@@ -119,6 +122,12 @@ Figma component set: `radio`. Node id: `1082:14510`.
 ---
 
 ## 7. Accessibility
+
+### Геометрия и описание варианта
+
+Маркер каждого варианта привязан к первой строке label; перенос label и helper не меняют эту опору. В горизонтальной группе варианты выравниваются через `align-items: first baseline`, а не по центру общей высоты. Высота первой строки согласована с Checkbox/Toggle того же preset.
+
+Каждый native input получает уникальный `aria-labelledby` на подпись варианта и `aria-describedby` на его helper. Helper не входит повторно в доступное имя; числовой helper `0` отображается. Legend и описание группы сохраняют отдельный контекст.
 
 Компонент следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
@@ -163,12 +172,13 @@ Figma component set: `radio`. Node id: `1082:14510`.
 | `$collections/components/$modes/Mode 1/radio/control/surface/selected` | Control surface selected | `container/brand/default` |
 | `$collections/components/$modes/Mode 1/radio/control/surface/error` | Control surface error | `status/danger/container` |
 | `$collections/components/$modes/Mode 1/radio/control/surface/disabled` | Control surface disabled | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/radio/control/border/default` | Control border default | `border/default` |
-| `$collections/components/$modes/Mode 1/radio/control/border/hover` | Control border hover | `border/hover` |
+| `$collections/components/$modes/Mode 1/radio/control/border/default` | Control border default | `border/control/default` |
+| `$collections/components/$modes/Mode 1/radio/control/border/hover` | Control border hover | `border/control/hover` |
 | `$collections/components/$modes/Mode 1/radio/control/border/selected` | Control border selected | `border/brand/default` |
 | `$collections/components/$modes/Mode 1/radio/control/border/error` | Control border error | `status/danger/border` |
 | `$collections/components/$modes/Mode 1/radio/control/border/disabled` | Control border disabled | `status/disabled/border` |
 | `$collections/components/$modes/Mode 1/radio/control/dot/selected` | Dot selected | `text/on-brand/primary` |
+| `$collections/components/$modes/Mode 1/radio/control/dot/error` | Selected error marker | `status/danger/icon` |
 | `$collections/components/$modes/Mode 1/radio/control/dot/disabled` | Dot disabled | `status/disabled/icon` |
 | `$collections/components/$modes/Mode 1/radio/control/dot/default` | Dot default | `surface/base` |
 
@@ -259,3 +269,10 @@ Figma component set: `radio`. Node id: `1082:14510`.
 - Прятать error только в цвете.
 - Смешивать options разных уровней детализации.
 - Добавлять custom selected colors без system review.
+
+
+## Исполняемый контракт web
+
+Контракт реализован в `packages/seda-contracts/contracts/Radio.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
+
+У доступного unchecked option наведение использует существующие `radio/control/surface/hover` и `radio/control/border/hover`. Selected, error и native disabled сохраняют свои роли; наследуемый `fieldset[disabled]` остаётся нативным. Проверка bindings, выбранного dot и круглой формы control описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).

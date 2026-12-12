@@ -15,6 +15,14 @@
 
 Text Field — однострочный текстовый ввод для коротких значений: имя, email, пароль, номер, поисковый запрос, код, URL или другое значение, которое пользователь может ввести и проверить в рамках одного поля.
 
+React TextField требует содержательный `label`, `aria-label` или `aria-labelledby`: явно пустые значения без альтернативы отклоняются. Программное имя определяется непустым `aria-labelledby`, затем непустым `aria-label`, затем `label`; пробельные ARIA-атрибуты не перекрывают существующую подпись. Вызывающая сторона отвечает за существование и содержимое элементов, на которые ссылается `aria-labelledby`, и за содержимое непрозрачных React-элементов в `label`. Контракт instance compiler по-прежнему требует непустой видимый `label`.
+
+React implementation: CSS custom properties из native `style` наследуются всем составом поля — label/control/affix/message; обычные CSS properties остаются стилями самого input. Это необходимо, чтобы вычисленные geometry/color bindings меняли рамку и связанные слоты вместе с текстом. NumberField использует этот же TextField без второй границы или слота.
+
+Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `icon/default`, `icon/active`, `icon/error`, `icon/disabled`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. [D34](../../packages/seda-contracts/FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
+
+Настройка `iconSize` для prefix или suffix меняет размер непосредственно вложенной декоративной иконки или изображения. Если иконка присутствует, поле увеличивает минимальную высоту, чтобы она не выходила за его границы; отсутствие слота и текстовая приставка сами по себе поле не увеличивают. Настройка влияет на выбранный размер TextField и не меняет правила NumberField.
+
 В SEDA AI Text Field описан как часть AI-ready design system framework: спецификация связывает Figma variants, props contract, design tokens, accessibility, validation и handoff. AI может ускорять аудит, черновики microcopy, acceptance criteria и проверку соответствия rules, но не принимает финальные решения за дизайнера и разработчика.
 
 ### Когда использовать
@@ -62,6 +70,8 @@ Text Field — однострочный текстовый ввод для ко�
 
 - `label`, `hintText` и `errorInfo` соответствуют boolean properties в Figma: `label (917:31)`, `hintText (917:62)`, `errorInfo (917:97)`.
 - Prefix и suffix не должны подменять label или обязательный helper text.
+- `prefix` и `suffix` принимают ReactNode: числовой `0` отображается; `null`, boolean, пробельный текст и пустые Fragment/массивы не создают пустой affix и отступ. Непрозрачные пользовательские React-компоненты сохраняют ответственность за своё содержимое.
+- При настройке `fontSize` текстового prefix/suffix без явного `lineHeight` используется пропорция размера и межстрочного интервала выбранного пресета. Поле увеличивает минимальную высоту, чтобы поместить доступные affix, их вертикальные отступы и границу. Настройка отсутствующего affix не меняет высоту. Пользовательский слот с собственной внутренней геометрией остаётся ответственностью приложения.
 - Clear control доступен с клавиатуры и имеет понятное accessible name.
 - Если поле замаскировано, нужно описать правила reveal/hide и security constraints.
 
@@ -108,6 +118,8 @@ Figma component set: `TextField/Input`. Variants: 40.
 ---
 
 ## 5. States
+
+В Lab в `Design defaults` выберите часть `Label` для подписи или `Input` для значения и плейсхолдера. Для выбранного размера S–XL и состояния можно задать семейство, насыщенность, размер шрифта, высоту строки и межбуквенный интервал напрямую или через совместимый токен Foundation. Высота поля учитывает текст и иконки.
 
 | State | Когда возникает | Требование |
 | --- | --- | --- |
@@ -192,13 +204,13 @@ Accessibility checklist:
 | `$collections/components/$modes/Mode 1/text-field/surface/focus` | Фон focus. | `surface/base` |
 | `$collections/components/$modes/Mode 1/text-field/surface/disabled` | Фон disabled. | `status/disabled/container` |
 | `$collections/components/$modes/Mode 1/text-field/surface/error` | Фон error. | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/text-field/border/default` | Граница по умолчанию. | `border/default` |
-| `$collections/components/$modes/Mode 1/text-field/border/hover` | Граница hover. | `border/hover` |
+| `$collections/components/$modes/Mode 1/text-field/border/default` | Граница по умолчанию. | `border/control/default` |
+| `$collections/components/$modes/Mode 1/text-field/border/hover` | Граница hover. | `border/control/hover` |
 | `$collections/components/$modes/Mode 1/text-field/border/focus` | Граница focus. | `border/focus` |
 | `$collections/components/$modes/Mode 1/text-field/border/error` | Граница error. | `status/danger/border` |
 | `$collections/components/$modes/Mode 1/text-field/border/disabled` | Граница disabled. | `status/disabled/border` |
 | `$collections/components/$modes/Mode 1/text-field/foreground/default` | Текст value. | `text/primary` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/placeholder` | Placeholder. | `text/muted` |
+| `$collections/components/$modes/Mode 1/text-field/foreground/placeholder` | Placeholder. | `text/tertiary` |
 | `$collections/components/$modes/Mode 1/text-field/foreground/disabled` | Текст disabled. | `status/disabled/text` |
 | `$collections/components/$modes/Mode 1/text-field/label/default` | Label. | `text/secondary` |
 | `$collections/components/$modes/Mode 1/text-field/label/disabled` | Label disabled. | `status/disabled/text` |
@@ -208,6 +220,10 @@ Accessibility checklist:
 | `$collections/components/$modes/Mode 1/text-field/helper/success` | Success helper. | `status/success/text` |
 | `$collections/components/$modes/Mode 1/text-field/affix/surface` | Prefix/suffix surface. | `container/subtle/default` |
 | `$collections/components/$modes/Mode 1/text-field/affix/foreground` | Prefix/suffix foreground. | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/text-field/icon/default` | Декоративная иконка по умолчанию. | `icon/tertiary` |
+| `$collections/components/$modes/Mode 1/text-field/icon/active` | Иконка активного поля. | `icon/primary` |
+| `$collections/components/$modes/Mode 1/text-field/icon/error` | Иконка при ошибке. | `status/danger/icon` |
+| `$collections/components/$modes/Mode 1/text-field/icon/disabled` | Иконка недоступного поля. | `status/disabled/icon` |
 | `$collections/components/$modes/Mode 1/text-field/focus/ring` | Focus ring. | `focus/ring` |
 
 Token gaps:
@@ -310,3 +326,6 @@ Handoff для Text Field должен включать:
 - Использовать disabled для read-only значения.
 - Прятать ограничения формата только в Tooltip.
 - Генерировать handoff без validation triggers и value contract.
+
+
+Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).

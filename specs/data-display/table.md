@@ -1,11 +1,16 @@
 # Table
 
+**D102 · Owner defaults (experimental).** Размер использует настоящую density: compact/medium/comfortable. Редактируются Typography и Spacing ячеек header/body, минимальная высота (height), разделители, spacing selection/expansion/actions, glyph, toolbar/footer и рамка. Вложенные контролы сохраняют свои recipes; данные, ширины колонок, minWidth/maxHeight, сортировка и пагинация принадлежат приложению. Сохранение использует отдельный CAS-документ component-design. Полная visual/platform/AT приёмка не заявляется.
+
 > **Category** · Data Display
 > **Version** · 1.0
 > **Status** · ready
 > **Owner** · Kenymook
 > **Last reviewed** · 2026-05-28
+> **React runtime** · experimental / needs-review, 2026-10-25. Исторический статус ready выше не подтверждает полную приёмку текущего runtime.
 > **Figma** · [Table](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=7318-412)
+
+> **D40 · Исполняемый контракт модели.** Компилятор проверяет согласованность колонок, сортировки, выбора, раскрытия и пагинации. Приложение владеет данными и функциями строк; корректность фактических ключей, меток и рендеринга остаётся непроверенной без выполнения. TypeScript-проверка использует примерный тип строки и не удостоверяет произвольный тип потребителя. Доступность и визуальное соответствие требуют отдельной браузерной проверки.
 
 ---
 
@@ -180,9 +185,11 @@ Table — компонент для отображения структурир�
 
 - Sortable header является button-like control.
 - Sort cycle задается продуктом: обычно `none` -> `ascending` -> `descending`.
-- Active sorting отражается через `aria-sort`.
+- `aria-sort` с направлением ставится на заголовок активной колонки. При сбросе сортировки атрибут удаляется.
 - Multi-sort допустим только при явном handoff и visual indication.
 - Sort state должен быть controlled, если данные приходят с сервера.
+- При изменении ширины колонки заголовок резервирует место для ручки, не меняя заданные отступы ячейки. Если иконка помещается между отступами, но ей и ручке недостаточно места на одной линии, заголовок переходит в две строки, а ширина и диапазон resize остаются управляемыми приложением. Если сама иконка не помещается между отступами, она обрезается границами кнопки сортировки, чтобы не перекрывать соседний столбец; компактное предупреждение по запросу объясняет, что нужно увеличить ширину колонки или изменить размеры в дизайне. Например, иконка 96 px и отступы по 12 px не помещаются в колонке 100 px. Автоматическое изменение управляемой ширины не выполняется.
+- Если даже одна графема заголовка не помещается между отступами, предупреждение отдельно указывает на текст. Расчёт учитывает фактическую ширину графем и повторяется при изменении текста или шрифта.
 
 ### Row selection
 
@@ -196,6 +203,10 @@ Table — компонент для отображения структурир�
 
 - Row actions должны иметь accessible names.
 - Actions column не должна мешать horizontal scroll и key data columns.
+- При горизонтальном переполнении Table показывает мягкую тень у скрытого края и убирает её после прокрутки к этому краю. Это визуальная подсказка, а не замена фокусируемой области с нативной клавиатурной прокруткой.
+- При переполнении фокусируемая область получает описание прокрутки через `aria-describedby`. Необязательный `scrollHint` позволяет локализовать этот текст и должен быть непустым; описание удаляется, когда содержимое помещается. Работа с реальным скринридером требует отдельной проверки.
+- Локальный `verify-table-overflow-hint.mjs` проверяет эту подсказку в Chromium: Light/Dark, LTR/RTL, клавиатуру, изменение ширины, переключение таблицы/карточек и эмулированный forced colors. Это не приёмка реальных системных тем Windows или других браузеров.
+- `verify-table-overflow-studio.mjs` дополнительно проверяет тот же Table в предпросмотре библиотеки при 800 и 1480 px: подсказку, клавиатурную прокрутку и сохранение выбора в обеих темах. Это второй контекст внутри портала, не подтверждение поведения в независимом приложении.
 - Expanded row trigger использует `aria-expanded` и `aria-controls`.
 - Expanded content должен быть связан с row и закрываться предсказуемо.
 - Если action зависит от permissions, disabled/hidden behavior описывается в handoff.
@@ -207,7 +218,11 @@ Table — компонент для отображения структурир�
 | `Tab` / `Shift+Tab` | Переход между интерактивными элементами таблицы. |
 | `Enter` | Активирует sortable header, row action или row trigger. |
 | `Space` | Переключает checkbox или button-like row control. |
-| `Escape` | Закрывает row action menu или expanded content, если применимо. |
+| `Escape` | Закрывает активное меню, раскрытые подробности или панель ширины из её собственных контролов. У кнопки сортировки фокус сохраняется. |
+
+Граница столбца принимает стрелки для изменения ширины и Home/End для перехода к пределам. Изменение ширины с клавиатуры завершает текущий жест перетаскивания. Escape на границе или внутри панели ширины завершает жест, закрывает панель и возвращает фокус в область таблицы. Последнее применённое значение сохраняется. Чтобы продолжить менять ширину мышью, снова захватите границу.
+
+`columnResizeMode="on-release"` позволяет приложению сохранять ширину один раз за жест. Table показывает изменение сразу, обновляя ширину не чаще кадра. Отпускание указателя передаёт последнюю рассчитанную ширину. Escape и уход фокуса сохраняют показанную ширину. Стрелки и кнопки панели применяют изменение сразу. По умолчанию `live` передаёт ширину приложению в процессе перетаскивания.
 
 ### Data states
 
@@ -484,3 +499,67 @@ AI не должен:
 - Использовать произвольные colors вместо documented Table component tokens.
 - Добавлять columns без правил formatting, sorting и responsive behavior.
 - Показывать loading как layout shift.
+
+
+## 15. Исполняемый React-контракт — 25.10.2026 (experimental)
+
+`Table` экспортируется из установленного `@seda-ai/ui`. Источник: `packages/seda-ui/src/components/Table/`. Native `<table>`, header `scope=col`, первая data cell `scope=row`; это не ARIA grid. Существующая спецификация выше шире текущего runtime. Использовать можно только API ниже и типы из пакета.
+
+| API | Исполняемое правило |
+| --- | --- |
+| `label`, `columns`, `data`, `rowKey` | Обязательны. Row key — уникальная непустая строка. `columns` не пуст; key/header/type/render обязательны. |
+| `columns[].render(row, context)` | Приложение форматирует значение, единицы, валюту, timezone и link semantics. `context.disabled/loading` передаются вложенным действиям. |
+| `columns[].align/width/sortable` | start/center/end; numeric по умолчанию end. Width — preferred native column width. Actions column последняя и не сортируется. |
+| `sort`, `onSortChange` | Controlled: null → ascending → descending → null. Table сообщает запрос, но не переставляет data. Клиент или сервер принадлежит приложению. |
+| `selectedRowKeys`, `onSelectionChange`, `rowLabel` | Все три нужны при selection. Header меняет только доступные rows текущего data; off-page и disabled keys сохраняются. Row click сам ничего не выбирает. |
+| `isRowDisabled` | Запрещает selection/expansion. Для custom cell/rowActions приложение передаёт context.disabled собственным controls. |
+| `expandedRowKeys`, `onExpandedChange`, `renderExpanded`, `rowLabel` | Controlled disclosure, native button с aria-expanded/controls. Expanded content не меняет selection. |
+| `density` | compact/medium/comfortable; foundation floors32/40/48 и gutters0/4/8. Реальная row растёт до inherited control height + gutters или до содержимого. |
+| `striped`, `bordered`, `fixedHeader` | Независимые boolean modifiers. Sticky headers принадлежат внутреннему scroll region. |
+| `maxHeight`, `minWidth` | Одобренные layout constraints внутреннего viewport/table. Широкие данные доступны через native горизонтальную прокрутку, не прячутся. |
+| `loading`, `loadingLabel` | Сохраняет rows при refresh, если приложение оставляет их в data (внутреннего кэша записей нет); aria-busy у table и видимый status. Собственные sort/selection/expansion не изменяют state. Cold loading показывает отдельный status. |
+| `emptyState`, `errorState`, `onRetry`, `retryLabel` | Empty и error различаются. Retry реальный callback владельца данных. После loaded сохраняются измеренный minimum body height и column widths (feedback может вырасти по содержимому); первое cold state использует foundation fallback. |
+| `toolbar`, `footer`, `rowActions` | Композиционные slots. Search/filter/permissions/request ownership остаются у приложения. |
+| `pagination` | Controlled page/pageSize/total/onPageChange. Table не запрашивает данные и не меняет страницу скрыто. При пустой странице после первой доступно явное действие «Назад»; «Далее» недоступно. На первой пустой странице, при error или loading обе кнопки недоступны. |
+
+SedaProvider задаёт controlSize и абсолютный textScale. Typography fallback использует `--seda-type-body-default-*` из общего compiler, минимум12px. В существующем Lab принимаются рассчитанные `--seda-control-*`; X расширяет padding cell, Y увеличивает inherited control/row minimum. Вложенные Checkbox/Button/Tag остаются настоящими компонентами SEDA. Geometry остаётся experimental: отдельного Table executable instance contract в registry пока нет, специальные geometry tokens по-прежнему отсутствуют; fallback не выдан за новые tokens.
+
+Tab/Shift+Tab работают нативно; Enter/Space активируют button/checkbox; sort выражен aria-sort. Loading не убирает сортировку из focus order. Pagination использует aria-disabled с guarded callbacks: фокус остаётся на кнопке при достижении границы страницы; Enter/Space не меняют страницу, если действие недоступно. Selection не передаётся только цветом. Table не реализует cell arrow navigation, virtualization, inline editing, column pin/reorder, multi-sort или auto cards/list mobile mode. Их нельзя включить выдуманными props. Поддерживается только native scroll. Callback владельца обязан защищать remote request ownership/late results; Table не выполняет запросы.
+
+### Управляемая ширина колонок
+
+В Lab выберите **Table → Header → Граница изменения ширины**. Для каждой плотности можно настроить область захвата (12–48 px, исходно 12 px) и толщину видимой линии (1–8 px, исходно 2 px). Плотность выбирается в инспекторе. Обе настройки поддерживают числовое значение, совместимый токен Foundation и возврат к наследованию. Они применяются к таблицам с включённым изменением ширины столбцов.
+
+В **Design defaults** настройки состояния доступны для ячеек строк и заголовков, иконки сортировки и сообщений таблицы. Плотность задаёт область изменения. Для обычных ячеек можно менять типографику, отступы, минимальную высоту и толщину нижней границы. Размер иконки сортировки задаётся отдельно. Видимую типографику можно связать с токеном Foundation. Настройки выбранной или отключённой строки применяются только к ячейкам данных. Высота строки растёт, когда содержимому нужно больше места.
+
+При фокусе на границе панель показывает ширину столбца в пикселях. Если браузер растянул таблицу до заданной минимальной ширины, панель указывает заданную и фактическую ширину. Стрелки клавиатуры меняют заданное значение.
+
+Для шрифта и отступов заголовков выберите **Table → Header → Настроить ячейки**. Для строк данных выберите Row или Cell. Изменения видны в образце. Кнопка Save defaults сохраняет правило для выбранной плотности. Цвет стрелки сортировки задают роли `table/sort/icon`; цвет текста отсортированного заголовка задаёт `table/header/foreground/sorted`.
+
+Приложение может явно включить изменение ширины: задаёт каждой колонке числовой `width` в CSS-пикселях, нужным колонкам `resize: {minWidth, maxWidth}` и таблице `onColumnWidthChange(key, width)`. Границы положительные, конечные, текущая ширина находится внутри них. Значение и сохранение остаются у приложения: callback предлагает новое значение, а Table обновляется только после передачи новой `width`; данные и сортировка не меняются. Прежнее поведение таблицы сохраняется, если `resize` нигде не задан.
+
+Разделитель в конце заголовка доступен для перетаскивания мышью и касанием. Фокусируемый separator принимает стрелки с шагом 10 px, Shift — 40 px, Home/End — границы; направления стрелок и движения указателя отражаются в RTL. Касание или фокус на разделителе показывают под таблицей строку с именем выбранного столбца и кнопками уменьшения и увеличения по 10 px как альтернативой перетаскиванию. Строка находится вне прокручиваемой области, поэтому не обрезается даже при коротком viewport; она скрывается при уходе фокуса из таблицы, по кнопке закрытия или Escape. Все запросы ограничены min/max; при достижении границы кнопка сохраняет фокус и сообщает `aria-disabled`. Опциональные `label`, `decreaseLabel`, `increaseLabel`, `closeLabel` локализуют названия управления.
+
+В режиме resize таблица использует fixed layout и собственную ширину из суммы колонок; служебные колонки selection и expansion занимают по 40 px, отдельная колонка rowActions — 96 px. Если заданный приложением `minWidth` больше суммы, браузер может распределить дополнительное место и фактическая ширина отличаться от переданной; содержимое может переноситься внутри границ. Для примера Lab начальный `minWidth` равен 120 px, так что при исходном наборе колонок и их изменении ширины отображаются без дополнительного распределения. При явно увеличенном `minWidth` действует то же ограничение, что и в приложении. Доступность screen reader и полноценная межбраузерная/платформенная приёмка пока не заявлены. Изменение ширин в предпросмотре Lab действует только на пример и не записывается в настройки автоматически.
+
+Sort icon использует `table/sort/icon/default` или `table/sort/icon/sorted` без pointer interaction; hover и временный active используют существующие одноимённые роли. Native `:disabled` и `aria-disabled=true` имеют приоритет и используют `table/header/icon/disabled`, в том числе при loading/error и наследуемом disabled fieldset. Focus ring, `aria-sort` и guard callbacks сохраняются. Проверка Light/Dark и сохранения остальных состояний описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).
+
+Labels pagination/retry/selection сейчас русские по умолчанию; видимые заголовки и state slots задаёт приложение. Полная i18n/RTL и target AT/OS acceptance открыты. Figma MCP 25.10 отклонил свежий context по node7318:412 из-за лимита Starter plan: текущая реализация проверяется по repository spec/tokens, но не объявляется fresh Figma pixel match.
+
+Acceptance для этого runtime: installed-tarball React18/19, SSR/Strict hydration, keyboard sort/selection/disclosure, cross-page/disabled selection, two independent instances, refresh/error/empty geometry, retry, density/theme/textScale, narrow native scroll, contrast и browser review. Итоговые результаты сохраняются отдельно от спецификации; наличие пункта здесь не является заявлением о прошедшей проверке.
+
+При исчезновении сфокусированной строки Table возвращает принадлежащий ей фокус в именованную scroll region; внешние поля и переключения страниц не перехватываются. Reorder по стабильным keys сохраняет фокус. Escape на disclosure trigger закрывает раскрытую строку. Error/empty сбрасывают внутренний scroll наверх и показывают feedback в видимой части viewport, сохраняя последний body budget и измеренные ширины header cells. Наблюдение геометрии включает header cells и refresh с сохранёнными данными. Cold loading объявляется отдельным status вне aria-busy table.
+
+## D105 — высота empty/error/loading state
+
+Содержимое fallback state находится в собственной `.seda-table__state-content` внутри native `td`. Обёртка закрепляется по logical inline-start и ограничена фактическим `clientWidth` scroll region за вычетом padding и border cell; ResizeObserver обновляет размер при изменении viewport, scrollbar gutter и owner padding. Сообщение и Reset/Retry остаются целиком внутри видимой области при обоих краях горизонтальной прокрутки, в том числе RTL. Длинный текст и подпись действия переносятся, не меняя ширины колонок; вокруг действия остаётся место для focus ring. Ограничение области композиции не заменяет независимые Button recipes. Host не должен исправлять это приватным CSS или сжимать colgroup. Эта политика размещения действует для обеих политик высоты и не меняет stored row/column reservation.
+
+`stateHeight?: 'preserve' | 'content'` выбирает высоту fallback body. По умолчанию `preserve`: Table сохраняет последнюю измеренную высоту populated body; до появления строк действует прежний native floor. Существующие вызовы и гарантия сохранения высоты остаются совместимыми.
+
+`content` явно выбирается приложением для таблиц в document flow или ограниченном viewport, где пустое состояние должно занимать только высоту своего содержимого и padding. Это не фиксированная высота и не ограничение текста: длинные сообщения/кнопка Retry увеличивают body естественно. Начальные empty/error/loading-without-rows также используют natural content height. В refresh с retained data отображаемые строки и их размеры сохраняются при обеих политиках.
+
+Почему нужен отдельный prop: D104 в настоящем Team Memory при XL150 сохраняет около 3588 px body после фильтрации 12 строк в empty. `maxHeight` ограничивает scroll viewport, но не снимает inline height собственного state cell. Host CSS не имеет публичного способа изменить эту гарантию; обращение к приватному td через `!important` переносило бы контракт компонента в приложение. Поэтому height policy принадлежит Table API, а приложение выбирает её по своей композиции.
+
+Ширины колонок по-прежнему сохраняются независимо от stateHeight; при новом неизвестном column key прежняя защита от stale width cache остаётся активной. Переключение content ↔ preserve уже в state использует последнюю populated reservation и не очищает данные/selection/sort/pagination. При отсутствии ready history preserve возвращает native floor. Padding/typography owner defaults остаются независимыми и определяют естественный размер содержимого.
+
+Состояние не меняет владельца данных: поздние responses и request sequencing контролирует host; Table сохраняет native header semantics, доступные status/alert/loading объявления, focus fallback и собственные scroll boundaries. Переход в fallback state сбрасывает только его native вертикальную прокрутку согласно прежнему поведению.

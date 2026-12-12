@@ -1,5 +1,7 @@
 # Empty State
 
+**D103 · Owner defaults (experimental).** Owner scopes адресуются native reason. Доступны root/actions spacing, title/description Typography и media glyph. Вложенные action Buttons сохраняют собственные recipes. Невидимые frame radius/border не предлагаются. Сохранение использует отдельный CAS-документ component-design. Полная visual/platform/AT приёмка не заявляется.
+
 > **Category** · Feedback
 > **Version** · 1.0
 > **Status** · ready
@@ -212,6 +214,12 @@ Empty State следует [foundation/accessibility.md](../foundation/accessibi
 | Title foreground | `empty-state/title/foreground` | Цвет заголовка. | `text/primary` |
 | Description foreground | `empty-state/description/foreground` | Цвет описания. | `text/secondary` |
 | Action foreground | `empty-state/action/foreground` | Цвет текстового secondary action или link-like action. | `text/brand` |
+
+### Экспериментальная React-реализация
+
+`EmptyState` экспортируется из `@seda-ai/ui`: заголовок обязателен, описание и декоративное `media` необязательны; причины и размеры передаются как props. Действиями управляет приложение через callbacks, а отображаются они существующими SEDA Button. `media` скрывается от вспомогательных технологий и не должно содержать интерактивные элементы; объявление изменений принадлежит контейнеру приложения. Реализация подключена к пустому результату фильтра команды и к Studio preview.
+
+Сейчас применяются цветовые токены `illustration/foreground`, `title/foreground` и `description/foreground`. `illustration/accent` и `action/foreground` пока не привязаны: кнопки сохраняют собственные токены. Экспериментальный контракт `compileComposition` проверяет содержимое, действия и три применяемых цветовых токена, не назначая компоненту геометрию контрола. Он не подтверждает реальный DOM: полная проверка состояний, размеров, доступности и платформенная приёмка ещё не выполнены; наличие runtime и предпросмотра не означает готовность компонента.
 
 ### Token gaps
 

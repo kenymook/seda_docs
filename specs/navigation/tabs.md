@@ -51,6 +51,7 @@ AI может помогать с проверкой структуры вкла
 | `tab` | да | Интерактивный элемент выбора раздела. |
 | `label` | да | Видимое название вкладки. |
 | `icon` | опционально | Дополнительный визуальный маркер; не заменяет label без accessible name. |
+| `badge` | опционально | Статичный счётчик или короткий статус после label; общая геометрия Badge, собственные state colors Tabs. |
 | `indicator` | для `line` | Линия выбранной вкладки. |
 | `pillSurface` | для `pill` | Контейнер выбранной или интерактивной вкладки. |
 | `tabpanel` | да | Контент выбранной вкладки. |
@@ -161,7 +162,8 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 | --- | --- | --- |
 | `$collections/components/$modes/Mode 1/tabs/foreground/default` | Текст вкладки по умолчанию | `text/tertiary` |
 | `$collections/components/$modes/Mode 1/tabs/foreground/hover` | Текст при hover | `text/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/active` | Текст active/selected | `text/primary` |
+| `$collections/components/$modes/Mode 1/tabs/foreground/active` | Текст при нажатии active | `text/primary` |
+| `$collections/components/$modes/Mode 1/tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `text/primary` |
 | `$collections/components/$modes/Mode 1/tabs/foreground/disabled` | Текст disabled | `status/disabled/text` |
 | `$collections/components/$modes/Mode 1/tabs/indicator/default` | Индикатор по умолчанию | `border/brand/default` |
 | `$collections/components/$modes/Mode 1/tabs/indicator/selected` | Индикатор selected | `border/brand/default` |
@@ -190,7 +192,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 ### Token gaps
 
-- Если нужен отдельный focus token для Tabs, зафиксируйте `Token gap` и используйте общий focus contract из foundation.
+- В актуальном tokens.json присутствует `tabs/focus/ring`; React использует его. Отдельные geometry tokens Tabs отсутствуют: adapter использует общий system size profile (height, font, field padding, gap, radius), без новой таблицы пресетов.
 - Не используйте raw colors для selected indicator, pill surface или disabled state.
 - Component tokens являются source of truth для Figma, code и handoff.
 
@@ -278,3 +280,57 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 - Делать selected state только цветом без indicator или semantic state.
 - Добавлять icon-only tabs без accessible name.
 - Уменьшать labels до нечитаемости вместо responsive overflow/adaptation.
+
+## 14. React implementation — experimental
+
+Публичный `Tabs` поставляется в `@seda-ai/ui`. Design status выше не означает полную готовность кода. Текущий API — горизонтальные `line`/`pill`, размеры из SedaProvider или явного `size`.
+
+```tsx
+<Tabs label="Панели документа" activationMode="manual" items={[
+  { value: 'properties', label: 'Свойства', content: <PropertiesForm /> },
+  { value: 'history', label: 'История', content: <History /> },
+]} />
+```
+
+- `items` содержит `value`, непустой текстовый `label`, optional `icon`/`disabled` и `content`. Поле content добавлено для единого владения связью tab/panel и сохранения mounted state. Icon-only режим не реализован.
+- `value` + `onValueChange` управляют выбором. Без value используется `defaultValue` и внутреннее состояние. value/defaultValue взаимоисключающие; смешанная форма отклоняется в runtime и compiler. Изменение defaultValue после mount не меняет выбор. Callback вызывается при пользовательской активации другой доступной вкладки, не при перестройке items.
+- Если выбранный value отсутствует или disabled, отображается первая доступная вкладка. Для uncontrolled состояния fallback сохраняется; controlled значение остаётся ответственностью host. Пустой/полностью disabled список имеет ноль выбранных и доступных для Tab вкладок.
+- Панели остаются смонтированными и переключаются через hidden. Локальное состояние полей сохраняется. Скрытые поля остаются частью формы: validation/error summary и сохранение принадлежат host. Lazy/unmount, URL routing и close/reorder не реализованы.
+- ArrowLeft/Right, Home/End, wrap и skip disabled; automatic activation — default. В manual режиме Enter/Space активируют сфокусированную вкладку. После выхода и возвращения Tab фокус получает выбранная вкладка. RTL меняет направление стрелок согласно DOM direction.
+- После удаления/отключения сфокусированной вкладки фокус восстанавливается в этом списке. Тема/размер не забирают фокус из panel или внешнего элемента. Длинные названия сохраняют размер: tablist прокручивается горизонтально, focus ring расположен внутри tab.
+- State colors используют существующие `tabs/*`: foreground, indicator, item surface/icon, pill surface/border/foreground/icon, focus/ring и list/surface. Генератор отклоняет отсутствующие использованные component leaves.
+- [Consumer runner](../../packages/seda-ui/scripts/verify-tabs.mjs): установленный tarball React 18/19, SSR/hydration, keyboard/state и Light/Dark × S–XL × line/pill × 900/390. Tabs зарегистрирован в общем instance compiler: checks items/selection, state snapshots, обязательные token roles и browser-safe binding. Вложенные content/icon $slot проходят реальный TypeScript type check. Шесть DOM checks в статическом отчёте остаются not-checked; consumer отдельно сверяет DOM item states с compiler. Не заявлены screen reader аудит, Firefox/WebKit, vertical orientation, native desktop runtime и long-list virtualization.
+
+### React overflow focus (2026-10-24)
+
+Фокусируемая вкладка раскрывается внутри собственного tablist при Arrow/Home/End, программном focus и изменении размеров. Документ и canvas не прокручиваются этим обработчиком. Вкладка шире viewport выравнивается по логическому началу, сохраняя полный label и горизонтальную прокрутку. Новые props/variants не добавлены; изменение проверяется на установленном tarball в LTR/RTL и реальном узком инспекторе. Это не заменяет полноценную AT/OS-приёмку.
+
+### Цветовые состояния line (D61, 2026-11-05)
+
+`tabs/item/surface/selected` задаёт фон выбранной `line`-вкладки в покое и при keyboard focus. `tabs/item/surface/disabled` задаёт фон недоступной `line`-вкладки. Ранее оба существующих значения редактор сохранял, но компонент не применял. Для enabled hover/active сохраняются соответствующие interaction tokens; disabled не получает hover/active. `pill` продолжает использовать собственную ветку `tabs/pill/*`. Оба листа обязательны в исполняемом контракте `line`; новых токенов и props нет.
+
+На момент D64 `tabs/item/foreground/default`, `hover`, `active` и `disabled` были дублирующими листьями: для этих состояний `line` использует `tabs/foreground/*`. `tabs/badge/*` требовал отдельной anatomy/API; `tabs/indicator/default`, `tabs/indicator/disabled`, `tabs/list/border` и `tabs/list/divider` не рисовались. В срезе D64 эти 13 значений не являлись работающими настройками. Изменения после D64 описаны ниже.
+
+### Независимый цвет выбранной line-вкладки (D64, 2026-11-05)
+
+`tabs/item/foreground/selected` задаёт цвет текста выбранной `line`-вкладки в покое и при keyboard focus. Кратковременные `hover` и `active` сохраняют прежний приоритет и используют `tabs/foreground/hover` и `tabs/foreground/active`; `disabled` использует `tabs/foreground/disabled`. `pill` продолжает использовать собственную ветку `tabs/pill/foreground/*`. Индикатор, icon, surface, geometry, выбор панели и keyboard contract не меняются. Существующий selected-лист обязателен для исполняемого контракта `line` и общего набора; `pill` от него не зависит. Новых токенов и props нет.
+
+Это явное исправление экспериментальной привязки цветов, а не скрытая миграция owner-настроек. Раньше `tabs/foreground/active` одновременно красил краткое нажатие и выбранную вкладку, а сохранённый `tabs/item/foreground/selected` игнорировался. Теперь сохранённое назначение selected применяется. Если владелец ранее менял только active ради постоянного цвета выбранной вкладки, тот же semantic role нужно отдельно назначить selected; active продолжит управлять нажатием. Автоматического копирования или изменения пользовательских сохранённых данных нет. В исходных токенах оба цвета ссылаются на `text/primary`, поэтому стандартный вид сохраняется.
+
+### Badge вкладки (D81, 2026-11-07)
+
+`TabsItem.badge?: string | number` задаёт короткий статичный статус или целочисленный счётчик. Строка должна быть непустой; число — неотрицательный safe integer. Числовой `0` скрыт, положительные значения форматируются общим Badge (после 99 — `99+`). Для точного полного статуса можно передать строку. ReactNode, callbacks и вложенные действия в badge не принимаются: активация badge выбирает его вкладку тем же единственным действием.
+
+Badge использует настоящий SEDA Badge с текущими size/textScale/control parameters. `tabs/badge/surface/{default,selected}` и `tabs/badge/foreground/{default,selected,disabled}` управляют цветами независимо от label/icon и работают для line/pill. Selected имеет приоритет над default; disabled foreground — над selected. В исходной модели disabled вкладка не выбирается. Hover/active не вводят несуществующие badge-токены. Геометрия и border Badge остаются у общего примитива.
+
+Badge исключён из accessible name, а его ID включён в `aria-describedby` вкладки: стабильное название панели сохраняется, статус доступен как описание. При badge=0 описания и dangling ID нет. Цвет не заменяет текст статуса, выбор по-прежнему отражён `aria-selected`; keyboard/manual/automatic, disabled skip, RTL и mounted panel draft сохраняются. Реальная AT/другие платформы требуют отдельной приёмки.
+
+В Properties Tabs поле `items.N.badge` меняет настоящий badge. Значение сохраняется в существующем именованном пресете; цветовые назначения сохраняются отдельно как component → semantic role. Структура прежних пресетов не меняется: поле badge уже существовало, пустая строка означает отсутствие badge в адаптере. Новых токенов и миграции рабочих данных нет.
+
+На момент D81 оставались неподключёнными восемь цветовых листьев: item/foreground/{default,hover,active,disabled}, indicator/{default,disabled}, list/{border,divider}. Общая визуальная/platform приёмка не выводится из подключения badge.
+
+### Разделитель списка line
+
+В `line` список вкладок рисует нижний разделитель на всю ширину видимой области. Цвет задаёт существующий компонентный токен `tabs/list/divider` с семантической ролью по умолчанию `border/subtle`; изменение назначения роли влияет на разделитель. Выбранный индикатор остаётся поверх разделителя, а при горизонтальном скролле линия сохраняется по ширине видимой области списка. Разделитель не добавляет высоту списку. В `pill` этот разделитель не рисуется.
+
+`tabs/list/border`, `tabs/indicator/{default,disabled}` и `tabs/item/foreground/{default,hover,active,disabled}` остаются неподключёнными. Эта правка не является общей визуальной или platform-приёмкой Tabs.

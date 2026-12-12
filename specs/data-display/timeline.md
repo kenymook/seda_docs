@@ -149,7 +149,7 @@ Timeline — компонент для последовательного ото
 ### State rules
 
 - `error` требует текстового объяснения.
-- `current` должен быть заметен без опоры только на цвет.
+- `current` должен быть заметен без опоры только на цвет; текущий runtime и контракт допускают не более одного такого события в списке.
 - `completed` не нужен для каждого события, которое просто произошло; используйте его только для process stages.
 - `upcoming` используется для будущих этапов, а не для неизвестных данных.
 - Если пользователь может переходить между этапами, нужен Stepper или отдельный workflow pattern.
@@ -358,3 +358,7 @@ AI не должен:
 - Создавать custom marker colors вне component tokens.
 - Рендерить decorative connector lines как screen reader content.
 - Делать каждый item тяжелой Card без причины.
+
+## Owner Design defaults
+
+Owner defaults адресуют native `size=s/m/l/xl` и orientation `vertical/horizontal`. Части: root (padding), item (gap), marker (общий размер точки и rail/grid track), content (padding), heading (gap), title/timestamp/status/description (typography). Размер marker меняет owning geometry согласованно, не обрезая точку. Порядок событий, ol/li, current state, dateTime, доступность горизонтального scroll и вложенный content сохраняются.

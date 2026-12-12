@@ -2,11 +2,17 @@
 
 > **Category** · Data Display
 > **Version** · 1.0
-> **Status** · ready
+> **Status** · review
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-06-11
+> **Last reviewed** · 2026-10-24
 > **Figma** · [badge](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=1183-18587)
 > **Foundation** · `accessibility.md`, `content.md`, `iconography.md`, `state-vocabulary.md`, `tokens.md`
+
+## Runtime — 2026-10-24
+
+Badge использует общий preset font/line/icon, компактную высоту от строки и scale/X/Y. Dot остаётся кругом, pill shape сохраняется. Count/max — safe integers; max >0; count ≤0 скрывает count badge. Значение 0 в label variant сохраняется. Нейтральная поверхность непрозрачна для безопасного использования внутри цветного Tag. Внутренний view tag-counter документирован и не допускает произвольного styling nested Badge.
+
+[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Для Badge зарегистрирован instance-контракт; он не заменяет внешнюю визуальную или AT-приёмку.
 
 ---
 
@@ -212,10 +218,10 @@ Badge чаще всего декоративен визуально, но его
 | `badge/foreground/brand` | Brand Badge text. | `text/on-brand/primary` |
 | `badge/border/brand` | Brand Badge border. | `border/brand/subtle` |
 | `badge/surface/danger` | Danger Badge surface. | `status/danger/container` |
-| `badge/foreground/danger` | Danger Badge text. | `status/danger/text` |
+| `badge/foreground/danger` | Danger Badge text. | `text/danger` |
 | `badge/icon/danger` | Danger Badge icon. | `status/danger/icon` |
 | `badge/surface/ai` | AI Badge surface. | `status/ai/container` |
-| `badge/foreground/ai` | AI Badge text. | `status/ai/text` |
+| `badge/foreground/ai` | AI Badge text. | `text/ai` |
 | `badge/surface/disabled` | Disabled Badge surface. | `status/disabled/container` |
 
 ### Token gaps
@@ -338,3 +344,11 @@ AI не должен:
 - Передавать смысл только цветом или формой.
 - Объявлять каждое частое изменение count через live region.
 - Перекрывать Badge важную часть host icon или Avatar.
+
+## D66 — обязательные роли исполняемого контракта
+
+Публичный runtime поддерживает `count`, `dot`, `label`, `icon` и восемь `tone`: `neutral`, `brand`, `info`, `success`, `warning`, `danger`, `ai`, `disabled`. Для каждого tone фактически используются `badge/surface/{tone}`, `badge/border/{tone}`, `badge/foreground/{tone}` и `badge/icon/{tone}`. Последний управляет цветом `variant="icon"`; остальные текстовые варианты используют `foreground`. У `dot` сохраняется реальная граница.
+
+Общий контракт требует все 32 существующие роли, поскольку одна ветка `default` обслуживает все публичные варианты и tones. Пропуск любой используемой роли становится ошибкой компиляции, а не неявным CSS fallback. `badge/border/default` и `badge/foreground/default` не читаются текущим runtime: они остаются зарезервированными aliases и не являются обязательными. Токены не удаляются и новые props для этих aliases не вводятся.
+
+Это исправление требований контракта, без изменения CSS, API и внешнего вида Badge. Отдельные проверки удаления каждой обязательной роли и цепочек назначения в Light/Dark подтверждают полноту требований, но не заменяют браузерную и визуальную приёмку.

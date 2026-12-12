@@ -11,9 +11,27 @@
 
 ## 1. Key Principles
 
+React Select требует содержательный `label`, `aria-label` или `aria-labelledby`: явно пустые значения без альтернативы отклоняются. Для программного имени приоритет имеют непустой `aria-labelledby`, затем непустой `aria-label`, затем `label`; пробельные ARIA-атрибуты не перекрывают подпись. Вызывающая сторона отвечает за существование и содержимое элементов `aria-labelledby`, а также за содержимое непрозрачных React-элементов и компонентов в `label`. Instance compiler отдельно проверяет содержимое `label` и не считает внешние ARIA-альтернативы заменой; текст непрозрачных слотов требует проверки DOM.
+
+Исполняемые readOnly/loading сохраняют DOM, фокус и значение формы, но блокируют пользовательское изменение: [API, форма, клавиатура, picker и границы](../../packages/seda-contracts/SELECT-AVAILABILITY.md). Блокировка отправки всей формы при асинхронной загрузке остаётся у приложения.
+
+Исполняемая валидация `warningText` / `successText` дополнена к существующему `errorText`: [API, приоритеты, токены, проверки и границы](../../packages/seda-contracts/SELECT-VALIDATION.md). Внутренний error задаёт aria-invalid; warning/success сами не ставят его и не блокируют выбор. Явный disabled подавляет validation tone.
+
+Переданный приложением `aria-invalid` сохраняется вне props lock; `errorText` имеет приоритет. Явные disabled/readOnly/loading подавляют признак ошибки вместе с validation tone. Отключённый родительский `fieldset` также скрывает сообщение валидации и `aria-invalid`, сохраняя `helperText`. Приложение отвечает за описание внешней ошибки; true/"true"/grammar/spelling подавляют success confirmation.
+
 ### Что это
 
 Select — контрол выбора одного или нескольких значений из раскрывающегося списка. Он используется, когда варианты заранее известны, но их больше, чем удобно показывать через Radio или Checkbox.
+
+[D34](../../packages/seda-contracts/FIELD-ANATOMY.md) связывает label/helper с эффективной типографикой контрола и Regular; два интервала группы — отдельные роли по 4 px. Источник проверен read-only по Select M/XL и текстовым слоям XL. Это общее правило полей TextField/Select/NumberField; полная приёмка вариантов и popup остаётся открытой, нативный список продолжает принадлежать браузеру/ОС.
+
+React implementation: CSS custom properties из native `style` наследуются всему составу Select — label/control/arrow/helper. Как и у TextField, обычные CSS properties сохраняют назначение самого native select. Поэтому локальные geometry/color bindings меняют рамку и связанные слоты вместе с текстом, а `size` продолжает задавать собственный preset поля.
+
+При настройке `arrow.iconSize` поле резервирует место между текстом и стрелкой и при необходимости увеличивает минимальную высоту, учитывая рамку и вертикальный отступ. Если стрелка отсутствует, её размер не увеличивает поле. Это правило не меняет размеры других компонентов и Select без настройки стрелки. Локальная проверка Chromium охватывает обе темы, RTL, увеличение масштаба, loading и комбинацию с рамкой и отступом; приёмка других браузеров остаётся отдельной задачей.
+
+В Lab у части Arrow для каждого размера S/M/L/XL отдельно задаются размер и отступ стрелки от конечного края поля. По умолчанию размер наследуется от иконки контрола, отступ — от его горизонтального отступа. Инспектор показывает источник и базовое значение. Локальный отступ сдвигает стрелку и резервирует для неё место со стороны конца строки. При RTL это левый край. В момент загрузки эту же позицию занимает индикатор.
+
+В браузерах с `appearance: base-select` SEDA оформляет нативный picker: dropdown получает **непрозрачный** `select/dropdown/surface`, а option — собственные hover/selected/disabled роли. Фон trigger остаётся `surface/control` и может быть полупрозрачным поверх панели. Смешивать его с фоном popup нельзя: через top layer просвечивает содержимое инспектора. В браузерах без `base-select` popup остаётся платформенным; `color-scheme` темы передаётся через Provider. Это не утверждение о пиксельном паритете popup на всех ОС.
 
 В SEDA AI Select описан как часть AI-ready design system framework: spec фиксирует trigger, dropdown, option states, props contract, token mapping, accessibility, handoff и AI usage rules. AI может помогать проверять состав options, состояния, empty/error/loading сценарии и handoff, но не должен придумывать новые variants, props или tokens.
 
@@ -37,6 +55,7 @@ Select — контрол выбора одного или нескольких 
 
 - **Options are data** — каждый option имеет stable `value`, видимый `label` и optional metadata.
 - **Selection is explicit** — selected state виден и программно доступен.
+- Native Select связывает доступное имя только с видимым label через `aria-labelledby`. Options и helper/error входят в значение и описание, а не в имя поля. Явные `aria-label` / `aria-labelledby` потребителя сохраняют приоритет; индикатор required скрыт от имени.
 - **Open state has ownership** — trigger, dropdown и parent Form не должны конфликтовать за `open`.
 - **Tokens before visuals** — trigger, arrow, list и option оформляются через component tokens.
 - **AI assists, system governs** — AI может предложить структуру options, но не утверждает data model и business rules.
@@ -111,6 +130,8 @@ Dropdown должен соответствовать ширине trigger или
 ---
 
 ## 5. States
+
+В Lab в `Design defaults` части `Label` и `Input` позволяют отдельно настроить подпись и отображаемое значение или плейсхолдер. Типографика задаётся по размеру S–XL и состоянию, включая `loading`. Настройки пункта выпадающего списка остаются у самого списка.
 
 | State | Trigger | Dropdown / option |
 | --- | --- | --- |
@@ -193,18 +214,19 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/select/surface/default` | Фон trigger. | `surface/base` |
-| `$collections/components/$modes/Mode 1/select/surface/hover` | Фон hover. | `surface/subtle` |
-| `$collections/components/$modes/Mode 1/select/surface/focus` | Фон focus. | `surface/base` |
+| `$collections/components/$modes/Mode 1/select/surface/default` | Фон trigger. | `surface/control` |
+| `$collections/components/$modes/Mode 1/select/surface/hover` | Фон hover. | `surface/control-hover` |
+| `$collections/components/$modes/Mode 1/select/surface/focus` | Фон focus. | `surface/control` |
 | `$collections/components/$modes/Mode 1/select/surface/disabled` | Фон disabled. | `status/disabled/container` |
 | `$collections/components/$modes/Mode 1/select/surface/error` | Фон error. | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/select/border/default` | Граница trigger. | `border/default` |
-| `$collections/components/$modes/Mode 1/select/border/hover` | Граница hover. | `border/hover` |
+| `$collections/components/$modes/Mode 1/select/border/default` | Граница trigger. | `border/field/default` |
+| `$collections/components/$modes/Mode 1/select/border/hover` | Граница hover. | `border/field/hover` |
+| `$collections/components/$modes/Mode 1/select/border/active` | Граница active. | `border/field/pressed` |
 | `$collections/components/$modes/Mode 1/select/border/focus` | Граница focus. | `border/focus` |
 | `$collections/components/$modes/Mode 1/select/border/error` | Граница error. | `status/danger/border` |
 | `$collections/components/$modes/Mode 1/select/border/disabled` | Граница disabled. | `status/disabled/border` |
 | `$collections/components/$modes/Mode 1/select/foreground/default` | Текст выбранного значения. | `text/primary` |
-| `$collections/components/$modes/Mode 1/select/foreground/placeholder` | Placeholder. | `text/muted` |
+| `$collections/components/$modes/Mode 1/select/foreground/placeholder` | Placeholder. | `text/tertiary` |
 | `$collections/components/$modes/Mode 1/select/foreground/disabled` | Текст disabled. | `status/disabled/text` |
 | `$collections/components/$modes/Mode 1/select/arrow/default` | Arrow icon. | `icon/tertiary` |
 | `$collections/components/$modes/Mode 1/select/arrow/active` | Arrow в open/active. | `icon/primary` |
@@ -213,10 +235,12 @@ Accessibility checklist:
 | `$collections/components/$modes/Mode 1/select/focus/ring` | Focus ring. | `focus/ring` |
 | `$collections/components/$modes/Mode 1/select/dropdown/surface` | Фон dropdown. | `surface/overlay` |
 | `$collections/components/$modes/Mode 1/select/dropdown/border` | Граница dropdown. | `border/default` |
+| `$collections/components/$modes/Mode 1/select/dropdown/shadow` | Тень dropdown. | `shadow/overlay` |
 | `$collections/components/$modes/Mode 1/select/option/foreground/default` | Текст option. | `text/primary` |
+| `$collections/components/$modes/Mode 1/select/option/foreground/selected` | Текст выбранного option. | `text/on-brand/primary` |
 | `$collections/components/$modes/Mode 1/select/option/foreground/disabled` | Текст disabled option. | `status/disabled/text` |
 | `$collections/components/$modes/Mode 1/select/option/surface/hover` | Фон hover option. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/select/option/surface/selected` | Фон selected option. | `container/neutral/selected` |
+| `$collections/components/$modes/Mode 1/select/option/surface/selected` | Фон selected option. | `container/brand/default` |
 
 Token gaps:
 
@@ -318,3 +342,8 @@ Handoff для Select должен включать:
 - Прятать error только в Toast.
 - Добавлять searchable или async behavior без system review.
 - Использовать raw colors для dropdown, option hover или selected state.
+
+
+## Исполняемый контракт web
+
+Контракт реализован в `packages/seda-contracts/contracts/Select.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).

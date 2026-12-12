@@ -1,11 +1,21 @@
 # Modal / Dialog
 
+`headerActions`, `beforeBody` и `footer` образуют постоянные области над и под прокручиваемым телом. Используйте `modal={false}` для панели, которую нужно открыть рядом с остальным интерфейсом без захвата Tab и затемнения. Варианты подтверждения и предупреждения сохраняют модальное поведение.
+
+**D102 · Owner defaults (experimental).** Отдельные правила size S/M/L/XL и native variants; fullscreen допускает только XL. Редактируются рамка, ширина (кроме fullscreen), header/heading, title/description/eyebrow, прямой body text, отступы body/footer и close glyph. Вложенные поля и кнопки сохраняют свои recipes; focus/dismiss, локальные scrollports и пределы viewport остаются действующими. Сохранение использует отдельный CAS-документ component-design. Полная visual/platform/AT приёмка не заявляется.
+
+**D95 · Настраиваемая анатомия.** Совместимый `contentLayout="inset"` сохраняет исходную поверхность; `edge` распределяет внутренние отступы между header/body/footer и не требует private CSS. `eyebrow` добавляет контекст перед доступным title; `titleVariant` выбирает одну из ролей heading/page, heading/section, heading/panel, heading/compact. По умолчанию сохраняется heading/section. Эти параметры нужны плотным detail-панелям с метаданными, Tabs и неподвижным футером. Публичная CSS-переменная --seda-modal-inset задаёт общий inline inset edge-анатомии; он не связывается с плотностью однострочных контролов. Старые presets получают только новые совместимые defaults при чтении, без записи в базу. Вариант fill требует дочерний scroll owner с min-height:0.
+
+**D94 · Body layout.** `bodyLayout="scroll"` сохраняет прежний default: Modal владеет прокруткой body. `bodyLayout="fill"` передаёт ограниченную область дочерней компоновке с `min-height:0`; ребёнок обязан задать собственный scroll owner. Header/footer остаются вне прокрутки. Это нужно для Tabs/редакторов внутри полноразмерных панелей, не требует private CSS overrides. Drawer наследует тот же API. Размер surface задаётся отдельно от плотности контролов. В документе по-прежнему допускается один активный Modal; последовательность Drawer → форма → Drawer координирует приложение, сохраняя состояние и логическую точку возврата фокуса. Полная приёмка этой композиции требует rendered browser evidence.
+
 > **Category** · Feedback
 > **Version** · 1.0
 > **Status** · ready
 > **Owner** · Kenymook
 > **Last reviewed** · 2026-05-28
 > **Figma** · [Modal](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6653-395)
+
+> **D43 · Исполняемый контракт.** Modal контролируется приложением; модель проверяет заголовок, варианты, размер и условия закрытия. Нативный top layer, фокус, вложенность, события и доступность требуют отдельной проверки в браузере. Исторический статус ready выше не является текущей приёмкой runtime.
 
 ---
 
@@ -244,6 +254,12 @@ Modal следует [foundation/accessibility.md](../../foundation/accessibilit
 
 ## 9. Code mapping
 
+### React implementation (2026-10-24, experimental)
+
+Публичный `Modal` находится в `packages/seda-ui/src/components/Modal`. Controlled API, defaults, native close reasons, focus refs, composable footer и происхождение временной геометрии описаны в [README пакета](../../packages/seda-ui/README.md#modal-native-surface-experimental-geometry). Таблица ниже сохраняет design intent; primaryAction/secondaryAction не являются props React-адаптера: вместо них используется footer с публичными Button. `initialFocusRef`, `returnFocusRef` и локализуемый `closeLabel` добавлены для выполнения focus/i18n требований.
+
+Surface size отделён от control density. Одиннадцать существующих исполняемых контрактов не включают Modal: отдельная surface-family compiler model ещё необходима. Статус дизайн-спецификации не означает приёмку новой React-реализации. Figma 6653:395 не удалось перечитать из-за quota; соответствие размеров/пропорций и ручная AT/OS-приёмка остаются `Needs system review`. Новые tokens и variants не добавлялись.
+
 | Design concept | Suggested prop / API | Правила |
 | --- | --- | --- |
 | Open state | `open` | Controlled или uncontrolled, но поведение закрытия должно быть явным. |
@@ -352,3 +368,7 @@ Modal следует [foundation/accessibility.md](../../foundation/accessibilit
 - Использовать Modal как контейнер для длинной страницы.
 - Передавать статус, риск или destructive смысл только цветом.
 - Создавать локальные scrim, shadow, radius или width значения без token mapping.
+
+### Held Escape после дочернего слоя — React runtime
+
+Если Menu или Popover обработал первое нажатие Escape и размонтировался, Modal не обрабатывает repeat keydown того же удержания как новый cancel. Для закрытия owning native dialog требуется следующее отдельное нажатие. Это не меняет controlled closeOnEscape или callback owners; путь native Select→Popover→Modal имеет отдельную регрессионную проверку установленного пакета.

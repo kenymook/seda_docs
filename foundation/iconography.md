@@ -1,8 +1,10 @@
 # Iconography
 
-> Figma: TBD
+> Figma: [SEDA Icons](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU?node-id=3-3828)
 
 Iconography описывает роли, размеры, стиль и accessibility-правила для иконок в SEDA UI. Иконка должна усиливать смысл интерфейса, ускорять сканирование и помогать различать состояния, но не заменять текст там, где текст нужен для понимания.
+
+Исполняемая реализация D53: публичный `Icon` использует оригинальный SVG-каталог, наследует `currentColor` и размер owning slot (`--seda-control-icon-size` → `--seda-preset-icon-size` → `1em`). Отдельных собственных props `size`/`textScale` и цветовой ветки Icon нет. [Реальный API, контракт и границы проверки](../docs/library/ICON-REVIEW.md). Документированные роли размеров ниже — рекомендации для композиции; они не являются уже существующими токенами или props Icon.
 
 ---
 
@@ -32,6 +34,29 @@ Iconography описывает роли, размеры, стиль и accessibi
 | Affix | Prefix/suffix icon внутри field | Decorative или interactive по сценарию |
 | Data | Обозначает тип объекта, формат, источник | Label или accessible name, если смысл важен |
 | Illustration | Empty state или onboarding visual | Обычно decorative, если текст уже объясняет состояние |
+
+---
+
+## Исполняемый каталог веб-библиотеки
+
+`assets/icons/seda/icons.json` связывает публичное имя с точными SVG bytes и происхождением. `packages/seda-ui/scripts/icon-assets.mjs` проверяет bytes/hash и генерирует модуль для `Icon`; public `@seda-ai/ui/icons.json` включает SHA-256. В каталоге 33 публичных имени и 32 исходных SVG. Исходные 26 имён/25 SVG из Figma сохранены без изменения bytes и descriptors. `arrow-left` — производное имя: тот же неизменённый `arrow-right.svg`, повёрнутый на 180° средствами CSS. `derivedFrom` и `rotation` сохраняются в публичном каталоге; Figma node ID указывает на правую исходную стрелку, а не на вымышленный новый оригинал. Генератор отклоняет неатрибутированные повороты, неизвестные источники, цепочки aliases и несовпадающие source descriptors.
+
+Для отсутствовавших обозначений анатомии редактора по явному запросу owner добавлены семь оригинальных SEDA vectors: `surface` (заливка), `border` (контур), `type` (типографика), `image` (изображение), `focus` (угловая рамка), `spinner` (статичная дуга вращения) и `layers` (слои/нейтральная группа). Это авторские SVG 24×24 с собственным `origin.kind: authored-seda`, датой, назначением и SHA-256; они не выдаются за экспорт из Figma и не заимствованы из внешнего icon pack. Авторский descriptor без provenance, с выдуманными Figma fields или с derived alias отклоняется. Компилятор сохраняет авторский origin как источник нового glyph; прежние иконки продолжают ссылаться на свой Figma source. Наличие новых glyphs не означает полную visual/platform приёмку. Spinner в дереве обозначает часть компонента и не анимируется.
+
+| Публичное имя | Оригинал SEDA | Роль в приложении |
+| --- | --- | --- |
+| undo / redo | arrowLeftU / arrowRightU | История документа |
+| more | more | Меню действий объекта |
+| copy / trash | copy / trash | Копирование / удаление |
+| settings | settings | Настройки интерфейса |
+| circle | circle | Инструмент Ellipse |
+| monitor | monitor | Просмотр документа |
+
+Размер и цвет glyph наследуются от владеющего слота; масштаб текста контролов должен менять и размер иконки через общую геометрию. Zoom холста и authored typography не должны умножаться на UI scale. Имя фактически отрисованной иконки доступно в `data-seda-icon`. Имена из Figma остаются semantic aliases неизменённых оригиналов; отдельные авторские добавления требуют собственного честного origin.
+
+В forced-colors CSS mask сохраняет alpha, а цвет получает от host через `forced-color-adjust: preserve-parent-color`; семантика свойства описана в [CSS Color Adjustment, section 3.2](https://drafts.csswg.org/css-color-adjust/#forced-color-adjust-prop). Это требует browser/OS-проверки и не является само по себе AT-сертификацией.
+
+Не заменяйте недостающий glyph случайным Unicode-символом: для Hand пока используется подписанная текстовая команда. Референсные изображения, аватары, логотипы и authored canvas artwork не становятся библиотечными иконками автоматически. Для них сохраняются собственные исходники и пропорции.
 
 ---
 

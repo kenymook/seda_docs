@@ -7,6 +7,8 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [TimePicker](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=4103-4312)
 
+> **Runtime, 2026-10-31:** экспериментальный React TimePicker поддерживает только одиночный нативный `<input type="time">` с обычными ограничениями `min`, `max`, `step`. Значение — локальное время без часового пояса; формат ввода и панель выбора определяются браузером. Figma-варианты `scroll` и `combined`, управление timezone и собственный popup не реализованы. Исторический статус документа `ready` не означает приёмку runtime.
+
 ---
 
 ## 1. Key Principles
@@ -266,3 +268,7 @@ Figma component set: `TimePicker`. Variants: 84.
 - Прятать обязательный label, error или instruction в Tooltip.
 - Добавлять неподтвержденные variants, props или token paths.
 - Передавать handoff без keyboard и accessibility behavior.
+
+## Owner Design defaults
+
+Owner defaults адресуют существующий native size `s/m/l/xl`. `control` управляет typography, padding, height, minWidth, radius и borderWidth; `label` и `helper` — своей typography. Настройки применяются к owning TextField anatomy без нового public API. Нативный input сохраняет `type=time`, min/max/step, local wall-clock value и обычные события. Панель браузера, scroll/combined и timezone не становятся управляемыми через Design defaults.

@@ -2,14 +2,44 @@
 
 > **Category** · Inputs
 > **Version** · 1.0
-> **Status** · ready
+> **Status** · review
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-06-10
+> **Last reviewed** · 2026-10-24
 > **Figma** · [File Upload](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6661-46)
 
 ---
 
 ## 1. Key Principles
+
+### Проверяемая реализация React
+
+Геометрия использует общий скомпилированный preset S/M/L/XL: font, line-height, icon, radius, border и gap. Размер наследуется от SedaProvider; standalone fallback — M. Исторический Figma default S в таблице ниже не является React default. Dropzone и button сохраняют естественную многострочную высоту, не обрезают имя файла и пояснение ради совпадения с однострочным Button.
+
+В Lab масштаб применяется одновременно к тексту и иконке; Y прибавляется к базовому padding-block. X прибавляется к field padding у dropzone, button padding у button и нулевому базовому padding у inline. Это адаптация общей геометрии. Исполняемый instance contract D47 проверяет авторскую конфигурацию отдельно от браузерной геометрии.
+
+`disabled` и `state="disabled"` блокируют native input, callbacks выбора и drop; disabled имеет приоритет над error и drag. Реальное перетаскивание файлов включает drag-over; пустой/text drop не очищает выбранные файлы. `uploading` выставляет aria-busy и progressbar, но не выполняет сетевой запрос и сам по себе не запрещает повторный выбор: политику задаёт родитель.
+
+Accessible name берётся из label; required marker, action и helper не включаются в имя. Явные aria-label/aria-labelledby сохраняются, aria-describedby объединяется с локальным сообщением без повторов. При ошибке используется содержательный errorText; пустые строки не создают ошибку. Progress ограничен 0–100; нечисловой/бесконечный progress при uploading означает indeterminate.
+
+Явный `aria-invalid` приложения сохраняется, если нет ошибки компонента; ошибка компонента имеет приоритет, а disabled не сообщает об ошибке. Сам `aria-invalid` не заменяет текст сообщения или проверку файла.
+
+Имя progressbar задаётся через `progressLabel`; приложение передаёт локализованную строку. Если prop не задан, используется английский fallback `Upload progress`. Значение прогресса доступно через `aria-valuenow` и не дублируется в имени.
+
+`files` — отображаемая родителем коллекция, не управляемый native FileList. Проверка формата/размера, добавление/замена коллекции, отправка, отмена и очистка принадлежат родителю. `value` и `defaultValue` не входят в API. Повторный выбор того же файла подчиняется native input; явный reset выполняется через ref/form reset. Компонент не имитирует загрузку и не сбрасывает native input после каждого выбора.
+
+Цвета состояний исправлены через существующие semantic роли; новая component роль surface/success нужна, чтобы не использовать насыщенный status/success как фон текста. [Точный handoff для Figma](../../docs/library/FILEUPLOAD-VISUAL-HANDOFF.md). Статус review сохраняется до внешней визуальной/AT проверки.
+
+### D47: граница исполняемой проверки
+
+`validateInstance('FileUpload', props)` проверяет фактический TypeScript API, имя, варианты, состояние и сообщение об ошибке. `compileComposition` разрешает существующие цветовые роли с provenance и возвращает `state.fileUpload`: нормализованный progress, состояние input и происхождение сообщения. Высота многострочного FileUpload остаётся естественной; контракт не присваивает ему высоту Button.
+
+Проверка не требует callback для native form submission и не запрещает несколько отображаемых файлов при `multiple=false`: prop `files` не заменяет native FileList. Настоящие `File` и React-содержимое непрозрачны для сериализуемого API; JSON с именем файла не считается проверенным `File`. Если errorText непрозрачен и его наличие меняет состояние, `fileUpload.state` и `tokenState` неизвестны (`null`), `validation` — `unknown`. При authored uploading также неизвестна `activity`. Disabled и явно заданный error остаются определёнными. Обработчики и picker всегда остаются `not-checked` до отдельного браузерного доказательства.
+
+Конечный progress ограничивается 0–100; NaN/Infinity дают indeterminate во время uploading. Ошибка требует содержательного `errorText`; у disabled ошибка подавляется. Видимый progress требует непустого `progressLabel`.
+
+Цвет действия использует отдельный component token `file-upload/action/foreground/default`, исходно связанный с semantic `text/brand`. Это новая роль для уже существующего текста `actionLabel`: общая semantic role не позволяла владельцу отдельно изменить этот текст. Canonical default визуально не меняется. В состояниях drag-over и disabled действие сохраняет общие `file-upload/foreground/drag` и `file-upload/foreground/disabled`; новый default не перекрашивает эти состояния. Дополнительные hover/active-цвета действия и новый API не вводятся. Compiler требует новый leaf с provenance вместо обязательного fallback `semanticAdapters['--text-brand']`.
+
+Источники до добавления роли проецируются в текущий source без перезаписи базы при GET: сохраняются существующие edits, revision и timestamp; первая следующая запись использует CAS и сохраняет оригинал в истории. Поддерживаются только две известные предыдущие версии источника; неизвестные версии блокируются прежней защитой. Ветки `status/success` и `status/error` не подтверждены как используемые renderer. Полная настройка всех цветовых частей остаётся открытой. [Проверки и ограничения](../../docs/library/FILEUPLOAD-REVIEW.md).
 
 ### Что это
 
@@ -153,20 +183,21 @@ Figma component set: `File Upload`. Variants: 44.
 | `$collections/components/$modes/Mode 1/file-upload/border/drag` | Component token | `status/info/border` |
 | `$collections/components/$modes/Mode 1/file-upload/border/error` | Component token | `status/danger/border` |
 | `$collections/components/$modes/Mode 1/file-upload/border/disabled` | Component token | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/drag` | Component token | `status/info/surface` |
+| `$collections/components/$modes/Mode 1/file-upload/surface/drag` | Component token | `status/info/container` |
 | `$collections/components/$modes/Mode 1/file-upload/surface/default` | Component token | `surface/base` |
 | `$collections/components/$modes/Mode 1/file-upload/surface/hover` | Component token | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/error` | Component token | `color/red/15` |
+| `$collections/components/$modes/Mode 1/file-upload/surface/error` | Component token | `status/danger/container` |
+| `$collections/components/$modes/Mode 1/file-upload/surface/success` | Component token | `status/success/container` |
 | `$collections/components/$modes/Mode 1/file-upload/surface/disabled` | Component token | `status/disabled/container` |
 | `$collections/components/$modes/Mode 1/file-upload/icon/default` | Component token | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/file-upload/icon/drag` | Component token | `icon/on-brand/primary` |
+| `$collections/components/$modes/Mode 1/file-upload/icon/drag` | Component token | `status/info/icon` |
 | `$collections/components/$modes/Mode 1/file-upload/icon/error` | Component token | `status/danger/icon` |
 | `$collections/components/$modes/Mode 1/file-upload/icon/disabled` | Component token | `status/disabled/icon` |
 | `$collections/components/$modes/Mode 1/file-upload/foreground/default` | Component token | `text/secondary` |
 | `$collections/components/$modes/Mode 1/file-upload/foreground/title` | Component token | `text/primary` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/error` | Component token | `status/danger/text` |
+| `$collections/components/$modes/Mode 1/file-upload/foreground/error` | Component token | `text/danger` |
 | `$collections/components/$modes/Mode 1/file-upload/foreground/disabled` | Component token | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/drag` | Component token | `text/on-brand/primary` |
+| `$collections/components/$modes/Mode 1/file-upload/foreground/drag` | Component token | `status/info/text` |
 | `$collections/components/$modes/Mode 1/file-upload/progress/fill` | Component token | `container/brand/default` |
 | `$collections/components/$modes/Mode 1/file-upload/progress/track` | Component token | `container/neutral/default` |
 | `$collections/components/$modes/Mode 1/file-upload/status/success` | Component token | `status/success/surface` |
@@ -262,3 +293,8 @@ Figma component set: `File Upload`. Variants: 44.
 - Прятать обязательный label, error или instruction в Tooltip.
 - Добавлять неподтвержденные variants, props или token paths.
 - Передавать handoff без keyboard и accessibility behavior.
+
+
+## Owner Design defaults — D104
+
+Owner Design использует существующие dropzone/button/inline и `data-size`. `root` управляет отступами, gap, minHeight, радиусом и границей; `content` — внутренними отступами/gap; `label`, `action`, `message` — отдельной типографикой; `icon` — glyph; `progress` — высотой и радиусом track. Скрытый native file input, picker, accept/multiple, имена файлов, determinate width progress и upload state остаются в существующем API. Fixed height/width не предоставляются: многострочное имя и пояснение сохраняют естественную высоту.

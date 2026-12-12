@@ -1,11 +1,29 @@
 # Date Picker
 
+## D86 — opt-in календарь SEDA
+
+`picker="calendar"` добавляет собственный Gregorian single-date календарь с существующими SEDA colors, inherited density, Popover, системными иконками и доступным grid. Нативный `picker="native"` остаётся default для прежних consumers. Новый режим нужен, потому что браузерный calendar popup не принимает component tokens; CSS overrides поля не закрывают этот пробел.
+
+Value — строка `YYYY-MM-DD` либо пустая строка. Для controlled calendar обязателен `onValueChange(value, {reason: 'input' | 'calendar'})`: он получает ручной ввод и выбор дня. `onChange` остаётся настоящим React input event для ручного ввода; календарь не подделывает DOM event. Uncontrolled работает с `defaultValue` и form reset. Controlled owner может отклонить выбор.
+
+`locale` (default `ru-RU`) определяет подписи Gregorian дат; `firstDayOfWeek` 0–6 (default 1), `min`, `max`, положительный `step`/`any`, `disabledDates` задают ограничения. Необязательный `today` позволяет приложению владеть датой своего timezone/clock; без него текущая локальная дата определяется при открытии, без SSR clock drift. Calendar buttons не выбирают unavailable dates. Ручной черновик вне bounds сохраняется для исправления и отражается в native validity; `disabledDates` также ставит native custom validity. Пустое необязательное поле разрешено; даты не округляются молча.
+
+`calendarLabels` локализует open, close, previousMonth, nextMonth, unavailable и keyboardHelp. Calendar использует один roving tab stop. Arrows двигают день/неделю (horizontal учитывает RTL); Home/End — границы недели, PageUp/PageDown — месяц, с Shift — год с clamp дня. Enter/Space выбирают; Escape закрывает и возвращает focus trigger. Alt+ArrowDown/F4 открывают из input. Здесь применяется существующий **nonmodal Popover**: Tab уходит наружу без ловушки, outside/focus-out закрывают calendar. [APG date-picker keyboard/grid reference](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) использован как технический ориентир; это не заявление полной APG/AT conformance.
+
+В Lab: Properties → picker = calendar → Calendar. Незавершённые locale/bounds/disabledDates drafts применяются через Apply calendar после проверки. Настройки сохраняются в общем именованном пресете. Старые документы без новых полей продолжают работать в native mode и не переписываются при чтении.
+
+Подключены 30 существующих calendar/day/icon leaves, без изменения `tokens.json`. Today обозначается text/border, selected — собственной заливкой; ambiguous `day/surface/today` и `day/foreground/secondary` не назначаются искусственно. Range/month/year, global owner defaults и независимая visual/AT/platform/performance приёмка остаются открытыми требованиями.
+
 > **Category** · Inputs
 > **Version** · 1.0
 > **Status** · ready
 > **Owner** · Kenymook
 > **Last reviewed** · 2026-05-29
 > **Figma** · [DatePicker](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=4101-4117)
+
+## Исторический runtime D35 — 2026-10-30 (режим native)
+
+В режиме native `DatePicker` использует SEDA TextField и HTML `input type="date"`. Значение — календарная дата `YYYY-MM-DD`, без преобразования часового пояса; `min`, `max`, `required`, `disabled` и событие изменения принадлежат браузеру. Контракт проверяет фактическую дату с четырёхзначным годом, границы и принадлежность изменения; вне диапазона пользователь может иметь черновик, native validity проверяется отдельно. Цвета поля используют ветку `date-picker`. Нативный календарь принадлежит браузеру и не применяет calendar/day/range colors. Opt-in календарь SEDA добавлен в D86 выше; диапазон и полная независимая приёмка остаются открытыми. Исторический статус ready относится к документу.
 
 ---
 
@@ -316,3 +334,7 @@ Handoff для Date Picker должен включать:
 - Добавлять range behavior без start/end rules.
 - Использовать raw colors для calendar cells.
 - Генерировать handoff без locale, timezone и format rules.
+
+## Owner Design defaults
+
+Owner defaults адресуют native size `s/m/l/xl` и реальные режимы `picker=native/calendar`. Обе формы поля поддерживают `control` typography/padding/height/minWidth/radius/borderWidth, а также label/helper typography. Calendar дополнительно предоставляет собственные trigger/glyph, panel/header/title/body, navigation/monthHeading/navButton/navIcon, weekday/day. Отсутствующие в native режиме calendar parts скрыты. Размер panel публикуется через реальный Popover.size и совпадает с DatePicker.size; day geometry согласована с calendar grid. Portal наследует baseline реального Provider и owner rules; per-instance date color aliases сохраняются отдельно от геометрии поля. Календарь браузера остаётся native UI и не получает вымышленные owner parts. Границы дат, native validation, controlled callbacks и focus/keyboard semantics сохраняются.

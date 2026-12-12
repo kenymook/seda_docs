@@ -2,9 +2,9 @@
 
 > **Category** · Data Display
 > **Version** · 1.0
-> **Status** · ready
+> **Status** · experimental / needs-review
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-05-28
+> **Last reviewed** · 2026-10-25 (React runtime; fresh Figma review pending)
 > **Figma** · [Accordion](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6668-44)
 > **Foundation** · `accessibility.md`, `content.md`, `motion.md`, `tokens.md`
 
@@ -229,6 +229,12 @@ Accordion — набор сворачиваемых секций, где каж�
 
 Token gap: отдельные component tokens для trigger height, padding, gap, radius, chevron rotation и animation duration пока не выделены. До появления таких tokens используйте foundation spacing/motion rules.
 
+### Цвет внешней границы по состоянию (D65, 2026-11-05)
+
+`accordion/border/hover` управляет существующей внешней границей item только при наведении на его собственный enabled trigger, включая момент нажатия. Наведение на panel или на trigger вложенного Accordion не меняет внешнюю границу родительского item. `accordion/border/disabled` управляет границей item при `items[].disabled` и общем `disabled`; disabled не получает hover-цвет. Правило действует для `default`, `compact`, `bordered` и `elevated`: ширина и геометрия существующей границы не меняются, в покое сохраняется token соответствующего варианта.
+
+Раньше оба значения редактор сохранял, но runtime не применял. Сохранённые назначения semantic role теперь влияют на эти состояния; автоматической миграции и изменения пользовательских данных нет. Оба существующих листа обязательны в исполняемом контракте. В forced-colors сохраняется системный `CanvasText`. Trigger, panel, disclosure, keyboard/focus и mounted content продолжают работать по прежним правилам. Новых токенов, props и вариантов не добавлено.
+
 ---
 
 ## 9. Code mapping
@@ -342,3 +348,31 @@ AI не должен:
 - Использовать неописательные titles вроде "Подробнее".
 - Создавать вложенные Accordion без review.
 - Использовать произвольные colors и borders вместо documented Accordion component tokens.
+
+## React runtime — experimental, 25.10.2026
+
+Public Accordion/AccordionItem/AccordionProps из installed @seda-ai/ui заменяют отдельные details/summary в реальных property inspectors Framer и Webflow и disclosure sections Spline. Форма, validation/drafts, save/request/model ownership сохраняются у приложений. Loading/error/retry показываются внутри content публичными feedback components и owned status; Accordion сам не запускает запросы.
+
+Required label, items и type=single|multiple. Single требует явный collapsible; value/defaultValue — string (пустая строка означает закрыто). Multiple — массив unique ids, collapsible исключён. Controlled value требует onValueChange; одновременный defaultValue запрещён типами и runtime. Uncontrolled defaultValue читается однократно. Удалённые local keys фильтруются; non-collapsible single при отсутствии доступного open item выбирает первый enabled. Controlled значение обязано соответствовать текущим items и required-open политике. Disabled открытая секция остаётся видимой, но не переключается; non-collapsible текущий trigger сохраняет focus и aria-disabled, не закрывая последнюю секцию.
+
+Item: unique id, visible string title, nonempty content; optional description, original icon, static badge string/nonnegative number и disabled. Badge использует public Badge, trigger — public Button/Icon/Text. Trigger не принимает интерактивные title/badge slots. Empty panels/invalid values/undocumented modes отклоняются. Нет произвольных spacing/color/animation props.
+
+Variants default/bordered/elevated/compact, density size compact/medium/large отделена от provider controlSize S/M/L/XL. Additive headingLevel=2–6 (default3) сохраняет outline инспекторов. ForceMount=true по умолчанию: hidden panels остаются mounted, исключены из tab/AT tree и сохраняют черновики. При false содержимое закрытой панели размонтируется и его состояние сбрасывается, но скрытый контейнер остаётся для корректной ссылки aria-controls. Native Enter/Space переключают; Tab следует доступным controls. RovingFocus=false по умолчанию; true включает один trigger tab stop, ArrowUp/Down/Home/End без изменения открытых секций. Все panel id/aria-controls и headings сохраняют связь. При скрытии/removal focused content focus ремонтируется к своему доступному trigger, следующему enabled либо root; внешний focus не перехватывается.
+
+Исполняемый composition contract проверяет модель items, значения и владение состоянием, а также разрешает используемую ветку цветовых токенов. `size` здесь — плотность Accordion, а не размер S/M/L/XL вложенных контролов. Непрозрачное React-содержимое, привязка CSS и поведение клавиатуры требуют отдельной runtime-проверки; успешная компиляция их не подтверждает.
+
+`npm run verify:accordion-contract` в `packages/seda-ui` сравнивает ограниченный набор допустимых и ошибочных моделей с server rendering публичной сборки. Сериализуемый контракт получает `$handler` вместо функции; эта проверка не доказывает эквивалентность для всех React slots или поведение в браузере.
+
+Studio позволяет явно выбрать вариант и плотность предпросмотра; выбор сохраняется при переходе между обычными свойствами. Токен с суффиксом `bordered` или `elevated` переключает предпросмотр на соответствующий вариант. Это настройки примера, а не изменения исходного компонента или сохранённой конфигурации приложения.
+
+`verify-accordion-saved.mjs` проверяет назначение роли поверхности панели elevated через Studio, сохранение через tokenStoreApi в отдельную SQLite-базу и восстановление после повторного открытия базы и браузерного контекста в обеих темах. Проверка не охватывает все токены Accordion или пользовательскую базу.
+
+Geometry: foundation horizontal16px (large24), trigger Y8/12/16 для compact/medium/large; common extra X/Y добавляются, minimum trigger height — shared control height. Panel X совпадает с trigger, bottom16+extraY. Compact panel использует existing accordion/surface/default transparent role для плотного inspector на общей host surface; остальные panel/container variants используют существующие component colors. Разделитель1px; named radius следует provider. Rotation150ms — foundation duration/base, reduced-motion none. Высота panel переключается сразу: это разрешённый foundation статичный переход без задержки доступности/анимации авторского содержимого. Shadow не придуман; surface geometry/animation tokens остаются gap. Нового executable instance contract нет, registry11 не увеличен.
+
+Свежая Figma6668:44 сверка недоступна из-за уже полученной service quota. Archived ready/health score не подтверждает актуальную fidelity/AT/native desktop. Проверки и границы фиксируются в reports/2026-10-25-accordion.md; ни количество DOM samples, ни partial integration не означают готовность всей библиотеки.
+Trigger title наследует общие control font/line-height от Button, поэтому размер текста и icon slots согласованы с выбранным control profile. Description использует Text caption role; provider textScale отдельно масштабирует semantic roles, а application bridge связывает общий масштаб текста с geometry controls.
+
+
+## Owner Design defaults — D104
+
+Scope размера использует существующий `data-density`: compact/medium/large, отдельно от наследуемого `data-size` controlSize. `root`, `item`, `trigger`, `titleBlock`, `panel` управляют собственной геометрией; `title` и `description` имеют отдельную типографику, `icon` и `disclosure` — размер glyph. Design не задаёт typography содержимому panel и не меняет вложенные TextField/Button/Badge recipes. Accordion variant и density остаются существующими props; expanded state и keyboard behavior не сохраняются как owner defaults.

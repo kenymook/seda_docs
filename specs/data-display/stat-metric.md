@@ -9,6 +9,16 @@
 
 ---
 
+### Состояние реализации
+
+Публичный React-примитив показывает label, значение, unit, пояснение и trend с явно заданными baseline и tone. Отсутствующее значение передаётся как `null` и отображается отдельным текстом. Оценка направления не вычисляется автоматически.
+
+Исполняемый контракт проверяет label, наличие значения или явное отсутствие, baseline и tone, а также существующие цветовые роли. Он не определяет бизнес-смысл метрики и не подтверждает поведение в браузере.
+
+Loading/error/stale требуют явного текста состояния; при loading/error значение должно быть `null`, при stale — известно. Loading использует декоративный Skeleton. Направление и tone тренда задаются независимо; иконка декоративная, текст обязан сам сообщать направление. Нейтральная иконка использует цвет neutral trend: отдельного neutral icon token нет. Конкретная метрика сама отвечает за формат, период и источник. Визуальная/платформенная AT-приёмка ещё не завершена.
+
+---
+
 ## 1. Key Principles / Принципы использования
 
 ### Что это
@@ -357,3 +367,7 @@ AI не должен:
 - Использовать Stat / Metric как Progress Bar.
 - Создавать custom trend colors вне component tokens.
 - Смешивать разные периоды в одной группе без labels.
+
+## Owner Design defaults
+
+Owner defaults адресуют native `size=s/m/l/xl` и state `default/loading/error/stale`. Части: root (padding/gap), label/value/unit/description/trendText/baseline (typography), reading/trend (gap), trendIcon (glyph size). Селекторы не адресуют произвольные вложенные controls. Дизайн не подменяет value, missing value, baseline, направление тренда, statusText и требования к loading/error/stale.

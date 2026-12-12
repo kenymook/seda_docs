@@ -181,6 +181,12 @@ Divider статичен. Interactive states не применяются.
 - До появления таких tokens используйте foundation spacing/layout rules.
 - Не добавляйте custom divider colors или widths без token architecture review.
 
+### Экспериментальная React-реализация
+
+`Divider` из `@seda-ai/ui` поддерживает горизонтальную и вертикальную ориентацию, `size`, цветовые роли `default`, `strong`, `inverse`, необязательный горизонтальный `label` и `semantic`. По умолчанию разделитель декоративен и скрыт от вспомогательных технологий; семантический получает `role=separator` и ориентацию. Вертикальному варианту высоту задаёт родитель. Слоты и цветовые роли используют существующие токены; отступ label и линия в 1 px являются экспериментальными значениями из-за отсутствия component tokens. Экспериментальный `compileComposition` проверяет API и пять цветовых токенов без вымышленной геометрии контрола. Варианты `double` и `thin`, inset и icon пока не реализованы. Наличие runtime и Studio preview не означает полную приёмку доступности и платформ.
+
+Локальная проверка `portal/component-lab/pilots/settings-parametric/verify-divider-studio.mjs` подтверждает для `divider/line/default` назначение семантической роли, изменение нарисованной линии и восстановление после перезагрузки в Light/Dark. Хранилище в этом тесте изолировано; остальные роли и настройка компонента в рабочих экранах этим сценарием не подтверждаются.
+
 ---
 
 ## 9. Code mapping
@@ -286,3 +292,7 @@ AI не должен:
 - Использовать raw colors, widths или dash styles.
 - Использовать text Divider вместо heading.
 - Разделять несвязанные page sections вместо корректного layout.
+
+## Owner Design defaults
+
+Owner defaults используют native `size=s/m/l/xl` и emphasis `default/strong/inverse`. `root` управляет padding/gap; `line.thickness` задаёт реальную границу: block-start для horizontal и inline-start для vertical; `label` — typography и padding. Отсутствующий label не создаётся настройками дизайна. Semantic separator, orientation и отсутствие интерактивности сохраняются.

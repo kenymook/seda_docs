@@ -47,6 +47,7 @@ Link — навигационный текстовый компонент для
 - **No vague labels** — избегайте `здесь`, `подробнее`, `читать`, если destination не понятен из контекста.
 - **External is explicit** — внешняя ссылка или новая вкладка должны быть обозначены в тексте, icon или hidden text.
 - **Visited is meaningful** — visited state помогает пользователю понимать, где он уже был.
+- **Executable navigation rule** — composition contract требует непустой destination у enabled Link и доступное имя; сам React-компонент допускает неполную конфигурацию, поэтому это более строгая проверка при компиляции. Для непрозрачного React slot имя остаётся непроверенным до runtime. Danger использует общий semantic `status/danger/text`, который компилятор возвращает с provenance.
 - **Tokens before visuals** — foreground, disabled и focus берутся из `link` tokens.
 - **AI assists, system governs** — AI может предложить label, но system contract определяет семантику, props и tokens.
 
@@ -183,6 +184,7 @@ Figma component set использует variant property `textStyle`.
 
 - У `<a>` нет нативного `disabled`.
 - Если ссылка временно недоступна, используйте `aria-disabled="true"`, `tabindex="-1"` и блокировку navigation.
+- В React Link при `disabled` атрибут `href` удаляется из DOM, а `role="link"` сохраняет описание элемента; после повторного включения исходный `href` восстанавливается. Это также исключает открытие адреса средствами контекстного меню. Причину недоступности приложение сообщает отдельно.
 - Если ссылка недоступна постоянно, лучше не рендерить ее как Link.
 - Причина недоступности должна быть понятна из surrounding text или helper text.
 
@@ -250,6 +252,8 @@ Figma component set использует variant property `textStyle`.
 | `link.inverse.foreground.pressed` | Цвет inverse pressed. | `text/on-inverse/secondary` |
 | `link.focus.ring` | Focus ring. | `focus/ring` |
 | `link.disabled.foreground` | Shared disabled foreground. | `status/disabled/text` |
+
+В runtime disabled-цвета `default` и `subtle` используют собственные токены вариантов; общий `link.disabled.foreground` применяется к `inverse` и `danger`. При переходе со старой реализации пользовательские изменения только общего токена больше не влияют на первые два варианта и должны быть переназначены их токенам.
 
 ### Brand branch
 
@@ -392,3 +396,7 @@ AI не должен:
 - Не сообщать о внешнем ресурсе или новой вкладке.
 - Использовать raw colors или старые aliases `--link-*`.
 - Делать disabled Link основным способом объяснения недоступного сценария.
+
+## Owner Design defaults
+
+Owner defaults используют native `size=s/m/l/xl` и `variant=default/subtle/inverse/danger`. `root` управляет padding и gap; `label` — typography; `iconLeft`/`iconRight` — размером только соответствующего glyph slot. Навигация, disabled, strong, visited, external и `textStyle` остаются свойствами экземпляра. Дизайн не изменяет `href`, доступное имя и клавиатурное поведение.
