@@ -171,34 +171,34 @@ Figma component set: `TextArea`. Variants: 40.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/text-area/surface/default` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-area/surface/hover` | Component token | `surface/subtle` |
-| `$collections/components/$modes/Mode 1/text-area/surface/disabled` | Component token | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/text-area/surface/error` | Component token | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/text-area/surface/warning` | Component token | `status/warning/container` |
-| `$collections/components/$modes/Mode 1/text-area/surface/success` | Component token | `status/success/container` |
-| `$collections/components/$modes/Mode 1/text-area/surface/active` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-area/surface/focus` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-area/surface/read-only` | Component token | `surface/subtle` |
-| `$collections/components/$modes/Mode 1/text-area/surface/loading` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-area/border/default` | Component token | `border/control/default` |
-| `$collections/components/$modes/Mode 1/text-area/border/focus` | Component token | `border/focus` |
-| `$collections/components/$modes/Mode 1/text-area/border/error` | Component token | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/text-area/border/warning` | Component token | `status/warning/border` |
-| `$collections/components/$modes/Mode 1/text-area/border/success` | Component token | `status/success/border` |
+| `$collections/components/$modes/Mode 1/text-area/surface/default` | Component token | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-area/surface/hover` | Component token | `field/fill/hover` |
+| `$collections/components/$modes/Mode 1/text-area/surface/disabled` | Component token | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/text-area/surface/error` | Component token | `field/fill/invalid` |
+| `$collections/components/$modes/Mode 1/text-area/surface/warning` | Component token | `feedback/warning/fill` |
+| `$collections/components/$modes/Mode 1/text-area/surface/success` | Component token | `feedback/success/fill` |
+| `$collections/components/$modes/Mode 1/text-area/surface/active` | Component token | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-area/surface/focus` | Component token | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-area/surface/read-only` | Component token | `field/fill/read-only` |
+| `$collections/components/$modes/Mode 1/text-area/surface/loading` | Component token | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-area/border/default` | Component token | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/text-area/border/focus` | Component token | `field/border/focus` |
+| `$collections/components/$modes/Mode 1/text-area/border/error` | Component token | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/text-area/border/warning` | Component token | `feedback/warning/indicator` |
+| `$collections/components/$modes/Mode 1/text-area/border/success` | Component token | `feedback/success/indicator` |
 | `$collections/components/$modes/Mode 1/text-area/border/hover` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/text-area/border/disabled` | Component token | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/text-area/border/active` | Component token | `border/control/pressed` |
-| `$collections/components/$modes/Mode 1/text-area/border/read-only` | Component token | `border/control/default` |
-| `$collections/components/$modes/Mode 1/text-area/border/loading` | Component token | `border/control/default` |
-| `$collections/components/$modes/Mode 1/text-area/foreground/default` | Component token | `text/primary` |
-| `$collections/components/$modes/Mode 1/text-area/foreground/placeholder` | Component token | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/text-area/foreground/disabled` | Component token | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/text-area/foreground/read-only` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/text-area/label/default` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/text-area/label/disabled` | Component token | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/text-area/label/read-only` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/text-area/helper/default` | Component token | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/text-area/border/disabled` | Component token | `disabled/border` |
+| `$collections/components/$modes/Mode 1/text-area/border/active` | Component token | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/text-area/border/read-only` | Component token | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/text-area/border/loading` | Component token | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/text-area/foreground/default` | Component token | `content/primary` |
+| `$collections/components/$modes/Mode 1/text-area/foreground/placeholder` | Component token | `field/placeholder` |
+| `$collections/components/$modes/Mode 1/text-area/foreground/disabled` | Component token | `disabled/content` |
+| `$collections/components/$modes/Mode 1/text-area/foreground/read-only` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-area/label/default` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-area/label/disabled` | Component token | `disabled/content` |
+| `$collections/components/$modes/Mode 1/text-area/label/read-only` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-area/helper/default` | Component token | `content/secondary` |
 
 ### Token gaps
 

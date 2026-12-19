@@ -45,93 +45,38 @@
 
     collectColorVars(foundation.color, css);
     collectSemanticVars(semantic, css);
-    collectCompatibilityVars(semantic, css);
 
-    for (const [name, value] of css) {
-      root.style.setProperty(name, resolveToken(value, semantic, foundation));
+    for (const [name, leaf] of css) {
+      const value = resolveToken(leaf, semantic, foundation);
+      if (value !== "") root.style.setProperty(name, value);
     }
   }
 
   function collectLeafVars(node, prefix, css) {
     walkLeaves(node, [], (path, leaf) => {
-      css.set(`--token-${prefix}-${path.join("-")}`, leaf.$value);
+      css.set(`--token-${prefix}-${path.join("-")}`, leaf);
     });
   }
 
   function collectColorVars(colorNode, css) {
     walkLeaves(colorNode, [], (path, leaf) => {
       const name = path.join("-");
-      css.set(`--color-${name}`, leaf.$value);
-      css.set(`--seda-color-${name}`, leaf.$value);
+      css.set(`--color-${name}`, leaf);
+      css.set(`--seda-color-${name}`, leaf);
     });
   }
 
   function collectSemanticVars(semantic, css) {
     walkLeaves(semantic, [], (path, leaf) => {
-      css.set(`--${path.join("-")}`, leaf.$value);
-      css.set(`--seda-${path.join("-")}`, leaf.$value);
+      css.set(`--${path.join("-")}`, leaf);
+      css.set(`--seda-${path.join("-")}`, leaf);
     });
-  }
-
-  function collectCompatibilityVars(semantic, css) {
-    const value = (path) => getPath(semantic, path)?.$value;
-
-    const surfaceDefault = value(["surface", "base"]) || value(["surface", "page"]);
-    const surfaceHover = value(["surface", "subtle"]) || value(["surface", "raised"]);
-    const surfacePressed = value(["surface", "sunken"]) || surfaceHover;
-    const borderDefault = value(["border", "default"]);
-    const borderHover = value(["border", "hover"]) || value(["border", "strong"]);
-    const textPrimary = value(["text", "primary"]);
-    const textSecondary = value(["text", "secondary"]);
-    const textTertiary = value(["text", "tertiary"]);
-    const textMuted = value(["text", "muted"]);
-    const brandDefault = value(["container", "brand", "default"]);
-    const brandHover = value(["container", "brand", "hover"]);
-    const neutralDefault = value(["container", "neutral", "default"]);
-    const neutralHover = value(["container", "neutral", "hover"]);
-
-    setIf(css, "--seda-surface-default", surfaceDefault);
-    setIf(css, "--seda-surface-hover", surfaceHover);
-    setIf(css, "--seda-surface-pressed", surfacePressed);
-    setIf(css, "--seda-container-default", neutralDefault);
-    setIf(css, "--seda-container-hover", neutralHover);
-    setIf(css, "--seda-container-pressed", value(["container", "neutral", "pressed"]));
-    setIf(css, "--seda-container-brand-default", brandDefault);
-    setIf(css, "--seda-container-brand-hover", brandHover);
-    setIf(css, "--seda-border-default", borderDefault);
-    setIf(css, "--seda-border-hover", borderHover);
-    setIf(css, "--seda-text-primary", textPrimary);
-    setIf(css, "--seda-text-secondary", textSecondary);
-    setIf(css, "--seda-text-tertiary", textTertiary);
-    setIf(css, "--seda-text-muted", textMuted);
-    setIf(css, "--seda-text-on-brand-primary", value(["text", "on-brand", "primary"]));
-    setIf(css, "--seda-status-error-text", value(["status", "danger", "text"]));
-
-    setIf(css, "--surface", surfaceDefault);
-    setIf(css, "--surface-soft", surfaceHover);
-    setIf(css, "--surface-raised", value(["surface", "raised"]) || surfaceDefault);
-    setIf(css, "--border", borderDefault);
-    setIf(css, "--border-strong", borderHover);
-    setIf(css, "--text", textPrimary);
-    setIf(css, "--text-muted", textTertiary);
-    setIf(css, "--text-soft", textMuted);
-    setIf(css, "--brand", brandDefault);
-    setIf(css, "--brand-hover", brandHover);
-    setIf(css, "--brand-soft", neutralDefault);
-    setIf(css, "--code", neutralDefault);
-    setIf(css, "--focus-ring", value(["focus", "ring"]));
-    setIf(css, "--overlay", value(["surface", "scrim"]));
-  }
-
-  function setIf(css, name, value) {
-    if (value) css.set(name, value);
   }
 
   function walkLeaves(node, path, visit) {
     if (!node || typeof node !== "object") return;
     if ("$value" in node) {
       visit(path, node);
-      return;
     }
 
     for (const [key, value] of Object.entries(node)) {
@@ -140,14 +85,22 @@
     }
   }
 
-  function resolveToken(value, semantic, foundation, depth = 0) {
-    if (!value || depth > 16) return value || "";
-    if (value === "{color.transparent}") return "transparent";
-    if (!/^\{.+\}$/.test(value)) return String(value);
-
-    const path = value.slice(1, -1).split(".");
-    const found = getPath(semantic, path) || getPath(foundation, path);
-    return found?.$value ? resolveToken(found.$value, semantic, foundation, depth + 1) : value;
+  // Both portal previews use the same resolver as the page, including local alpha.
+  window.sedaResolveToken = resolveToken;
+  function resolveToken(node, semantic, foundation, depth = 0) {
+    if (node?.$value == null || depth > 16) return "";
+    let value = String(node.$value);
+    if (/^\{.+\}$/.test(value)) {
+      const path = value.slice(1, -1).split(".");
+      const target = getPath(semantic, path) ?? getPath(foundation, path);
+      value = resolveToken(target, semantic, foundation, depth + 1);
+    }
+    const alpha = node.$extensions?.["com.kenymook.seda.colorOpacity"];
+    if (!Number.isInteger(alpha) || alpha < 0 || alpha > 100) return value;
+    if (/^#[a-f\d]{6}([a-f\d]{2})?$/i.test(value)) {
+      return value.slice(0, 7) + Math.round(255 * alpha / 100).toString(16).padStart(2, "0");
+    }
+    return value.replace(/^(oklch\([^/)]+?)(?:\s*\/[^)]+)?\)$/i, "$1 / " + alpha + "%)");
   }
 
   function getPath(root, path) {

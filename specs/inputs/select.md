@@ -31,7 +31,7 @@ React implementation: CSS custom properties из native `style` наследую
 
 В Lab у части Arrow для каждого размера S/M/L/XL отдельно задаются размер и отступ стрелки от конечного края поля. По умолчанию размер наследуется от иконки контрола, отступ — от его горизонтального отступа. Инспектор показывает источник и базовое значение. Локальный отступ сдвигает стрелку и резервирует для неё место со стороны конца строки. При RTL это левый край. В момент загрузки эту же позицию занимает индикатор.
 
-В браузерах с `appearance: base-select` SEDA оформляет нативный picker: dropdown получает **непрозрачный** `select/dropdown/surface`, а option — собственные hover/selected/disabled роли. Фон trigger остаётся `surface/control` и может быть полупрозрачным поверх панели. Смешивать его с фоном popup нельзя: через top layer просвечивает содержимое инспектора. В браузерах без `base-select` popup остаётся платформенным; `color-scheme` темы передаётся через Provider. Это не утверждение о пиксельном паритете popup на всех ОС.
+В браузерах с `appearance: base-select` SEDA оформляет нативный picker: dropdown получает **непрозрачный** `select/dropdown/surface`, а option — собственные hover/selected/disabled роли. Фон trigger остаётся `field/fill/rest` и может быть полупрозрачным поверх панели. Смешивать его с фоном popup нельзя: через top layer просвечивает содержимое инспектора. В браузерах без `base-select` popup остаётся платформенным; `color-scheme` темы передаётся через Provider. Это не утверждение о пиксельном паритете popup на всех ОС.
 
 В SEDA AI Select описан как часть AI-ready design system framework: spec фиксирует trigger, dropdown, option states, props contract, token mapping, accessibility, handoff и AI usage rules. AI может помогать проверять состав options, состояния, empty/error/loading сценарии и handoff, но не должен придумывать новые variants, props или tokens.
 
@@ -214,33 +214,33 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/select/surface/default` | Фон trigger. | `surface/control` |
-| `$collections/components/$modes/Mode 1/select/surface/hover` | Фон hover. | `surface/control-hover` |
-| `$collections/components/$modes/Mode 1/select/surface/focus` | Фон focus. | `surface/control` |
-| `$collections/components/$modes/Mode 1/select/surface/disabled` | Фон disabled. | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/select/surface/error` | Фон error. | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/select/border/default` | Граница trigger. | `border/field/default` |
-| `$collections/components/$modes/Mode 1/select/border/hover` | Граница hover. | `border/field/hover` |
-| `$collections/components/$modes/Mode 1/select/border/active` | Граница active. | `border/field/pressed` |
-| `$collections/components/$modes/Mode 1/select/border/focus` | Граница focus. | `border/focus` |
-| `$collections/components/$modes/Mode 1/select/border/error` | Граница error. | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/select/border/disabled` | Граница disabled. | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/select/foreground/default` | Текст выбранного значения. | `text/primary` |
-| `$collections/components/$modes/Mode 1/select/foreground/placeholder` | Placeholder. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/select/foreground/disabled` | Текст disabled. | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/select/arrow/default` | Arrow icon. | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/select/arrow/active` | Arrow в open/active. | `icon/primary` |
-| `$collections/components/$modes/Mode 1/select/arrow/disabled` | Arrow disabled. | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/select/arrow/error` | Arrow error. | `status/danger/icon` |
+| `$collections/components/$modes/Mode 1/select/surface/default` | Фон trigger. | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/select/surface/hover` | Фон hover. | `field/fill/hover` |
+| `$collections/components/$modes/Mode 1/select/surface/focus` | Фон focus. | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/select/surface/disabled` | Фон disabled. | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/select/surface/error` | Фон error. | `field/fill/invalid` |
+| `$collections/components/$modes/Mode 1/select/border/default` | Граница trigger. | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/select/border/hover` | Граница hover. | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/select/border/active` | Граница active. | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/select/border/focus` | Граница focus. | `field/border/focus` |
+| `$collections/components/$modes/Mode 1/select/border/error` | Граница error. | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/select/border/disabled` | Граница disabled. | `disabled/border` |
+| `$collections/components/$modes/Mode 1/select/foreground/default` | Текст выбранного значения. | `content/primary` |
+| `$collections/components/$modes/Mode 1/select/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `$collections/components/$modes/Mode 1/select/foreground/disabled` | Текст disabled. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/select/arrow/default` | Arrow icon. | `content/icon` |
+| `$collections/components/$modes/Mode 1/select/arrow/active` | Arrow в open/active. | `content/primary` |
+| `$collections/components/$modes/Mode 1/select/arrow/disabled` | Arrow disabled. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/select/arrow/error` | Arrow error. | `feedback/error/content` |
 | `$collections/components/$modes/Mode 1/select/focus/ring` | Focus ring. | `focus/ring` |
-| `$collections/components/$modes/Mode 1/select/dropdown/surface` | Фон dropdown. | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/select/dropdown/border` | Граница dropdown. | `border/default` |
-| `$collections/components/$modes/Mode 1/select/dropdown/shadow` | Тень dropdown. | `shadow/overlay` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/default` | Текст option. | `text/primary` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/selected` | Текст выбранного option. | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/disabled` | Текст disabled option. | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/select/option/surface/hover` | Фон hover option. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/select/option/surface/selected` | Фон selected option. | `container/brand/default` |
+| `$collections/components/$modes/Mode 1/select/dropdown/surface` | Фон dropdown. | `surface/raised` |
+| `$collections/components/$modes/Mode 1/select/dropdown/border` | Граница dropdown. | `border/outline` |
+| `$collections/components/$modes/Mode 1/select/dropdown/shadow` | Тень dropdown. | `effect/shadow` |
+| `$collections/components/$modes/Mode 1/select/option/foreground/default` | Текст option. | `content/primary` |
+| `$collections/components/$modes/Mode 1/select/option/foreground/selected` | Текст выбранного option. | `content/primary` |
+| `$collections/components/$modes/Mode 1/select/option/foreground/disabled` | Текст disabled option. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/select/option/surface/hover` | Фон hover option. | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/select/option/surface/selected` | Фон selected option. | `selection/tinted/fill/rest` |
 
 Token gaps:
 

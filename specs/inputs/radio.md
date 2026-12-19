@@ -157,30 +157,30 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/radio/surface/default` | Root surface | `surface/base` |
-| `$collections/components/$modes/Mode 1/radio/surface/selected` | Selected surface | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/radio/dot/default` | Dot color | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/radio/label/default` | Label default | `text/primary` |
-| `$collections/components/$modes/Mode 1/radio/label/disabled` | Label disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/radio/helper/default` | Helper text | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/radio/helper/error` | Error helper | `status/danger/text` |
+| `$collections/components/$modes/Mode 1/radio/surface/default` | Root surface | `surface/panel` |
+| `$collections/components/$modes/Mode 1/radio/surface/selected` | Selected surface | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/radio/dot/default` | Dot color | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/radio/label/default` | Label default | `content/primary` |
+| `$collections/components/$modes/Mode 1/radio/label/disabled` | Label disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/radio/helper/default` | Helper text | `content/secondary` |
+| `$collections/components/$modes/Mode 1/radio/helper/error` | Error helper | `feedback/error/content` |
 | `$collections/components/$modes/Mode 1/radio/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/radio/disabled/surface` | Disabled surface | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/default` | Control surface default | `surface/base` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/hover` | Control surface hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/active` | Control surface active | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/selected` | Control surface selected | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/error` | Control surface error | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/disabled` | Control surface disabled | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/radio/control/border/default` | Control border default | `border/control/default` |
+| `$collections/components/$modes/Mode 1/radio/disabled/surface` | Disabled surface | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/default` | Control surface default | `surface/panel` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/selected` | Control surface selected | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/error` | Control surface error | `field/fill/invalid` |
+| `$collections/components/$modes/Mode 1/radio/control/surface/disabled` | Control surface disabled | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/radio/control/border/default` | Control border default | `border/control/rest` |
 | `$collections/components/$modes/Mode 1/radio/control/border/hover` | Control border hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/radio/control/border/selected` | Control border selected | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/radio/control/border/error` | Control border error | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/radio/control/border/disabled` | Control border disabled | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/selected` | Dot selected | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/error` | Selected error marker | `status/danger/icon` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/disabled` | Dot disabled | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/default` | Dot default | `surface/base` |
+| `$collections/components/$modes/Mode 1/radio/control/border/selected` | Control border selected | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/radio/control/border/error` | Control border error | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/radio/control/border/disabled` | Control border disabled | `disabled/border` |
+| `$collections/components/$modes/Mode 1/radio/control/dot/selected` | Dot selected | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/radio/control/dot/error` | Selected error marker | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/radio/control/dot/disabled` | Dot disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/radio/control/dot/default` | Dot default | `surface/panel` |
 
 ### Token gaps
 

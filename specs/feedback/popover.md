@@ -222,15 +222,15 @@ Popover следует [foundation/accessibility.md](../foundation/accessibility
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Surface | `popover/surface/default` | Фон surface. | `surface/overlay` |
-| Border default | `popover/border/default` | Граница surface. | `border/default` |
-| Border separator | `popover/border/separator` | Разделитель внутри Popover. | `border/default` |
-| Title foreground | `popover/title/foreground` | Цвет title. | `text/primary` |
-| Description foreground | `popover/description/foreground` | Цвет description. | `text/secondary` |
-| Close icon default | `popover/close/icon/default` | Цвет close icon. | `icon/tertiary` |
-| Close icon hover | `popover/close/icon/hover` | Цвет close icon на hover. | `icon/primary` |
-| Close surface hover | `popover/close/surface/hover` | Hover surface close control. | `container/neutral/hover` |
-| Close surface active | `popover/close/surface/active` | Active surface close control. | `container/neutral/pressed` |
+| Surface | `popover/surface/default` | Фон surface. | `surface/raised` |
+| Border default | `popover/border/default` | Граница surface. | `border/outline` |
+| Border separator | `popover/border/separator` | Разделитель внутри Popover. | `border/outline` |
+| Title foreground | `popover/title/foreground` | Цвет title. | `content/primary` |
+| Description foreground | `popover/description/foreground` | Цвет description. | `content/secondary` |
+| Close icon default | `popover/close/icon/default` | Цвет close icon. | `content/icon` |
+| Close icon hover | `popover/close/icon/hover` | Цвет close icon на hover. | `content/primary` |
+| Close surface hover | `popover/close/surface/hover` | Hover surface close control. | `action/quiet/fill/hover` |
+| Close surface active | `popover/close/surface/active` | Active surface close control. | `action/quiet/fill/pressed` |
 | Focus ring | `popover/focus/ring` | Focus outline для controls. | `focus/ring` |
 
 ### Token gaps

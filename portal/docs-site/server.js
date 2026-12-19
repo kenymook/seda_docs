@@ -58,6 +58,8 @@ const preferredOrder = {
   foundation: [
     "introducing",
     "tokens",
+    "color",
+    "color-semantics",
     "theming",
     "typography",
     "sizes",
@@ -483,6 +485,7 @@ function readTokenRegistry() {
       const modes = collection?.$modes || {};
       for (const mode of Object.values(modes)) {
         collectTokenPaths(mode, [], (tokenPath) => {
+          tokenPath = tokenPath.toLowerCase();
           registry.all.add(tokenPath);
           if (collectionName === "semantic") registry.semantic.add(tokenPath);
           if (collectionName === "components") registry.components.add(tokenPath);
@@ -502,7 +505,6 @@ function collectTokenPaths(node, segments, addPath) {
   if (!node || typeof node !== "object") return;
   if (Object.prototype.hasOwnProperty.call(node, "$value") || Object.prototype.hasOwnProperty.call(node, "$type")) {
     if (segments.length) addPath(segments.join("/"));
-    return;
   }
 
   for (const [key, value] of Object.entries(node)) {
@@ -515,7 +517,7 @@ function extractTokenReferences(markdown) {
   const refs = new Set();
   const inlineMarkdown = markdown.replace(/```[\s\S]*?```/g, "");
   const codeRefs = [...inlineMarkdown.matchAll(/\x60([^\x60\r\n]+)\x60/g)].map((match) => match[1].trim());
-  const knownRoots = /^(surface|container|border|text|icon|status|focus|link|shadow|opacity|duration|easing|radius|size|space|color|button|breadcrumbs|checkbox|divider|input|select|textarea|tabs|table|toggle|tooltip|popover|modal|drawer|sidebar|pagination|badge|avatar|chip|tag|skeleton|spinner|progress|card|menu|search|form|timepicker|datepicker)\//;
+  const knownRoots = /^(surface|action|content|disabled|effect|feedback|field|selection|highlight|container|border|text|icon|status|focus|link|shadow|opacity|duration|easing|radius|size|space|color|button|breadcrumbs|checkbox|divider|input|select|textarea|tabs|table|toggle|tooltip|popover|modal|drawer|sidebar|pagination|badge|avatar|chip|tag|skeleton|spinner|progress|card|menu|search|form|timepicker|datepicker)\//;
 
   for (const rawRef of codeRefs) {
     const ref = rawRef.toLowerCase();
@@ -531,7 +533,20 @@ function extractTokenReferences(markdown) {
 function validateTokenReferences(refs, registry) {
   if (!registry.available) return [];
   return refs.filter((ref) => {
+    // A documented subtree or list of states must have real leaves.
+    if (ref.endsWith("/*")) {
+      return !Array.from(registry.all).some((path) => path.startsWith(ref.slice(0, -1)));
+    }
+    const alternatives = ref.match(/^(.*\/)(?:\{([\w,-]+)\}|([\w|-]+\|[\w|-]+))$/);
+    if (alternatives) {
+      const [, prefix, group, states] = alternatives;
+      if (group === "tone") {
+        return !Array.from(registry.components).some((path) => path.startsWith(prefix));
+      }
+      return (group || states).split(/[,|]/).some((part) => !registry.all.has(prefix + part));
+    }
     const root = ref.split("/")[0];
+    if (registry.components.has(ref)) return false;
     if (semanticTokenRoots.has(root)) return !registry.semantic.has(ref);
     if (foundationTokenRoots.has(root)) return !registry.foundation.has(ref);
     return !registry.components.has(ref) && !registry.all.has(ref);
@@ -539,6 +554,7 @@ function validateTokenReferences(refs, registry) {
 }
 
 const semanticTokenRoots = new Set([
+  "action", "content", "disabled", "effect", "feedback", "field", "selection", "highlight",
   "surface",
   "container",
   "border",

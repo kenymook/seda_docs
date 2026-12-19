@@ -208,14 +208,14 @@ Description List статичен по умолчанию. Состояния о
 
 | Role | Component token | Semantic token |
 |---|---|---|
-| Term foreground | `description-list/term/foreground` | `text/tertiary` |
-| Definition foreground | `description-list/definition/foreground` | `text/primary` |
-| Description foreground | `description-list/description/foreground` | `text/secondary` |
-| Stripe surface | `description-list/stripe/surface` | `surface/base` |
+| Term foreground | `description-list/term/foreground` | `content/secondary` |
+| Definition foreground | `description-list/definition/foreground` | `content/primary` |
+| Description foreground | `description-list/description/foreground` | `content/secondary` |
+| Stripe surface | `description-list/stripe/surface` | `surface/panel` |
 | Row surface default | `description-list/row/surface/default` | `color/transparent` |
-| Row surface striped | `description-list/row/surface/striped` | `surface/subtle` |
-| Row surface hover | `description-list/row/surface/hover` | `container/neutral/hover` |
-| Row border | `description-list/row/border` | `border/subtle` |
+| Row surface striped | `description-list/row/surface/striped` | `surface/inset` |
+| Row surface hover | `description-list/row/surface/hover` | `action/quiet/fill/hover` |
+| Row border | `description-list/row/border` | `border/divider` |
 
 ### Token gaps
 

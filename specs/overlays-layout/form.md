@@ -195,18 +195,18 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/form/label/foreground` | Label поля. | `text/secondary` |
-| `$collections/components/$modes/Mode 1/form/group-title/foreground` | Group title. | `text/primary` |
-| `$collections/components/$modes/Mode 1/form/groupTitle/foreground` | Group title alias. | `text/primary` |
-| `$collections/components/$modes/Mode 1/form/description/foreground` | Описание формы или группы. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/form/helper/default` | Helper text. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/form/helper/error` | Error helper. | `status/danger/text` |
-| `$collections/components/$modes/Mode 1/form/helper/warning` | Warning helper. | `status/warning/text` |
-| `$collections/components/$modes/Mode 1/form/helper/success` | Success helper. | `status/success/text` |
-| `$collections/components/$modes/Mode 1/form/divider` | Divider между группами. | `border/subtle` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/border` | Border error summary. | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/foreground` | Text error summary. | `status/danger/text` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/surface` | Surface error summary. | `status/danger/container` |
+| `$collections/components/$modes/Mode 1/form/label/foreground` | Label поля. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/form/group-title/foreground` | Group title. | `content/primary` |
+| `$collections/components/$modes/Mode 1/form/groupTitle/foreground` | Group title alias. | `content/primary` |
+| `$collections/components/$modes/Mode 1/form/description/foreground` | Описание формы или группы. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/form/helper/default` | Helper text. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/form/helper/error` | Error helper. | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/form/helper/warning` | Warning helper. | `feedback/warning/content` |
+| `$collections/components/$modes/Mode 1/form/helper/success` | Success helper. | `feedback/success/content` |
+| `$collections/components/$modes/Mode 1/form/divider` | Divider между группами. | `border/divider` |
+| `$collections/components/$modes/Mode 1/form/errorSummary/border` | Border error summary. | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/form/errorSummary/foreground` | Text error summary. | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/form/errorSummary/surface` | Surface error summary. | `feedback/error/fill` |
 
 Token gaps:
 

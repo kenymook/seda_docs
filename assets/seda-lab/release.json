@@ -2,6 +2,6 @@
   "labBuild": "v-c149dc67-b53b-42a4-8785-147c9353ad9c",
   "released": "2026-12-20",
   "configuration": "public-static",
-  "tokensSha256": "28e579b892ed6fc0e9641e5b698763420cffd262d1382872ec3817528ab788e6",
-  "configurationRevision": "public-oklch-palette-v1"
+  "tokensSha256": "4836d3106a7abc5cd860a1e3eaeca9449f9f621c82c76d0d595103ffd2a1516e",
+  "configurationRevision": "public-semantic-core-v1"
 }

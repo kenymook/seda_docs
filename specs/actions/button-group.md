@@ -224,31 +224,31 @@ Button Group использует тот же размерный словарь,
 |---|---|---|
 | `button-group/surface/default` | Фон контейнера группы. | `color/transparent` |
 | `button-group/surface/disabled` | Фон disabled группы. | `color/transparent` |
-| `button-group/border/default` | Внешняя граница группы. | `border/default` |
-| `button-group/border/hover` | Граница item или группы при hover. | `border/hover` |
-| `button-group/border/selected` | Граница selected item. | `border/selected` |
-| `button-group/border/disabled` | Disabled border. | `status/disabled/border` |
-| `button-group/divider/default` | Разделитель между items. | `border/default` |
-| `button-group/divider/disabled` | Disabled divider. | `status/disabled/border` |
+| `button-group/border/default` | Внешняя граница группы. | `border/control/rest` |
+| `button-group/border/hover` | Граница item или группы при hover. | `border/control/hover` |
+| `button-group/border/selected` | Граница selected item. | `selection/indicator` |
+| `button-group/border/disabled` | Disabled border. | `disabled/border` |
+| `button-group/divider/default` | Разделитель между items. | `border/control/rest` |
+| `button-group/divider/disabled` | Disabled divider. | `disabled/border` |
 
 ### Item surface and content
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `button-group/item/surface/default` | Фон item по умолчанию. | `surface/base` |
-| `button-group/item/surface/hover` | Фон item при hover. | `container/neutral/hover` |
-| `button-group/item/surface/pressed` | Фон item при нажатии. | `container/neutral/pressed` |
-| `button-group/item/surface/selected` | Фон selected item. | `container/neutral/selected` |
-| `button-group/item/surface/disabled` | Фон disabled item. | `status/disabled/container` |
-| `button-group/item/foreground/default` | Текст item по умолчанию. | `text/primary` |
-| `button-group/item/foreground/hover` | Текст item при hover. | `text/primary` |
-| `button-group/item/foreground/pressed` | Текст item при нажатии. | `text/primary` |
-| `button-group/item/foreground/selected` | Текст selected item. | `text/primary` |
-| `button-group/item/foreground/disabled` | Текст disabled item. | `status/disabled/text` |
-| `button-group/item/icon/default` | Иконка item по умолчанию. | `icon/secondary` |
-| `button-group/item/icon/hover` | Иконка item при hover. | `icon/primary` |
-| `button-group/item/icon/selected` | Иконка selected item. | `icon/primary` |
-| `button-group/item/icon/disabled` | Иконка disabled item. | `status/disabled/icon` |
+| `button-group/item/surface/default` | Фон item по умолчанию. | `surface/panel` |
+| `button-group/item/surface/hover` | Фон item при hover. | `action/quiet/fill/hover` |
+| `button-group/item/surface/pressed` | Фон item при нажатии. | `action/quiet/fill/pressed` |
+| `button-group/item/surface/selected` | Фон selected item. | `selection/neutral/fill/rest` |
+| `button-group/item/surface/disabled` | Фон disabled item. | `disabled/fill` |
+| `button-group/item/foreground/default` | Текст item по умолчанию. | `content/primary` |
+| `button-group/item/foreground/hover` | Текст item при hover. | `content/primary` |
+| `button-group/item/foreground/pressed` | Текст item при нажатии. | `content/primary` |
+| `button-group/item/foreground/selected` | Текст selected item. | `content/primary` |
+| `button-group/item/foreground/disabled` | Текст disabled item. | `disabled/content` |
+| `button-group/item/icon/default` | Иконка item по умолчанию. | `content/icon` |
+| `button-group/item/icon/hover` | Иконка item при hover. | `content/primary` |
+| `button-group/item/icon/selected` | Иконка selected item. | `content/primary` |
+| `button-group/item/icon/disabled` | Иконка disabled item. | `disabled/content` |
 | `button-group/focus/ring` | Focus ring для item. | `focus/ring` |
 
 ### Token gaps

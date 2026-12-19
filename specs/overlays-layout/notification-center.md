@@ -165,23 +165,23 @@ Figma component set: `Notification Center`. Variants: 40.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/notification-center/surface/default` | Component token | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/unread` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/read` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/hover` | Component token | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/active` | Component token | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/selected` | Component token | `container/neutral/selected` |
-| `$collections/components/$modes/Mode 1/notification-center/item/border/default` | Component token | `border/subtle` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/unread` | Component token | `text/primary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/read` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/disabled` | Component token | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/notification-center/item/timestamp/foreground` | Component token | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/icon/unread` | Component token | `icon/brand` |
-| `$collections/components/$modes/Mode 1/notification-center/item/icon/read` | Component token | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/notification-center/header/foreground` | Component token | `text/primary` |
-| `$collections/components/$modes/Mode 1/notification-center/header/border` | Component token | `border/default` |
-| `$collections/components/$modes/Mode 1/notification-center/empty/foreground` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/notification-center/shadow` | Component token | `shadow/overlay` |
+| `$collections/components/$modes/Mode 1/notification-center/surface/default` | Component token | `surface/raised` |
+| `$collections/components/$modes/Mode 1/notification-center/item/surface/unread` | Component token | `surface/panel` |
+| `$collections/components/$modes/Mode 1/notification-center/item/surface/read` | Component token | `surface/panel` |
+| `$collections/components/$modes/Mode 1/notification-center/item/surface/hover` | Component token | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/notification-center/item/surface/active` | Component token | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/notification-center/item/surface/selected` | Component token | `selection/tinted/fill/rest` |
+| `$collections/components/$modes/Mode 1/notification-center/item/border/default` | Component token | `border/divider` |
+| `$collections/components/$modes/Mode 1/notification-center/item/foreground/unread` | Component token | `content/primary` |
+| `$collections/components/$modes/Mode 1/notification-center/item/foreground/read` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/notification-center/item/foreground/disabled` | Component token | `disabled/content` |
+| `$collections/components/$modes/Mode 1/notification-center/item/timestamp/foreground` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/notification-center/item/icon/unread` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/notification-center/item/icon/read` | Component token | `content/icon` |
+| `$collections/components/$modes/Mode 1/notification-center/header/foreground` | Component token | `content/primary` |
+| `$collections/components/$modes/Mode 1/notification-center/header/border` | Component token | `border/outline` |
+| `$collections/components/$modes/Mode 1/notification-center/empty/foreground` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/notification-center/shadow` | Component token | `effect/shadow` |
 
 ### Token gaps
 

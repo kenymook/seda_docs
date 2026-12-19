@@ -215,40 +215,40 @@ Alert должен следовать [foundation/accessibility.md](../../founda
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `alert/surface/info` | Info surface. | `status/info/container` |
-| `alert/border/info` | Info border. | `status/info/border` |
-| `alert/title/foreground/info` | Info title. | `text/info` |
-| `alert/icon/info` | Info icon. | `status/info/icon` |
-| `alert/surface/success` | Success surface. | `status/success/container` |
-| `alert/border/success` | Success border. | `status/success/border` |
-| `alert/title/foreground/success` | Success title. | `text/success` |
-| `alert/icon/success` | Success icon. | `status/success/icon` |
-| `alert/surface/warning` | Warning surface. | `status/warning/container` |
-| `alert/border/warning` | Warning border. | `status/warning/border` |
-| `alert/title/foreground/warning` | Warning title. | `text/warning` |
-| `alert/icon/warning` | Warning icon. | `status/warning/icon` |
-| `alert/surface/danger` | Error surface. | `status/danger/container` |
-| `alert/border/danger` | Error border. | `status/danger/border` |
-| `alert/title/foreground/danger` | Error title. | `text/danger` |
-| `alert/icon/danger` | Error icon. | `status/danger/icon` |
-| `alert/title/foreground/default` | Default title. | `text/primary` |
+| `alert/surface/info` | Info surface. | `feedback/info/fill` |
+| `alert/border/info` | Info border. | `feedback/info/indicator` |
+| `alert/title/foreground/info` | Info title. | `feedback/info/content` |
+| `alert/icon/info` | Info icon. | `feedback/info/content` |
+| `alert/surface/success` | Success surface. | `feedback/success/fill` |
+| `alert/border/success` | Success border. | `feedback/success/indicator` |
+| `alert/title/foreground/success` | Success title. | `feedback/success/content` |
+| `alert/icon/success` | Success icon. | `feedback/success/content` |
+| `alert/surface/warning` | Warning surface. | `feedback/warning/fill` |
+| `alert/border/warning` | Warning border. | `feedback/warning/indicator` |
+| `alert/title/foreground/warning` | Warning title. | `feedback/warning/content` |
+| `alert/icon/warning` | Warning icon. | `feedback/warning/content` |
+| `alert/surface/danger` | Error surface. | `feedback/error/fill` |
+| `alert/border/danger` | Error border. | `feedback/error/indicator` |
+| `alert/title/foreground/danger` | Error title. | `feedback/error/content` |
+| `alert/icon/danger` | Error icon. | `feedback/error/content` |
+| `alert/title/foreground/default` | Default title. | `content/primary` |
 
 ### Content and controls
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `alert/description/foreground` | Description base text. | `text/secondary` |
-| `alert/description/foreground/default` | Default description text. | `text/secondary` |
-| `alert/description/foreground/info` | Info description text. | `text/secondary` |
-| `alert/description/foreground/success` | Success description text. | `text/secondary` |
-| `alert/description/foreground/warning` | Warning description text. | `text/secondary` |
-| `alert/description/foreground/danger` | Error description text. | `text/secondary` |
-| `alert/action/foreground/default` | Action text. | `text/primary` |
-| `alert/action/foreground/hover` | Action hover text. | `text/brand` |
-| `alert/close/icon/default` | Close icon. | `icon/tertiary` |
-| `alert/close/icon/hover` | Close icon hover. | `icon/primary` |
-| `alert/close/surface/hover` | Close hover surface. | `container/neutral/hover` |
-| `alert/close/surface/active` | Close active surface. | `container/neutral/pressed` |
+| `alert/description/foreground` | Description base text. | `content/secondary` |
+| `alert/description/foreground/default` | Default description text. | `content/secondary` |
+| `alert/description/foreground/info` | Info description text. | `content/secondary` |
+| `alert/description/foreground/success` | Success description text. | `content/secondary` |
+| `alert/description/foreground/warning` | Warning description text. | `content/secondary` |
+| `alert/description/foreground/danger` | Error description text. | `content/secondary` |
+| `alert/action/foreground/default` | Action text. | `content/primary` |
+| `alert/action/foreground/hover` | Action hover text. | `link/rest` |
+| `alert/close/icon/default` | Close icon. | `content/icon` |
+| `alert/close/icon/hover` | Close icon hover. | `content/primary` |
+| `alert/close/surface/hover` | Close hover surface. | `action/quiet/fill/hover` |
+| `alert/close/surface/active` | Close active surface. | `action/quiet/fill/pressed` |
 | `alert/focus/ring` | Focus ring. | `focus/ring` |
 
 ### Token gaps

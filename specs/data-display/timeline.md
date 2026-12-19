@@ -221,19 +221,19 @@ Timeline должен следовать [foundation/accessibility.md](../../fou
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `timeline/connector/default` | Default connector. | `border/default` |
-| `timeline/connector/completed` | Completed connector. | `border/brand/default` |
-| `timeline/connector/disabled` | Disabled connector. | `status/disabled/border` |
-| `timeline/point/default` | Default point. | `container/neutral/default` |
-| `timeline/point/current` | Current point. | `container/brand/default` |
-| `timeline/point/completed` | Completed point. | `container/brand/default` |
-| `timeline/point/error` | Error point. | `container/danger/default` |
-| `timeline/point/disabled` | Disabled point. | `status/disabled/container` |
-| `timeline/title/foreground` | Title color. | `text/primary` |
-| `timeline/title/disabled` | Disabled title color. | `status/disabled/text` |
-| `timeline/description/foreground` | Description color. | `text/secondary` |
-| `timeline/description/disabled` | Disabled description color. | `status/disabled/text` |
-| `timeline/timestamp/foreground` | Timestamp color. | `text/tertiary` |
+| `timeline/connector/default` | Default connector. | `border/outline` |
+| `timeline/connector/completed` | Completed connector. | `selection/indicator` |
+| `timeline/connector/disabled` | Disabled connector. | `disabled/border` |
+| `timeline/point/default` | Default point. | `surface/inset` |
+| `timeline/point/current` | Current point. | `selection/indicator` |
+| `timeline/point/completed` | Completed point. | `selection/indicator` |
+| `timeline/point/error` | Error point. | `feedback/error/indicator` |
+| `timeline/point/disabled` | Disabled point. | `disabled/fill` |
+| `timeline/title/foreground` | Title color. | `content/primary` |
+| `timeline/title/disabled` | Disabled title color. | `disabled/content` |
+| `timeline/description/foreground` | Description color. | `content/secondary` |
+| `timeline/description/disabled` | Disabled description color. | `disabled/content` |
+| `timeline/timestamp/foreground` | Timestamp color. | `content/secondary` |
 
 ### Token gaps
 

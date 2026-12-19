@@ -9,7 +9,7 @@
 
 > **D45 · Исполняемый контракт.** Подсказка дополняет собственное доступное имя элемента; компилятор проверяет текст, вариант, положение и форму trigger. Реальные имя, привязка ref, фокус, hover и размещение требуют браузерной проверки. Публичный Tooltip не передаёт ref поверхности. Исторический статус ready не подтверждает текущую приёмку runtime.
 
-> **D65 · Соответствие цветового контракта runtime.** Компилятор требует пять реально используемых цветов: `tooltip/dark/surface`, `tooltip/dark/foreground`, `tooltip/light/surface`, `tooltip/light/foreground`, `tooltip/light/border`. Неиспользуемый `tooltip/default/foreground` и ветка `tooltip/arrow` не являются обязательными для текущего компонента без стрелки. Существующие токены сохранены для совместимости; их наличие само по себе не означает поддержку этой анатомии. Проверка отсутствующих значений и происхождения назначенных semantic roles не заменяет браузерную и платформенную приёмку.
+> **D65 · Соответствие цветового контракта runtime.** Компилятор требует пять реально используемых цветов: `tooltip/dark/surface`, `tooltip/dark/foreground`, `tooltip/light/surface`, `tooltip/light/foreground`, `tooltip/light/border`. Неиспользуемый `tooltip/default/foreground` и ветка `tooltip/arrow/*` не являются обязательными для текущего компонента без стрелки. Существующие токены сохранены для совместимости; их наличие само по себе не означает поддержку этой анатомии. Проверка отсутствующих значений и происхождения назначенных semantic roles не заменяет браузерную и платформенную приёмку.
 
 ---
 
@@ -204,14 +204,14 @@ Tooltip следует [foundation/accessibility.md](../../foundation/accessibil
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Default foreground | `tooltip/default/foreground` | Fallback text color для default Tooltip. | `text/on-inverse/primary` |
-| Light surface | `tooltip/light/surface` | Фон light Tooltip. | `surface/overlay` |
-| Light foreground | `tooltip/light/foreground` | Текст light Tooltip. | `text/primary` |
-| Light border | `tooltip/light/border` | Граница light Tooltip. | `border/default` |
+| Default foreground | `tooltip/default/foreground` | Fallback text color для default Tooltip. | `content/inverse` |
+| Light surface | `tooltip/light/surface` | Фон light Tooltip. | `surface/raised` |
+| Light foreground | `tooltip/light/foreground` | Текст light Tooltip. | `content/primary` |
+| Light border | `tooltip/light/border` | Граница light Tooltip. | `border/outline` |
 | Dark surface | `tooltip/dark/surface` | Фон default/dark Tooltip. | `surface/inverse` |
-| Dark foreground | `tooltip/dark/foreground` | Текст default/dark Tooltip. | `text/on-inverse/primary` |
+| Dark foreground | `tooltip/dark/foreground` | Текст default/dark Tooltip. | `content/inverse` |
 | Arrow dark | `tooltip/arrow/dark` | Arrow для `variant=default`. | `surface/inverse` |
-| Arrow light | `tooltip/arrow/light` | Arrow для `variant=light`. | `surface/overlay` |
+| Arrow light | `tooltip/arrow/light` | Arrow для `variant=light`. | `surface/raised` |
 
 ### Token gaps
 

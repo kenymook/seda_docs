@@ -352,7 +352,7 @@ function renderNav(filter = "") {
       <section class="nav-section">
         <h2 class="nav-section-title">System review</h2>
         <a class="nav-link ${selectedComponent === SIZE_MATRIX_ID ? "active" : ""}" href="#${SIZE_MATRIX_ID}" data-component="${SIZE_MATRIX_ID}">
-          Size Matrix
+          Size Matrix <small class="legacy-demo-label">HTML</small>
           <span class="nav-count">${sizeMatrixComponents().length}</span>
         </a>
       </section>
@@ -365,8 +365,8 @@ function renderNav(filter = "") {
         <h2 class="nav-section-title">${escapeHtml(title)}</h2>
         ${items.map((name) => `
           <a class="nav-link ${name === selectedComponent ? "active" : ""}" href="#${name}" data-component="${name}">
-            ${escapeHtml(titleCase(name))}
-            <span class="nav-count">${countLeaves(components[name])}</span>
+            <span>${escapeHtml(titleCase(name))}<small class="legacy-demo-label">HTML demo</small></span>
+            <span class="nav-count" title="Color token leaves">${countLeaves(components[name])}</span>
           </a>
         `).join("")}
       </section>
@@ -395,7 +395,7 @@ function groupComponents(names) {
   return result;
 }
 
-function hasLiveDemo(name) {
+function hasHtmlDemo(name) {
   if (name === SIZE_MATRIX_ID) return true;
   return Boolean(demos[name]) || components[name];
 }
@@ -445,10 +445,10 @@ function selectComponent(name) {
   document.title = `${isMatrix ? "Size Matrix" : titleCase(name)} - SEDA AI`;
   componentDescription.textContent = isMatrix
     ? "Сравнение компонентов по одной размерной шкале: s, m, l, xl."
-    : hasLiveDemo(name)
-      ? "Живой предпросмотр компонента с настройкой props."
+    : hasHtmlDemo(name)
+      ? "Legacy HTML demo на токенах SEDA. Это отдельная демонстрационная реализация, не компонент @seda-ai/ui."
       : "Для этого компонента пока доступен token preview. Интерактивный пример можно добавить следующим проходом.";
-  demoStatus.textContent = isMatrix ? "System review" : hasLiveDemo(name) ? "Interactive" : "Token preview";
+  demoStatus.textContent = isMatrix ? "HTML size matrix" : "HTML demo";
   renderNav(searchInput.value);
   renderProps();
   renderPreview();
@@ -618,7 +618,7 @@ function renderPreview() {
 function sizeMatrixComponents() {
   return flatComponents.filter((name) => {
     const sizeControl = getControls(name).find((control) => control.id === "size");
-    return hasLiveDemo(name) && SIZE_MATRIX_SIZES.every((size) => sizeControl?.options?.includes(size));
+    return hasHtmlDemo(name) && SIZE_MATRIX_SIZES.every((size) => sizeControl?.options?.includes(size));
   });
 }
 
@@ -728,10 +728,10 @@ const demos = {
     const type = controlTypeVars(propsState.size);
     const box = controlBoxVars("button", propsState.size);
     const css = styleVars({
-      "--button-surface": tokenValue(branch.surface?.[surfaceState]) || tokenValue(branch.surface?.default) || "var(--container-brand-default)",
-      "--button-surface-hover": tokenValue(branch.surface?.hover) || "var(--container-brand-hover)",
-      "--button-surface-active": tokenValue(branch.surface?.active) || tokenValue(branch.surface?.pressed) || tokenValue(branch.surface?.hover) || "var(--container-brand-pressed)",
-      "--button-foreground": tokenValue(branch.foreground?.[foregroundState]) || tokenValue(branch.foreground?.default) || "var(--text-on-brand-primary)",
+      "--button-surface": tokenValue(branch.surface?.[surfaceState]) || tokenValue(branch.surface?.default) || "var(--action-primary-fill-rest)",
+      "--button-surface-hover": tokenValue(branch.surface?.hover) || "var(--action-primary-fill-hover)",
+      "--button-surface-active": tokenValue(branch.surface?.active) || tokenValue(branch.surface?.pressed) || tokenValue(branch.surface?.hover) || "var(--action-primary-fill-pressed)",
+      "--button-foreground": tokenValue(branch.foreground?.[foregroundState]) || tokenValue(branch.foreground?.default) || "var(--action-primary-content)",
       "--button-border": tokenValue(branch.border?.[borderState]) || tokenValue(branch.border?.default) || tokenValue(branch.surface?.default) || "transparent",
       "--button-focus-ring": tokenValue(branch.focus?.ring) || "var(--focus-ring)",
       "--button-width": propsState.fullWidth ? "100%" : "auto",
@@ -1537,10 +1537,10 @@ function buttonStyleFor(branch, size = "m", state = "default") {
   const type = controlTypeVars(size);
   const box = controlBoxVars("button", size);
   return styleVars({
-    "--button-surface": tokenValue(branch?.surface?.[surfaceState]) || tokenValue(branch?.surface?.default) || "var(--container-brand-default)",
-    "--button-surface-hover": tokenValue(branch?.surface?.hover) || tokenValue(branch?.surface?.default) || "var(--container-brand-hover)",
-    "--button-surface-active": tokenValue(branch?.surface?.active) || tokenValue(branch?.surface?.pressed) || tokenValue(branch?.surface?.hover) || "var(--container-brand-pressed)",
-    "--button-foreground": tokenValue(branch?.foreground?.[foregroundState]) || tokenValue(branch?.foreground?.default) || "var(--text-on-brand-primary)",
+    "--button-surface": tokenValue(branch?.surface?.[surfaceState]) || tokenValue(branch?.surface?.default) || "var(--action-primary-fill-rest)",
+    "--button-surface-hover": tokenValue(branch?.surface?.hover) || tokenValue(branch?.surface?.default) || "var(--action-primary-fill-hover)",
+    "--button-surface-active": tokenValue(branch?.surface?.active) || tokenValue(branch?.surface?.pressed) || tokenValue(branch?.surface?.hover) || "var(--action-primary-fill-pressed)",
+    "--button-foreground": tokenValue(branch?.foreground?.[foregroundState]) || tokenValue(branch?.foreground?.default) || "var(--action-primary-content)",
     "--button-border": tokenValue(branch?.border?.[borderState]) || tokenValue(branch?.border?.default) || tokenValue(branch?.surface?.default) || "transparent",
     "--button-focus-ring": tokenValue(branch?.focus?.ring) || "var(--focus-ring)",
     "--button-width": "auto",
@@ -1565,10 +1565,10 @@ function iconButtonStyleFor(branch, size = "m", state = "default") {
   const box = controlBoxVars("icon-button", size);
   return styleVars({
     "--generic-surface": tokenValue(branch?.surface?.[mappedState]) || tokenValue(branch?.surface?.default) || "transparent",
-    "--generic-surface-alt": tokenValue(branch?.surface?.hover) || tokenValue(branch?.surface?.selected) || "var(--container-neutral-hover)",
-    "--generic-surface-active": tokenValue(branch?.surface?.active) || tokenValue(branch?.surface?.pressed) || tokenValue(branch?.surface?.hover) || "var(--container-neutral-pressed)",
-    "--generic-surface-selected": tokenValue(branch?.surface?.selected) || tokenValue(branch?.surface?.active) || "var(--container-neutral-selected)",
-    "--generic-foreground": tokenValue(branch?.foreground?.[foregroundState]) || tokenValue(branch?.foreground?.default) || "var(--icon-primary)",
+    "--generic-surface-alt": tokenValue(branch?.surface?.hover) || tokenValue(branch?.surface?.selected) || "var(--action-quiet-fill-hover)",
+    "--generic-surface-active": tokenValue(branch?.surface?.active) || tokenValue(branch?.surface?.pressed) || tokenValue(branch?.surface?.hover) || "var(--action-quiet-fill-pressed)",
+    "--generic-surface-selected": tokenValue(branch?.surface?.selected) || tokenValue(branch?.surface?.active) || "var(--selection-neutral-fill-rest)",
+    "--generic-foreground": tokenValue(branch?.foreground?.[foregroundState]) || tokenValue(branch?.foreground?.default) || "var(--content-icon)",
     "--generic-border": tokenValue(branch?.border?.[borderState]) || tokenValue(branch?.border?.default) || "transparent",
     "--generic-focus-ring": tokenValue(branch?.focus?.ring) || "var(--focus-ring)",
     "--generic-height": box.height,
@@ -1587,16 +1587,16 @@ function choiceVars(branch, state, kind, size = "m") {
   const box = controlBoxVars(kind, size);
   const type = controlTypeVars(size);
   return styleVars({
-    "--choice-control-surface": tokenValue(control.surface?.[visualState]) || tokenValue(control.surface?.default) || "var(--surface-base)",
-    "--choice-control-border": tokenValue(control.border?.[visualState]) || tokenValue(control.border?.default) || "var(--border-default)",
-    "--choice-control-surface-hover": tokenValue(control.surface?.hover) || tokenValue(control.surface?.default) || "var(--container-neutral-hover)",
-    "--choice-control-surface-active": tokenValue(control.surface?.active) || tokenValue(control.surface?.pressed) || tokenValue(control.surface?.hover) || tokenValue(control.surface?.default) || "var(--container-neutral-pressed)",
-    "--choice-control-border-hover": tokenValue(control.border?.hover) || tokenValue(control.border?.default) || "var(--border-hover)",
-    "--choice-control-border-active": tokenValue(control.border?.active) || tokenValue(control.border?.pressed) || tokenValue(control.border?.hover) || tokenValue(control.border?.default) || "var(--border-strong)",
+    "--choice-control-surface": tokenValue(control.surface?.[visualState]) || tokenValue(control.surface?.default) || "var(--surface-panel)",
+    "--choice-control-border": tokenValue(control.border?.[visualState]) || tokenValue(control.border?.default) || "var(--border-control-rest)",
+    "--choice-control-surface-hover": tokenValue(control.surface?.hover) || tokenValue(control.surface?.default) || "var(--action-quiet-fill-hover)",
+    "--choice-control-surface-active": tokenValue(control.surface?.active) || tokenValue(control.surface?.pressed) || tokenValue(control.surface?.hover) || tokenValue(control.surface?.default) || "var(--action-quiet-fill-pressed)",
+    "--choice-control-border-hover": tokenValue(control.border?.hover) || tokenValue(control.border?.default) || "var(--border-control-hover)",
+    "--choice-control-border-active": tokenValue(control.border?.active) || tokenValue(control.border?.pressed) || tokenValue(control.border?.hover) || tokenValue(control.border?.default) || "var(--border-control-hover)",
     "--choice-focus-ring": tokenValue(branch?.focus?.ring) || "var(--focus-ring)",
-    "--choice-control-mark": tokenValue(control.icon?.[visualState]) || tokenValue(control.dot?.[visualState]) || tokenValue(control.icon?.[selectedState]) || tokenValue(control.dot?.selected) || "var(--text-on-brand-primary)",
-    "--choice-label": tokenValue(branch?.label?.[visualState]) || tokenValue(branch?.label?.default) || "var(--text-primary)",
-    "--choice-helper": tokenValue(branch?.helper?.[visualState]) || tokenValue(branch?.helper?.default) || "var(--text-tertiary)",
+    "--choice-control-mark": tokenValue(control.icon?.[visualState]) || tokenValue(control.dot?.[visualState]) || tokenValue(control.icon?.[selectedState]) || tokenValue(control.dot?.selected) || "var(--selection-solid-content)",
+    "--choice-label": tokenValue(branch?.label?.[visualState]) || tokenValue(branch?.label?.default) || "var(--content-primary)",
+    "--choice-helper": tokenValue(branch?.helper?.[visualState]) || tokenValue(branch?.helper?.default) || "var(--content-secondary)",
     "--choice-size": box.height,
     "--choice-mark-size": box.iconSize,
     "--choice-radius": box.radius,
@@ -1614,12 +1614,12 @@ function toggleVars(branch, state, checked, size = "m") {
   const box = controlBoxVars("toggle", size);
   const type = controlTypeVars(size);
   return styleVars({
-    "--toggle-track": tokenValue(state === "disabled" ? branch?.track?.disabled : null) || tokenValue(branch?.track?.[mode]?.[visualState]) || tokenValue(branch?.track?.[mode]?.default) || "var(--container-neutral-default)",
-    "--toggle-track-hover": tokenValue(branch?.track?.[mode]?.hover) || tokenValue(branch?.track?.[mode]?.default) || "var(--container-neutral-hover)",
-    "--toggle-track-active": tokenValue(branch?.track?.[mode]?.active) || tokenValue(branch?.track?.[mode]?.pressed) || tokenValue(branch?.track?.[mode]?.hover) || "var(--container-neutral-pressed)",
-    "--toggle-thumb": tokenValue(branch?.thumb?.[state]) || tokenValue(branch?.thumb?.default) || "var(--surface-base)",
-    "--toggle-label": tokenValue(branch?.label?.[state]) || tokenValue(branch?.label?.default) || "var(--text-primary)",
-    "--toggle-helper": tokenValue(branch?.helper?.[state]) || tokenValue(branch?.helper?.default) || "var(--text-tertiary)",
+    "--toggle-track": tokenValue(state === "disabled" ? branch?.track?.disabled : null) || tokenValue(branch?.track?.[mode]?.[visualState]) || tokenValue(branch?.track?.[mode]?.default) || "var(--action-secondary-fill-rest)",
+    "--toggle-track-hover": tokenValue(branch?.track?.[mode]?.hover) || tokenValue(branch?.track?.[mode]?.default) || "var(--action-quiet-fill-hover)",
+    "--toggle-track-active": tokenValue(branch?.track?.[mode]?.active) || tokenValue(branch?.track?.[mode]?.pressed) || tokenValue(branch?.track?.[mode]?.hover) || "var(--action-quiet-fill-pressed)",
+    "--toggle-thumb": tokenValue(branch?.thumb?.[state === "disabled" ? "disabled" : mode]) || tokenValue(branch?.thumb?.default) || "var(--surface-panel)",
+    "--toggle-label": tokenValue(branch?.label?.[state]) || tokenValue(branch?.label?.default) || "var(--content-primary)",
+    "--toggle-helper": tokenValue(branch?.helper?.[state]) || tokenValue(branch?.helper?.default) || "var(--content-secondary)",
     "--toggle-width": box.width,
     "--toggle-height": box.height,
     "--toggle-thumb-size": box.iconSize,
@@ -1636,14 +1636,14 @@ function segmentedVars(branch, size, state) {
   const box = controlBoxVars("segmented", size);
   const segmentState = tokenStateFor(branch?.segment?.surface, state);
   return styleVars({
-    "--segmented-surface": tokenValue(branch?.surface?.default) || "var(--container-neutral-default)",
-    "--segmented-border": tokenValue(branch?.border?.default) || "var(--border-default)",
+    "--segmented-surface": tokenValue(branch?.surface?.default) || "var(--action-secondary-fill-rest)",
+    "--segmented-border": tokenValue(branch?.border?.default) || "var(--border-outline)",
     "--segment-surface": tokenValue(branch?.segment?.surface?.[segmentState]) || tokenValue(branch?.segment?.surface?.default) || "transparent",
-    "--segment-surface-hover": tokenValue(branch?.segment?.surface?.hover) || tokenValue(branch?.segment?.surface?.default) || "var(--container-neutral-hover)",
-    "--segment-surface-active": tokenValue(branch?.segment?.surface?.active) || tokenValue(branch?.segment?.surface?.pressed) || tokenValue(branch?.segment?.surface?.hover) || "var(--container-neutral-pressed)",
-    "--segment-surface-selected": tokenValue(branch?.segment?.surface?.selected) || "var(--surface-base)",
-    "--segment-foreground": tokenValue(branch?.segment?.foreground?.[segmentState]) || tokenValue(branch?.segment?.foreground?.default) || "var(--text-secondary)",
-    "--segment-foreground-selected": tokenValue(branch?.segment?.foreground?.selected) || "var(--text-primary)",
+    "--segment-surface-hover": tokenValue(branch?.segment?.surface?.hover) || tokenValue(branch?.segment?.surface?.default) || "var(--action-quiet-fill-hover)",
+    "--segment-surface-active": tokenValue(branch?.segment?.surface?.active) || tokenValue(branch?.segment?.surface?.pressed) || tokenValue(branch?.segment?.surface?.hover) || "var(--action-quiet-fill-pressed)",
+    "--segment-surface-selected": tokenValue(branch?.segment?.surface?.selected) || "var(--surface-panel)",
+    "--segment-foreground": tokenValue(branch?.segment?.foreground?.[segmentState]) || tokenValue(branch?.segment?.foreground?.default) || "var(--content-secondary)",
+    "--segment-foreground-selected": tokenValue(branch?.segment?.foreground?.selected) || "var(--content-primary)",
     "--segmented-height": box.height,
     "--segmented-padding": box.paddingX,
     "--segmented-gap": box.gap,
@@ -1662,9 +1662,9 @@ function avatarVars(branch, variant, size, state, status) {
   return styleVars({
     "--avatar-size": box.height,
     "--avatar-radius": box.radius,
-    "--avatar-surface": tokenValue(branch?.surface?.[surfaceKey]) || tokenValue(branch?.surface?.default) || "var(--container-neutral-default)",
-    "--avatar-foreground": tokenValue(branch?.foreground?.[foregroundKey]) || tokenValue(branch?.foreground?.fallback) || "var(--text-secondary)",
-    "--avatar-border": tokenValue(branch?.border?.[state]) || tokenValue(branch?.border?.default) || "var(--surface-base)",
+    "--avatar-surface": tokenValue(branch?.surface?.[surfaceKey]) || tokenValue(branch?.surface?.default) || "var(--action-secondary-fill-rest)",
+    "--avatar-foreground": tokenValue(branch?.foreground?.[foregroundKey]) || tokenValue(branch?.foreground?.fallback) || "var(--content-secondary)",
+    "--avatar-border": tokenValue(branch?.border?.[state]) || tokenValue(branch?.border?.default) || "var(--surface-panel)",
     "--avatar-border-width": state === "selected" || state === "focus" ? `${borderWidthValue("l")}px` : `${borderWidthValue("m")}px`,
     "--avatar-status": tokenValue(branch?.status?.[status]) || "transparent",
     "--avatar-font-size": controlTypeVars(size).size,
@@ -1676,10 +1676,10 @@ function tonePillVars(branch, tone, kind) {
   const box = controlBoxVars(kind, "medium");
   const type = controlTypeVars("small");
   return styleVars({
-    "--pill-surface": tokenValue(branch?.surface?.[tone]) || tokenValue(branch?.surface?.neutral) || "var(--container-neutral-default)",
-    "--pill-foreground": tokenValue(branch?.foreground?.[tone]) || tokenValue(branch?.foreground?.neutral) || "var(--text-primary)",
-    "--pill-border": tokenValue(branch?.border?.[tone]) || tokenValue(branch?.border?.neutral) || "var(--border-default)",
-    "--pill-icon": tokenValue(branch?.icon?.[tone]) || tokenValue(branch?.icon?.neutral) || "var(--icon-secondary)",
+    "--pill-surface": tokenValue(branch?.surface?.[tone]) || tokenValue(branch?.surface?.neutral) || "var(--action-secondary-fill-rest)",
+    "--pill-foreground": tokenValue(branch?.foreground?.[tone]) || tokenValue(branch?.foreground?.neutral) || "var(--content-primary)",
+    "--pill-border": tokenValue(branch?.border?.[tone]) || tokenValue(branch?.border?.neutral) || "var(--border-outline)",
+    "--pill-icon": tokenValue(branch?.icon?.[tone]) || tokenValue(branch?.icon?.neutral) || "var(--content-icon)",
     "--pill-height": box.height,
     "--pill-padding-x": box.paddingX,
     "--pill-gap": box.gap,
@@ -1694,11 +1694,11 @@ function tonePillVars(branch, tone, kind) {
 function cardVars(branch, state) {
   const box = controlBoxVars("card", "medium");
   return styleVars({
-    "--card-surface": tokenValue(branch?.surface?.[state]) || tokenValue(branch?.surface?.default) || "var(--surface-base)",
-    "--card-border": tokenValue(branch?.border?.[state]) || tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--card-title": tokenValue(branch?.title?.foreground) || "var(--text-primary)",
-    "--card-description": tokenValue(branch?.description?.foreground) || "var(--text-secondary)",
-    "--card-meta": tokenValue(branch?.metadata?.foreground) || "var(--text-tertiary)",
+    "--card-surface": tokenValue(branch?.surface?.[state]) || tokenValue(branch?.surface?.default) || "var(--surface-panel)",
+    "--card-border": tokenValue(branch?.border?.[state]) || tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--card-title": tokenValue(branch?.title?.foreground) || "var(--content-primary)",
+    "--card-description": tokenValue(branch?.description?.foreground) || "var(--content-secondary)",
+    "--card-meta": tokenValue(branch?.metadata?.foreground) || "var(--content-secondary)",
     "--card-padding": box.paddingX,
     "--card-gap": box.gap,
     "--card-radius": box.radius,
@@ -1709,25 +1709,27 @@ function cardVars(branch, state) {
 function fieldVars(branch, state, size = "medium", kind = "input") {
   const surfaceState = tokenStateFor(branch?.surface, state);
   const borderState = tokenStateFor(branch?.border, state);
+  const invalidBorder = ["error", "warning", "success"].includes(state) ? tokenValue(branch?.border?.[borderState]) : "";
   const type = controlTypeVars(size);
   const box = controlBoxVars(kind === "textarea" ? "textarea" : "field", size);
   return styleVars({
-    "--field-surface": tokenValue(branch?.surface?.[surfaceState]) || tokenValue(branch?.surface?.default) || "var(--surface-base)",
-    "--field-border": tokenValue(branch?.border?.[borderState]) || tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--field-border-hover": tokenValue(branch?.border?.hover) || tokenValue(branch?.border?.default) || "var(--border-hover)",
-    "--field-border-active": tokenValue(branch?.border?.active) || tokenValue(branch?.border?.pressed) || tokenValue(branch?.border?.hover) || "var(--border-strong)",
+    "--field-surface": tokenValue(branch?.surface?.[surfaceState]) || tokenValue(branch?.surface?.default) || "var(--field-fill-rest)",
+    "--field-border": tokenValue(branch?.border?.[borderState]) || tokenValue(branch?.border?.default) || "var(--border-control-rest)",
+    "--field-current-focus": invalidBorder || tokenValue(branch?.border?.focus) || "var(--field-border-focus)",
+    "--field-border-hover": invalidBorder || tokenValue(branch?.border?.hover) || tokenValue(branch?.border?.default) || "var(--border-control-hover)",
+    "--field-border-active": invalidBorder || tokenValue(branch?.border?.active) || tokenValue(branch?.border?.pressed) || tokenValue(branch?.border?.hover) || "var(--border-control-hover)",
     "--field-focus-ring": tokenValue(branch?.focus?.ring) || "var(--focus-ring)",
-    "--field-foreground": tokenValue(branch?.foreground?.[tokenStateFor(branch?.foreground, state)]) || tokenValue(branch?.foreground?.default) || "var(--text-primary)",
-    "--field-icon": tokenValue(branch?.icon?.[tokenStateFor(branch?.icon, state)]) || tokenValue(branch?.arrow?.[tokenStateFor(branch?.arrow, state)]) || tokenValue(branch?.icon?.default) || tokenValue(branch?.arrow?.default) || "var(--text-tertiary)",
-    "--field-label": tokenValue(branch?.label?.[tokenStateFor(branch?.label, state)]) || tokenValue(branch?.label?.default) || "var(--text-secondary)",
-    "--field-helper": tokenValue(branch?.helper?.[tokenStateFor(branch?.helper, state)]) || tokenValue(branch?.helper?.default) || "var(--text-tertiary)",
-    "--select-menu-surface": tokenValue(branch?.dropdown?.surface) || "var(--surface-overlay)",
-    "--select-menu-border": tokenValue(branch?.dropdown?.border) || "var(--border-default)",
+    "--field-foreground": tokenValue(branch?.foreground?.[tokenStateFor(branch?.foreground, state)]) || tokenValue(branch?.foreground?.default) || "var(--content-primary)",
+    "--field-icon": tokenValue(branch?.icon?.[tokenStateFor(branch?.icon, state)]) || tokenValue(branch?.arrow?.[tokenStateFor(branch?.arrow, state)]) || tokenValue(branch?.icon?.default) || tokenValue(branch?.arrow?.default) || "var(--content-icon)",
+    "--field-label": tokenValue(branch?.label?.[tokenStateFor(branch?.label, state)]) || tokenValue(branch?.label?.default) || "var(--content-secondary)",
+    "--field-helper": tokenValue(branch?.helper?.[tokenStateFor(branch?.helper, state)]) || tokenValue(branch?.helper?.default) || "var(--content-secondary)",
+    "--select-menu-surface": tokenValue(branch?.dropdown?.surface) || "var(--surface-raised)",
+    "--select-menu-border": tokenValue(branch?.dropdown?.border) || "var(--border-outline)",
     "--select-option-surface": tokenValue(branch?.option?.surface?.default) || "transparent",
-    "--select-option-surface-hover": tokenValue(branch?.option?.surface?.hover) || "var(--container-neutral-hover)",
-    "--select-option-surface-selected": tokenValue(branch?.option?.surface?.selected) || "var(--container-brand-default)",
-    "--select-option-foreground": tokenValue(branch?.option?.foreground?.default) || "var(--text-primary)",
-    "--select-option-foreground-selected": tokenValue(branch?.option?.foreground?.selected) || "var(--text-on-brand-primary)",
+    "--select-option-surface-hover": tokenValue(branch?.option?.surface?.hover) || "var(--action-quiet-fill-hover)",
+    "--select-option-surface-selected": tokenValue(branch?.option?.surface?.selected) || "var(--selection-tinted-fill-rest)",
+    "--select-option-foreground": tokenValue(branch?.option?.foreground?.default) || "var(--content-primary)",
+    "--select-option-foreground-selected": tokenValue(branch?.option?.foreground?.selected) || "var(--content-primary)",
     "--field-height": box.height,
     "--field-min-height": box.minHeight || box.height,
     "--field-padding-x": box.paddingX,
@@ -1753,12 +1755,12 @@ function accordionVars(branch, variant, triggerState, disabled) {
   const box = controlBoxVars("accordion", "medium");
   return styleVars({
     "--accordion-surface": tokenValue(branch?.surface?.[variant]) || tokenValue(branch?.surface?.default) || "transparent",
-    "--accordion-border": tokenValue(branch?.border?.[disabled ? "disabled" : variant]) || tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--accordion-panel-surface": tokenValue(branch?.panel?.surface?.[variant]) || tokenValue(branch?.panel?.surface?.default) || "var(--surface-base)",
-    "--accordion-panel-border": tokenValue(branch?.panel?.border?.[variant]) || tokenValue(branch?.panel?.border?.default) || "var(--border-subtle)",
-    "--accordion-panel-foreground": tokenValue(branch?.panel?.foreground?.default) || "var(--text-secondary)",
+    "--accordion-border": tokenValue(branch?.border?.[disabled ? "disabled" : variant]) || tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--accordion-panel-surface": tokenValue(branch?.panel?.surface?.[variant]) || tokenValue(branch?.panel?.surface?.default) || "var(--surface-panel)",
+    "--accordion-panel-border": tokenValue(branch?.panel?.border?.[variant]) || tokenValue(branch?.panel?.border?.default) || "var(--border-divider)",
+    "--accordion-panel-foreground": tokenValue(branch?.panel?.foreground?.default) || "var(--content-secondary)",
     "--accordion-trigger-surface": tokenValue(branch?.trigger?.surface?.[state]) || tokenValue(branch?.trigger?.surface?.default) || "transparent",
-    "--accordion-trigger-foreground": tokenValue(branch?.trigger?.foreground?.[state]) || tokenValue(branch?.trigger?.foreground?.default) || "var(--text-primary)",
+    "--accordion-trigger-foreground": tokenValue(branch?.trigger?.foreground?.[state]) || tokenValue(branch?.trigger?.foreground?.default) || "var(--content-primary)",
     "--accordion-trigger-height": box.height,
     "--accordion-padding-x": box.paddingX,
     "--accordion-panel-padding": box.panelPadding,
@@ -1777,23 +1779,23 @@ function tabsVars(branch, variant, size) {
   const tabRadius = variant === "pill" ? "999px" : "0px";
   const indicatorWidth = variant === "pill" ? "0px" : box.indicatorWidth;
   return styleVars({
-    "--tabs-list-border": tokenValue(branch?.list?.border) || "var(--border-subtle)",
-    "--tabs-list-divider": tokenValue(branch?.list?.divider) || "var(--border-subtle)",
+    "--tabs-list-border": tokenValue(branch?.list?.border) || "var(--border-divider)",
+    "--tabs-list-divider": tokenValue(branch?.list?.divider) || "var(--border-divider)",
     "--tab-surface": tokenValue(group?.surface?.default) || "transparent",
-    "--tab-surface-hover": tokenValue(group?.surface?.hover) || "var(--container-neutral-hover)",
-    "--tab-surface-active": tokenValue(group?.surface?.active) || "var(--container-neutral-pressed)",
+    "--tab-surface-hover": tokenValue(group?.surface?.hover) || "var(--action-quiet-fill-hover)",
+    "--tab-surface-active": tokenValue(group?.surface?.active) || "var(--action-quiet-fill-pressed)",
     "--tab-surface-selected": tokenValue(group?.surface?.selected) || "transparent",
     "--tab-border": tokenValue(group?.border?.default) || "transparent",
     "--tab-border-hover": tokenValue(group?.border?.hover) || "transparent",
-    "--tab-border-selected": tokenValue(group?.border?.selected) || tokenValue(branch?.indicator?.selected) || "var(--border-focus)",
-    "--tab-foreground": tokenValue(group?.foreground?.default) || "var(--text-tertiary)",
-    "--tab-foreground-hover": tokenValue(group?.foreground?.hover) || "var(--text-secondary)",
-    "--tab-foreground-selected": tokenValue(group?.foreground?.selected) || "var(--text-primary)",
-    "--tab-foreground-disabled": tokenValue(group?.foreground?.disabled) || "var(--text-muted)",
-    "--tab-badge-surface": tokenValue(branch?.badge?.surface?.default) || "var(--container-neutral-default)",
-    "--tab-badge-surface-selected": tokenValue(branch?.badge?.surface?.selected) || "var(--container-brand-default)",
-    "--tab-badge-foreground": tokenValue(branch?.badge?.foreground?.default) || "var(--text-secondary)",
-    "--tab-badge-foreground-selected": tokenValue(branch?.badge?.foreground?.selected) || "var(--text-on-brand-primary)",
+    "--tab-border-selected": tokenValue(group?.border?.selected) || tokenValue(branch?.indicator?.selected) || "var(--selection-indicator)",
+    "--tab-foreground": tokenValue(group?.foreground?.default) || "var(--content-secondary)",
+    "--tab-foreground-hover": tokenValue(group?.foreground?.hover) || "var(--content-secondary)",
+    "--tab-foreground-selected": tokenValue(group?.foreground?.selected) || "var(--content-primary)",
+    "--tab-foreground-disabled": tokenValue(group?.foreground?.disabled) || "var(--disabled-content)",
+    "--tab-badge-surface": tokenValue(branch?.badge?.surface?.default) || "var(--action-secondary-fill-rest)",
+    "--tab-badge-surface-selected": tokenValue(branch?.badge?.surface?.selected) || "var(--selection-solid-fill)",
+    "--tab-badge-foreground": tokenValue(branch?.badge?.foreground?.default) || "var(--content-secondary)",
+    "--tab-badge-foreground-selected": tokenValue(branch?.badge?.foreground?.selected) || "var(--selection-solid-content)",
     "--tabs-gap": box.gap,
     "--tab-height": box.height,
     "--tab-padding-x": box.paddingX,
@@ -1811,15 +1813,15 @@ function tableVars(branch, density) {
   const bodyType = controlTypeVars(density === "compact" ? "small" : "medium");
   const headType = controlTypeVars("small");
   return styleVars({
-    "--table-surface": tokenValue(branch?.surface?.default) || "var(--surface-base)",
-    "--table-border": tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--table-divider": tokenValue(branch?.divider?.default) || "var(--border-subtle)",
-    "--table-header-surface": tokenValue(branch?.header?.surface?.default) || "var(--surface-subtle)",
-    "--table-header-foreground": tokenValue(branch?.header?.foreground?.default) || "var(--text-secondary)",
-    "--table-row-surface": tokenValue(branch?.row?.surface?.default) || "var(--surface-base)",
-    "--table-row-striped": tokenValue(branch?.row?.surface?.striped) || "var(--surface-subtle)",
-    "--table-row-selected": tokenValue(branch?.row?.surface?.selected) || "var(--container-neutral-selected)",
-    "--table-cell-foreground": tokenValue(branch?.cell?.foreground?.default) || "var(--text-primary)",
+    "--table-surface": tokenValue(branch?.surface?.default) || "var(--surface-panel)",
+    "--table-border": tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--table-divider": tokenValue(branch?.divider?.default) || "var(--border-divider)",
+    "--table-header-surface": tokenValue(branch?.header?.surface?.default) || "var(--surface-inset)",
+    "--table-header-foreground": tokenValue(branch?.header?.foreground?.default) || "var(--content-secondary)",
+    "--table-row-surface": tokenValue(branch?.row?.surface?.default) || "var(--surface-panel)",
+    "--table-row-striped": tokenValue(branch?.row?.surface?.striped) || "var(--surface-inset)",
+    "--table-row-selected": tokenValue(branch?.row?.surface?.selected) || "var(--selection-tinted-fill-rest)",
+    "--table-cell-foreground": tokenValue(branch?.cell?.foreground?.default) || "var(--content-primary)",
     "--table-cell-padding-x": box.paddingX,
     "--table-cell-padding-y": box.paddingY,
     "--table-radius": box.radius,
@@ -1849,12 +1851,12 @@ function modalVars(branch, size, width) {
   const config = map[size] || map.medium;
   return styleVars({
     "--modal-width": `min(${width}, 100%)`,
-    "--modal-surface": tokenValue(branch?.surface?.default) || "var(--surface-overlay)",
-    "--modal-border": tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--modal-title-foreground": tokenValue(branch?.title?.foreground) || "var(--text-primary)",
-    "--modal-description-foreground": tokenValue(branch?.description?.foreground) || "var(--text-secondary)",
-    "--modal-close-icon": tokenValue(branch?.close?.icon?.default) || "var(--text-tertiary)",
-    "--modal-close-surface-hover": tokenValue(branch?.close?.surface?.hover) || "var(--container-neutral-hover)",
+    "--modal-surface": tokenValue(branch?.surface?.default) || "var(--surface-raised)",
+    "--modal-border": tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--modal-title-foreground": tokenValue(branch?.title?.foreground) || "var(--content-primary)",
+    "--modal-description-foreground": tokenValue(branch?.description?.foreground) || "var(--content-secondary)",
+    "--modal-close-icon": tokenValue(branch?.close?.icon?.default) || "var(--content-secondary)",
+    "--modal-close-surface-hover": tokenValue(branch?.close?.surface?.hover) || "var(--action-quiet-fill-hover)",
     "--modal-padding": `${spaceValue(config.padding)}px`,
     "--modal-gap": `${spaceValue(config.gap)}px`,
     "--modal-radius": `${radiusValue(config.radius)}px`,
@@ -1864,13 +1866,13 @@ function modalVars(branch, size, width) {
 
 function alertVars(branch, tone) {
   return styleVars({
-    "--alert-surface": tokenValue(branch?.surface?.[tone]) || tokenValue(branch?.surface?.neutral) || "var(--surface-subtle)",
-    "--alert-border": tokenValue(branch?.border?.[tone]) || tokenValue(branch?.border?.neutral) || "var(--border-default)",
-    "--alert-title": tokenValue(branch?.title?.foreground?.[tone]) || tokenValue(branch?.title?.foreground?.default) || "var(--text-primary)",
-    "--alert-description": tokenValue(branch?.description?.foreground?.[tone]) || tokenValue(branch?.description?.foreground?.default) || "var(--text-secondary)",
-    "--alert-icon": tokenValue(branch?.icon?.[tone]) || tokenValue(branch?.icon?.default) || "var(--container-brand-default)",
-    "--alert-action": tokenValue(branch?.action?.foreground?.default) || "var(--container-brand-default)",
-    "--alert-close": tokenValue(branch?.close?.icon?.default) || "var(--text-tertiary)",
+    "--alert-surface": tokenValue(branch?.surface?.[tone]) || tokenValue(branch?.surface?.neutral) || "var(--surface-inset)",
+    "--alert-border": tokenValue(branch?.border?.[tone]) || tokenValue(branch?.border?.neutral) || "var(--border-outline)",
+    "--alert-title": tokenValue(branch?.title?.foreground?.[tone]) || tokenValue(branch?.title?.foreground?.default) || "var(--content-primary)",
+    "--alert-description": tokenValue(branch?.description?.foreground?.[tone]) || tokenValue(branch?.description?.foreground?.default) || "var(--content-secondary)",
+    "--alert-icon": tokenValue(branch?.icon?.[tone]) || tokenValue(branch?.icon?.default) || "var(--content-icon)",
+    "--alert-action": tokenValue(branch?.action?.foreground?.default) || "var(--link-rest)",
+    "--alert-close": tokenValue(branch?.close?.icon?.default) || "var(--content-secondary)",
   });
 }
 
@@ -1878,8 +1880,8 @@ function toastVars(branch, tone) {
   const isStatus = tone && tone !== "default";
   return styleVars({
     "--toast-surface": tokenValue(branch?.surface?.[tone]) || tokenValue(branch?.surface?.default) || "var(--surface-inverse)",
-    "--toast-foreground": tokenValue(isStatus ? branch?.foreground?.onStatus : branch?.foreground?.default) || "var(--text-on-brand-primary)",
-    "--toast-description": tokenValue(isStatus ? branch?.foreground?.onStatus : branch?.foreground?.secondary) || "var(--text-on-brand-primary)",
+    "--toast-foreground": tokenValue(branch?.foreground?.[tone]) || tokenValue(isStatus ? branch?.foreground?.onStatus : branch?.foreground?.default) || "var(--content-inverse)",
+    "--toast-description": tokenValue(branch?.foreground?.[tone + "-secondary"]) || tokenValue(isStatus ? branch?.foreground?.onStatus : branch?.foreground?.secondary) || "var(--content-inverse)",
     "--toast-icon": tokenValue(branch?.icon?.[tone]) || tokenValue(branch?.icon?.default) || "currentColor",
     "--toast-action": tokenValue(branch?.action?.foreground?.default) || "currentColor",
     "--toast-close": tokenValue(branch?.close?.icon?.default) || "currentColor",
@@ -1890,7 +1892,7 @@ function tooltipVars(branch, variant) {
   const group = branch?.[variant] || branch?.dark || {};
   return styleVars({
     "--tooltip-surface": tokenValue(group.surface) || "var(--surface-inverse)",
-    "--tooltip-foreground": tokenValue(group.foreground) || "var(--surface-base)",
+    "--tooltip-foreground": tokenValue(group.foreground) || "var(--content-inverse)",
     "--tooltip-border": tokenValue(group.border) || "transparent",
     "--tooltip-arrow": tokenValue(branch?.arrow?.[variant]) || tokenValue(group.surface) || "var(--surface-inverse)",
   });
@@ -1898,30 +1900,30 @@ function tooltipVars(branch, variant) {
 
 function popoverVars(branch) {
   return styleVars({
-    "--popover-surface": tokenValue(branch?.surface?.default) || "var(--surface-overlay)",
-    "--popover-border": tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--popover-title": tokenValue(branch?.title?.foreground) || "var(--text-primary)",
-    "--popover-description": tokenValue(branch?.description?.foreground) || "var(--text-secondary)",
-    "--popover-close": tokenValue(branch?.close?.icon?.default) || "var(--text-tertiary)",
-    "--popover-close-hover": tokenValue(branch?.close?.surface?.hover) || "var(--container-neutral-hover)",
+    "--popover-surface": tokenValue(branch?.surface?.default) || "var(--surface-raised)",
+    "--popover-border": tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--popover-title": tokenValue(branch?.title?.foreground) || "var(--content-primary)",
+    "--popover-description": tokenValue(branch?.description?.foreground) || "var(--content-secondary)",
+    "--popover-close": tokenValue(branch?.close?.icon?.default) || "var(--content-secondary)",
+    "--popover-close-hover": tokenValue(branch?.close?.surface?.hover) || "var(--action-quiet-fill-hover)",
   });
 }
 
 function progressVars(branch, tone) {
   const disabled = tone === "disabled";
   return styleVars({
-    "--progress-track": tokenValue(branch?.track?.[disabled ? "disabled" : "default"]) || "var(--container-neutral-default)",
-    "--progress-fill": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.fill?.default) || "var(--container-brand-default)",
-    "--progress-label": tokenValue(branch?.label?.[disabled ? "disabled" : "foreground"]) || "var(--text-secondary)",
-    "--progress-value": tokenValue(branch?.value?.[disabled ? "disabled" : "foreground"]) || "var(--text-primary)",
+    "--progress-track": tokenValue(branch?.track?.[disabled ? "disabled" : "default"]) || "var(--action-secondary-fill-rest)",
+    "--progress-fill": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.fill?.default) || "var(--action-primary-fill-rest)",
+    "--progress-label": tokenValue(branch?.label?.[disabled ? "disabled" : "foreground"]) || "var(--content-secondary)",
+    "--progress-value": tokenValue(branch?.value?.[disabled ? "disabled" : "foreground"]) || "var(--content-primary)",
   });
 }
 
 function spinnerVars(branch, tone, size) {
   const box = controlBoxVars("spinner", size);
   return styleVars({
-    "--spinner-track": tokenValue(branch?.track?.[tone]) || tokenValue(branch?.track?.default) || "var(--border-default)",
-    "--spinner-fill": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.fill?.default) || "var(--container-brand-default)",
+    "--spinner-track": tokenValue(branch?.track?.[tone]) || tokenValue(branch?.track?.default) || "var(--border-outline)",
+    "--spinner-fill": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.fill?.default) || "var(--action-primary-fill-rest)",
     "--spinner-size": box.height,
     "--spinner-width": box.borderWidth,
   });
@@ -1929,20 +1931,20 @@ function spinnerVars(branch, tone, size) {
 
 function skeletonVars(branch, animated) {
   return styleVars({
-    "--skeleton-surface": tokenValue(branch?.surface?.default) || "var(--container-neutral-default)",
-    "--skeleton-surface-subtle": tokenValue(branch?.surface?.subtle) || "var(--container-neutral-hover)",
-    "--skeleton-shine": tokenValue(branch?.shine?.default) || "var(--surface-base)",
+    "--skeleton-surface": tokenValue(branch?.surface?.default) || "var(--action-secondary-fill-rest)",
+    "--skeleton-surface-subtle": tokenValue(branch?.surface?.subtle) || "var(--action-quiet-fill-hover)",
+    "--skeleton-shine": tokenValue(branch?.shine?.default) || "var(--surface-panel)",
     "--skeleton-animation": animated ? "skeleton-shine 1200ms ease-in-out infinite" : "none",
   });
 }
 
 function emptyStateVars(branch) {
   return styleVars({
-    "--empty-illustration": tokenValue(branch?.illustration?.foreground) || "var(--text-muted)",
-    "--empty-accent": tokenValue(branch?.illustration?.accent) || "var(--container-brand-default)",
-    "--empty-title": tokenValue(branch?.title?.foreground) || "var(--text-primary)",
-    "--empty-description": tokenValue(branch?.description?.foreground) || "var(--text-secondary)",
-    "--empty-action": tokenValue(branch?.action?.foreground) || "var(--container-brand-default)",
+    "--empty-illustration": tokenValue(branch?.illustration?.foreground) || "var(--content-secondary)",
+    "--empty-accent": tokenValue(branch?.illustration?.accent) || "var(--highlight-indicator)",
+    "--empty-title": tokenValue(branch?.title?.foreground) || "var(--content-primary)",
+    "--empty-description": tokenValue(branch?.description?.foreground) || "var(--content-secondary)",
+    "--empty-action": tokenValue(branch?.action?.foreground) || "var(--link-rest)",
   });
 }
 
@@ -1950,9 +1952,9 @@ function breadcrumbsVars(branch, state) {
   const itemState = state === "active" ? "active" : state;
   return styleVars({
     "--breadcrumb-surface": tokenValue(branch?.item?.surface?.[itemState]) || tokenValue(branch?.item?.surface?.default) || "transparent",
-    "--breadcrumb-foreground": tokenValue(branch?.item?.foreground?.[itemState]) || tokenValue(branch?.item?.foreground?.default) || "var(--text-tertiary)",
-    "--breadcrumb-current": tokenValue(branch?.item?.foreground?.current) || "var(--text-primary)",
-    "--breadcrumb-separator": tokenValue(branch?.separator?.foreground) || "var(--text-muted)",
+    "--breadcrumb-foreground": tokenValue(branch?.item?.foreground?.[itemState]) || tokenValue(branch?.item?.foreground?.default) || "var(--content-secondary)",
+    "--breadcrumb-current": tokenValue(branch?.item?.foreground?.current) || "var(--content-primary)",
+    "--breadcrumb-separator": tokenValue(branch?.separator?.foreground) || "var(--content-secondary)",
   });
 }
 
@@ -1960,27 +1962,27 @@ function paginationVars(branch, state) {
   const itemState = state === "active" ? "active" : state;
   return styleVars({
     "--pagination-surface": tokenValue(branch?.item?.surface?.[itemState]) || tokenValue(branch?.item?.surface?.default) || "transparent",
-    "--pagination-surface-selected": tokenValue(branch?.item?.surface?.selected) || "var(--container-brand-default)",
-    "--pagination-foreground": tokenValue(branch?.item?.foreground?.[itemState]) || tokenValue(branch?.item?.foreground?.default) || "var(--text-secondary)",
-    "--pagination-foreground-selected": tokenValue(branch?.item?.foreground?.selected) || "var(--text-on-brand-primary)",
+    "--pagination-surface-selected": tokenValue(branch?.item?.surface?.selected) || "var(--selection-solid-fill)",
+    "--pagination-foreground": tokenValue(branch?.item?.foreground?.[itemState]) || tokenValue(branch?.item?.foreground?.default) || "var(--content-secondary)",
+    "--pagination-foreground-selected": tokenValue(branch?.item?.foreground?.selected) || "var(--selection-solid-content)",
     "--pagination-border": tokenValue(branch?.item?.border?.[itemState]) || tokenValue(branch?.item?.border?.default) || "transparent",
-    "--pagination-border-selected": tokenValue(branch?.item?.border?.selected) || "var(--border-focus)",
+    "--pagination-border-selected": tokenValue(branch?.item?.border?.selected) || "var(--selection-indicator)",
   });
 }
 
 function stepperVars(branch, state) {
   return styleVars({
-    "--stepper-current": tokenValue(branch?.indicator?.[state]) || tokenValue(branch?.indicator?.current) || "var(--container-brand-default)",
-    "--stepper-current-icon": tokenValue(branch?.icon?.[state]) || tokenValue(branch?.icon?.current) || "var(--text-on-brand-primary)",
-    "--stepper-completed": tokenValue(branch?.indicator?.completed) || "var(--container-brand-default)",
-    "--stepper-completed-icon": tokenValue(branch?.icon?.completed) || "var(--text-on-brand-primary)",
-    "--stepper-upcoming": tokenValue(branch?.indicator?.upcoming) || "var(--container-neutral-default)",
-    "--stepper-upcoming-icon": tokenValue(branch?.icon?.upcoming) || "var(--text-tertiary)",
-    "--stepper-connector": tokenValue(branch?.connector?.default) || "var(--border-default)",
-    "--stepper-connector-completed": tokenValue(branch?.connector?.completed) || "var(--border-focus)",
-    "--stepper-label-current": tokenValue(branch?.label?.[state]) || tokenValue(branch?.label?.current) || "var(--text-primary)",
-    "--stepper-label-completed": tokenValue(branch?.label?.completed) || "var(--text-secondary)",
-    "--stepper-label-upcoming": tokenValue(branch?.label?.upcoming) || "var(--text-tertiary)",
+    "--stepper-current": tokenValue(branch?.indicator?.[state]) || tokenValue(branch?.indicator?.current) || "var(--selection-solid-fill)",
+    "--stepper-current-icon": tokenValue(branch?.icon?.[state]) || tokenValue(branch?.icon?.current) || "var(--selection-solid-content)",
+    "--stepper-completed": tokenValue(branch?.indicator?.completed) || "var(--selection-solid-fill)",
+    "--stepper-completed-icon": tokenValue(branch?.icon?.completed) || "var(--selection-solid-content)",
+    "--stepper-upcoming": tokenValue(branch?.indicator?.upcoming) || "var(--action-secondary-fill-rest)",
+    "--stepper-upcoming-icon": tokenValue(branch?.icon?.upcoming) || "var(--content-secondary)",
+    "--stepper-connector": tokenValue(branch?.connector?.default) || "var(--border-outline)",
+    "--stepper-connector-completed": tokenValue(branch?.connector?.completed) || "var(--selection-indicator)",
+    "--stepper-label-current": tokenValue(branch?.label?.[state]) || tokenValue(branch?.label?.current) || "var(--content-primary)",
+    "--stepper-label-completed": tokenValue(branch?.label?.completed) || "var(--content-secondary)",
+    "--stepper-label-upcoming": tokenValue(branch?.label?.upcoming) || "var(--content-secondary)",
   });
 }
 
@@ -1988,7 +1990,7 @@ function linkVars(branch, variant, state) {
   const group = branch?.[variant]?.foreground || branch?.default?.foreground || {};
   const nextState = state === "active" ? "pressed" : state;
   return styleVars({
-    "--link-foreground": tokenValue(group?.[nextState]) || tokenValue(group?.default) || "var(--container-brand-default)",
+    "--link-foreground": tokenValue(group?.[nextState]) || tokenValue(group?.default) || "var(--link-rest)",
     "--link-decoration": state === "hover" || state === "visitedHover" ? "underline" : "none",
   });
 }
@@ -1997,23 +1999,23 @@ function sliderVars(branch, state) {
   const disabled = state === "disabled";
   const thumbState = state === "active" ? "active" : state === "hover" ? "hover" : disabled ? "disabled" : "border";
   return styleVars({
-    "--slider-track": tokenValue(branch?.track?.[disabled ? "disabled" : "background"]) || "var(--container-neutral-default)",
-    "--slider-fill": tokenValue(branch?.track?.[state === "hover" ? "hover" : disabled ? "disabled" : "fill"]) || "var(--container-brand-default)",
-    "--slider-thumb": tokenValue(branch?.thumb?.[disabled ? "disabled" : "surface"]) || "var(--surface-base)",
-    "--slider-thumb-border": tokenValue(branch?.thumb?.[thumbState]) || tokenValue(branch?.thumb?.border) || "var(--border-focus)",
-    "--slider-label": tokenValue(branch?.label?.[disabled ? "disabled" : "foreground"]) || "var(--text-secondary)",
-    "--slider-value": tokenValue(branch?.value?.[disabled ? "disabled" : "foreground"]) || "var(--text-primary)",
+    "--slider-track": tokenValue(branch?.track?.[disabled ? "disabled" : "background"]) || "var(--action-secondary-fill-rest)",
+    "--slider-fill": tokenValue(branch?.track?.[state === "hover" ? "hover" : disabled ? "disabled" : "fill"]) || "var(--action-primary-fill-rest)",
+    "--slider-thumb": tokenValue(branch?.thumb?.[disabled ? "disabled" : "surface"]) || "var(--surface-panel)",
+    "--slider-thumb-border": tokenValue(branch?.thumb?.[thumbState]) || tokenValue(branch?.thumb?.border) || "var(--selection-indicator)",
+    "--slider-label": tokenValue(branch?.label?.[disabled ? "disabled" : "foreground"]) || "var(--content-secondary)",
+    "--slider-value": tokenValue(branch?.value?.[disabled ? "disabled" : "foreground"]) || "var(--content-primary)",
   });
 }
 
 function fileUploadVars(branch, state) {
   const nextState = state === "hover" ? "hover" : state;
   return styleVars({
-    "--file-surface": tokenValue(branch?.surface?.[nextState]) || tokenValue(branch?.surface?.default) || "var(--surface-base)",
-    "--file-border": tokenValue(branch?.border?.[nextState]) || tokenValue(branch?.border?.default) || "var(--border-default)",
-    "--file-icon": tokenValue(branch?.icon?.[nextState]) || tokenValue(branch?.icon?.default) || "var(--text-tertiary)",
-    "--file-title": tokenValue(branch?.foreground?.[state === "error" ? "error" : state === "disabled" ? "disabled" : "title"]) || "var(--text-primary)",
-    "--file-description": tokenValue(branch?.foreground?.[state === "disabled" ? "disabled" : "default"]) || "var(--text-secondary)",
+    "--file-surface": tokenValue(branch?.surface?.[nextState]) || tokenValue(branch?.surface?.default) || "var(--surface-panel)",
+    "--file-border": tokenValue(branch?.border?.[nextState]) || tokenValue(branch?.border?.default) || "var(--border-outline)",
+    "--file-icon": tokenValue(branch?.icon?.[nextState]) || tokenValue(branch?.icon?.default) || "var(--content-secondary)",
+    "--file-title": tokenValue(branch?.foreground?.[state === "error" ? "error" : state === "disabled" ? "disabled" : "title"]) || "var(--content-primary)",
+    "--file-description": tokenValue(branch?.foreground?.[state === "disabled" ? "disabled" : "default"]) || "var(--content-secondary)",
   });
 }
 
@@ -2055,12 +2057,12 @@ function genericVars(name, branch, state, tone, size) {
   const stateForeground = foregroundGroup?.[tokenStateFor(foregroundGroup, state)];
   const stateBorder = borderGroup?.[tokenStateFor(borderGroup, state)];
   return styleVars({
-    "--generic-surface": tokenValue(toneSurface) || tokenValue(stateSurface) || tokenValue(surfaceGroup?.default) || tokenValue(branch?.surface?.default?.surface) || "var(--surface-base)",
-    "--generic-surface-alt": tokenValue(surfaceGroup?.hover) || tokenValue(branch?.row?.surface?.selected) || "var(--container-neutral-hover)",
-    "--generic-foreground": tokenValue(toneForeground) || tokenValue(stateForeground) || tokenValue(foregroundGroup?.default) || tokenValue(branch?.title?.foreground) || "var(--text-primary)",
-    "--generic-foreground-muted": tokenValue(branch?.description?.foreground) || tokenValue(branch?.subtitle?.foreground) || tokenValue(branch?.helper?.default) || "var(--text-secondary)",
-    "--generic-border": tokenValue(toneBorder) || tokenValue(stateBorder) || tokenValue(borderGroup?.default) || "var(--border-default)",
-    "--generic-accent": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.indicator?.selected) || tokenValue(branch?.selection?.control?.surface?.checked) || "var(--container-brand-default)",
+    "--generic-surface": tokenValue(toneSurface) || tokenValue(stateSurface) || tokenValue(surfaceGroup?.default) || tokenValue(branch?.surface?.default?.surface) || "var(--surface-panel)",
+    "--generic-surface-alt": tokenValue(surfaceGroup?.hover) || tokenValue(branch?.row?.surface?.selected) || "var(--action-quiet-fill-hover)",
+    "--generic-foreground": tokenValue(toneForeground) || tokenValue(stateForeground) || tokenValue(foregroundGroup?.default) || tokenValue(branch?.title?.foreground) || "var(--content-primary)",
+    "--generic-foreground-muted": tokenValue(branch?.description?.foreground) || tokenValue(branch?.subtitle?.foreground) || tokenValue(branch?.helper?.default) || "var(--content-secondary)",
+    "--generic-border": tokenValue(toneBorder) || tokenValue(stateBorder) || tokenValue(borderGroup?.default) || "var(--border-outline)",
+    "--generic-accent": tokenValue(branch?.fill?.[tone]) || tokenValue(branch?.indicator?.selected) || tokenValue(branch?.selection?.control?.surface?.checked) || "var(--action-primary-fill-rest)",
     "--generic-height": box.height,
     "--generic-padding-x": box.paddingX,
     "--generic-padding-y": box.paddingY,
@@ -2280,38 +2282,17 @@ function renderTokenTree() {
 }
 
 function tokenValue(node) {
-  if (!node?.$value) return "";
-  return resolveToken(node.$value);
-}
-
-function resolveToken(value, depth = 0) {
-  if (!value || depth > 12) return "";
-  if (value === "{color.transparent}") return "transparent";
-  if (!/^\{.+\}$/.test(value)) return value;
-  const path = value.slice(1, -1).split(".");
   const mode = document.documentElement.dataset.theme === "dark" ? "Dark" : "Light";
-  const roots = [
-    tokens.$collections.semantic.$modes[mode],
-    tokens.$collections.foundation.$modes["Mode 1"],
-  ];
-  for (const root of roots) {
-    const found = getPath(root, path);
-    if (found?.$value) return resolveToken(found.$value, depth + 1);
-  }
-  return "";
-}
-
-function getPath(root, path) {
-  return path.reduce((node, key) => node?.[key], root);
+  return window.sedaResolveToken?.(node, tokens.$collections.semantic.$modes[mode], tokens.$collections.foundation.$modes["Mode 1"]) ?? "";
 }
 
 function flattenLeaves(node, prefix = "") {
   if (!node || typeof node !== "object") return [];
-  if ("$value" in node) return [{ path: prefix, node }];
-  return Object.entries(node).flatMap(([key, value]) => {
+  const leaves = "$value" in node ? [{ path: prefix, node }] : [];
+  return leaves.concat(Object.entries(node).flatMap(([key, value]) => {
     if (key.startsWith("$")) return [];
     return flattenLeaves(value, prefix ? `${prefix}.${key}` : key);
-  });
+  }));
 }
 
 function countLeaves(node) {

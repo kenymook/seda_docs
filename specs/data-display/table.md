@@ -279,78 +279,78 @@ Table должен следовать [foundation/accessibility.md](../../founda
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `table/header/surface/default` | Header surface. | `surface/subtle` |
-| `table/header/surface/hover` | Sortable header hover surface. | `container/neutral/hover` |
-| `table/header/surface/active` | Sortable header active surface. | `container/neutral/pressed` |
-| `table/header/foreground/default` | Header text. | `text/secondary` |
-| `table/header/foreground/hover` | Header text on hover. | `text/primary` |
-| `table/header/foreground/sorted` | Sorted header text. | `text/primary` |
-| `table/header/foreground/disabled` | Disabled header text. | `status/disabled/text` |
-| `table/header/border/bottom` | Header bottom border. | `border/default` |
-| `table/header/icon/default` | Header icon. | `icon/tertiary` |
-| `table/header/icon/hover` | Header icon hover. | `icon/secondary` |
-| `table/header/icon/sorted` | Header icon sorted. | `icon/primary` |
-| `table/header/icon/disabled` | Disabled header icon. | `status/disabled/icon` |
-| `table/row/border/default` | Row border. | `border/subtle` |
-| `table/row/border/selected` | Selected row border. | `border/selected` |
-| `table/row/border/focus` | Focus row border. | `border/focus` |
-| `table/row/surface/default` | Row surface. | `surface/base` |
-| `table/row/surface/hover` | Row hover surface. | `container/neutral/hover` |
-| `table/row/surface/active` | Row active surface. | `container/neutral/pressed` |
-| `table/row/surface/selected` | Selected row surface. | `container/neutral/selected` |
-| `table/row/surface/striped` | Striped row surface. | `surface/subtle` |
-| `table/row/surface/disabled` | Disabled row surface. | `status/disabled/container` |
-| `table/row/surface/expanded` | Expanded row surface. | `surface/subtle` |
+| `table/header/surface/default` | Header surface. | `surface/inset` |
+| `table/header/surface/hover` | Sortable header hover surface. | `action/quiet/fill/hover` |
+| `table/header/surface/active` | Sortable header active surface. | `action/quiet/fill/pressed` |
+| `table/header/foreground/default` | Header text. | `content/secondary` |
+| `table/header/foreground/hover` | Header text on hover. | `content/primary` |
+| `table/header/foreground/sorted` | Sorted header text. | `content/primary` |
+| `table/header/foreground/disabled` | Disabled header text. | `disabled/content` |
+| `table/header/border/bottom` | Header bottom border. | `border/outline` |
+| `table/header/icon/default` | Header icon. | `content/icon` |
+| `table/header/icon/hover` | Header icon hover. | `content/icon` |
+| `table/header/icon/sorted` | Header icon sorted. | `content/primary` |
+| `table/header/icon/disabled` | Disabled header icon. | `disabled/content` |
+| `table/row/border/default` | Row border. | `border/divider` |
+| `table/row/border/selected` | Selected row border. | `selection/indicator` |
+| `table/row/border/focus` | Focus row border. | `focus/ring` |
+| `table/row/surface/default` | Row surface. | `surface/panel` |
+| `table/row/surface/hover` | Row hover surface. | `action/quiet/fill/hover` |
+| `table/row/surface/active` | Row active surface. | `action/quiet/fill/pressed` |
+| `table/row/surface/selected` | Selected row surface. | `selection/tinted/fill/rest` |
+| `table/row/surface/striped` | Striped row surface. | `surface/inset` |
+| `table/row/surface/disabled` | Disabled row surface. | `disabled/fill` |
+| `table/row/surface/expanded` | Expanded row surface. | `surface/inset` |
 
 ### Cell, sort и selection
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `table/cell/foreground/default` | Main cell text. | `text/primary` |
-| `table/cell/foreground/secondary` | Secondary cell text. | `text/secondary` |
-| `table/cell/foreground/tertiary` | Tertiary cell text. | `text/tertiary` |
-| `table/cell/foreground/muted` | Muted cell text. | `text/muted` |
-| `table/cell/foreground/disabled` | Disabled cell text. | `status/disabled/text` |
-| `table/cell/foreground/numeric` | Numeric cell text. | `text/primary` |
-| `table/cell/icon/default` | Cell icon. | `icon/tertiary` |
-| `table/cell/icon/active` | Active cell icon. | `icon/primary` |
-| `table/cell/icon/disabled` | Disabled cell icon. | `status/disabled/icon` |
-| `table/cell/link/default` | Cell link. | `link/default` |
+| `table/cell/foreground/default` | Main cell text. | `content/primary` |
+| `table/cell/foreground/secondary` | Secondary cell text. | `content/secondary` |
+| `table/cell/foreground/tertiary` | Tertiary cell text. | `content/secondary` |
+| `table/cell/foreground/muted` | Muted cell text. | `content/secondary` |
+| `table/cell/foreground/disabled` | Disabled cell text. | `disabled/content` |
+| `table/cell/foreground/numeric` | Numeric cell text. | `content/primary` |
+| `table/cell/icon/default` | Cell icon. | `content/icon` |
+| `table/cell/icon/active` | Active cell icon. | `content/primary` |
+| `table/cell/icon/disabled` | Disabled cell icon. | `disabled/content` |
+| `table/cell/link/default` | Cell link. | `link/rest` |
 | `table/cell/link/hover` | Cell link hover. | `link/hover` |
 | `table/cell/link/visited` | Cell link visited. | `link/visited` |
-| `table/sort/icon/default` | Sort icon default. | `icon/tertiary` |
-| `table/sort/icon/hover` | Sort icon hover. | `icon/secondary` |
-| `table/sort/icon/active` | Sort icon active. | `icon/primary` |
-| `table/sort/icon/sorted` | Sort icon sorted. | `icon/primary` |
-| `table/sort/foreground/sorted` | Sorted header foreground. | `text/primary` |
+| `table/sort/icon/default` | Sort icon default. | `content/icon` |
+| `table/sort/icon/hover` | Sort icon hover. | `content/icon` |
+| `table/sort/icon/active` | Sort icon active. | `content/primary` |
+| `table/sort/icon/sorted` | Sort icon sorted. | `content/primary` |
+| `table/sort/foreground/sorted` | Sorted header foreground. | `content/primary` |
 | `table/selection/control/surface/default` | Checkbox surface. | `color/transparent` |
-| `table/selection/control/surface/hover` | Checkbox hover surface. | `container/neutral/hover` |
-| `table/selection/control/surface/checked` | Checkbox checked surface. | `container/brand/default` |
-| `table/selection/control/border/default` | Checkbox border. | `border/default` |
-| `table/selection/control/border/hover` | Checkbox border hover. | `border/hover` |
-| `table/selection/control/border/checked` | Checkbox checked border. | `border/brand/default` |
-| `table/selection/control/icon/checked` | Checkbox checked icon. | `text/on-brand/primary` |
+| `table/selection/control/surface/hover` | Checkbox hover surface. | `action/quiet/fill/hover` |
+| `table/selection/control/surface/checked` | Checkbox checked surface. | `selection/solid/fill` |
+| `table/selection/control/border/default` | Checkbox border. | `border/control/rest` |
+| `table/selection/control/border/hover` | Checkbox border hover. | `border/control/hover` |
+| `table/selection/control/border/checked` | Checkbox checked border. | `selection/indicator` |
+| `table/selection/control/icon/checked` | Checkbox checked icon. | `selection/solid/content` |
 
 ### Status и data states
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `table/status/info/foreground` | Info status text. | `status/info/text` |
-| `table/status/success/foreground` | Success status text. | `status/success/text` |
-| `table/status/warning/foreground` | Warning status text. | `status/warning/text` |
-| `table/status/danger/foreground` | Danger status text. | `status/danger/text` |
-| `table/surface/default` | Table surface. | `surface/base` |
-| `table/surface/loading` | Loading table surface. | `surface/base` |
-| `table/surface/empty` | Empty table surface. | `surface/base` |
-| `table/border/default` | Table border. | `border/default` |
-| `table/border/strong` | Strong table border. | `border/strong` |
-| `table/divider/default` | Default divider. | `border/subtle` |
-| `table/divider/strong` | Strong divider. | `border/default` |
-| `table/empty/foreground/title` | Empty title. | `text/primary` |
-| `table/empty/foreground/description` | Empty description. | `text/secondary` |
-| `table/loading/surface` | Loading surface. | `surface/base` |
-| `table/loading/foreground` | Loading text. | `text/secondary` |
-| `table/loading/spinner` | Loading spinner. | `icon/brand` |
+| `table/status/info/foreground` | Info status text. | `feedback/info/content` |
+| `table/status/success/foreground` | Success status text. | `feedback/success/content` |
+| `table/status/warning/foreground` | Warning status text. | `feedback/warning/content` |
+| `table/status/danger/foreground` | Danger status text. | `feedback/error/content` |
+| `table/surface/default` | Table surface. | `surface/panel` |
+| `table/surface/loading` | Loading table surface. | `surface/panel` |
+| `table/surface/empty` | Empty table surface. | `surface/panel` |
+| `table/border/default` | Table border. | `border/outline` |
+| `table/border/strong` | Strong table border. | `border/control/rest` |
+| `table/divider/default` | Default divider. | `border/divider` |
+| `table/divider/strong` | Strong divider. | `border/outline` |
+| `table/empty/foreground/title` | Empty title. | `content/primary` |
+| `table/empty/foreground/description` | Empty description. | `content/secondary` |
+| `table/loading/surface` | Loading surface. | `surface/panel` |
+| `table/loading/foreground` | Loading text. | `content/secondary` |
+| `table/loading/spinner` | Loading spinner. | `selection/indicator` |
 | `table/focus/ring` | Focus ring. | `focus/ring` |
 
 ### Token gaps
@@ -534,7 +534,7 @@ Tab/Shift+Tab работают нативно; Enter/Space активируют 
 
 При фокусе на границе панель показывает ширину столбца в пикселях. Если браузер растянул таблицу до заданной минимальной ширины, панель указывает заданную и фактическую ширину. Стрелки клавиатуры меняют заданное значение.
 
-Для шрифта и отступов заголовков выберите **Table → Header → Настроить ячейки**. Для строк данных выберите Row или Cell. Изменения видны в образце. Кнопка Save defaults сохраняет правило для выбранной плотности. Цвет стрелки сортировки задают роли `table/sort/icon`; цвет текста отсортированного заголовка задаёт `table/header/foreground/sorted`.
+Для шрифта и отступов заголовков выберите **Table → Header → Настроить ячейки**. Для строк данных выберите Row или Cell. Изменения видны в образце. Кнопка Save defaults сохраняет правило для выбранной плотности. Цвет стрелки сортировки задают роли `table/sort/icon/*`; цвет текста отсортированного заголовка задаёт `table/header/foreground/sorted`.
 
 Приложение может явно включить изменение ширины: задаёт каждой колонке числовой `width` в CSS-пикселях, нужным колонкам `resize: {minWidth, maxWidth}` и таблице `onColumnWidthChange(key, width)`. Границы положительные, конечные, текущая ширина находится внутри них. Значение и сохранение остаются у приложения: callback предлагает новое значение, а Table обновляется только после передачи новой `width`; данные и сортировка не меняются. Прежнее поведение таблицы сохраняется, если `resize` нигде не задан.
 

@@ -97,9 +97,9 @@ Installed tarball consumer React 18/19 проверяет SSR/hydration/StrictMo
 
 В Lab добавлена страница редактора: два вложенных SplitView, связанные реальные SEDA controls и preview, история до 50 изменений, явное browser-local сохранение модели и размеров с reload/error handling. Это демонстрационная композиция; она не подтверждает ни полный Tree, ни canvas editor, ни точное соответствие Figma references.
 
-SplitView зарегистрирован как composition contract общего compiler. Instance-проверка охватывает имена панелей, ориентацию, числовые границы, шаги и связь управляемого размера с обработчиком; compiler разрешает semantic `surface/base`, `border/subtle` и `focus/ring` с происхождением значений. Это временный semantic adapter, а не отдельная component token family. Измеренная геометрия, pointer/keyboard и platform/AT review по-прежнему требуют отдельной проверки runtime.
+SplitView зарегистрирован как composition contract общего compiler. Instance-проверка охватывает имена панелей, ориентацию, числовые границы, шаги и связь управляемого размера с обработчиком; compiler разрешает semantic `surface/panel`, `border/divider` и `focus/ring` с происхождением значений. Это временный semantic adapter, а не отдельная component token family. Измеренная геометрия, pointer/keyboard и platform/AT review по-прежнему требуют отдельной проверки runtime.
 
-В Studio разделитель использует общие semantic roles `surface/base`, `border/subtle` и `focus/ring`; собственной component token ветки нет. Переход к каждой роли показывает, что её изменение разделяется с другими потребителями. Локальный сценарий `verify-split-view-studio.mjs` проверяет изменение этих ролей, перезагрузку и управление разделителем клавиатурой в обеих темах на изолированном API. Это не подтверждает полный визуальный, платформенный или AT review.
+В Studio разделитель использует общие semantic roles `surface/panel`, `border/divider` и `focus/ring`; собственной component token ветки нет. Переход к каждой роли показывает, что её изменение разделяется с другими потребителями. Локальный сценарий `verify-split-view-studio.mjs` проверяет изменение этих ролей, перезагрузку и управление разделителем клавиатурой в обеих темах на изолированном API. Это не подтверждает полный визуальный, платформенный или AT review.
 
 ## 8. AI usage rules
 

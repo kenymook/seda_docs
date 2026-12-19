@@ -227,46 +227,46 @@ Tag должен следовать [foundation/accessibility.md](../../foundati
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `tag/surface/neutral` | Neutral surface. | `container/neutral/default` |
-| `tag/foreground/neutral` | Neutral text. | `text/secondary` |
-| `tag/border/neutral` | Neutral border. | `border/default` |
-| `tag/icon/neutral` | Neutral icon. | `icon/secondary` |
-| `tag/surface/brand` | Brand surface. | `container/brand/default` |
-| `tag/foreground/brand` | Brand text. | `text/on-brand/primary` |
-| `tag/border/brand` | Brand border. | `border/brand/subtle` |
-| `tag/icon/brand` | Brand icon. | `text/on-brand/primary` |
-| `tag/surface/info` | Info surface. | `status/info/container` |
-| `tag/foreground/info` | Info text. | `text/info` |
-| `tag/border/info` | Info border. | `status/info/border` |
-| `tag/icon/info` | Info icon. | `status/info/icon` |
-| `tag/surface/success` | Success surface. | `status/success/container` |
-| `tag/foreground/success` | Success text. | `text/success` |
-| `tag/border/success` | Success border. | `status/success/border` |
-| `tag/icon/success` | Success icon. | `status/success/icon` |
-| `tag/surface/warning` | Warning surface. | `status/warning/container` |
-| `tag/foreground/warning` | Warning text. | `text/warning` |
-| `tag/border/warning` | Warning border. | `status/warning/border` |
-| `tag/icon/warning` | Warning icon. | `status/warning/icon` |
-| `tag/surface/danger` | Danger surface. | `status/danger/container` |
-| `tag/foreground/danger` | Danger text. | `text/danger` |
-| `tag/border/danger` | Danger border. | `status/danger/border` |
-| `tag/icon/danger` | Danger icon. | `status/danger/icon` |
-| `tag/surface/ai` | AI marker surface. | `status/ai/container` |
-| `tag/foreground/ai` | AI marker text. | `text/ai` |
-| `tag/border/ai` | AI marker border. | `status/ai/border` |
-| `tag/icon/ai` | AI marker icon. | `status/ai/icon` |
+| `tag/surface/neutral` | Neutral surface. | `surface/inset` |
+| `tag/foreground/neutral` | Neutral text. | `content/secondary` |
+| `tag/border/neutral` | Neutral border. | `border/outline` |
+| `tag/icon/neutral` | Neutral icon. | `content/icon` |
+| `tag/surface/brand` | Brand surface. | `highlight/fill` |
+| `tag/foreground/brand` | Brand text. | `highlight/content` |
+| `tag/border/brand` | Brand border. | `highlight/indicator` |
+| `tag/icon/brand` | Brand icon. | `highlight/content` |
+| `tag/surface/info` | Info surface. | `feedback/info/fill` |
+| `tag/foreground/info` | Info text. | `feedback/info/content` |
+| `tag/border/info` | Info border. | `feedback/info/indicator` |
+| `tag/icon/info` | Info icon. | `feedback/info/content` |
+| `tag/surface/success` | Success surface. | `feedback/success/fill` |
+| `tag/foreground/success` | Success text. | `feedback/success/content` |
+| `tag/border/success` | Success border. | `feedback/success/indicator` |
+| `tag/icon/success` | Success icon. | `feedback/success/content` |
+| `tag/surface/warning` | Warning surface. | `feedback/warning/fill` |
+| `tag/foreground/warning` | Warning text. | `feedback/warning/content` |
+| `tag/border/warning` | Warning border. | `feedback/warning/indicator` |
+| `tag/icon/warning` | Warning icon. | `feedback/warning/content` |
+| `tag/surface/danger` | Danger surface. | `feedback/error/fill` |
+| `tag/foreground/danger` | Danger text. | `feedback/error/content` |
+| `tag/border/danger` | Danger border. | `feedback/error/indicator` |
+| `tag/icon/danger` | Danger icon. | `feedback/error/content` |
+| `tag/surface/ai` | AI marker surface. | `highlight/fill` |
+| `tag/foreground/ai` | AI marker text. | `highlight/content` |
+| `tag/border/ai` | AI marker border. | `highlight/indicator` |
+| `tag/icon/ai` | AI marker icon. | `highlight/content` |
 
 ### Selectable, focus, disabled
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `tag/selectable/surface/default` | Selectable default surface. | `container/neutral/default` |
-| `tag/selectable/surface/hover` | Selectable hover surface. | `container/neutral/hover` |
-| `tag/selectable/surface/selected` | Selectable selected surface. | `container/brand/default` |
-| `tag/selectable/foreground/selected` | Selectable selected text. | `text/on-brand/primary` |
+| `tag/selectable/surface/default` | Selectable default surface. | `surface/inset` |
+| `tag/selectable/surface/hover` | Selectable hover surface. | `action/quiet/fill/hover` |
+| `tag/selectable/surface/selected` | Selectable selected surface. | `selection/solid/fill` |
+| `tag/selectable/foreground/selected` | Selectable selected text. | `selection/solid/content` |
 | `tag/focus/ring` | Focus ring. | `focus/ring` |
-| `tag/disabled/surface` | Disabled surface. | `status/disabled/container` |
-| `tag/disabled/foreground` | Disabled text. | `status/disabled/text` |
+| `tag/disabled/surface` | Disabled surface. | `disabled/fill` |
+| `tag/disabled/foreground` | Disabled text. | `disabled/content` |
 
 ### Legacy and token gaps
 

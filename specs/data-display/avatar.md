@@ -211,24 +211,24 @@ Avatar использует named size scale, чтобы public API остава
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `avatar/surface/fallback` | Фон fallback Avatar. | `container/neutral/default` |
-| `avatar/surface/default` | Фон default Avatar. | `container/neutral/default` |
-| `avatar/surface/brand` | Фон brand Avatar. | `container/brand/default` |
-| `avatar/surface/ai` | Фон AI Avatar. | `container/ai/default` |
-| `avatar/surface/disabled` | Фон disabled Avatar. | `status/disabled/container` |
-| `avatar/foreground/fallback` | Текст или icon fallback. | `text/secondary` |
-| `avatar.foreground.onBrand` | Текст на brand surface. | `text/on-brand/primary` |
-| `avatar.foreground.onAi` | Текст на AI surface. | `text/on-brand/primary` |
-| `avatar/foreground/disabled` | Текст disabled Avatar. | `status/disabled/text` |
-| `avatar/border/default` | Border для Avatar Group. | `surface/base` |
-| `avatar/border/selected` | Border selected Avatar. | `border/selected` |
-| `avatar/border/focus` | Border focus Avatar. | `border/focus` |
-| `avatar/indicator/online` | Online indicator. | `status/success/surface` |
+| `avatar/surface/fallback` | Фон fallback Avatar. | `surface/inset` |
+| `avatar/surface/default` | Фон default Avatar. | `surface/inset` |
+| `avatar/surface/brand` | Фон brand Avatar. | `highlight/fill` |
+| `avatar/surface/ai` | Фон AI Avatar. | `highlight/fill` |
+| `avatar/surface/disabled` | Фон disabled Avatar. | `disabled/fill` |
+| `avatar/foreground/fallback` | Текст или icon fallback. | `content/secondary` |
+| `avatar.foreground.onBrand` | Текст на brand surface. | `highlight/content` |
+| `avatar.foreground.onAi` | Текст на AI surface. | `highlight/content` |
+| `avatar/foreground/disabled` | Текст disabled Avatar. | `disabled/content` |
+| `avatar/border/default` | Border для Avatar Group. | `surface/panel` |
+| `avatar/border/selected` | Border selected Avatar. | `selection/indicator` |
+| `avatar/border/focus` | Border focus Avatar. | `focus/ring` |
+| `avatar/indicator/online` | Online indicator. | `feedback/success/indicator` |
 | `avatar/focus/ring` | Focus ring. | `focus/ring` |
-| `avatar/status/online` | Online status icon. | `status/success/icon` |
-| `avatar/status/busy` | Busy status icon. | `status/danger/icon` |
-| `avatar/status/away` | Away status icon. | `status/warning/icon` |
-| `avatar/status/offline` | Offline status icon. | `icon/muted` |
+| `avatar/status/online` | Online status icon. | `feedback/success/content` |
+| `avatar/status/busy` | Busy status icon. | `feedback/error/content` |
+| `avatar/status/away` | Away status icon. | `feedback/warning/content` |
+| `avatar/status/offline` | Offline status icon. | `content/icon` |
 
 Token gap: отдельные component tokens для size dimensions, indicator size, group overlap, skeleton surface и shape radius пока не выделены. До появления таких tokens используйте documented size table и foundation rules.
 
@@ -381,7 +381,7 @@ Avatar требует name. src загружается браузером; це�
 
 У `variant="image"` после успешной нативной загрузки изображения подложка читает существующий `avatar/surface/default`. Она видна через прозрачные области изображения. `avatar/surface/fallback` применяется до загрузки, при `loading`, при ошибке и у `initials` / `icon`. У `brand` и `ai` сохраняются собственные поверхности, даже если передан `src`; `disabled` имеет приоритет над подложкой готового изображения. Новые props, variants и токены не добавляются.
 
-Ранее загруженный `image` продолжал использовать `surface/fallback`, поэтому изменение владельцем `surface/default` не влияло на реальную подложку. Теперь оба назначения работают независимо. Если владелец настраивал только `surface/fallback` и ожидает тот же цвет под прозрачной фотографией, он должен явно назначить ту же семантическую роль также `surface/default`. Непрозрачные изображения визуально не меняются.
+Ранее загруженный `image` продолжал использовать `avatar/surface/fallback`, поэтому изменение владельцем `avatar/surface/default` не влияло на реальную подложку. Теперь оба назначения работают независимо. Если владелец настраивал только `avatar/surface/fallback` и ожидает тот же цвет под прозрачной фотографией, он должен явно назначить ту же семантическую роль также `avatar/surface/default`. Непрозрачные изображения визуально не меняются.
 
 Проверка использует установленный пакет, реально декодированное прозрачное SVG и измеренный пиксель PNG. Отдельно проверяются загрузка, ошибка, поздние события прежнего `src`, возврат к тому же URL, незавершённый React transition, состояния `brand` / `ai` / `disabled`, status, собственные действия и forced colors. Это проверка конкретного поведения и привязок; она не означает визуальную или OS/AT приёмку всей библиотеки.
 

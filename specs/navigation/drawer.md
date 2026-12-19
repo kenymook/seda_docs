@@ -182,15 +182,15 @@ Figma component set: `Drawer`. Node id: `6657:116`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/drawer/surface/default` | Фон панели | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/drawer/border/default` | Граница панели | `border/default` |
-| `$collections/components/$modes/Mode 1/drawer/scrim/default` | Overlay затемнение | `surface/scrim` |
-| `$collections/components/$modes/Mode 1/drawer/title/foreground` | Цвет заголовка | `text/primary` |
-| `$collections/components/$modes/Mode 1/drawer/description/foreground` | Цвет описания | `text/secondary` |
-| `$collections/components/$modes/Mode 1/drawer/close/icon/default` | Иконка close по умолчанию | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/drawer/close/icon/hover` | Иконка close при hover | `icon/primary` |
-| `$collections/components/$modes/Mode 1/drawer/close/surface/hover` | Фон close при hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/drawer/close/surface/active` | Фон close при active | `container/neutral/pressed` |
+| `$collections/components/$modes/Mode 1/drawer/surface/default` | Фон панели | `surface/raised` |
+| `$collections/components/$modes/Mode 1/drawer/border/default` | Граница панели | `border/outline` |
+| `$collections/components/$modes/Mode 1/drawer/scrim/default` | Overlay затемнение | `effect/scrim` |
+| `$collections/components/$modes/Mode 1/drawer/title/foreground` | Цвет заголовка | `content/primary` |
+| `$collections/components/$modes/Mode 1/drawer/description/foreground` | Цвет описания | `content/secondary` |
+| `$collections/components/$modes/Mode 1/drawer/close/icon/default` | Иконка close по умолчанию | `content/icon` |
+| `$collections/components/$modes/Mode 1/drawer/close/icon/hover` | Иконка close при hover | `content/primary` |
+| `$collections/components/$modes/Mode 1/drawer/close/surface/hover` | Фон close при hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/drawer/close/surface/active` | Фон close при active | `action/quiet/fill/pressed` |
 | `$collections/components/$modes/Mode 1/drawer/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps

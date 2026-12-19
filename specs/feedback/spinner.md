@@ -193,12 +193,12 @@ Spinner следует [foundation/accessibility.md](../foundation/accessibility
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Track default | `spinner/track/default` | Дорожка на обычной поверхности. | `container/neutral/default` |
-| Track inverse | `spinner/track/inverse` | Дорожка на inverse surface. | `container/inverse/default` |
-| Fill default | `spinner/fill/default` | Активная часть default variant. | `icon/brand` |
-| Fill neutral | `spinner/fill/neutral` | Активная часть neutral variant. | `icon/secondary` |
-| Fill inverse | `spinner/fill/inverse` | Активная часть на inverse surface. | `icon/inverse` |
-| Fill disabled | `spinner/fill/disabled` | Активная часть в disabled/loading context. | `status/disabled/icon` |
+| Track default | `spinner/track/default` | Дорожка на обычной поверхности. | `surface/inset` |
+| Track inverse | `spinner/track/inverse` | Дорожка на inverse surface. | `surface/inverse` |
+| Fill default | `spinner/fill/default` | Активная часть default variant. | `selection/indicator` |
+| Fill neutral | `spinner/fill/neutral` | Активная часть neutral variant. | `content/icon` |
+| Fill inverse | `spinner/fill/inverse` | Активная часть на inverse surface. | `content/inverse` |
+| Fill disabled | `spinner/fill/disabled` | Активная часть в disabled/loading context. | `disabled/content` |
 
 ### Token gaps
 

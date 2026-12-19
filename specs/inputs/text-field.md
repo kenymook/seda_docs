@@ -19,7 +19,7 @@ React TextField требует содержательный `label`, `aria-label
 
 React implementation: CSS custom properties из native `style` наследуются всем составом поля — label/control/affix/message; обычные CSS properties остаются стилями самого input. Это необходимо, чтобы вычисленные geometry/color bindings меняли рамку и связанные слоты вместе с текстом. NumberField использует этот же TextField без второй границы или слота.
 
-Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `icon/default`, `icon/active`, `icon/error`, `icon/disabled`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. [D34](../../packages/seda-contracts/FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
+Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `text-field/icon/default`, `text-field/icon/active`, `text-field/icon/error`, `disabled/content`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. [D34](../../packages/seda-contracts/FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
 
 Настройка `iconSize` для prefix или suffix меняет размер непосредственно вложенной декоративной иконки или изображения. Если иконка присутствует, поле увеличивает минимальную высоту, чтобы она не выходила за его границы; отсутствие слота и текстовая приставка сами по себе поле не увеличивают. Настройка влияет на выбранный размер TextField и не меняет правила NumberField.
 
@@ -199,31 +199,31 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/text-field/surface/default` | Фон control по умолчанию. | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-field/surface/hover` | Фон hover. | `surface/subtle` |
-| `$collections/components/$modes/Mode 1/text-field/surface/focus` | Фон focus. | `surface/base` |
-| `$collections/components/$modes/Mode 1/text-field/surface/disabled` | Фон disabled. | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/text-field/surface/error` | Фон error. | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/text-field/border/default` | Граница по умолчанию. | `border/control/default` |
+| `$collections/components/$modes/Mode 1/text-field/surface/default` | Фон control по умолчанию. | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-field/surface/hover` | Фон hover. | `field/fill/hover` |
+| `$collections/components/$modes/Mode 1/text-field/surface/focus` | Фон focus. | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/text-field/surface/disabled` | Фон disabled. | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/text-field/surface/error` | Фон error. | `field/fill/invalid` |
+| `$collections/components/$modes/Mode 1/text-field/border/default` | Граница по умолчанию. | `border/control/rest` |
 | `$collections/components/$modes/Mode 1/text-field/border/hover` | Граница hover. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/text-field/border/focus` | Граница focus. | `border/focus` |
-| `$collections/components/$modes/Mode 1/text-field/border/error` | Граница error. | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/text-field/border/disabled` | Граница disabled. | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/default` | Текст value. | `text/primary` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/placeholder` | Placeholder. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/disabled` | Текст disabled. | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/text-field/label/default` | Label. | `text/secondary` |
-| `$collections/components/$modes/Mode 1/text-field/label/disabled` | Label disabled. | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/text-field/helper/default` | Helper text. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/text-field/helper/error` | Error text. | `status/danger/text` |
-| `$collections/components/$modes/Mode 1/text-field/helper/warning` | Warning helper. | `status/warning/text` |
-| `$collections/components/$modes/Mode 1/text-field/helper/success` | Success helper. | `status/success/text` |
-| `$collections/components/$modes/Mode 1/text-field/affix/surface` | Prefix/suffix surface. | `container/subtle/default` |
-| `$collections/components/$modes/Mode 1/text-field/affix/foreground` | Prefix/suffix foreground. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/text-field/icon/default` | Декоративная иконка по умолчанию. | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/text-field/icon/active` | Иконка активного поля. | `icon/primary` |
-| `$collections/components/$modes/Mode 1/text-field/icon/error` | Иконка при ошибке. | `status/danger/icon` |
-| `$collections/components/$modes/Mode 1/text-field/icon/disabled` | Иконка недоступного поля. | `status/disabled/icon` |
+| `$collections/components/$modes/Mode 1/text-field/border/focus` | Граница focus. | `field/border/focus` |
+| `$collections/components/$modes/Mode 1/text-field/border/error` | Граница error. | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/text-field/border/disabled` | Граница disabled. | `disabled/border` |
+| `$collections/components/$modes/Mode 1/text-field/foreground/default` | Текст value. | `content/primary` |
+| `$collections/components/$modes/Mode 1/text-field/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `$collections/components/$modes/Mode 1/text-field/foreground/disabled` | Текст disabled. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/text-field/label/default` | Label. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-field/label/disabled` | Label disabled. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/text-field/helper/default` | Helper text. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-field/helper/error` | Error text. | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/text-field/helper/warning` | Warning helper. | `feedback/warning/content` |
+| `$collections/components/$modes/Mode 1/text-field/helper/success` | Success helper. | `feedback/success/content` |
+| `$collections/components/$modes/Mode 1/text-field/affix/surface` | Prefix/suffix surface. | `surface/inset` |
+| `$collections/components/$modes/Mode 1/text-field/affix/foreground` | Prefix/suffix foreground. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/text-field/icon/default` | Декоративная иконка по умолчанию. | `content/icon` |
+| `$collections/components/$modes/Mode 1/text-field/icon/active` | Иконка активного поля. | `content/primary` |
+| `$collections/components/$modes/Mode 1/text-field/icon/error` | Иконка при ошибке. | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/text-field/icon/disabled` | Иконка недоступного поля. | `disabled/content` |
 | `$collections/components/$modes/Mode 1/text-field/focus/ring` | Focus ring. | `focus/ring` |
 
 Token gaps:

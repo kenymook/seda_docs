@@ -160,35 +160,35 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/tabs/foreground/default` | Текст вкладки по умолчанию | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/hover` | Текст при hover | `text/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/active` | Текст при нажатии active | `text/primary` |
-| `$collections/components/$modes/Mode 1/tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `text/primary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/disabled` | Текст disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/default` | Индикатор по умолчанию | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/selected` | Индикатор selected | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/hover` | Индикатор hover | `border/brand/hover` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/disabled` | Индикатор disabled | `border/disabled` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/active` | Pill surface active | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/hover` | Pill surface hover | `container/neutral/hover` |
+| `$collections/components/$modes/Mode 1/tabs/foreground/default` | Текст вкладки по умолчанию | `content/secondary` |
+| `$collections/components/$modes/Mode 1/tabs/foreground/hover` | Текст при hover | `content/secondary` |
+| `$collections/components/$modes/Mode 1/tabs/foreground/active` | Текст при нажатии active | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/foreground/disabled` | Текст disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/tabs/indicator/default` | Индикатор по умолчанию | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/tabs/indicator/selected` | Индикатор selected | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/tabs/indicator/hover` | Индикатор hover | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/tabs/indicator/disabled` | Индикатор disabled | `disabled/border` |
+| `$collections/components/$modes/Mode 1/tabs/pill/surface/active` | Pill surface active | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/tabs/pill/surface/hover` | Pill surface hover | `action/quiet/fill/hover` |
 | `$collections/components/$modes/Mode 1/tabs/pill/surface/default` | Pill surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/selected` | Pill surface selected | `container/neutral/selected` |
+| `$collections/components/$modes/Mode 1/tabs/pill/surface/selected` | Pill surface selected | `selection/neutral/fill/rest` |
 | `$collections/components/$modes/Mode 1/tabs/pill/surface/disabled` | Pill surface disabled | `color/transparent` |
 | `$collections/components/$modes/Mode 1/tabs/pill/border/default` | Pill border default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/hover` | Pill border hover | `border/hover` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/active` | Pill border active | `border/strong` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/selected` | Pill border selected | `border/selected` |
+| `$collections/components/$modes/Mode 1/tabs/pill/border/hover` | Pill border hover | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/tabs/pill/border/active` | Pill border active | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/tabs/pill/border/selected` | Pill border selected | `selection/indicator` |
 | `$collections/components/$modes/Mode 1/tabs/pill/border/disabled` | Pill border disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/default` | Pill text default | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/hover` | Pill text hover | `text/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/active` | Pill text active | `text/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/selected` | Pill text selected | `text/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/disabled` | Pill text disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/default` | Pill icon default | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/hover` | Pill icon hover | `icon/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/active` | Pill icon active | `icon/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/selected` | Pill icon selected | `icon/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/disabled` | Pill icon disabled | `status/disabled/icon` |
+| `$collections/components/$modes/Mode 1/tabs/pill/foreground/default` | Pill text default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/foreground/hover` | Pill text hover | `content/secondary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/foreground/active` | Pill text active | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/foreground/selected` | Pill text selected | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/foreground/disabled` | Pill text disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/tabs/pill/icon/default` | Pill icon default | `content/icon` |
+| `$collections/components/$modes/Mode 1/tabs/pill/icon/hover` | Pill icon hover | `content/icon` |
+| `$collections/components/$modes/Mode 1/tabs/pill/icon/active` | Pill icon active | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/icon/selected` | Pill icon selected | `content/primary` |
+| `$collections/components/$modes/Mode 1/tabs/pill/icon/disabled` | Pill icon disabled | `disabled/content` |
 
 ### Token gaps
 
@@ -315,7 +315,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 `tabs/item/foreground/selected` задаёт цвет текста выбранной `line`-вкладки в покое и при keyboard focus. Кратковременные `hover` и `active` сохраняют прежний приоритет и используют `tabs/foreground/hover` и `tabs/foreground/active`; `disabled` использует `tabs/foreground/disabled`. `pill` продолжает использовать собственную ветку `tabs/pill/foreground/*`. Индикатор, icon, surface, geometry, выбор панели и keyboard contract не меняются. Существующий selected-лист обязателен для исполняемого контракта `line` и общего набора; `pill` от него не зависит. Новых токенов и props нет.
 
-Это явное исправление экспериментальной привязки цветов, а не скрытая миграция owner-настроек. Раньше `tabs/foreground/active` одновременно красил краткое нажатие и выбранную вкладку, а сохранённый `tabs/item/foreground/selected` игнорировался. Теперь сохранённое назначение selected применяется. Если владелец ранее менял только active ради постоянного цвета выбранной вкладки, тот же semantic role нужно отдельно назначить selected; active продолжит управлять нажатием. Автоматического копирования или изменения пользовательских сохранённых данных нет. В исходных токенах оба цвета ссылаются на `text/primary`, поэтому стандартный вид сохраняется.
+Это явное исправление экспериментальной привязки цветов, а не скрытая миграция owner-настроек. Раньше `tabs/foreground/active` одновременно красил краткое нажатие и выбранную вкладку, а сохранённый `tabs/item/foreground/selected` игнорировался. Теперь сохранённое назначение selected применяется. Если владелец ранее менял только active ради постоянного цвета выбранной вкладки, тот же semantic role нужно отдельно назначить selected; active продолжит управлять нажатием. Автоматического копирования или изменения пользовательских сохранённых данных нет. В исходных токенах оба цвета ссылаются на `content/primary`, поэтому стандартный вид сохраняется.
 
 ### Badge вкладки (D81, 2026-11-07)
 
@@ -331,6 +331,6 @@ Badge исключён из accessible name, а его ID включён в `ari
 
 ### Разделитель списка line
 
-В `line` список вкладок рисует нижний разделитель на всю ширину видимой области. Цвет задаёт существующий компонентный токен `tabs/list/divider` с семантической ролью по умолчанию `border/subtle`; изменение назначения роли влияет на разделитель. Выбранный индикатор остаётся поверх разделителя, а при горизонтальном скролле линия сохраняется по ширине видимой области списка. Разделитель не добавляет высоту списку. В `pill` этот разделитель не рисуется.
+В `line` список вкладок рисует нижний разделитель на всю ширину видимой области. Цвет задаёт существующий компонентный токен `tabs/list/divider` с семантической ролью по умолчанию `border/divider`; изменение назначения роли влияет на разделитель. Выбранный индикатор остаётся поверх разделителя, а при горизонтальном скролле линия сохраняется по ширине видимой области списка. Разделитель не добавляет высоту списку. В `pill` этот разделитель не рисуется.
 
 `tabs/list/border`, `tabs/indicator/{default,disabled}` и `tabs/item/foreground/{default,hover,active,disabled}` остаются неподключёнными. Эта правка не является общей визуальной или platform-приёмкой Tabs.

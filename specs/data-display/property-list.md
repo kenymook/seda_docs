@@ -194,15 +194,15 @@ Property List — прикладной pattern для компактного о�
 
 | Роль | Semantic token |
 |---|---|
-| Section title text | `text/primary` |
-| Label text | `text/secondary` |
-| Value text | `text/primary` |
-| Supporting text | `text/tertiary` |
-| Leading icon | `icon/secondary` |
-| Divider | `border/default` |
-| Card row surface | `surface/base` |
-| Card row border | `border/default` |
-| Actionable row hover | `surface/subtle` |
+| Section title text | `content/primary` |
+| Label text | `content/secondary` |
+| Value text | `content/primary` |
+| Supporting text | `content/secondary` |
+| Leading icon | `content/icon` |
+| Divider | `border/outline` |
+| Card row surface | `surface/panel` |
+| Card row border | `border/outline` |
+| Actionable row hover | `surface/inset` |
 | Focus ring | `focus/ring` |
 
 ### Token gaps

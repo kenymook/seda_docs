@@ -232,15 +232,15 @@ Modal следует [foundation/accessibility.md](../../foundation/accessibilit
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Surface | `modal/surface/default` | Поверхность диалога. | `surface/overlay` |
-| Border | `modal/border/default` | Граница поверхности. | `border/default` |
-| Title foreground | `modal/title/foreground` | Цвет заголовка. | `text/primary` |
-| Description foreground | `modal/description/foreground` | Цвет описания. | `text/secondary` |
-| Scrim | `modal/scrim/default` | Фон, блокирующий основной интерфейс. | `surface/scrim` |
-| Close icon default | `modal/close/icon/default` | Цвет close icon. | `icon/tertiary` |
-| Close icon hover | `modal/close/icon/hover` | Цвет close icon на hover. | `icon/primary` |
-| Close surface hover | `modal/close/surface/hover` | Hover surface close button. | `container/neutral/hover` |
-| Close surface active | `modal/close/surface/active` | Active surface close button. | `container/neutral/pressed` |
+| Surface | `modal/surface/default` | Поверхность диалога. | `surface/raised` |
+| Border | `modal/border/default` | Граница поверхности. | `border/outline` |
+| Title foreground | `modal/title/foreground` | Цвет заголовка. | `content/primary` |
+| Description foreground | `modal/description/foreground` | Цвет описания. | `content/secondary` |
+| Scrim | `modal/scrim/default` | Фон, блокирующий основной интерфейс. | `effect/scrim` |
+| Close icon default | `modal/close/icon/default` | Цвет close icon. | `content/icon` |
+| Close icon hover | `modal/close/icon/hover` | Цвет close icon на hover. | `content/primary` |
+| Close surface hover | `modal/close/surface/hover` | Hover surface close button. | `action/quiet/fill/hover` |
+| Close surface active | `modal/close/surface/active` | Active surface close button. | `action/quiet/fill/pressed` |
 | Focus ring | `modal/focus/ring` | Focus outline для modal controls. | `focus/ring` |
 
 ### Token gaps

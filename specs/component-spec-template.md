@@ -262,9 +262,9 @@ Component tokens — локальные переменные компонент�
 | Component token | Роль | Semantic token (Light) | Semantic token (Dark) |
 |---|---|---|---|
 | `--[component]-focus-ring` | Кольцо фокуса | `focus/ring` | `focus/ring` |
-| `--[component]-disabled-bg` | Фон disabled | `status/disabled/surface` | `status/disabled/surface` |
-| `--[component]-disabled-text` | Текст disabled | `status/disabled/text` | `status/disabled/text` |
-| `--[component]-disabled-border` | Граница disabled | `status/disabled/border` | `status/disabled/border` |
+| `--[component]-disabled-bg` | Фон disabled | `disabled/fill` | `disabled/fill` |
+| `--[component]-disabled-text` | Текст disabled | `disabled/content` | `disabled/content` |
+| `--[component]-disabled-border` | Граница disabled | `disabled/border` | `disabled/border` |
 
 ---
 

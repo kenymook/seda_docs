@@ -28,8 +28,8 @@ Radius и border должны:
 |---|---|---|
 | border/radius/* | border/radius/s, border/radius/m, border/radius/xl | Скругления формы |
 | border/width/* | border/width/s, border/width/m, border/width/l | Толщина границ |
-| border/* | `border/default`, `border/hover`, `border/brand/default` | Цвет границы |
-| status/*/border | `status/danger/border`, `status/warning/border` | Валидационные и статусные границы |
+| border/* | `border/outline`, `border/control/hover`, `selection/indicator` | Цвет границы |
+| status/*/border | `feedback/error/indicator`, `feedback/warning/indicator` | Валидационные и статусные границы |
 | `focus/ring` | `focus/ring` | Индикатор фокуса |
 
 Примечание о текущем состоянии: часть specs использует имя `border-radius-lg`. Новые specs должны использовать border/radius/*; старые ссылки нужно мигрировать во время component specs cleanup.
@@ -91,15 +91,15 @@ Radius и border должны:
 
 | Роль | Токены | Использование |
 |---|---|---|
-| Default border | `border/default` | Базовая граница neutral controls |
-| Hover border | `border/hover` | Усиление при наведении |
-| Pressed border | `border/strong` | Момент нажатия |
+| Default border | `border/outline` | Базовая граница neutral controls |
+| Hover border | `border/control/hover` | Усиление при наведении |
+| Pressed border | `border/control/rest` | Момент нажатия |
 | Brand border | border/brand/* | Focus-adjacent, selected, current, primary outline |
 | Inverse border | border/inverse/* | Границы на inverse surfaces |
-| Status border | `status/danger/border`, `status/warning/border`, `status/success/border` | Валидация и статусы |
-| Disabled border | `status/disabled/border` | Отключённые controls |
+| Status border | `feedback/error/indicator`, `feedback/warning/indicator`, `feedback/success/indicator` | Валидация и статусы |
+| Disabled border | `disabled/border` | Отключённые controls |
 
-Не используйте border/danger/* для новых validation specs. Для ошибок используйте `status/danger/border`.
+Не используйте border/danger/* для новых validation specs. Для ошибок используйте `feedback/error/indicator`.
 
 ---
 
@@ -109,10 +109,10 @@ Separators отделяют группы, но не создают отдель�
 
 | Сценарий | Рекомендация |
 |---|---|
-| Table row separator | `border/default`, border/width/m |
-| Card section separator | `border/default`, только если padding недостаточно |
-| Modal header/footer separator | `border/default`, когда контент прокручивается или footer отделён |
-| Sidebar section separator | `border/default` или spacing, если разделение мягкое |
+| Table row separator | `border/outline`, border/width/m |
+| Card section separator | `border/outline`, только если padding недостаточно |
+| Modal header/footer separator | `border/outline`, когда контент прокручивается или footer отделён |
+| Sidebar section separator | `border/outline` или spacing, если разделение мягкое |
 | Dense metadata divider | border/width/s, если контраст остаётся читаемым |
 
 Правила:
@@ -129,9 +129,9 @@ Separators отделяют группы, но не создают отдель�
 
 | Сценарий | Правило |
 |---|---|
-| Input focus | `border/brand/default` + `focus/ring`, если нужно усиление |
+| Input focus | `selection/indicator` + `focus/ring`, если нужно усиление |
 | Button focus | `focus/ring`; border меняется только по variant/state |
-| Error + focus | `status/danger/border` сохраняется, `focus/ring` добавляется снаружи |
+| Error + focus | `feedback/error/indicator` сохраняется, `focus/ring` добавляется снаружи |
 | Selected + focus | Selected border сохраняется, `focus/ring` показывает текущий фокус |
 | Disabled | Нет focus ring, если элемент исключён из tab-order |
 
@@ -143,15 +143,15 @@ Focus ring не должен обрезаться родительским `over
 
 | Состояние | Border behavior |
 |---|---|
-| `default` | `border/default` или прозрачная граница, если variant без рамки |
-| `hover` | `border/hover` или без изменения, если hover передан через surface |
-| `active` | `border/strong` только во время нажатия |
+| `default` | `border/outline` или прозрачная граница, если variant без рамки |
+| `hover` | `border/control/hover` или без изменения, если hover передан через surface |
+| `active` | `border/control/rest` только во время нажатия |
 | `focus` | `focus/ring`; border меняется только если компонентный spec требует |
-| `selected` | `border/brand/default` или border/width/l, если выбранность должна быть видимой |
-| `error` | `status/danger/border` + текст ошибки |
-| `warning` | `status/warning/border` + текст предупреждения |
-| `success` | `status/success/border`, если success не создаёт визуальный шум |
-| `disabled` | `status/disabled/border`, взаимодействие отключено |
+| `selected` | `selection/indicator` или border/width/l, если выбранность должна быть видимой |
+| `error` | `feedback/error/indicator` + текст ошибки |
+| `warning` | `feedback/warning/indicator` + текст предупреждения |
+| `success` | `feedback/success/indicator`, если success не создаёт визуальный шум |
+| `disabled` | `disabled/border`, взаимодействие отключено |
 
 ---
 

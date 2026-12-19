@@ -159,22 +159,22 @@ Track центрируется относительно первой строк�
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/toggle/track/off/default` | Track off default | `container/neutral/strong/default` |
-| `$collections/components/$modes/Mode 1/toggle/track/off/hover` | Track off hover | `container/neutral/strong/hover` |
-| `$collections/components/$modes/Mode 1/toggle/track/off/active` | Track off active | `container/neutral/strong/pressed` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/default` | Track on default | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/hover` | Track on hover | `container/brand/hover` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/active` | Track on active | `container/brand/pressed` |
-| `$collections/components/$modes/Mode 1/toggle/track/disabled` | Track disabled | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/default` | Thumb off | `surface/base` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/on` | Thumb on | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/toggle/border/default` | Essential track boundary | `border/control/default` |
-| `$collections/components/$modes/Mode 1/toggle/border/disabled` | Inactive track boundary | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/disabled` | Thumb disabled | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/toggle/label/default` | Label default | `text/primary` |
-| `$collections/components/$modes/Mode 1/toggle/label/disabled` | Label disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/toggle/helper/default` | Helper default | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/toggle/helper/disabled` | Helper disabled | `status/disabled/text` |
+| `$collections/components/$modes/Mode 1/toggle/track/off/default` | Track off default | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/toggle/track/off/hover` | Track off hover | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/toggle/track/off/active` | Track off active | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/toggle/track/on/default` | Track on default | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/toggle/track/on/hover` | Track on hover | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/toggle/track/on/active` | Track on active | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/toggle/track/disabled` | Track disabled | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/toggle/thumb/default` | Thumb off | `surface/panel` |
+| `$collections/components/$modes/Mode 1/toggle/thumb/on` | Thumb on | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/toggle/border/default` | Essential track boundary | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/toggle/border/disabled` | Inactive track boundary | `disabled/border` |
+| `$collections/components/$modes/Mode 1/toggle/thumb/disabled` | Thumb disabled | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/toggle/label/default` | Label default | `content/primary` |
+| `$collections/components/$modes/Mode 1/toggle/label/disabled` | Label disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/toggle/helper/default` | Helper default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/toggle/helper/disabled` | Helper disabled | `disabled/content` |
 | `$collections/components/$modes/Mode 1/toggle/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps

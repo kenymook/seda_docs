@@ -195,29 +195,29 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/search/input/surface` | Search input surface. | `surface/base` |
-| `$collections/components/$modes/Mode 1/search/input/border/default` | Input border. | `border/field/default` |
-| `$collections/components/$modes/Mode 1/search/input/border/focus` | Input focus border. | `border/focus` |
-| `$collections/components/$modes/Mode 1/search/input/border/hover` | Input hover border. | `border/field/hover` |
-| `$collections/components/$modes/Mode 1/search/input/border/active` | Input pressed border. | `border/field/pressed` |
-| `$collections/components/$modes/Mode 1/search/input/border/disabled` | Input disabled border. | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/search/input/foreground/default` | Query text. | `text/primary` |
-| `$collections/components/$modes/Mode 1/search/input/foreground/placeholder` | Placeholder. | `text/muted` |
-| `$collections/components/$modes/Mode 1/search/input/icon/default` | Search icon. | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/search/input/icon/active` | Active icon. | `icon/primary` |
-| `$collections/components/$modes/Mode 1/search/dropdown/surface` | Results dropdown surface. | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/search/dropdown/border` | Results dropdown border. | `border/default` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/title` | Result title. | `text/primary` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/subtitle` | Result subtitle. | `text/secondary` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/match` | Matched text. | `text/brand` |
+| `$collections/components/$modes/Mode 1/search/input/surface` | Search input surface. | `field/fill/rest` |
+| `$collections/components/$modes/Mode 1/search/input/border/default` | Input border. | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/search/input/border/focus` | Input focus border. | `field/border/focus` |
+| `$collections/components/$modes/Mode 1/search/input/border/hover` | Input hover border. | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/search/input/border/active` | Input pressed border. | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/search/input/border/disabled` | Input disabled border. | `disabled/border` |
+| `$collections/components/$modes/Mode 1/search/input/foreground/default` | Query text. | `content/primary` |
+| `$collections/components/$modes/Mode 1/search/input/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `$collections/components/$modes/Mode 1/search/input/icon/default` | Search icon. | `content/icon` |
+| `$collections/components/$modes/Mode 1/search/input/icon/active` | Active icon. | `content/primary` |
+| `$collections/components/$modes/Mode 1/search/dropdown/surface` | Results dropdown surface. | `surface/raised` |
+| `$collections/components/$modes/Mode 1/search/dropdown/border` | Results dropdown border. | `border/outline` |
+| `$collections/components/$modes/Mode 1/search/result/foreground/title` | Result title. | `content/primary` |
+| `$collections/components/$modes/Mode 1/search/result/foreground/subtitle` | Result subtitle. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/search/result/foreground/match` | Matched text. | `highlight/content` |
 | `$collections/components/$modes/Mode 1/search/result/surface/default` | Result row default. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/search/result/surface/hover` | Result row hover. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/search/result/surface/active` | Result row active. | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/search/result/surface/selected` | Result row selected. | `container/neutral/selected` |
-| `$collections/components/$modes/Mode 1/search/result/icon/default` | Result icon. | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/search/result/icon/selected` | Selected result icon. | `icon/primary` |
-| `$collections/components/$modes/Mode 1/search/highlight/surface` | Highlight surface. | `status/warning/container` |
-| `$collections/components/$modes/Mode 1/search/section-title/foreground` | Section title. | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/search/result/surface/hover` | Result row hover. | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/search/result/surface/active` | Result row active. | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/search/result/surface/selected` | Result row selected. | `selection/tinted/fill/rest` |
+| `$collections/components/$modes/Mode 1/search/result/icon/default` | Result icon. | `content/icon` |
+| `$collections/components/$modes/Mode 1/search/result/icon/selected` | Selected result icon. | `content/primary` |
+| `$collections/components/$modes/Mode 1/search/highlight/surface` | Highlight surface. | `highlight/fill` |
+| `$collections/components/$modes/Mode 1/search/section-title/foreground` | Section title. | `content/secondary` |
 | `$collections/components/$modes/Mode 1/search/focus/ring` | Focus ring. | `focus/ring` |
 
 Token gaps:

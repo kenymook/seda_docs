@@ -157,28 +157,28 @@ Figma component set: `Pagination`. Node id: `6213:202`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/pagination/surface/default` | Root surface default | `surface/base` |
-| `$collections/components/$modes/Mode 1/pagination/surface/hover` | Root surface hover | `surface/subtle` |
-| `$collections/components/$modes/Mode 1/pagination/surface/selected` | Root surface selected | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/pagination/foreground/default` | Foreground default | `text/secondary` |
-| `$collections/components/$modes/Mode 1/pagination/foreground/selected` | Foreground selected | `text/on-brand/primary` |
+| `$collections/components/$modes/Mode 1/pagination/surface/default` | Root surface default | `surface/panel` |
+| `$collections/components/$modes/Mode 1/pagination/surface/hover` | Root surface hover | `surface/inset` |
+| `$collections/components/$modes/Mode 1/pagination/surface/selected` | Root surface selected | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/pagination/foreground/default` | Foreground default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/pagination/foreground/selected` | Foreground selected | `selection/solid/content` |
 | `$collections/components/$modes/Mode 1/pagination/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/pagination/disabled/foreground` | Disabled foreground | `status/disabled/text` |
+| `$collections/components/$modes/Mode 1/pagination/disabled/foreground` | Disabled foreground | `disabled/content` |
 | `$collections/components/$modes/Mode 1/pagination/item/surface/default` | Item surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/pagination/item/surface/hover` | Item surface hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/pagination/item/surface/active` | Item surface active | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/pagination/item/surface/selected` | Item surface selected | `container/brand/default` |
+| `$collections/components/$modes/Mode 1/pagination/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/pagination/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/pagination/item/surface/selected` | Item surface selected | `selection/solid/fill` |
 | `$collections/components/$modes/Mode 1/pagination/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/pagination/item/foreground/default` | Item text default | `text/secondary` |
-| `$collections/components/$modes/Mode 1/pagination/item/foreground/hover` | Item text hover | `text/primary` |
-| `$collections/components/$modes/Mode 1/pagination/item/foreground/selected` | Item text selected | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/pagination/item/foreground/disabled` | Item text disabled | `status/disabled/text` |
+| `$collections/components/$modes/Mode 1/pagination/item/foreground/default` | Item text default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/pagination/item/foreground/hover` | Item text hover | `content/primary` |
+| `$collections/components/$modes/Mode 1/pagination/item/foreground/selected` | Item text selected | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/pagination/item/foreground/disabled` | Item text disabled | `disabled/content` |
 | `$collections/components/$modes/Mode 1/pagination/item/border/default` | Item border default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/pagination/item/border/selected` | Item border selected | `border/brand/default` |
+| `$collections/components/$modes/Mode 1/pagination/item/border/selected` | Item border selected | `selection/indicator` |
 | `$collections/components/$modes/Mode 1/pagination/item/border/disabled` | Item border disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/pagination/item/icon/default` | Item icon default | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/pagination/item/icon/hover` | Item icon hover | `icon/primary` |
-| `$collections/components/$modes/Mode 1/pagination/item/icon/disabled` | Item icon disabled | `status/disabled/icon` |
+| `$collections/components/$modes/Mode 1/pagination/item/icon/default` | Item icon default | `content/icon` |
+| `$collections/components/$modes/Mode 1/pagination/item/icon/hover` | Item icon hover | `content/primary` |
+| `$collections/components/$modes/Mode 1/pagination/item/icon/disabled` | Item icon disabled | `disabled/content` |
 
 ### Token gaps
 

@@ -193,25 +193,25 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/dropdown-menu/surface/default` | Menu surface. | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/border/default` | Menu border. | `border/default` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/default` | Item label. | `text/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/secondary` | Secondary item text. | `text/secondary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/disabled` | Disabled item text. | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/selected` | Selected item text. | `text/primary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/surface/default` | Menu surface. | `surface/raised` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/border/default` | Menu border. | `border/outline` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/default` | Item label. | `content/primary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/secondary` | Secondary item text. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/disabled` | Disabled item text. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/selected` | Selected item text. | `content/primary` |
 | `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/default` | Item default surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/hover` | Item hover surface. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/active` | Item active surface. | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/selected` | Selected item surface. | `container/neutral/selected` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/hover` | Item hover surface. | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/active` | Item active surface. | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/selected` | Selected item surface. | `selection/tinted/fill/rest` |
 | `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/disabled` | Disabled item surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/default` | Item icon. | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/selected` | Selected item icon. | `icon/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/disabled` | Disabled item icon. | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/description/foreground` | Item description. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/group-title/foreground` | Group title. | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/separator/default` | Separator. | `border/subtle` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/default` | Checkmark default. | `text/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/selected` | Checkmark selected. | `icon/primary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/default` | Item icon. | `content/icon` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/selected` | Selected item icon. | `content/primary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/disabled` | Disabled item icon. | `disabled/content` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/item/description/foreground` | Item description. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/group-title/foreground` | Group title. | `content/secondary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/separator/default` | Separator. | `border/divider` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/default` | Checkmark default. | `content/primary` |
+| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/selected` | Checkmark selected. | `selection/indicator` |
 
 Token gaps:
 

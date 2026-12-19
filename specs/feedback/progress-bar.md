@@ -206,17 +206,17 @@ Progress Bar следует [foundation/accessibility.md](../foundation/accessib
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Track default | `progress-bar/track/default` | Фон track в активном состоянии. | `container/neutral/default` |
-| Track disabled | `progress-bar/track/disabled` | Фон track в disabled state. | `status/disabled/container` |
-| Fill default | `progress-bar/fill/default` | Активный progress fill. | `container/brand/default` |
-| Fill success | `progress-bar/fill/success` | Успешное завершение. | `container/success/default` |
-| Fill error | `progress-bar/fill/danger` | Ошибка или блокирующее состояние. | `container/danger/default` |
-| Fill warning | `progress-bar/fill/warning` | Предупреждение; требует system review, так как Figma state отсутствует. | `container/warning/default` |
-| Fill disabled | `progress-bar/fill/disabled` | Disabled fill. | `status/disabled/icon` |
-| Label foreground | `progress-bar/label/foreground` | Цвет label. | `text/secondary` |
-| Label disabled | `progress-bar/label/disabled` | Цвет label в disabled state. | `status/disabled/text` |
-| Value foreground | `progress-bar/value/foreground` | Цвет value text. | `text/primary` |
-| Value disabled | `progress-bar/value/disabled` | Цвет value в disabled state. | `status/disabled/text` |
+| Track default | `progress-bar/track/default` | Фон track в активном состоянии. | `surface/inset` |
+| Track disabled | `progress-bar/track/disabled` | Фон track в disabled state. | `disabled/fill` |
+| Fill default | `progress-bar/fill/default` | Активный progress fill. | `action/primary/fill/rest` |
+| Fill success | `progress-bar/fill/success` | Успешное завершение. | `feedback/success/indicator` |
+| Fill error | `progress-bar/fill/danger` | Ошибка или блокирующее состояние. | `feedback/error/indicator` |
+| Fill warning | `progress-bar/fill/warning` | Предупреждение; требует system review, так как Figma state отсутствует. | `feedback/warning/indicator` |
+| Fill disabled | `progress-bar/fill/disabled` | Disabled fill. | `disabled/content` |
+| Label foreground | `progress-bar/label/foreground` | Цвет label. | `content/secondary` |
+| Label disabled | `progress-bar/label/disabled` | Цвет label в disabled state. | `disabled/content` |
+| Value foreground | `progress-bar/value/foreground` | Цвет value text. | `content/primary` |
+| Value disabled | `progress-bar/value/disabled` | Цвет value в disabled state. | `disabled/content` |
 
 ### Token gaps
 

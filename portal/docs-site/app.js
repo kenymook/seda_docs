@@ -754,8 +754,8 @@ function renderEmbeddedToggle(label, prop, value) {
 function embeddedToggleStyle(checked) {
   const toggle = getComponentTokens().toggle || {};
   return styleVars({
-    "--toggle-track": tokenValue(toggle.track?.[checked ? "checked" : "default"]) || (checked ? "var(--brand)" : "var(--seda-container-default)"),
-    "--toggle-thumb": tokenValue(toggle.thumb?.default) || "var(--surface)",
+    "--toggle-track": tokenValue(toggle.track?.[checked ? "on" : "off"]?.default) || (checked ? "var(--selection-solid-fill)" : "var(--border-control-rest)"),
+    "--toggle-thumb": tokenValue(toggle.thumb?.[checked ? "on" : "default"]) || (checked ? "var(--selection-solid-content)" : "var(--surface-panel)"),
     "--toggle-width": "36px",
     "--toggle-height": "22px",
     "--toggle-thumb-size": "18px",
@@ -767,6 +767,7 @@ function embeddedFieldStyleFor(component, size, state) {
   const branch = getComponentTokens()[component] || {};
   const surfaceState = tokenStateFor(branch.surface, state);
   const borderState = tokenStateFor(branch.border, state);
+  const invalidBorder = ["error", "warning", "success"].includes(state) ? tokenValue(branch.border?.[borderState]) : "";
   const foregroundState = tokenStateFor(branch.foreground, state);
   const labelState = tokenStateFor(branch.label, state);
   const helperState = tokenStateFor(branch.helper, state);
@@ -774,15 +775,16 @@ function embeddedFieldStyleFor(component, size, state) {
   const box = controlBoxVars("field", size);
 
   return styleVars({
-    "--field-surface": tokenValue(branch.surface?.[surfaceState]) || tokenValue(branch.surface?.default) || "var(--surface)",
-    "--field-border": tokenValue(branch.border?.[borderState]) || tokenValue(branch.border?.default) || "var(--border)",
-    "--field-border-hover": tokenValue(branch.border?.hover) || tokenValue(branch.border?.default) || "var(--border)",
-    "--field-border-active": tokenValue(branch.border?.active) || tokenValue(branch.border?.pressed) || tokenValue(branch.border?.hover) || "var(--brand)",
+    "--field-surface": tokenValue(branch.surface?.[surfaceState]) || tokenValue(branch.surface?.default) || "var(--field-fill-rest)",
+    "--field-border": tokenValue(branch.border?.[borderState]) || tokenValue(branch.border?.default) || "var(--border-control-rest)",
+    "--field-current-focus": invalidBorder || tokenValue(branch.border?.focus) || "var(--field-border-focus)",
+    "--field-border-hover": invalidBorder || tokenValue(branch.border?.hover) || tokenValue(branch.border?.default) || "var(--border-control-hover)",
+    "--field-border-active": invalidBorder || tokenValue(branch.border?.active) || tokenValue(branch.border?.pressed) || tokenValue(branch.border?.hover) || "var(--border-control-hover)",
     "--field-focus-ring": tokenValue(branch.focus?.ring) || "var(--focus-ring)",
-    "--field-foreground": tokenValue(branch.foreground?.[foregroundState]) || tokenValue(branch.foreground?.default) || "var(--text)",
-    "--field-label": tokenValue(branch.label?.[labelState]) || tokenValue(branch.label?.default) || "var(--text-soft)",
-    "--field-helper": tokenValue(branch.helper?.[helperState]) || tokenValue(branch.helper?.default) || "var(--text-muted)",
-    "--field-icon": tokenValue(branch.icon?.[tokenStateFor(branch.icon, state)]) || tokenValue(branch.icon?.default) || "var(--text-muted)",
+    "--field-foreground": tokenValue(branch.foreground?.[foregroundState]) || tokenValue(branch.foreground?.default) || "var(--content-primary)",
+    "--field-label": tokenValue(branch.label?.[labelState]) || tokenValue(branch.label?.default) || "var(--content-secondary)",
+    "--field-helper": tokenValue(branch.helper?.[helperState]) || tokenValue(branch.helper?.default) || "var(--content-secondary)",
+    "--field-icon": tokenValue(branch.icon?.[tokenStateFor(branch.icon, state)]) || tokenValue(branch.icon?.default) || "var(--content-icon)",
     "--field-height": box.height,
     "--field-padding-x": box.paddingX,
     "--field-padding-y": box.paddingY,
@@ -818,7 +820,7 @@ function embeddedButtonStyleFor(variant, size, state, fullWidth) {
   return styleVars({
     "--button-surface": tokenValue(branch.surface?.[surfaceState]) || tokenValue(branch.surface?.default) || fallback.surface,
     "--button-surface-hover": tokenValue(branch.surface?.hover) || tokenValue(branch.surface?.default) || fallback.hover,
-    "--button-surface-active": tokenValue(branch.surface?.active) || tokenValue(branch.surface?.pressed) || tokenValue(branch.surface?.hover) || tokenValue(branch.surface?.default) || fallback.hover,
+    "--button-surface-active": tokenValue(branch.surface?.active) || tokenValue(branch.surface?.pressed) || tokenValue(branch.surface?.hover) || tokenValue(branch.surface?.default) || fallback.pressed,
     "--button-foreground": tokenValue(branch.foreground?.[foregroundState]) || tokenValue(branch.foreground?.default) || fallback.foreground,
     "--button-border": tokenValue(branch.border?.[borderState]) || tokenValue(branch.border?.default) || tokenValue(branch.surface?.default) || fallback.border,
     "--button-focus-ring": tokenValue(branch.focus?.ring) || "var(--focus-ring)",
@@ -838,46 +840,24 @@ function embeddedButtonStyleFor(variant, size, state, fullWidth) {
 }
 
 function embeddedButtonFallback(variant) {
-  const fallbacks = {
-    primary: {
-      surface: "var(--container-brand-default, var(--seda-container-brand-default, var(--brand)))",
-      hover: "var(--container-brand-hover, var(--seda-container-brand-hover, var(--brand-hover)))",
-      foreground: "var(--text-on-brand-primary, var(--seda-text-on-brand-primary, #ffffff))",
-      border: "var(--border-brand-default, var(--container-brand-default, var(--brand)))",
-    },
-    secondary: {
-      surface: "var(--container-neutral-default, var(--seda-container-default, transparent))",
-      hover: "var(--container-neutral-hover, var(--seda-container-hover, var(--surface-soft)))",
-      foreground: "var(--text-primary, var(--seda-text-primary, currentColor))",
-      border: "var(--border-default, var(--seda-border-default, currentColor))",
-    },
-    outline: {
+  if (["outline", "ghost", "text"].includes(variant)) {
+    return {
       surface: "transparent",
-      hover: "var(--container-neutral-hover, var(--seda-container-hover, var(--surface-soft)))",
-      foreground: "var(--text-primary, var(--seda-text-primary, currentColor))",
-      border: "var(--border-default, var(--seda-border-default, currentColor))",
-    },
-    ghost: {
-      surface: "transparent",
-      hover: "var(--container-neutral-hover, var(--seda-container-hover, var(--surface-soft)))",
-      foreground: "var(--text-primary, var(--seda-text-primary, currentColor))",
-      border: "transparent",
-    },
-    text: {
-      surface: "transparent",
-      hover: "var(--container-neutral-hover, var(--seda-container-hover, var(--surface-soft)))",
-      foreground: "var(--text-secondary, var(--seda-text-secondary, currentColor))",
-      border: "transparent",
-    },
-    destruction: {
-      surface: "var(--status-danger-container-default, var(--seda-status-error-text, #c73123))",
-      hover: "var(--status-danger-container-hover, var(--seda-status-error-text, #c73123))",
-      foreground: "var(--text-on-brand-primary, var(--seda-text-on-brand-primary, #ffffff))",
-      border: "var(--status-danger-container-default, var(--seda-status-error-text, #c73123))",
-    },
+      hover: "var(--action-quiet-fill-hover)",
+      pressed: "var(--action-quiet-fill-pressed)",
+      foreground: variant === "text" ? "var(--link-rest)" : "var(--content-primary)",
+      border: variant === "outline" ? "var(--border-control-rest)" : "transparent",
+    };
+  }
+  const role = variant === "destruction" ? "destructive" : variant === "secondary" ? "secondary" : "primary";
+  const surface = `var(--action-${role}-fill-rest)`;
+  return {
+    surface,
+    hover: `var(--action-${role}-fill-hover)`,
+    pressed: `var(--action-${role}-fill-pressed)`,
+    foreground: `var(--action-${role}-content)`,
+    border: role === "secondary" ? "var(--border-control-rest)" : surface,
   };
-
-  return fallbacks[variant] || fallbacks.primary;
 }
 
 function getComponentTokens() {
@@ -970,24 +950,7 @@ function fontWeightValue(weight) {
 }
 
 function tokenValue(node) {
-  if (!node?.$value) return "";
-  return resolveToken(node.$value);
-}
-
-function resolveToken(value, depth = 0) {
-  if (!value || depth > 12) return "";
-  if (value === "{color.transparent}") return "transparent";
-  if (!/^\{.+\}$/.test(value)) return String(value);
-
-  const path = value.slice(1, -1).split(".");
-  const roots = [getSemanticTokens(), getFoundationTokens()];
-
-  for (const root of roots) {
-    const found = getPath(root, path);
-    if (found?.$value) return resolveToken(found.$value, depth + 1);
-  }
-
-  return "";
+  return window.sedaResolveToken?.(node, getSemanticTokens(), getFoundationTokens()) ?? "";
 }
 
 function getPath(root, path) {

@@ -26,10 +26,10 @@ Elevation должен:
 
 | Токен | Назначение |
 |---|---|
-| `shadow/ambient` | Лёгкая тень для raised или scrolled surface |
-| `shadow/overlay` | Усиленная тень для overlays и floating surfaces |
+| `effect/shadow` | Лёгкая тень для raised или scrolled surface |
+| `effect/shadow` | Усиленная тень для overlays и floating surfaces |
 
-Примечание о текущем состоянии: `shadow/ambient` и `shadow/overlay` сейчас являются цвето-семантическими токенами. Новые specs должны описывать уровень elevation, а shadow token использовать как реализационное значение.
+Примечание о текущем состоянии: `effect/shadow` и `effect/shadow` сейчас являются цвето-семантическими токенами. Новые specs должны описывать уровень elevation, а shadow token использовать как реализационное значение.
 
 ---
 
@@ -37,13 +37,13 @@ Elevation должен:
 
 | Уровень | Роль | Surface | Border | Shadow | Примеры |
 |---|---|---|---|---|---|
-| `elevation/none` | В потоке страницы | `surface/base` | По необходимости | Нет | Формы, таблицы, обычные секции |
-| `elevation/outlined` | Отделённая поверхность | `surface/base` | `border/default` | Нет | Card outlined, panels, table container |
-| `elevation/raised` | Лёгкий подъём | `surface/base` | Optional | `shadow/ambient` | Scrolled Top Bar, clickable card hover |
-| `elevation/floating` | Floating layer над страницей | `surface/base` | `border/default` | `shadow/overlay` | Dropdown, Popover, Tooltip, Search dropdown |
-| `elevation/overlay` | Панель поверх контента | `surface/base` | `border/default` | `shadow/overlay` | Drawer, Command palette, Notification Center |
-| `elevation/modal` | Блокирующий слой | `surface/base` | `border/default` | `shadow/overlay` + scrim | Modal/Dialog |
-| `elevation/toast` | Временный notification layer | `surface/inverse` | Optional | `shadow/overlay` | Toast/Snackbar |
+| `elevation/none` | В потоке страницы | `surface/panel` | По необходимости | Нет | Формы, таблицы, обычные секции |
+| `elevation/outlined` | Отделённая поверхность | `surface/panel` | `border/outline` | Нет | Card outlined, panels, table container |
+| `elevation/raised` | Лёгкий подъём | `surface/panel` | Optional | `effect/shadow` | Scrolled Top Bar, clickable card hover |
+| `elevation/floating` | Floating layer над страницей | `surface/panel` | `border/outline` | `effect/shadow` | Dropdown, Popover, Tooltip, Search dropdown |
+| `elevation/overlay` | Панель поверх контента | `surface/panel` | `border/outline` | `effect/shadow` | Drawer, Command palette, Notification Center |
+| `elevation/modal` | Блокирующий слой | `surface/panel` | `border/outline` | `effect/shadow` + scrim | Modal/Dialog |
+| `elevation/toast` | Временный notification layer | `surface/inverse` | Optional | `effect/shadow` | Toast/Snackbar |
 
 elevation/* пока является documented role, а не обязательным token namespace. При token pipeline его можно превратить в отдельную группу.
 
@@ -108,7 +108,7 @@ Scrim используется, когда фоновый контент дол�
 | Popover | Обычно не нужен | Возврат фокуса на trigger |
 | Toast | Не нужен | Не перехватывает фокус |
 
-Текущие specs часто используют `shadow/overlay` как overlay color (`--modal-overlay`, `--drawer-overlay`). В следующей итерации лучше ввести отдельный token `overlay/scrim`.
+Текущие specs часто используют `effect/shadow` как overlay color (`--modal-overlay`, `--drawer-overlay`). В следующей итерации лучше ввести отдельный token `overlay/scrim`.
 
 ---
 
@@ -154,7 +154,7 @@ Hover elevation не должен смещать layout. Используйте 
 В dark theme тень часто менее заметна. Поэтому elevation должен опираться на комбинацию:
 
 - surface contrast;
-- `border/default` или border/inverse/*;
+- `border/outline` или border/inverse/*;
 - shadow token;
 - scrim для blocking overlays.
 
@@ -177,8 +177,8 @@ Hover elevation не должен смещать layout. Используйте 
 | Делать | Избегать |
 |---|---|
 | Использовать border для статичных поверхностей | Добавлять shadow каждой карточке |
-| Использовать `shadow/ambient` для лёгкого подъёма | Делать hover elevation с layout shift |
-| Использовать `shadow/overlay` для floating/overlay | Использовать один shadow для всех уровней |
+| Использовать `effect/shadow` для лёгкого подъёма | Делать hover elevation с layout shift |
+| Использовать `effect/shadow` для floating/overlay | Использовать один shadow для всех уровней |
 | Добавлять scrim для blocking overlays | Затемнять фон без focus trap |
 | Следовать z-index model | Использовать случайные большие z-index |
 

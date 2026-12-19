@@ -229,64 +229,64 @@ Acceptance checklist:
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `color-picker/trigger/surface/default` | Фон trigger по умолчанию. | `surface/base` |
-| `color-picker/trigger/surface/hover` | Фон trigger при hover. | `surface/subtle` |
-| `color-picker/trigger/surface/active` | Фон active/open trigger. | `surface/base` |
-| `color-picker/trigger/surface/focus` | Фон trigger в focus. | `surface/base` |
-| `color-picker/trigger/surface/disabled` | Фон disabled trigger. | `status/disabled/container` |
-| `color-picker/trigger/surface/readOnly` | Фон read-only trigger. | `surface/subtle` |
-| `color-picker/trigger/surface/error` | Фон error state. | `status/danger/container` |
-| `color-picker/trigger/surface/warning` | Фон warning state. | `status/warning/container` |
-| `color-picker/trigger/surface/success` | Фон success state. | `status/success/container` |
-| `color-picker/trigger/border/default` | Граница trigger по умолчанию. | `border/default` |
-| `color-picker/trigger/border/hover` | Граница trigger при hover. | `border/hover` |
-| `color-picker/trigger/border/active` | Граница active/open trigger. | `border/strong` |
-| `color-picker/trigger/border/focus` | Граница focus trigger. | `border/focus` |
-| `color-picker/trigger/border/disabled` | Граница disabled trigger. | `status/disabled/border` |
-| `color-picker/trigger/border/readOnly` | Граница read-only trigger. | `border/subtle` |
-| `color-picker/trigger/border/error` | Граница error state. | `status/danger/border` |
-| `color-picker/trigger/border/warning` | Граница warning state. | `status/warning/border` |
-| `color-picker/trigger/border/success` | Граница success state. | `status/success/border` |
-| `color-picker/trigger/foreground/default` | Текст значения. | `text/primary` |
-| `color-picker/trigger/foreground/placeholder` | Placeholder. | `text/muted` |
-| `color-picker/trigger/foreground/disabled` | Текст disabled state. | `status/disabled/text` |
-| `color-picker/trigger/foreground/readOnly` | Текст read-only state. | `text/secondary` |
-| `color-picker/trigger/icon/default` | Иконка trigger по умолчанию. | `icon/tertiary` |
-| `color-picker/trigger/icon/active` | Иконка active/open trigger. | `icon/primary` |
-| `color-picker/trigger/icon/disabled` | Иконка disabled state. | `status/disabled/icon` |
-| `color-picker/trigger/icon/error` | Иконка error state. | `status/danger/icon` |
-| `color-picker/trigger/icon/warning` | Иконка warning state. | `status/warning/icon` |
-| `color-picker/trigger/icon/success` | Иконка success state. | `status/success/icon` |
+| `color-picker/trigger/surface/default` | Фон trigger по умолчанию. | `field/fill/rest` |
+| `color-picker/trigger/surface/hover` | Фон trigger при hover. | `field/fill/hover` |
+| `color-picker/trigger/surface/active` | Фон active/open trigger. | `field/fill/rest` |
+| `color-picker/trigger/surface/focus` | Фон trigger в focus. | `field/fill/rest` |
+| `color-picker/trigger/surface/disabled` | Фон disabled trigger. | `disabled/fill` |
+| `color-picker/trigger/surface/readOnly` | Фон read-only trigger. | `field/fill/read-only` |
+| `color-picker/trigger/surface/error` | Фон error state. | `field/fill/invalid` |
+| `color-picker/trigger/surface/warning` | Фон warning state. | `feedback/warning/fill` |
+| `color-picker/trigger/surface/success` | Фон success state. | `feedback/success/fill` |
+| `color-picker/trigger/border/default` | Граница trigger по умолчанию. | `border/control/rest` |
+| `color-picker/trigger/border/hover` | Граница trigger при hover. | `border/control/hover` |
+| `color-picker/trigger/border/active` | Граница active/open trigger. | `border/control/hover` |
+| `color-picker/trigger/border/focus` | Граница focus trigger. | `field/border/focus` |
+| `color-picker/trigger/border/disabled` | Граница disabled trigger. | `disabled/border` |
+| `color-picker/trigger/border/readOnly` | Граница read-only trigger. | `border/divider` |
+| `color-picker/trigger/border/error` | Граница error state. | `feedback/error/indicator` |
+| `color-picker/trigger/border/warning` | Граница warning state. | `feedback/warning/indicator` |
+| `color-picker/trigger/border/success` | Граница success state. | `feedback/success/indicator` |
+| `color-picker/trigger/foreground/default` | Текст значения. | `content/primary` |
+| `color-picker/trigger/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `color-picker/trigger/foreground/disabled` | Текст disabled state. | `disabled/content` |
+| `color-picker/trigger/foreground/readOnly` | Текст read-only state. | `content/secondary` |
+| `color-picker/trigger/icon/default` | Иконка trigger по умолчанию. | `content/icon` |
+| `color-picker/trigger/icon/active` | Иконка active/open trigger. | `content/primary` |
+| `color-picker/trigger/icon/disabled` | Иконка disabled state. | `disabled/content` |
+| `color-picker/trigger/icon/error` | Иконка error state. | `feedback/error/content` |
+| `color-picker/trigger/icon/warning` | Иконка warning state. | `feedback/warning/content` |
+| `color-picker/trigger/icon/success` | Иконка success state. | `feedback/success/content` |
 
 ### Swatch, panel и slider
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `color-picker/swatch/border/default` | Граница swatch по умолчанию. | `border/default` |
-| `color-picker/swatch/border/hover` | Граница swatch при hover. | `border/hover` |
-| `color-picker/swatch/border/selected` | Граница выбранного swatch. | `border/focus` |
-| `color-picker/swatch/border/disabled` | Граница disabled swatch. | `status/disabled/border` |
+| `color-picker/swatch/border/default` | Граница swatch по умолчанию. | `border/outline` |
+| `color-picker/swatch/border/hover` | Граница swatch при hover. | `border/control/hover` |
+| `color-picker/swatch/border/selected` | Граница выбранного swatch. | `selection/indicator` |
+| `color-picker/swatch/border/disabled` | Граница disabled swatch. | `disabled/border` |
 | `color-picker/swatch/checkerboard/light` | Светлая ячейка checkerboard для alpha. | `color/neutral/0` |
 | `color-picker/swatch/checkerboard/dark` | Темная ячейка checkerboard для alpha. | `color/neutral/20` |
-| `color-picker/swatch/icon/selected` | Иконка выбранного swatch. | `text/on-brand/primary` |
-| `color-picker/swatch/icon/disabled` | Иконка disabled swatch. | `status/disabled/icon` |
-| `color-picker/panel/surface` | Фон popover/panel. | `surface/overlay` |
-| `color-picker/panel/border` | Граница popover/panel. | `border/default` |
-| `color-picker/slider/border` | Граница slider. | `border/default` |
-| `color-picker/slider/thumb` | Поверхность thumb. | `surface/base` |
-| `color-picker/slider/thumbBorder` | Граница thumb. | `border/strong` |
-| `color-picker/slider/thumbShadow` | Тень thumb. | `shadow/ambient` |
+| `color-picker/swatch/icon/selected` | Иконка выбранного swatch. | `selection/solid/content` |
+| `color-picker/swatch/icon/disabled` | Иконка disabled swatch. | `disabled/content` |
+| `color-picker/panel/surface` | Фон popover/panel. | `surface/raised` |
+| `color-picker/panel/border` | Граница popover/panel. | `border/outline` |
+| `color-picker/slider/border` | Граница slider. | `border/outline` |
+| `color-picker/slider/thumb` | Поверхность thumb. | `surface/panel` |
+| `color-picker/slider/thumbBorder` | Граница thumb. | `border/control/rest` |
+| `color-picker/slider/thumbShadow` | Тень thumb. | `effect/shadow` |
 
 ### Label, helper и focus
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `color-picker/label/default` | Label по умолчанию. | `text/secondary` |
-| `color-picker/label/disabled` | Label disabled state. | `status/disabled/text` |
-| `color-picker/helper/default` | Helper text. | `text/tertiary` |
-| `color-picker/helper/error` | Error text. | `status/danger/text` |
-| `color-picker/helper/warning` | Warning text. | `status/warning/text` |
-| `color-picker/helper/success` | Success text. | `status/success/text` |
+| `color-picker/label/default` | Label по умолчанию. | `content/secondary` |
+| `color-picker/label/disabled` | Label disabled state. | `disabled/content` |
+| `color-picker/helper/default` | Helper text. | `content/secondary` |
+| `color-picker/helper/error` | Error text. | `feedback/error/content` |
+| `color-picker/helper/warning` | Warning text. | `feedback/warning/content` |
+| `color-picker/helper/success` | Success text. | `feedback/success/content` |
 | `color-picker/focus/ring` | Focus ring. | `focus/ring` |
 
 Token gaps:

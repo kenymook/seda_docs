@@ -214,15 +214,15 @@ Badge чаще всего декоративен визуально, но его
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `badge/surface/brand` | Brand Badge surface. | `container/brand/default` |
-| `badge/foreground/brand` | Brand Badge text. | `text/on-brand/primary` |
-| `badge/border/brand` | Brand Badge border. | `border/brand/subtle` |
-| `badge/surface/danger` | Danger Badge surface. | `status/danger/container` |
-| `badge/foreground/danger` | Danger Badge text. | `text/danger` |
-| `badge/icon/danger` | Danger Badge icon. | `status/danger/icon` |
-| `badge/surface/ai` | AI Badge surface. | `status/ai/container` |
-| `badge/foreground/ai` | AI Badge text. | `text/ai` |
-| `badge/surface/disabled` | Disabled Badge surface. | `status/disabled/container` |
+| `badge/surface/brand` | Brand Badge surface. | `highlight/fill` |
+| `badge/foreground/brand` | Brand Badge text. | `highlight/content` |
+| `badge/border/brand` | Brand Badge border. | `highlight/indicator` |
+| `badge/surface/danger` | Danger Badge surface. | `feedback/error/fill` |
+| `badge/foreground/danger` | Danger Badge text. | `feedback/error/content` |
+| `badge/icon/danger` | Danger Badge icon. | `feedback/error/content` |
+| `badge/surface/ai` | AI Badge surface. | `highlight/fill` |
+| `badge/foreground/ai` | AI Badge text. | `highlight/content` |
+| `badge/surface/disabled` | Disabled Badge surface. | `disabled/fill` |
 
 ### Token gaps
 

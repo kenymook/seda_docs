@@ -159,34 +159,34 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/sidebar/surface/default` | Фон Sidebar | `surface/base` |
+| `$collections/components/$modes/Mode 1/sidebar/surface/default` | Фон Sidebar | `surface/panel` |
 | `$collections/components/$modes/Mode 1/sidebar/surface/elevated` | Elevated фон | `surface/raised` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/default` | Item text default | `text/secondary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/hover` | Item text hover | `text/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/active` | Item text active | `text/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/selected` | Item text selected | `text/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/disabled` | Item text disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/hover` | Item surface hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/active` | Item surface active | `container/neutral/pressed` |
+| `$collections/components/$modes/Mode 1/sidebar/item/foreground/default` | Item text default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/sidebar/item/foreground/hover` | Item text hover | `content/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/item/foreground/active` | Item text active | `content/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/item/foreground/selected` | Item text selected | `content/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/item/foreground/disabled` | Item text disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/sidebar/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/sidebar/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
 | `$collections/components/$modes/Mode 1/sidebar/item/surface/default` | Item surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/selected` | Item surface selected | `container/neutral/selected` |
+| `$collections/components/$modes/Mode 1/sidebar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
 | `$collections/components/$modes/Mode 1/sidebar/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/default` | Не используется текущим Sidebar | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/selected` | Не используется текущим Sidebar | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/default` | Item icon default | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/hover` | Item icon hover | `icon/secondary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/selected` | Item icon selected | `icon/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/disabled` | Item icon disabled | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/default` | System/disclosure icons default и hover | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/active` | Disclosure icons при transient pointer down; selected/expanded этим не подменяются | `text/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/section-title/foreground` | Section title | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/sidebar/border/default` | Border | `border/default` |
+| `$collections/components/$modes/Mode 1/sidebar/item/accent/default` | Не используется текущим Sidebar | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/sidebar/item/accent/selected` | Не используется текущим Sidebar | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/sidebar/item/icon/default` | Item icon default | `content/icon` |
+| `$collections/components/$modes/Mode 1/sidebar/item/icon/hover` | Item icon hover | `content/icon` |
+| `$collections/components/$modes/Mode 1/sidebar/item/icon/selected` | Item icon selected | `content/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/item/icon/disabled` | Item icon disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/sidebar/icon/default` | System/disclosure icons default и hover | `content/secondary` |
+| `$collections/components/$modes/Mode 1/sidebar/icon/active` | Disclosure icons при transient pointer down; selected/expanded этим не подменяются | `content/primary` |
+| `$collections/components/$modes/Mode 1/sidebar/section-title/foreground` | Section title | `content/secondary` |
+| `$collections/components/$modes/Mode 1/sidebar/border/default` | Border | `border/outline` |
 | `$collections/components/$modes/Mode 1/sidebar/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/sidebar/sectionTitle/foreground` | Section title alias | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/sidebar/sectionTitle/foreground` | Section title alias | `content/secondary` |
 
 ### Token gaps
 
-Disclosure использует одинаковые state colors для ведущей иконки группы и стрелки: `icon/default` в покое/hover, `icon/active` при `:active`, `item/icon/disabled` при loading. Геометрия остаётся у настоящего Button, цвета принадлежат Sidebar. В collapsed режиме ведущая иконка скрыта, стрелка сохраняет тот же contract. Статичный section title не получает active state. Корневая поверхность использует `sidebar/surface/default` или `sidebar/surface/elevated` согласно свойству `surface`. Цвет заголовков задаёт `sidebar/section-title/foreground`. Исторический alias `sectionTitle/foreground` и токены `item/accent` сохранены в каталоге для совместимости.
+Disclosure использует одинаковые state colors для ведущей иконки группы и стрелки: `sidebar/icon/default` в покое/hover, `sidebar/icon/active` при `:active`, `item/icon/disabled` при loading. Геометрия остаётся у настоящего Button, цвета принадлежат Sidebar. В collapsed режиме ведущая иконка скрыта, стрелка сохраняет тот же contract. Статичный section title не получает active state. Корневая поверхность использует `sidebar/surface/default` или `sidebar/surface/elevated` согласно свойству `surface`. Цвет заголовков задаёт `sidebar/section-title/foreground`. Исторический alias `sectionTitle/foreground` и токены `item/accent` сохранены в каталоге для совместимости.
 
 - Если нужен отдельный token для collapsed width или mobile surface, фиксируйте `Token gap`.
 - Не используйте raw colors для selected, hover или disabled states.
@@ -292,7 +292,7 @@ Collapsible section требует label, expanded, onExpandedChange и лока
 
 Геометрия использует foundation4/8 spacing и общую control height/radius/font/icon. Full item X=8+extraX, Y=4+extraY; minimum — common control height, текст может увеличить строку. Root не навязывает ширину. Scrollable header/footer ограничены40% панели каждый, центральная navigation имеет min32px и собственную прокрутку. Это experimental foundation fallback; отдельный instance contract/width token ещё не введён. Colors — существующие sidebar surface/item/text/icon/section-title/border/focus tokens без changes tokens.json. Токены item accent сохранены в данных, но компонент их сейчас не использует.
 
-Подписи ссылок, действий и раскрывающихся групп сохраняют Regular (400) во всех состояниях. В размере M без масштабирования используется 14/20 px. Выбранный пункт выделяется фоном и обозначается через `aria-current`. Закрытая группа с текущим маршрутом показывает selected surface. Клавиатурный фокус имеет отдельную рамку, а forced colors использует системный outline. В компактном режиме название пункта визуально скрыто, поэтому различимость выбора без опоры на цвет остаётся открытой задачей доступности; полная AT-приёмка не проведена.
+Выбранный пункт показывает selected surface и более насыщенное начертание текста без цветной полоски; текущий маршрут также обозначается через `aria-current`. Закрытая группа с текущим маршрутом показывает selected surface. Клавиатурный фокус имеет отдельную рамку, а forced colors использует системный outline. В компактном режиме название пункта визуально скрыто, поэтому различимость выбора без опоры на цвет остаётся открытой задачей доступности; полная AT-приёмка не проведена.
 
 Свежая Figma сверка933:8891 пока недоступна из-за уже полученного service quota. Никакая архивная ready/score100 запись не подтверждает текущую React fidelity/AT/desktop приёмку. Runtime и реальные consumers требуют отдельных результатов SSR/Strict hydration/keyboard/routes/scroll/theme/density/визуального review; полный результат фиксируется отчётом текущего этапа.
 Закрытая группа с текущим маршрутом показывает selected group cue; disclosure получает aria-current=location и описание названием текущего route. Скрытая ссылка сохраняет свой page marker и выбор, при раскрытии group cue исчезает. Это не выбор action как страницы.

@@ -227,17 +227,17 @@ Stat / Metric должен следовать [foundation/accessibility.md](../.
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `stat-metric/label/foreground` | Label color. | `text/tertiary` |
-| `stat-metric/value/foreground` | Value color. | `text/primary` |
-| `stat-metric/unit/foreground` | Unit color. | `text/secondary` |
-| `stat-metric/trend/neutral` | Neutral trend text. | `text/tertiary` |
-| `stat-metric/trend/positive` | Positive trend text. | `status/success/text` |
-| `stat-metric/trend/warning` | Warning trend text. | `status/warning/text` |
-| `stat-metric/trend/negative` | Negative trend text. | `status/danger/text` |
-| `stat-metric/trend/icon/positive` | Positive trend icon. | `status/success/icon` |
-| `stat-metric/trend/icon/warning` | Warning trend icon. | `status/warning/icon` |
-| `stat-metric/trend/icon/negative` | Negative trend icon. | `status/danger/icon` |
-| `stat-metric/description/foreground` | Description color. | `text/tertiary` |
+| `stat-metric/label/foreground` | Label color. | `content/secondary` |
+| `stat-metric/value/foreground` | Value color. | `content/primary` |
+| `stat-metric/unit/foreground` | Unit color. | `content/secondary` |
+| `stat-metric/trend/neutral` | Neutral trend text. | `content/secondary` |
+| `stat-metric/trend/positive` | Positive trend text. | `feedback/success/content` |
+| `stat-metric/trend/warning` | Warning trend text. | `feedback/warning/content` |
+| `stat-metric/trend/negative` | Negative trend text. | `feedback/error/content` |
+| `stat-metric/trend/icon/positive` | Positive trend icon. | `feedback/success/content` |
+| `stat-metric/trend/icon/warning` | Warning trend icon. | `feedback/warning/content` |
+| `stat-metric/trend/icon/negative` | Negative trend icon. | `feedback/error/content` |
+| `stat-metric/description/foreground` | Description color. | `content/secondary` |
 
 ### Token gaps
 

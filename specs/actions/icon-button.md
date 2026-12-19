@@ -213,47 +213,47 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `icon-button/primary/surface/default` | Фон primary default. | `container/brand/default` |
-| `icon-button/primary/surface/hover` | Фон primary hover. | `container/brand/hover` |
-| `icon-button/primary/surface/pressed` | Фон primary pressed. | `container/brand/pressed` |
-| `icon-button/primary/surface/disabled` | Фон primary disabled. | `status/disabled/container` |
-| `icon-button/primary/surface/loading` | Фон primary loading. | `container/brand/default` |
-| `icon-button/primary/foreground/default` | Иконка primary default. | `text/on-brand/primary` |
-| `icon-button/primary/foreground/disabled` | Иконка primary disabled. | `status/disabled/icon` |
-| `icon-button/primary/foreground/loading` | Иконка/spinner primary loading. | `text/on-brand/primary` |
-| `icon-button/primary/border/default` | Border primary default. | `container/brand/default` |
-| `icon-button/primary/border/hover` | Border primary hover. | `container/brand/hover` |
-| `icon-button/primary/border/pressed` | Border primary pressed. | `container/brand/pressed` |
-| `icon-button/primary/border/disabled` | Border primary disabled. | `status/disabled/border` |
-| `icon-button/primary/border/loading` | Border primary loading. | `container/brand/default` |
+| `icon-button/primary/surface/default` | Фон primary default. | `action/primary/fill/rest` |
+| `icon-button/primary/surface/hover` | Фон primary hover. | `action/primary/fill/hover` |
+| `icon-button/primary/surface/pressed` | Фон primary pressed. | `action/primary/fill/pressed` |
+| `icon-button/primary/surface/disabled` | Фон primary disabled. | `disabled/fill` |
+| `icon-button/primary/surface/loading` | Фон primary loading. | `action/primary/fill/rest` |
+| `icon-button/primary/foreground/default` | Иконка primary default. | `action/primary/content` |
+| `icon-button/primary/foreground/disabled` | Иконка primary disabled. | `disabled/content` |
+| `icon-button/primary/foreground/loading` | Иконка/spinner primary loading. | `action/primary/content` |
+| `icon-button/primary/border/default` | Border primary default. | `action/primary/fill/rest` |
+| `icon-button/primary/border/hover` | Border primary hover. | `action/primary/fill/hover` |
+| `icon-button/primary/border/pressed` | Border primary pressed. | `action/primary/fill/pressed` |
+| `icon-button/primary/border/disabled` | Border primary disabled. | `disabled/border` |
+| `icon-button/primary/border/loading` | Border primary loading. | `action/primary/fill/rest` |
 
 ### Secondary, outline, ghost, text и destruction
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `icon-button/neutral/surface/default` | Фон neutral default. | `container/neutral/default` |
-| `icon-button/neutral/surface/hover` | Фон neutral hover. | `container/neutral/hover` |
-| `icon-button/neutral/surface/pressed` | Фон neutral pressed. | `container/neutral/pressed` |
-| `icon-button/neutral/surface/selected` | Фон neutral selected. | `container/neutral/selected` |
-| `icon-button/neutral/foreground/default` | Иконка neutral default. | `icon/primary` |
-| `icon-button/neutral/border/default` | Border neutral default. | `border/default` |
-| `icon-button/neutral/border/selected` | Border neutral selected. | `border/selected` |
+| `icon-button/neutral/surface/default` | Фон neutral default. | `action/secondary/fill/rest` |
+| `icon-button/neutral/surface/hover` | Фон neutral hover. | `action/secondary/fill/hover` |
+| `icon-button/neutral/surface/pressed` | Фон neutral pressed. | `action/secondary/fill/pressed` |
+| `icon-button/neutral/surface/selected` | Фон neutral selected. | `selection/neutral/fill/rest` |
+| `icon-button/neutral/foreground/default` | Иконка neutral default. | `action/secondary/content` |
+| `icon-button/neutral/border/default` | Border neutral default. | `border/control/rest` |
+| `icon-button/neutral/border/selected` | Border neutral selected. | `selection/indicator` |
 | `icon-button/ghost/surface/default` | Фон ghost default. | `color/transparent` |
-| `icon-button/ghost/surface/hover` | Фон ghost hover. | `container/neutral/hover` |
-| `icon-button/ghost/surface/pressed` | Фон ghost pressed. | `container/neutral/pressed` |
-| `icon-button/ghost/foreground/default` | Иконка ghost default. | `icon/secondary` |
-| `icon-button/ghost/foreground/hover` | Иконка ghost hover. | `icon/primary` |
-| `icon-button/danger/surface/default` | Фон danger default. | `container/danger/default` |
-| `icon-button/danger/surface/hover` | Фон danger hover. | `container/danger/hover` |
-| `icon-button/danger/surface/pressed` | Фон danger pressed. | `container/danger/pressed` |
-| `icon-button/danger/foreground/default` | Иконка danger default. | `text/on-danger/primary` |
-| `icon-button/danger/border/default` | Border danger default. | `border/danger/default` |
+| `icon-button/ghost/surface/hover` | Фон ghost hover. | `action/quiet/fill/hover` |
+| `icon-button/ghost/surface/pressed` | Фон ghost pressed. | `action/quiet/fill/pressed` |
+| `icon-button/ghost/foreground/default` | Иконка ghost default. | `content/icon` |
+| `icon-button/ghost/foreground/hover` | Иконка ghost hover. | `content/primary` |
+| `icon-button/danger/surface/default` | Фон danger default. | `action/destructive/fill/rest` |
+| `icon-button/danger/surface/hover` | Фон danger hover. | `action/destructive/fill/hover` |
+| `icon-button/danger/surface/pressed` | Фон danger pressed. | `action/destructive/fill/pressed` |
+| `icon-button/danger/foreground/default` | Иконка danger default. | `action/destructive/content` |
+| `icon-button/danger/border/default` | Border danger default. | `action/destructive/fill/rest` |
 
 ### Shared
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `icon-button/spinner/foreground` | Spinner color. | `icon/inverse` |
+| `icon-button/spinner/foreground` | Spinner color. | `content/inverse` |
 | `icon-button/focus/ring` | Focus ring. | `focus/ring` |
 
 Token gap: size, radius, padding, hit area и icon size пока описаны foundation rules, а не Icon Button component tokens.

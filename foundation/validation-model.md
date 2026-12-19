@@ -277,11 +277,11 @@ Validation states используют semantic status tokens:
 | Role | Token examples |
 |---|---|
 | Error text | status/danger/text` |
-| Error border | `status/danger/border` |
-| Error surface | `status/danger/surface` |
-| Warning text | `status/warning/text` |
-| Success text | `status/success/text` |
-| Disabled | `status/disabled/text`, `status/disabled/container`, `status/disabled/border` |
+| Error border | `feedback/error/indicator` |
+| Error surface | `feedback/error/indicator` |
+| Warning text | `feedback/warning/content` |
+| Success text | `feedback/success/content` |
+| Disabled | `disabled/content`, `disabled/fill`, `disabled/border` |
 | Focus | `focus/ring` |
 
 Component tokens должны мапиться на эти semantic tokens, а не на raw color values.

@@ -261,7 +261,7 @@ Feedback или notification закрыт пользователем или си
 | `active` / `pressed` | Более сильная pressed-поверхность. | */pressed |
 | `focus` | Видимое focus ring поверх текущего state. | `focus/ring` |
 | `selected` | Устойчивый выбранный стиль. | brand/selected component tokens |
-| `checked` | Отмеченный control. | `container/brand/default`, text/on-brand/* |
+| `checked` | Отмеченный control. | `action/primary/fill/rest`, text/on-brand/* |
 | `open` | Trigger показывает раскрытое состояние; overlay видим. | component tokens + elevation |
 | `error` | Error text/border/surface. | status/danger/* |
 | `warning` | Warning text/border/surface. | status/warning/* |

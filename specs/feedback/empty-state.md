@@ -209,17 +209,17 @@ Empty State следует [foundation/accessibility.md](../foundation/accessibi
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Illustration foreground | `empty-state/illustration/foreground` | Основной цвет иконки или иллюстрации. | `icon/muted` |
-| Illustration accent | `empty-state/illustration/accent` | Акцентный цвет иллюстрации. | `icon/brand` |
-| Title foreground | `empty-state/title/foreground` | Цвет заголовка. | `text/primary` |
-| Description foreground | `empty-state/description/foreground` | Цвет описания. | `text/secondary` |
-| Action foreground | `empty-state/action/foreground` | Цвет текстового secondary action или link-like action. | `text/brand` |
+| Illustration foreground | `empty-state/illustration/foreground` | Основной цвет иконки или иллюстрации. | `content/icon` |
+| Illustration accent | `empty-state/illustration/accent` | Акцентный цвет иллюстрации. | `selection/indicator` |
+| Title foreground | `empty-state/title/foreground` | Цвет заголовка. | `content/primary` |
+| Description foreground | `empty-state/description/foreground` | Цвет описания. | `content/secondary` |
+| Action foreground | `empty-state/action/foreground` | Цвет текстового secondary action или link-like action. | `link/rest` |
 
 ### Экспериментальная React-реализация
 
 `EmptyState` экспортируется из `@seda-ai/ui`: заголовок обязателен, описание и декоративное `media` необязательны; причины и размеры передаются как props. Действиями управляет приложение через callbacks, а отображаются они существующими SEDA Button. `media` скрывается от вспомогательных технологий и не должно содержать интерактивные элементы; объявление изменений принадлежит контейнеру приложения. Реализация подключена к пустому результату фильтра команды и к Studio preview.
 
-Сейчас применяются цветовые токены `illustration/foreground`, `title/foreground` и `description/foreground`. `illustration/accent` и `action/foreground` пока не привязаны: кнопки сохраняют собственные токены. Экспериментальный контракт `compileComposition` проверяет содержимое, действия и три применяемых цветовых токена, не назначая компоненту геометрию контрола. Он не подтверждает реальный DOM: полная проверка состояний, размеров, доступности и платформенная приёмка ещё не выполнены; наличие runtime и предпросмотра не означает готовность компонента.
+Сейчас применяются цветовые токены `illustration/foreground`, `title/foreground` и `description/foreground`. `illustration/accent` и `empty-state/action/foreground` пока не привязаны: кнопки сохраняют собственные токены. Экспериментальный контракт `compileComposition` проверяет содержимое, действия и три применяемых цветовых токена, не назначая компоненту геометрию контрола. Он не подтверждает реальный DOM: полная проверка состояний, размеров, доступности и платформенная приёмка ещё не выполнены; наличие runtime и предпросмотра не означает готовность компонента.
 
 ### Token gaps
 

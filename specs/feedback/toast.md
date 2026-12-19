@@ -251,23 +251,23 @@ Toast следует [foundation/accessibility.md](../../foundation/accessibilit
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
 | Surface neutral | `toast/surface/default` | Фон neutral Toast. | `surface/inverse` |
-| Surface info | `toast/surface/info` | Фон info Toast. | `status/info/container` |
-| Surface success | `toast/surface/success` | Фон success Toast. | `status/success/container` |
-| Surface warning | `toast/surface/warning` | Фон warning Toast. | `status/warning/container` |
-| Surface error | `toast/surface/danger` | Фон `intent=error`. | `status/danger/container` |
-| Foreground default | `toast/foreground/default` | Основной текст на neutral surface. | `text/on-inverse/primary` |
-| Foreground secondary | `toast/foreground/secondary` | Вторичный текст на neutral surface. | `text/on-inverse/secondary` |
-| Foreground on status | `toast/foreground/onStatus` | Текст на status surface. | `text/on-brand/primary` |
-| Icon neutral | `toast/icon/default` | Иконка neutral Toast. | `icon/inverse` |
-| Icon info | `toast/icon/info` | Иконка info Toast. | `status/info/icon` |
-| Icon success | `toast/icon/success` | Иконка success Toast. | `status/success/icon` |
-| Icon warning | `toast/icon/warning` | Иконка warning Toast. | `status/warning/icon` |
-| Icon error | `toast/icon/danger` | Иконка `intent=error`. | `status/danger/icon` |
-| Action foreground | `toast/action/foreground` | Базовый цвет action text. | `text/on-inverse/primary` |
-| Action foreground default | `toast/action/foreground/default` | Action default state. | `text/on-inverse/primary` |
-| Action foreground hover | `toast/action/foreground/hover` | Action hover state. | `text/on-inverse/secondary` |
-| Close icon default | `toast/close/icon/default` | Close icon default. | `icon/inverse` |
-| Close icon hover | `toast/close/icon/hover` | Close icon hover. | `text/on-inverse/primary` |
+| Surface info | `toast/surface/info` | Фон info Toast. | `feedback/info/fill` |
+| Surface success | `toast/surface/success` | Фон success Toast. | `feedback/success/fill` |
+| Surface warning | `toast/surface/warning` | Фон warning Toast. | `feedback/warning/fill` |
+| Surface error | `toast/surface/danger` | Фон `intent=error`. | `feedback/error/fill` |
+| Foreground default | `toast/foreground/default` | Основной текст на neutral surface. | `content/inverse` |
+| Foreground secondary | `toast/foreground/secondary` | Вторичный текст на neutral surface. | `content/inverse` |
+| Foreground on status | `toast/foreground/onStatus` | Текст на status surface. | `content/primary` |
+| Icon neutral | `toast/icon/default` | Иконка neutral Toast. | `content/inverse` |
+| Icon info | `toast/icon/info` | Иконка info Toast. | `feedback/info/content` |
+| Icon success | `toast/icon/success` | Иконка success Toast. | `feedback/success/content` |
+| Icon warning | `toast/icon/warning` | Иконка warning Toast. | `feedback/warning/content` |
+| Icon error | `toast/icon/danger` | Иконка `intent=error`. | `feedback/error/content` |
+| Action foreground | `toast/action/foreground` | Базовый цвет action text. | `content/inverse` |
+| Action foreground default | `toast/action/foreground/default` | Action default state. | `content/inverse` |
+| Action foreground hover | `toast/action/foreground/hover` | Action hover state. | `content/inverse` |
+| Close icon default | `toast/close/icon/default` | Close icon default. | `content/inverse` |
+| Close icon hover | `toast/close/icon/hover` | Close icon hover. | `content/inverse` |
 | Focus ring | `toast/focus/ring` | Focus outline для action и close. | `focus/ring` |
 
 ### Token gaps

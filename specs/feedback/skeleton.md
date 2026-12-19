@@ -224,9 +224,9 @@ Skeleton следует [foundation/accessibility.md](../foundation/accessibilit
 
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
-| Surface default | `skeleton/surface/default` | Базовая поверхность placeholder. | `status/disabled/container` |
-| Surface subtle | `skeleton/surface/subtle` | Более мягкая поверхность placeholder. | `surface/subtle` |
-| Shine default | `skeleton/shine/default` | Блик wave/shimmer animation. | `surface/base` |
+| Surface default | `skeleton/surface/default` | Базовая поверхность placeholder. | `disabled/fill` |
+| Surface subtle | `skeleton/surface/subtle` | Более мягкая поверхность placeholder. | `surface/inset` |
+| Shine default | `skeleton/shine/default` | Блик wave/shimmer animation. | `surface/panel` |
 
 ### Token gaps
 
@@ -336,4 +336,4 @@ Skeleton следует [foundation/accessibility.md](../foundation/accessibilit
 
 ## Owner Design defaults
 
-Owner defaults адресуют native shape `text/circle/rectangle/rounded`. `data-size=s/m/l/xl` наследуется от Provider только для выбора owner recipe; публичного Skeleton.size нет. `root` задаёт width/height и radius для text/rounded; circle остаётся квадратом с круглой маской, rectangle сохраняет прямые углы. Явная геометрия экземпляра через style имеет приоритет перед defaults; в Lab owner preview использует fallback CSS variables, чтобы изменения были видимы. Loading region продолжает владеть aria-busy и статусом; сам Skeleton декоративный.
+Owner defaults адресуют native shape `text, circle, rectangle, rounded`. `data-size=s/m/l/xl` наследуется от Provider только для выбора owner recipe; публичного Skeleton.size нет. `root` задаёт width/height и radius для text/rounded; circle остаётся квадратом с круглой маской, rectangle сохраняет прямые углы. Явная геометрия экземпляра через style имеет приоритет перед defaults; в Lab owner preview использует fallback CSS variables, чтобы изменения были видимы. Loading region продолжает владеть aria-busy и статусом; сам Skeleton декоративный.

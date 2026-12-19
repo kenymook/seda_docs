@@ -130,14 +130,14 @@ SEDA использует outline-иконки как базовый стиль.
 | Сценарий | Токен |
 |---|---|
 | Декоративная иконка рядом с текстом | Наследует цвет текста |
-| Secondary icon | `text/tertiary` |
-| Default action icon | `text/secondary` или `text/primary` |
-| Icon on brand surface | `text/on-brand/primary` |
-| Icon on inverse surface | `text/on-inverse/primary` |
-| Error icon | `status/danger/text` или `status/danger/surface` |
-| Warning icon | `status/warning/text` или `status/warning/surface` |
-| Success icon | `status/success/text` или `status/success/surface` |
-| Disabled icon | `status/disabled/text` |
+| Secondary icon | `content/secondary` |
+| Default action icon | `content/secondary` или `content/primary` |
+| Icon on brand surface | `action/primary/content` |
+| Icon on inverse surface | `content/inverse` |
+| Error icon | `feedback/error/content` или `feedback/error/indicator` |
+| Warning icon | `feedback/warning/content` или `feedback/warning/indicator` |
+| Success icon | `feedback/success/content` или `feedback/success/indicator` |
+| Disabled icon | `disabled/content` |
 
 Контраст meaningful icon должен быть минимум `3:1` к соседнему цвету.
 
@@ -189,7 +189,7 @@ SEDA использует outline-иконки как базовый стиль.
 - Empty state title и description должны объяснять состояние без иллюстрации.
 - Если иллюстрация не добавляет уникальный смысл, скрывайте её от screen reader.
 - Иллюстрации не должны быть визуально тяжелее основного action.
-- Используйте `text/tertiary` или мягкие semantic colors, если иллюстрация не является брендовым элементом.
+- Используйте `content/secondary` или мягкие semantic colors, если иллюстрация не является брендовым элементом.
 
 ---
 

@@ -190,40 +190,40 @@ Accordion — набор сворачиваемых секций, где каж�
 | Component token | Роль | Semantic token |
 |---|---|---|
 | `accordion/trigger/surface/default` | Фон trigger по умолчанию. | `color/transparent` |
-| `accordion/trigger/surface/hover` | Фон trigger hover. | `container/neutral/hover` |
-| `accordion/trigger/surface/active` | Фон trigger active. | `container/neutral/pressed` |
+| `accordion/trigger/surface/hover` | Фон trigger hover. | `action/quiet/fill/hover` |
+| `accordion/trigger/surface/active` | Фон trigger active. | `action/quiet/fill/pressed` |
 | `accordion/trigger/surface/disabled` | Фон disabled trigger. | `color/transparent` |
 | `accordion/trigger/surface/expanded` | Фон expanded trigger. | `color/transparent` |
-| `accordion/trigger/foreground/default` | Текст trigger. | `text/primary` |
-| `accordion/trigger/foreground/hover` | Текст trigger hover. | `text/primary` |
-| `accordion/trigger/foreground/disabled` | Текст disabled trigger. | `status/disabled/text` |
-| `accordion/trigger/foreground/expanded` | Текст expanded trigger. | `text/primary` |
-| `accordion/trigger/icon/default` | Иконка trigger. | `icon/tertiary` |
-| `accordion/trigger/icon/hover` | Иконка hover. | `icon/secondary` |
-| `accordion/trigger/icon/expanded` | Иконка expanded. | `icon/primary` |
-| `accordion/trigger/icon/disabled` | Иконка disabled. | `status/disabled/icon` |
-| `accordion/trigger/border/default` | Border trigger по умолчанию. | `border/subtle` |
-| `accordion/trigger/border/hover` | Border trigger при hover. | `border/default` |
-| `accordion/panel/surface/default` | Фон panel. | `surface/base` |
+| `accordion/trigger/foreground/default` | Текст trigger. | `content/primary` |
+| `accordion/trigger/foreground/hover` | Текст trigger hover. | `content/primary` |
+| `accordion/trigger/foreground/disabled` | Текст disabled trigger. | `disabled/content` |
+| `accordion/trigger/foreground/expanded` | Текст expanded trigger. | `content/primary` |
+| `accordion/trigger/icon/default` | Иконка trigger. | `content/icon` |
+| `accordion/trigger/icon/hover` | Иконка hover. | `content/icon` |
+| `accordion/trigger/icon/expanded` | Иконка expanded. | `content/primary` |
+| `accordion/trigger/icon/disabled` | Иконка disabled. | `disabled/content` |
+| `accordion/trigger/border/default` | Border trigger по умолчанию. | `border/divider` |
+| `accordion/trigger/border/hover` | Border trigger при hover. | `border/outline` |
+| `accordion/panel/surface/default` | Фон panel. | `surface/panel` |
 | `accordion/panel/surface/raised` | Raised panel surface. | `surface/raised` |
 | `accordion/panel/surface/elevated` | Elevated panel surface. | `surface/raised` |
-| `accordion/panel/border/default` | Panel border. | `border/subtle` |
-| `accordion/panel/border/bordered` | Bordered panel border. | `border/default` |
-| `accordion/panel/foreground/default` | Текст panel. | `text/secondary` |
+| `accordion/panel/border/default` | Panel border. | `border/divider` |
+| `accordion/panel/border/bordered` | Bordered panel border. | `border/outline` |
+| `accordion/panel/foreground/default` | Текст panel. | `content/secondary` |
 
 ### Container states
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `accordion/border/default` | Разделитель default. | `border/default` |
-| `accordion/border/hover` | Разделитель hover. | `border/hover` |
-| `accordion/border/bordered` | Border для bordered variant. | `border/default` |
-| `accordion/border/elevated` | Border для elevated variant. | `border/subtle` |
-| `accordion/border/disabled` | Disabled border. | `status/disabled/border` |
+| `accordion/border/default` | Разделитель default. | `border/outline` |
+| `accordion/border/hover` | Разделитель hover. | `border/control/hover` |
+| `accordion/border/bordered` | Border для bordered variant. | `border/outline` |
+| `accordion/border/elevated` | Border для elevated variant. | `border/divider` |
+| `accordion/border/disabled` | Disabled border. | `disabled/border` |
 | `accordion/focus/ring` | Focus ring. | `focus/ring` |
-| `accordion/disabled/foreground` | Disabled foreground. | `status/disabled/text` |
+| `accordion/disabled/foreground` | Disabled foreground. | `disabled/content` |
 | `accordion/surface/default` | Container surface default. | `color/transparent` |
-| `accordion/surface/bordered` | Container surface bordered. | `surface/base` |
+| `accordion/surface/bordered` | Container surface bordered. | `surface/panel` |
 | `accordion/surface/elevated` | Container surface elevated. | `surface/raised` |
 | `accordion/surface/disabled` | Container surface disabled. | `color/transparent` |
 

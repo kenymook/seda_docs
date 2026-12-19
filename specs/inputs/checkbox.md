@@ -157,32 +157,32 @@ Figma component set: `checkbox`. Node id: `1090:16624`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/checkbox/surface/default` | Root surface | `surface/base` |
-| `$collections/components/$modes/Mode 1/checkbox/surface/checked` | Checked surface | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/checkbox/icon/default` | Checked icon | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/checkbox/label/default` | Label default | `text/primary` |
-| `$collections/components/$modes/Mode 1/checkbox/label/disabled` | Label disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/checkbox/helper/default` | Helper text | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/checkbox/helper/error` | Error helper | `status/danger/text` |
+| `$collections/components/$modes/Mode 1/checkbox/surface/default` | Root surface | `surface/panel` |
+| `$collections/components/$modes/Mode 1/checkbox/surface/checked` | Checked surface | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/checkbox/icon/default` | Checked icon | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/checkbox/label/default` | Label default | `content/primary` |
+| `$collections/components/$modes/Mode 1/checkbox/label/disabled` | Label disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/checkbox/helper/default` | Helper text | `content/secondary` |
+| `$collections/components/$modes/Mode 1/checkbox/helper/error` | Error helper | `feedback/error/content` |
 | `$collections/components/$modes/Mode 1/checkbox/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/checkbox/disabled/surface` | Disabled surface | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/checkbox/disabled/border` | Disabled border | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/default` | Control surface default | `surface/base` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/hover` | Control surface hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/active` | Control surface active | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/checked` | Control surface checked | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/indeterminate` | Control surface indeterminate | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/error` | Control surface error | `status/danger/container` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/disabled` | Control surface disabled | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/default` | Control border default | `border/control/default` |
+| `$collections/components/$modes/Mode 1/checkbox/disabled/surface` | Disabled surface | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/checkbox/disabled/border` | Disabled border | `disabled/border` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/default` | Control surface default | `surface/panel` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/checked` | Control surface checked | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/indeterminate` | Control surface indeterminate | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/error` | Control surface error | `field/fill/invalid` |
+| `$collections/components/$modes/Mode 1/checkbox/control/surface/disabled` | Control surface disabled | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/checkbox/control/border/default` | Control border default | `border/control/rest` |
 | `$collections/components/$modes/Mode 1/checkbox/control/border/hover` | Control border hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/checked` | Control border checked | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/error` | Control border error | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/disabled` | Control border disabled | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/checked` | Check icon | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/indeterminate` | Indeterminate icon | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/error` | Checked/mixed error marker | `status/danger/icon` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/disabled` | Disabled icon | `status/disabled/icon` |
+| `$collections/components/$modes/Mode 1/checkbox/control/border/checked` | Control border checked | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/checkbox/control/border/error` | Control border error | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/checkbox/control/border/disabled` | Control border disabled | `disabled/border` |
+| `$collections/components/$modes/Mode 1/checkbox/control/icon/checked` | Check icon | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/checkbox/control/icon/indeterminate` | Indeterminate icon | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/checkbox/control/icon/error` | Checked/mixed error marker | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/checkbox/control/icon/disabled` | Disabled icon | `disabled/content` |
 
 ### Token gaps
 

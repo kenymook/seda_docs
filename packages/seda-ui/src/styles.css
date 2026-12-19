@@ -1,3 +1,5 @@
+@import "./colors.css";
+
 :where(.seda-button, .seda-icon-button, .seda-link, .seda-field, .seda-choice, .seda-toggle, .seda-badge, .seda-tag, .seda-alert, .seda-toast, .seda-file-upload) {
   box-sizing: border-box;
   font-family: var(--seda-font-family, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
@@ -16,7 +18,7 @@
 }
 
 :where(.seda-button, .seda-icon-button, .seda-link, .seda-field__control, .seda-choice__control, .seda-toggle__control, .seda-tag, .seda-tag__dismiss, .seda-alert__action, .seda-alert__dismiss, .seda-toast__action, .seda-toast__dismiss):focus-visible {
-  outline: 2px solid var(--seda-focus-ring, var(--focus-ring, #2563eb));
+  outline: 2px solid var(--seda-focus-ring, var(--focus-ring));
   outline-offset: 2px;
 }
 
@@ -27,7 +29,7 @@
   --seda-button-font-size: 14px;
   --seda-button-line-height: 20px;
   align-items: center;
-  border: 1px solid var(--seda-button-border, var(--button-secondary-border-default, transparent));
+  border: 1px solid var(--seda-button-border, transparent);
   border-radius: var(--seda-button-radius);
   cursor: pointer;
   display: inline-flex;
@@ -39,7 +41,7 @@
   line-height: var(--seda-button-line-height);
   min-width: max-content;
   padding: 0 var(--seda-button-padding-x);
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
   user-select: none;
 }
 
@@ -68,30 +70,90 @@
 }
 
 .seda-button[data-variant="primary"] {
-  background: var(--button-primary-surface-default, var(--container-brand-default, #2563eb));
-  border-color: var(--button-primary-border-default, transparent);
-  color: var(--button-primary-foreground-default, var(--text-on-brand-primary, #ffffff));
+  --seda-fill: var(--button-primary-surface-default);
+  --seda-hover: var(--button-primary-surface-hover);
+  --seda-pressed: var(--button-primary-surface-pressed);
+  --seda-ink: var(--button-primary-foreground-default);
+  --seda-stroke: var(--button-primary-border-default);
+  --seda-stroke-hover: var(--button-primary-border-hover);
 }
 
-.seda-button[data-variant="secondary"],
-.seda-button[data-variant="outline"] {
-  background: var(--button-secondary-surface-default, var(--surface-base, #ffffff));
-  border-color: var(--button-secondary-border-default, var(--border-default, #d1d5db));
-  color: var(--button-secondary-foreground-default, var(--text-primary, #111827));
+.seda-icon-button[data-variant="primary"] {
+  --seda-fill: var(--icon-button-primary-surface-default);
+  --seda-hover: var(--icon-button-primary-surface-hover);
+  --seda-pressed: var(--icon-button-primary-surface-pressed);
+  --seda-ink: var(--icon-button-primary-foreground-default);
+  --seda-stroke: var(--icon-button-primary-border-default);
+  --seda-stroke-hover: var(--icon-button-primary-border-hover);
 }
 
-.seda-button[data-variant="ghost"],
-.seda-button[data-variant="text"] {
-  background: transparent;
-  border-color: transparent;
-  color: var(--button-ghost-foreground-default, var(--text-primary, #111827));
+.seda-button[data-variant="secondary"] {
+  --seda-fill: var(--button-secondary-surface-default);
+  --seda-hover: var(--button-secondary-surface-hover);
+  --seda-pressed: var(--button-secondary-surface-pressed);
+  --seda-ink: var(--button-secondary-foreground-default);
+  --seda-stroke: var(--button-secondary-border-default);
+  --seda-stroke-hover: var(--button-secondary-border-hover);
+}
+
+.seda-icon-button:is([data-variant="secondary"], [data-variant="neutral"]) {
+  --seda-fill: var(--icon-button-neutral-surface-default);
+  --seda-hover: var(--icon-button-neutral-surface-hover);
+  --seda-pressed: var(--icon-button-neutral-surface-pressed);
+  --seda-ink: var(--icon-button-neutral-foreground-default);
+  --seda-stroke: var(--icon-button-neutral-border-default);
+  --seda-stroke-hover: var(--icon-button-neutral-border-hover);
+}
+
+:is(.seda-button, .seda-icon-button)[data-variant="outline"] {
+  --seda-stroke: var(--border-control-rest);
+  --seda-stroke-hover: var(--border-control-hover);
 }
 
 .seda-button[data-variant="destruction"] {
-  background: var(--button-destruction-surface-default, var(--status-danger-container, #fee2e2));
-  border-color: var(--button-destruction-border-default, var(--status-danger-border, #ef4444));
-  color: var(--button-destruction-foreground-default, var(--status-danger-text, #991b1b));
+  --seda-fill: var(--button-destruction-surface-default);
+  --seda-hover: var(--button-destruction-surface-hover);
+  --seda-pressed: var(--button-destruction-surface-pressed);
+  --seda-ink: var(--button-destruction-foreground-default);
 }
+
+.seda-icon-button[data-variant="destruction"] {
+  --seda-fill: var(--icon-button-danger-surface-default);
+  --seda-hover: var(--icon-button-danger-surface-hover);
+  --seda-pressed: var(--icon-button-danger-surface-pressed);
+  --seda-ink: var(--icon-button-danger-foreground-default);
+}
+
+.seda-button, .seda-icon-button {
+  --seda-fill: transparent;
+  --seda-hover: var(--action-quiet-fill-hover);
+  --seda-pressed: var(--action-quiet-fill-pressed);
+  --seda-ink: var(--content-primary);
+  --seda-stroke: transparent;
+  --seda-stroke-hover: transparent;
+  background: var(--seda-fill);
+  border-color: var(--seda-stroke);
+  color: var(--seda-ink);
+}
+
+.seda-button[data-variant="ghost"] { --seda-ink: var(--button-ghost-foreground-default); }
+.seda-button[data-variant="text"] { --seda-ink: var(--button-text-foreground-default); }
+.seda-icon-button:is([data-variant="ghost"], [data-variant="text"]) { --seda-ink: var(--icon-button-ghost-foreground-default); }
+
+.seda-button:not(:disabled, [aria-disabled="true"]):hover { transform: translateY(-1px); }
+.seda-button:not(:disabled, [aria-disabled="true"]):active { transform: translateY(0); }
+
+:is(.seda-button, .seda-icon-button):not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--seda-hover);
+  border-color: var(--seda-stroke-hover);
+}
+
+:is(.seda-button, .seda-icon-button):not(:disabled, [aria-disabled="true"]):active {
+  background: var(--seda-pressed);
+}
+
+.seda-icon-button[data-selected="true"] { background: var(--selection-neutral-fill-rest); color: var(--content-primary); }
+.seda-icon-button[data-selected="true"]:not(:disabled, [aria-disabled="true"]):hover { background: var(--selection-neutral-fill-hover); }
 
 .seda-button[data-full-width="true"] {
   width: 100%;
@@ -102,7 +164,11 @@
 .seda-icon-button:disabled,
 .seda-icon-button[aria-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.56;
+}
+:is(.seda-button, .seda-icon-button):is(:disabled, [aria-disabled="true"]):not([data-loading="true"]) {
+  background: var(--disabled-fill);
+  border-color: var(--disabled-border);
+  color: var(--disabled-content);
 }
 
 .seda-button__spinner,
@@ -129,10 +195,9 @@
 
 .seda-icon-button {
   align-items: center;
-  background: var(--icon-button-neutral-surface-default, var(--surface-base, #ffffff));
-  border: 1px solid var(--icon-button-neutral-border-default, var(--border-default, #d1d5db));
+  border-width: 1px;
+  border-style: solid;
   border-radius: var(--seda-button-radius, 8px);
-  color: var(--icon-button-neutral-foreground-default, var(--text-primary, #111827));
   cursor: pointer;
   display: inline-flex;
   height: var(--seda-button-height, 32px);
@@ -141,42 +206,24 @@
   width: var(--seda-button-height, 32px);
 }
 
-.seda-icon-button[data-variant="primary"] {
-  background: var(--icon-button-primary-surface-default, var(--container-brand-default, #2563eb));
-  border-color: var(--icon-button-primary-border-default, transparent);
-  color: var(--icon-button-primary-foreground-default, var(--text-on-brand-primary, #ffffff));
-}
-
-.seda-icon-button[data-variant="secondary"],
-.seda-icon-button[data-variant="outline"] {
-  background: var(--icon-button-secondary-surface-default, var(--surface-base, #ffffff));
-  border-color: var(--icon-button-secondary-border-default, var(--border-default, #d1d5db));
-  color: var(--icon-button-secondary-foreground-default, var(--text-primary, #111827));
-}
-
-.seda-icon-button[data-variant="ghost"],
-.seda-icon-button[data-variant="text"] {
-  background: transparent;
-  border-color: transparent;
-}
-
-.seda-icon-button[data-variant="destruction"] {
-  background: var(--icon-button-destruction-surface-default, var(--status-danger-container, #fee2e2));
-  border-color: var(--icon-button-destruction-border-default, var(--status-danger-border, #ef4444));
-  color: var(--icon-button-destruction-foreground-default, var(--status-danger-text, #991b1b));
-}
-
 .seda-link {
   align-items: center;
-  color: var(--link-foreground-default, var(--text-link, #2563eb));
+  color: var(--link-default-foreground-default);
   display: inline-flex;
   gap: 4px;
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-.seda-link[aria-disabled="true"] {
-  color: var(--link-foreground-disabled, var(--status-disabled-text, #9ca3af));
+.seda-link[data-variant="default"]:is(:visited,[data-visited="true"]) { color: var(--link-default-foreground-visited); }
+.seda-link[data-variant="default"]:hover:not([aria-disabled="true"]) { color: var(--link-default-foreground-hover); }
+.seda-link[data-variant="default"]:active:not([aria-disabled="true"]) { color: var(--link-default-foreground-pressed); }
+.seda-link[data-variant="subtle"] { color: var(--link-subtle-foreground-default); }
+.seda-link[data-variant="subtle"]:hover:not([aria-disabled="true"]) { color: var(--link-subtle-foreground-hover); }
+.seda-link[data-variant="inverse"] { color: var(--link-inverse-foreground-default); }
+.seda-link[data-variant="danger"] { color: var(--feedback-error-content); }
+.seda-link[data-variant][aria-disabled="true"] {
+  color: var(--link-disabled-foreground);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -189,17 +236,17 @@
 .seda-field__label,
 .seda-choice__label,
 .seda-toggle__label {
-  color: var(--text-primary, #111827);
+  color: var(--content-primary);
   font-size: 14px;
   line-height: 20px;
 }
 
 .seda-field__control {
   align-items: center;
-  background: var(--seda-field-surface, var(--surface-base, #ffffff));
-  border: 1px solid var(--seda-field-border, var(--border-default, #d1d5db));
+  background: var(--seda-field-surface, var(--text-field-surface-default));
+  border: 1px solid var(--seda-field-border, var(--text-field-border-default));
   border-radius: 8px;
-  color: var(--text-primary, #111827);
+  color: var(--content-primary);
   display: inline-flex;
   gap: 8px;
   min-height: 32px;
@@ -230,23 +277,44 @@
   padding: 0;
 }
 
+.seda-field__control:has(select) { --seda-field-surface: var(--select-surface-default); --seda-field-border: var(--select-border-default); }
+
+.seda-field__control:hover { --seda-field-surface: var(--text-field-surface-hover); --seda-field-border: var(--text-field-border-hover); }
+.seda-field__control:has(select):hover { --seda-field-surface: var(--select-surface-hover); --seda-field-border: var(--select-border-hover); }
+
+.seda-field__control:focus-within { --seda-field-surface: var(--text-field-surface-focus); --seda-field-border: var(--text-field-border-focus); }
+.seda-field__control:has(select):focus-within { --seda-field-surface: var(--select-surface-focus); --seda-field-border: var(--select-border-focus); }
+
+.seda-field__control:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.seda-field__input::placeholder { color: var(--field-placeholder); opacity: 1; }
+
+.seda-field__control:has(input[readonly]) { --seda-field-surface: var(--field-fill-read-only); }
+
 .seda-field[data-state="error"] .seda-field__control {
-  --seda-field-border: var(--status-danger-border, #ef4444);
-  --seda-field-surface: var(--status-danger-container, #fff7f7);
+  --seda-field-border: var(--text-field-border-error);
+  --seda-field-surface: var(--text-field-surface-error);
 }
 
-.seda-field[data-disabled="true"] {
-  opacity: 0.6;
+.seda-field[data-state="error"] .seda-field__control:has(select) {
+  --seda-field-border: var(--select-border-error);
+  --seda-field-surface: var(--select-surface-error);
+}
+
+.seda-field[data-disabled="true"] .seda-field__control {
+  --seda-field-border: var(--disabled-border);
+  --seda-field-surface: var(--disabled-fill);
+  color: var(--disabled-content);
 }
 
 .seda-field__message {
-  color: var(--text-tertiary, #6b7280);
+  color: var(--content-secondary);
   font-size: 12px;
   line-height: 16px;
 }
 
 .seda-field__message[data-tone="error"] {
-  color: var(--status-danger-text, #991b1b);
+  color: var(--feedback-error-content);
 }
 
 .seda-choice,
@@ -270,11 +338,12 @@
 }
 
 .seda-choice__control {
-  accent-color: var(--container-brand-default, #2563eb);
+  accent-color: var(--checkbox-control-surface-checked);
   height: 16px;
   margin: 2px 0 0;
   width: 16px;
 }
+.seda-choice__control[type="radio"] { accent-color: var(--radio-control-surface-selected); }
 
 .seda-choice__content,
 .seda-toggle__content {
@@ -284,7 +353,7 @@
 
 .seda-toggle__control {
   appearance: none;
-  background: var(--toggle-track-off-default, var(--container-neutral-default, #d1d5db));
+  background: var(--toggle-track-off-default);
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -295,7 +364,7 @@
 }
 
 .seda-toggle__control::after {
-  background: var(--toggle-thumb-default, var(--surface-base, #ffffff));
+  background: var(--toggle-thumb-default);
   border-radius: 999px;
   content: "";
   height: 16px;
@@ -307,12 +376,19 @@
 }
 
 .seda-toggle__control:checked {
-  background: var(--toggle-track-on-default, var(--container-brand-default, #2563eb));
+  background: var(--toggle-track-on-default);
 }
 
 .seda-toggle__control:checked::after {
+  background: var(--toggle-thumb-on);
   transform: translateX(16px);
 }
+
+.seda-toggle__control:disabled { background: var(--disabled-fill); }
+.seda-toggle__control:disabled::after { background: var(--disabled-content); }
+.seda-field:has(:disabled) .seda-field__label,
+.seda-choice:has(:disabled) .seda-choice__label,
+.seda-toggle:has(:disabled) .seda-toggle__label { color: var(--disabled-content); }
 
 .seda-badge {
   --seda-badge-height: 20px;
@@ -321,10 +397,10 @@
   --seda-badge-font-size: 12px;
   --seda-badge-line-height: 16px;
   align-items: center;
-  background: var(--seda-badge-surface, var(--badge-surface-neutral, var(--container-neutral-default, #e5e7eb)));
+  background: var(--seda-badge-surface, var(--badge-surface-neutral));
   border: 1px solid var(--seda-badge-border, var(--badge-border-neutral, transparent));
   border-radius: 999px;
-  color: var(--seda-badge-foreground, var(--badge-foreground-neutral, var(--text-primary, #111827)));
+  color: var(--seda-badge-foreground, var(--badge-foreground-neutral));
   display: inline-flex;
   font-size: var(--seda-badge-font-size);
   font-weight: 600;
@@ -374,68 +450,68 @@
 
 .seda-badge[data-tone="brand"],
 .seda-tag[data-tone="brand"] {
-  --seda-badge-surface: var(--badge-surface-brand, var(--container-brand-default, #2563eb));
+  --seda-badge-surface: var(--badge-surface-brand);
   --seda-badge-border: var(--badge-border-brand, transparent);
-  --seda-badge-foreground: var(--badge-foreground-brand, var(--text-on-brand-primary, #ffffff));
-  --seda-tag-surface: var(--tag-surface-brand, var(--container-brand-default, #2563eb));
+  --seda-badge-foreground: var(--badge-foreground-brand);
+  --seda-tag-surface: var(--tag-surface-brand);
   --seda-tag-border: var(--tag-border-brand, transparent);
-  --seda-tag-foreground: var(--tag-foreground-brand, var(--text-on-brand-primary, #ffffff));
+  --seda-tag-foreground: var(--tag-foreground-brand);
 }
 
 .seda-badge[data-tone="info"],
 .seda-tag[data-tone="info"] {
-  --seda-badge-surface: var(--badge-surface-info, var(--status-info-surface, #dbeafe));
+  --seda-badge-surface: var(--badge-surface-info);
   --seda-badge-border: var(--badge-border-info, transparent);
-  --seda-badge-foreground: var(--badge-foreground-info, var(--status-info-text, #1d4ed8));
-  --seda-tag-surface: var(--tag-surface-info, var(--status-info-surface, #dbeafe));
+  --seda-badge-foreground: var(--badge-foreground-info);
+  --seda-tag-surface: var(--tag-surface-info);
   --seda-tag-border: var(--tag-border-info, transparent);
-  --seda-tag-foreground: var(--tag-foreground-info, var(--status-info-text, #1d4ed8));
+  --seda-tag-foreground: var(--tag-foreground-info);
 }
 
 .seda-badge[data-tone="success"],
 .seda-tag[data-tone="success"] {
-  --seda-badge-surface: var(--badge-surface-success, var(--status-success-surface, #dcfce7));
+  --seda-badge-surface: var(--badge-surface-success);
   --seda-badge-border: var(--badge-border-success, transparent);
-  --seda-badge-foreground: var(--badge-foreground-success, var(--status-success-text, #166534));
-  --seda-tag-surface: var(--tag-surface-success, var(--status-success-surface, #dcfce7));
+  --seda-badge-foreground: var(--badge-foreground-success);
+  --seda-tag-surface: var(--tag-surface-success);
   --seda-tag-border: var(--tag-border-success, transparent);
-  --seda-tag-foreground: var(--tag-foreground-success, var(--status-success-text, #166534));
+  --seda-tag-foreground: var(--tag-foreground-success);
 }
 
 .seda-badge[data-tone="warning"],
 .seda-tag[data-tone="warning"] {
-  --seda-badge-surface: var(--badge-surface-warning, var(--status-warning-surface, #fef3c7));
+  --seda-badge-surface: var(--badge-surface-warning);
   --seda-badge-border: var(--badge-border-warning, transparent);
-  --seda-badge-foreground: var(--badge-foreground-warning, var(--status-warning-text, #92400e));
-  --seda-tag-surface: var(--tag-surface-warning, var(--status-warning-surface, #fef3c7));
+  --seda-badge-foreground: var(--badge-foreground-warning);
+  --seda-tag-surface: var(--tag-surface-warning);
   --seda-tag-border: var(--tag-border-warning, transparent);
-  --seda-tag-foreground: var(--tag-foreground-warning, var(--status-warning-text, #92400e));
+  --seda-tag-foreground: var(--tag-foreground-warning);
 }
 
 .seda-badge[data-tone="danger"],
 .seda-tag[data-tone="danger"] {
-  --seda-badge-surface: var(--badge-surface-danger, var(--status-danger-surface, #fee2e2));
+  --seda-badge-surface: var(--badge-surface-danger);
   --seda-badge-border: var(--badge-border-danger, transparent);
-  --seda-badge-foreground: var(--badge-foreground-danger, var(--status-danger-text, #991b1b));
-  --seda-tag-surface: var(--tag-surface-danger, var(--status-danger-surface, #fee2e2));
+  --seda-badge-foreground: var(--badge-foreground-danger);
+  --seda-tag-surface: var(--tag-surface-danger);
   --seda-tag-border: var(--tag-border-danger, transparent);
-  --seda-tag-foreground: var(--tag-foreground-danger, var(--status-danger-text, #991b1b));
+  --seda-tag-foreground: var(--tag-foreground-danger);
 }
 
 .seda-badge[data-tone="ai"],
 .seda-tag[data-tone="ai"] {
-  --seda-badge-surface: var(--badge-surface-ai, var(--status-ai-surface, #f3e8ff));
+  --seda-badge-surface: var(--badge-surface-ai);
   --seda-badge-border: var(--badge-border-ai, transparent);
-  --seda-badge-foreground: var(--badge-foreground-ai, var(--status-ai-text, #6b21a8));
-  --seda-tag-surface: var(--tag-surface-ai, var(--status-ai-surface, #f3e8ff));
+  --seda-badge-foreground: var(--badge-foreground-ai);
+  --seda-tag-surface: var(--tag-surface-ai);
   --seda-tag-border: var(--tag-border-ai, transparent);
-  --seda-tag-foreground: var(--tag-foreground-ai, var(--status-ai-text, #6b21a8));
+  --seda-tag-foreground: var(--tag-foreground-ai);
 }
 
 .seda-badge[data-tone="disabled"] {
-  --seda-badge-surface: var(--badge-surface-disabled, var(--status-disabled-container, #f3f4f6));
+  --seda-badge-surface: var(--badge-surface-disabled);
   --seda-badge-border: var(--badge-border-disabled, transparent);
-  --seda-badge-foreground: var(--badge-foreground-disabled, var(--status-disabled-text, #9ca3af));
+  --seda-badge-foreground: var(--badge-foreground-disabled);
 }
 
 .seda-tag {
@@ -444,10 +520,10 @@
   --seda-tag-font-size: 12px;
   --seda-tag-line-height: 16px;
   align-items: center;
-  background: var(--seda-tag-surface, var(--tag-surface-neutral, var(--container-neutral-default, #f3f4f6)));
-  border: 1px solid var(--seda-tag-border, var(--tag-border-neutral, var(--border-default, #d1d5db)));
+  background: var(--seda-tag-surface, var(--tag-surface-neutral));
+  border: 1px solid var(--seda-tag-border, var(--tag-border-neutral));
   border-radius: 999px;
-  color: var(--seda-tag-foreground, var(--tag-foreground-neutral, var(--text-secondary, #374151)));
+  color: var(--seda-tag-foreground, var(--tag-foreground-neutral));
   display: inline-flex;
   font-size: var(--seda-tag-font-size);
   font-weight: 500;
@@ -479,15 +555,15 @@
 }
 
 .seda-tag[data-selected="true"] {
-  --seda-tag-surface: var(--tag-selectable-surface-selected, var(--container-brand-default, #2563eb));
-  --seda-tag-border: var(--tag-selectable-border-selected, transparent);
-  --seda-tag-foreground: var(--tag-selectable-foreground-selected, var(--text-on-brand-primary, #ffffff));
+  --seda-tag-surface: var(--tag-selectable-surface-selected);
+  --seda-tag-border: var(--tag-border-brand);
+  --seda-tag-foreground: var(--tag-selectable-foreground-selected);
 }
 
 .seda-tag[data-disabled="true"] {
-  --seda-tag-surface: var(--tag-disabled-surface, var(--status-disabled-container, #f3f4f6));
-  --seda-tag-border: var(--tag-disabled-border, transparent);
-  --seda-tag-foreground: var(--tag-disabled-foreground, var(--status-disabled-text, #9ca3af));
+  --seda-tag-surface: var(--tag-disabled-surface);
+  --seda-tag-border: var(--tag-border-disabled);
+  --seda-tag-foreground: var(--tag-disabled-foreground);
   cursor: not-allowed;
 }
 
@@ -536,10 +612,10 @@
   --seda-alert-description-size: 13px;
   --seda-alert-description-line: 18px;
   align-items: flex-start;
-  background: var(--seda-alert-surface, var(--alert-surface-info, var(--status-info-surface, #dbeafe)));
-  border: 1px solid var(--seda-alert-border, var(--alert-border-info, var(--status-info-border, #93c5fd)));
+  background: var(--seda-alert-surface, var(--alert-surface-info));
+  border: 1px solid var(--seda-alert-border, var(--alert-border-info));
   border-radius: var(--seda-alert-radius);
-  color: var(--seda-alert-description, var(--alert-description-foreground-info, var(--text-secondary, #374151)));
+  color: var(--seda-alert-description, var(--alert-description-foreground-info));
   display: grid;
   gap: var(--seda-alert-gap);
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -575,40 +651,40 @@
 }
 
 .seda-alert[data-variant="success"] {
-  --seda-alert-surface: var(--alert-surface-success, var(--status-success-surface, #dcfce7));
-  --seda-alert-border: var(--alert-border-success, var(--status-success-border, #86efac));
-  --seda-alert-title: var(--alert-title-foreground-success, var(--status-success-text, #166534));
-  --seda-alert-icon: var(--alert-icon-success, var(--status-success-icon, #16a34a));
-  --seda-alert-description: var(--alert-description-foreground-success, var(--text-secondary, #374151));
+  --seda-alert-surface: var(--alert-surface-success);
+  --seda-alert-border: var(--alert-border-success);
+  --seda-alert-title: var(--alert-title-foreground-success);
+  --seda-alert-icon: var(--alert-icon-success);
+  --seda-alert-description: var(--alert-description-foreground-success);
 }
 
 .seda-alert[data-variant="warning"] {
-  --seda-alert-surface: var(--alert-surface-warning, var(--status-warning-surface, #fef3c7));
-  --seda-alert-border: var(--alert-border-warning, var(--status-warning-border, #f59e0b));
-  --seda-alert-title: var(--alert-title-foreground-warning, var(--status-warning-text, #92400e));
-  --seda-alert-icon: var(--alert-icon-warning, var(--status-warning-icon, #d97706));
-  --seda-alert-description: var(--alert-description-foreground-warning, var(--text-secondary, #374151));
+  --seda-alert-surface: var(--alert-surface-warning);
+  --seda-alert-border: var(--alert-border-warning);
+  --seda-alert-title: var(--alert-title-foreground-warning);
+  --seda-alert-icon: var(--alert-icon-warning);
+  --seda-alert-description: var(--alert-description-foreground-warning);
 }
 
 .seda-alert[data-variant="error"] {
-  --seda-alert-surface: var(--alert-surface-danger, var(--status-danger-surface, #fee2e2));
-  --seda-alert-border: var(--alert-border-danger, var(--status-danger-border, #ef4444));
-  --seda-alert-title: var(--alert-title-foreground-danger, var(--status-danger-text, #991b1b));
-  --seda-alert-icon: var(--alert-icon-danger, var(--status-danger-icon, #dc2626));
-  --seda-alert-description: var(--alert-description-foreground-danger, var(--text-secondary, #374151));
+  --seda-alert-surface: var(--alert-surface-danger);
+  --seda-alert-border: var(--alert-border-danger);
+  --seda-alert-title: var(--alert-title-foreground-danger);
+  --seda-alert-icon: var(--alert-icon-danger);
+  --seda-alert-description: var(--alert-description-foreground-danger);
 }
 
 .seda-alert[data-variant="ai"] {
-  --seda-alert-surface: var(--alert-surface-ai, var(--status-ai-surface, #f3e8ff));
-  --seda-alert-border: var(--alert-border-ai, var(--status-ai-border, #c084fc));
-  --seda-alert-title: var(--alert-title-foreground-ai, var(--status-ai-text, #6b21a8));
-  --seda-alert-icon: var(--alert-icon-ai, var(--status-ai-icon, #7e22ce));
-  --seda-alert-description: var(--alert-description-foreground-default, var(--text-secondary, #374151));
+  --seda-alert-surface: var(--alert-surface-ai);
+  --seda-alert-border: var(--alert-border-ai);
+  --seda-alert-title: var(--alert-title-foreground-ai);
+  --seda-alert-icon: var(--alert-icon-ai);
+  --seda-alert-description: var(--alert-description-foreground-default);
 }
 
 .seda-alert__icon {
   align-items: center;
-  color: var(--seda-alert-icon, var(--alert-icon-info, var(--status-info-icon, #2563eb)));
+  color: var(--seda-alert-icon, var(--alert-icon-info));
   display: inline-flex;
   font-size: var(--seda-alert-title-size);
   font-weight: 700;
@@ -624,7 +700,7 @@
 }
 
 .seda-alert__title {
-  color: var(--seda-alert-title, var(--alert-title-foreground-info, var(--status-info-text, #1d4ed8)));
+  color: var(--seda-alert-title, var(--alert-title-foreground-info));
   font-size: var(--seda-alert-title-size);
   font-weight: 650;
   line-height: var(--seda-alert-title-line);
@@ -646,7 +722,7 @@
   background: transparent;
   border: 0;
   border-radius: 6px;
-  color: var(--alert-action-foreground-default, var(--text-primary, #111827));
+  color: var(--alert-action-foreground-default);
   cursor: pointer;
   font: inherit;
   padding: 0;
@@ -659,12 +735,12 @@
 }
 
 .seda-alert__action:hover {
-  color: var(--alert-action-foreground-hover, var(--text-brand, #2563eb));
+  color: var(--alert-action-foreground-hover);
 }
 
 .seda-alert__dismiss {
   align-items: center;
-  color: var(--alert-close-icon-default, var(--icon-tertiary, #6b7280));
+  color: var(--alert-close-icon-default);
   display: inline-flex;
   font-size: 18px;
   height: 24px;
@@ -675,8 +751,8 @@
 }
 
 .seda-alert__dismiss:hover {
-  background: var(--alert-close-surface-hover, var(--container-neutral-hover, rgb(0 0 0 / 0.06)));
-  color: var(--alert-close-icon-hover, var(--icon-primary, #111827));
+  background: var(--alert-close-surface-hover);
+  color: var(--alert-close-icon-hover);
 }
 
 .seda-toast {
@@ -688,10 +764,10 @@
   --seda-toast-description-size: 13px;
   --seda-toast-description-line: 18px;
   align-items: flex-start;
-  background: var(--seda-toast-surface, var(--toast-surface-default, var(--surface-inverse, #111827)));
+  background: var(--seda-toast-surface, var(--toast-surface-default));
   border-radius: var(--seda-toast-radius);
-  box-shadow: var(--seda-toast-shadow, 0 16px 40px rgb(15 23 42 / 0.18));
-  color: var(--seda-toast-foreground, var(--toast-foreground-default, var(--text-on-inverse-primary, #ffffff)));
+  box-shadow: var(--seda-toast-shadow, 0 16px 40px var(--effect-shadow));
+  color: var(--seda-toast-foreground, var(--toast-foreground-default));
   display: grid;
   gap: var(--seda-toast-gap);
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -726,32 +802,32 @@
 }
 
 .seda-toast[data-intent="info"] {
-  --seda-toast-surface: var(--toast-surface-info, var(--container-info-default, #2563eb));
-  --seda-toast-icon: var(--toast-icon-info, var(--text-on-info-primary, #ffffff));
-  --seda-toast-foreground: var(--toast-foreground-onStatus, var(--text-on-brand-primary, #ffffff));
+  --seda-toast-surface: var(--toast-surface-info);
+  --seda-toast-icon: var(--toast-icon-info);
+  --seda-toast-foreground: var(--toast-foreground-info);
 }
 
 .seda-toast[data-intent="success"] {
-  --seda-toast-surface: var(--toast-surface-success, var(--container-success-default, #16a34a));
-  --seda-toast-icon: var(--toast-icon-success, var(--text-on-success-primary, #ffffff));
-  --seda-toast-foreground: var(--toast-foreground-onStatus, var(--text-on-brand-primary, #ffffff));
+  --seda-toast-surface: var(--toast-surface-success);
+  --seda-toast-icon: var(--toast-icon-success);
+  --seda-toast-foreground: var(--toast-foreground-success);
 }
 
 .seda-toast[data-intent="warning"] {
-  --seda-toast-surface: var(--toast-surface-warning, var(--container-warning-default, #f59e0b));
-  --seda-toast-icon: var(--toast-icon-warning, var(--text-on-warning-primary, #111827));
-  --seda-toast-foreground: var(--toast-foreground-onStatus, var(--text-on-brand-primary, #111827));
+  --seda-toast-surface: var(--toast-surface-warning);
+  --seda-toast-icon: var(--toast-icon-warning);
+  --seda-toast-foreground: var(--toast-foreground-warning);
 }
 
 .seda-toast[data-intent="error"] {
-  --seda-toast-surface: var(--toast-surface-danger, var(--container-danger-default, #dc2626));
-  --seda-toast-icon: var(--toast-icon-danger, var(--text-on-danger-primary, #ffffff));
-  --seda-toast-foreground: var(--toast-foreground-onStatus, var(--text-on-brand-primary, #ffffff));
+  --seda-toast-surface: var(--toast-surface-danger);
+  --seda-toast-icon: var(--toast-icon-danger);
+  --seda-toast-foreground: var(--toast-foreground-danger);
 }
 
 .seda-toast__icon {
   align-items: center;
-  color: var(--seda-toast-icon, var(--toast-icon-default, var(--icon-inverse, #ffffff)));
+  color: var(--seda-toast-icon, var(--toast-icon-default));
   display: inline-flex;
   font-size: var(--seda-toast-title-size);
   font-weight: 700;
@@ -774,7 +850,7 @@
 }
 
 .seda-toast__description {
-  color: var(--toast-foreground-secondary, var(--text-on-inverse-secondary, color-mix(in srgb, var(--seda-toast-foreground) 78%, transparent)));
+  color: var(--seda-toast-foreground, var(--toast-foreground-secondary));
   font-size: var(--seda-toast-description-size);
   line-height: var(--seda-toast-description-line);
 }
@@ -788,7 +864,7 @@
   background: transparent;
   border: 0;
   border-radius: 6px;
-  color: var(--toast-action-foreground-default, currentColor);
+  color: var(--seda-toast-foreground, var(--toast-foreground-default));
   cursor: pointer;
   font: inherit;
   padding: 0;
@@ -801,12 +877,12 @@
 }
 
 .seda-toast__action:hover {
-  color: var(--toast-action-foreground-hover, color-mix(in srgb, currentColor 78%, transparent));
+  color: var(--seda-toast-foreground, var(--toast-foreground-default));
 }
 
 .seda-toast__dismiss {
   align-items: center;
-  color: var(--toast-close-icon-default, currentColor);
+  color: var(--seda-toast-foreground, var(--toast-foreground-default));
   display: inline-flex;
   font-size: 18px;
   height: 24px;
@@ -817,7 +893,7 @@
 }
 
 .seda-toast__dismiss:hover {
-  color: var(--toast-close-icon-hover, currentColor);
+  color: var(--seda-toast-foreground, var(--toast-foreground-default));
 }
 
 .seda-file-upload {
@@ -829,10 +905,10 @@
   --seda-file-upload-message-size: 12px;
   --seda-file-upload-message-line: 16px;
   align-items: center;
-  background: var(--file-upload-surface-default, var(--surface-base, #ffffff));
-  border: 1px dashed var(--file-upload-border-default, var(--border-default, #d1d5db));
+  background: var(--file-upload-surface-default);
+  border: 1px dashed var(--file-upload-border-default);
   border-radius: var(--seda-file-upload-radius);
-  color: var(--file-upload-foreground-default, var(--text-secondary, #374151));
+  color: var(--file-upload-foreground-default);
   cursor: pointer;
   display: inline-grid;
   gap: var(--seda-file-upload-gap);
@@ -879,30 +955,30 @@
 }
 
 .seda-file-upload:hover {
-  background: var(--file-upload-surface-hover, var(--container-neutral-hover, #f9fafb));
-  border-color: var(--file-upload-border-hover, var(--border-hover, #9ca3af));
+  background: var(--file-upload-surface-hover);
+  border-color: var(--file-upload-border-hover);
 }
 
 .seda-file-upload[data-state="drag-over"] {
-  background: var(--file-upload-surface-drag, var(--status-info-surface, #dbeafe));
-  border-color: var(--file-upload-border-drag, var(--status-info-border, #60a5fa));
-  color: var(--file-upload-foreground-drag, var(--text-primary, #111827));
+  background: var(--file-upload-surface-drag);
+  border-color: var(--file-upload-border-drag);
+  color: var(--file-upload-foreground-drag);
 }
 
 .seda-file-upload[data-state="error"] {
-  background: var(--file-upload-surface-error, var(--status-danger-surface, #fee2e2));
-  border-color: var(--file-upload-border-error, var(--status-danger-border, #ef4444));
+  background: var(--file-upload-surface-error);
+  border-color: var(--file-upload-border-error);
 }
 
 .seda-file-upload[data-state="success"] {
-  background: var(--file-upload-status-success, var(--status-success-surface, #dcfce7));
+  background: var(--file-upload-surface-success);
 }
 
 .seda-file-upload[data-disabled="true"],
 .seda-file-upload[data-state="disabled"] {
-  background: var(--file-upload-surface-disabled, var(--status-disabled-container, #f3f4f6));
-  border-color: var(--file-upload-border-disabled, var(--status-disabled-border, #d1d5db));
-  color: var(--file-upload-foreground-disabled, var(--status-disabled-text, #9ca3af));
+  background: var(--file-upload-surface-disabled);
+  border-color: var(--file-upload-border-disabled);
+  color: var(--file-upload-foreground-disabled);
   cursor: not-allowed;
 }
 
@@ -916,13 +992,13 @@
 }
 
 .seda-file-upload:has(.seda-file-upload__input:focus-visible) {
-  outline: 2px solid var(--file-upload-focus-ring, var(--focus-ring, #2563eb));
+  outline: 2px solid var(--file-upload-focus-ring);
   outline-offset: 2px;
 }
 
 .seda-file-upload__icon {
   align-items: center;
-  color: var(--file-upload-icon-default, var(--icon-tertiary, #6b7280));
+  color: var(--file-upload-icon-default);
   display: inline-flex;
   font-size: var(--seda-file-upload-title-size);
   font-weight: 700;
@@ -932,15 +1008,15 @@
 }
 
 .seda-file-upload[data-state="error"] .seda-file-upload__icon {
-  color: var(--file-upload-icon-error, var(--status-danger-icon, #dc2626));
+  color: var(--file-upload-icon-error);
 }
 
 .seda-file-upload[data-state="drag-over"] .seda-file-upload__icon {
-  color: var(--file-upload-icon-drag, var(--status-info-icon, #2563eb));
+  color: var(--file-upload-icon-drag);
 }
 
 .seda-file-upload[data-disabled="true"] .seda-file-upload__icon {
-  color: var(--file-upload-icon-disabled, var(--status-disabled-icon, #9ca3af));
+  color: var(--file-upload-icon-disabled);
 }
 
 .seda-file-upload__content {
@@ -950,31 +1026,31 @@
 }
 
 .seda-file-upload__label {
-  color: var(--file-upload-foreground-title, var(--text-primary, #111827));
+  color: var(--file-upload-foreground-title);
   font-size: var(--seda-file-upload-title-size);
   font-weight: 650;
   line-height: var(--seda-file-upload-title-line);
 }
 
 .seda-file-upload__action {
-  color: var(--text-brand, #2563eb);
+  color: var(--file-upload-action-foreground-default);
   font-size: var(--seda-file-upload-message-size);
   font-weight: 650;
   line-height: var(--seda-file-upload-message-line);
 }
 
 .seda-file-upload__message {
-  color: var(--file-upload-foreground-default, var(--text-secondary, #374151));
+  color: var(--file-upload-foreground-default);
   font-size: var(--seda-file-upload-message-size);
   line-height: var(--seda-file-upload-message-line);
 }
 
 .seda-file-upload__message[data-tone="error"] {
-  color: var(--file-upload-foreground-error, var(--status-danger-text, #991b1b));
+  color: var(--file-upload-foreground-error);
 }
 
 .seda-file-upload__progress {
-  background: var(--file-upload-progress-track, var(--container-neutral-default, #e5e7eb));
+  background: var(--file-upload-progress-track);
   border-radius: 999px;
   display: block;
   height: 4px;
@@ -983,7 +1059,7 @@
 }
 
 .seda-file-upload__progress-fill {
-  background: var(--file-upload-progress-fill, var(--container-brand-default, #2563eb));
+  background: var(--file-upload-progress-fill);
   display: block;
   height: 100%;
 }

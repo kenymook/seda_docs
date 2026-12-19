@@ -155,22 +155,22 @@ Figma component set: `Breadcrumbs`. Node id: `6220:927`.
 | `$collections/components/$modes/Mode 1/breadcrumbs/border/hover` | Border hover | `color/transparent` |
 | `$collections/components/$modes/Mode 1/breadcrumbs/border/pressed` | Border pressed | `color/transparent` |
 | `$collections/components/$modes/Mode 1/breadcrumbs/border/disabled` | Border disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/default` | Foreground default | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/disabled` | Foreground disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/hover` | Foreground hover | `text/primary` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/default` | Foreground default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/disabled` | Foreground disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/foreground/hover` | Foreground hover | `content/primary` |
 | `$collections/components/$modes/Mode 1/breadcrumbs/focus/ring` | Focus indicator | `focus/ring` |
 | `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/default` | Item surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/hover` | Item surface hover | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/active` | Item surface active | `container/neutral/pressed` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
 | `$collections/components/$modes/Mode 1/breadcrumbs/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/default` | Item text default | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/hover` | Item text hover | `text/primary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/current` | Item text current | `text/primary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/disabled` | Item text disabled | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/default` | Item icon default | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/hover` | Item icon hover | `icon/secondary` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/disabled` | Item icon disabled | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/breadcrumbs/separator/foreground` | Separator foreground | `icon/muted` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/default` | Item text default | `content/secondary` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/hover` | Item text hover | `content/primary` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/current` | Item text current | `content/primary` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/foreground/disabled` | Item text disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/default` | Item icon default | `content/icon` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/hover` | Item icon hover | `content/icon` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/item/icon/disabled` | Item icon disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/breadcrumbs/separator/foreground` | Separator foreground | `content/icon` |
 
 ### Token gaps
 

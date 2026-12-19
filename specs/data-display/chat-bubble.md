@@ -231,20 +231,20 @@ Size описывает плотность и максимальную шири�
 
 | Role | Component token | Semantic token |
 |---|---|---|
-| Outgoing surface default | `chat-bubble/outgoing/surface/default` | `container/brand/default` |
-| Outgoing foreground default | `chat-bubble/outgoing/foreground/default` | `text/on-brand/primary` |
-| Incoming surface default | `chat-bubble/incoming/surface/default` | `surface/subtle` |
-| Incoming foreground default | `chat-bubble/incoming/foreground/default` | `text/primary` |
-| Timestamp foreground | `chat-bubble/timestamp/foreground` | `text/tertiary` |
-| AI surface | `chat-bubble/ai/surface` | `status/ai/surface` |
-| AI foreground | `chat-bubble/ai/foreground` | `text/on-brand/primary` |
-| AI border | `chat-bubble/ai/border` | `status/ai/border` |
-| AI icon | `chat-bubble/ai/icon` | `icon/on-brand/primary` |
-| Action icon | `chat-bubble/action/icon/default`, `hover` | `icon/tertiary`, `icon/primary` |
+| Outgoing surface default | `chat-bubble/outgoing/surface/default` | `action/primary/fill/rest` |
+| Outgoing foreground default | `chat-bubble/outgoing/foreground/default` | `action/primary/content` |
+| Incoming surface default | `chat-bubble/incoming/surface/default` | `surface/inset` |
+| Incoming foreground default | `chat-bubble/incoming/foreground/default` | `content/primary` |
+| Timestamp foreground | `chat-bubble/timestamp/foreground` | `content/secondary` |
+| AI surface | `chat-bubble/ai/surface` | `highlight/fill` |
+| AI foreground | `chat-bubble/ai/foreground` | `highlight/content` |
+| AI border | `chat-bubble/ai/border` | `highlight/indicator` |
+| AI icon | `chat-bubble/ai/icon` | `highlight/content` |
+| Action icon | `chat-bubble/action/icon/default`, `hover` | `content/icon`, `content/icon` |
 
 ### Token gaps
 
-- AI tokens, incoming/outgoing hover и secondary foreground, action icons существуют в importer. Ранее перечисленные `chat-bubble/status/read` и `status/error` отсутствуют и не используются runtime.
+- AI tokens, incoming/outgoing hover и secondary foreground, action icons существуют в importer. Ранее перечисленные `chat-bubble/status/read` и `chat-bubble/status/error` отсутствуют и не используются runtime.
 - Открыты system-specific palette, delivery status colors, radius, tail, spacing, max width, attachment/reaction surface и streaming indicator. До отдельного token review geometry использует foundation spacing, control radius и Text roles; readable status не требует выдуманного цветового token.
 - Для вложенных действий используйте Button, Icon Button, Link и attachment component tokens.
 - Не добавляйте новые Chat Bubble token names без token architecture review.

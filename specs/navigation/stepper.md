@@ -183,26 +183,26 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/stepper/indicator/upcoming` | Индикатор будущего шага | `container/neutral/default` |
-| `$collections/components/$modes/Mode 1/stepper/indicator/current` | Индикатор текущего шага | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/stepper/indicator/completed` | Индикатор завершённого шага | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/stepper/indicator/error` | Индикатор шага с ошибкой | `container/danger/default` |
-| `$collections/components/$modes/Mode 1/stepper/indicator/disabled` | Индикатор недоступного шага | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/stepper/icon/default` | Иконка по умолчанию | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/stepper/icon/upcoming` | Иконка будущего шага | `icon/tertiary` |
-| `$collections/components/$modes/Mode 1/stepper/icon/current` | Иконка текущего шага | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/stepper/icon/completed` | Иконка завершённого шага | `text/on-brand/primary` |
-| `$collections/components/$modes/Mode 1/stepper/icon/error` | Иконка ошибки | `text/on-danger/primary` |
-| `$collections/components/$modes/Mode 1/stepper/icon/disabled` | Иконка disabled | `status/disabled/icon` |
-| `$collections/components/$modes/Mode 1/stepper/connector/default` | Connector по умолчанию | `border/default` |
-| `$collections/components/$modes/Mode 1/stepper/connector/completed` | Connector завершённого пути | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/stepper/connector/error` | Connector ошибки | `border/danger/default` |
-| `$collections/components/$modes/Mode 1/stepper/connector/disabled` | Connector disabled | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/stepper/label/current` | Label текущего шага | `text/primary` |
-| `$collections/components/$modes/Mode 1/stepper/label/upcoming` | Label будущего шага | `text/tertiary` |
-| `$collections/components/$modes/Mode 1/stepper/label/completed` | Label завершённого шага | `text/secondary` |
-| `$collections/components/$modes/Mode 1/stepper/label/error` | Label ошибки | `status/danger/text` |
-| `$collections/components/$modes/Mode 1/stepper/label/disabled` | Label disabled | `status/disabled/text` |
+| `$collections/components/$modes/Mode 1/stepper/indicator/upcoming` | Индикатор будущего шага | `surface/inset` |
+| `$collections/components/$modes/Mode 1/stepper/indicator/current` | Индикатор текущего шага | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/stepper/indicator/completed` | Индикатор завершённого шага | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/stepper/indicator/error` | Индикатор шага с ошибкой | `feedback/error/fill` |
+| `$collections/components/$modes/Mode 1/stepper/indicator/disabled` | Индикатор недоступного шага | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/stepper/icon/default` | Иконка по умолчанию | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/stepper/icon/upcoming` | Иконка будущего шага | `content/icon` |
+| `$collections/components/$modes/Mode 1/stepper/icon/current` | Иконка текущего шага | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/stepper/icon/completed` | Иконка завершённого шага | `selection/solid/content` |
+| `$collections/components/$modes/Mode 1/stepper/icon/error` | Иконка ошибки | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/stepper/icon/disabled` | Иконка disabled | `disabled/content` |
+| `$collections/components/$modes/Mode 1/stepper/connector/default` | Connector по умолчанию | `border/outline` |
+| `$collections/components/$modes/Mode 1/stepper/connector/completed` | Connector завершённого пути | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/stepper/connector/error` | Connector ошибки | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/stepper/connector/disabled` | Connector disabled | `disabled/border` |
+| `$collections/components/$modes/Mode 1/stepper/label/current` | Label текущего шага | `content/primary` |
+| `$collections/components/$modes/Mode 1/stepper/label/upcoming` | Label будущего шага | `content/secondary` |
+| `$collections/components/$modes/Mode 1/stepper/label/completed` | Label завершённого шага | `content/secondary` |
+| `$collections/components/$modes/Mode 1/stepper/label/error` | Label ошибки | `feedback/error/content` |
+| `$collections/components/$modes/Mode 1/stepper/label/disabled` | Label disabled | `disabled/content` |
 | `$collections/components/$modes/Mode 1/stepper/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps

@@ -214,25 +214,25 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/date-picker/border/default` | Trigger border. | `border/default` |
-| `$collections/components/$modes/Mode 1/date-picker/border/focus` | Trigger focus border. | `border/focus` |
-| `$collections/components/$modes/Mode 1/date-picker/border/hover` | Trigger hover border. | `border/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/border/error` | Trigger error border. | `status/danger/border` |
-| `$collections/components/$modes/Mode 1/date-picker/border/disabled` | Trigger disabled border. | `status/disabled/border` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/surface` | Calendar panel surface. | `surface/overlay` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/border` | Calendar panel border. | `border/default` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/shadow` | Calendar panel shadow. | `shadow/overlay` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/header/foreground` | Header text. | `text/primary` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/weekday/foreground` | Weekday text. | `text/tertiary` |
+| `$collections/components/$modes/Mode 1/date-picker/border/default` | Trigger border. | `border/control/rest` |
+| `$collections/components/$modes/Mode 1/date-picker/border/focus` | Trigger focus border. | `field/border/focus` |
+| `$collections/components/$modes/Mode 1/date-picker/border/hover` | Trigger hover border. | `border/control/hover` |
+| `$collections/components/$modes/Mode 1/date-picker/border/error` | Trigger error border. | `feedback/error/indicator` |
+| `$collections/components/$modes/Mode 1/date-picker/border/disabled` | Trigger disabled border. | `disabled/border` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/surface` | Calendar panel surface. | `surface/raised` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/border` | Calendar panel border. | `border/outline` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/shadow` | Calendar panel shadow. | `effect/shadow` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/header/foreground` | Header text. | `content/primary` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/weekday/foreground` | Weekday text. | `content/secondary` |
 | `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/default` | Calendar nav default. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/hover` | Calendar nav hover. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/active` | Calendar nav active. | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/icon/default` | Calendar nav icon. | `icon/tertiary` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/hover` | Calendar nav hover. | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/active` | Calendar nav active. | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/icon/default` | Calendar nav icon. | `content/icon` |
 | `$collections/components/$modes/Mode 1/date-picker/day/surface/default` | Day default surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/hover` | Day hover surface. | `container/neutral/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/active` | Day active surface. | `container/neutral/pressed` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/selected` | Selected day surface. | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/today` | Today indicator. | `border/brand/default` |
+| `$collections/components/$modes/Mode 1/date-picker/day/surface/hover` | Day hover surface. | `action/quiet/fill/hover` |
+| `$collections/components/$modes/Mode 1/date-picker/day/surface/active` | Day active surface. | `action/quiet/fill/pressed` |
+| `$collections/components/$modes/Mode 1/date-picker/day/surface/selected` | Selected day surface. | `selection/solid/fill` |
+| `$collections/components/$modes/Mode 1/date-picker/day/surface/today` | Today indicator. | `selection/tinted/fill/rest` |
 | `$collections/components/$modes/Mode 1/date-picker/day/surface/disabled` | Disabled day surface. | `color/transparent` |
 | `$collections/components/$modes/Mode 1/date-picker/day/surface/outside` | Outside day surface. | `color/transparent` |
 

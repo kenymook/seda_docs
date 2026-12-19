@@ -203,34 +203,34 @@ Chip должен следовать [foundation/accessibility.md](../../foundat
 | Component token | Роль | Semantic mapping |
 |---|---|---|
 | `chip/surface/default` | Surface для default Chip. | `color/transparent` |
-| `chip/surface/filled` | Surface для filled Chip. | `container/neutral/default` |
-| `chip/surface/hover` | Hover surface. | `container/neutral/hover` |
-| `chip/surface/active` | Active surface. | `container/neutral/pressed` |
-| `chip/surface/selected` | Selected surface. | `container/brand/default` |
-| `chip/surface/disabled` | Disabled surface. | `status/disabled/container` |
-| `chip/border/default` | Default border. | `border/default` |
-| `chip/border/hover` | Hover border. | `border/hover` |
-| `chip/border/active` | Active border. | `border/strong` |
-| `chip/border/selected` | Selected border. | `border/brand/default` |
-| `chip/border/disabled` | Disabled border. | `status/disabled/border` |
-| `chip/foreground/default` | Label color. | `text/primary` |
-| `chip/foreground/filled` | Filled label color. | `text/primary` |
-| `chip/foreground/selected` | Selected label color. | `text/on-brand/primary` |
-| `chip/foreground/disabled` | Disabled label color. | `status/disabled/text` |
-| `chip/icon/default` | Leading icon color. | `icon/tertiary` |
-| `chip/icon/filled` | Filled leading icon color. | `icon/secondary` |
-| `chip/icon/selected` | Selected icon color. | `text/on-brand/primary` |
-| `chip/control/icon` | Control icon base color. | `text/tertiary` |
-| `chip.control.icon.default` | Control icon default. | `icon/tertiary` |
-| `chip.control.icon.hover` | Control icon hover. | `icon/primary` |
-| `chip.control.icon.active` | Control icon active. | `icon/primary` |
-| `chip/control/surface/hover` | Control hover surface. | `container/neutral/hover` |
-| `chip/control/surface/active` | Control active surface. | `container/neutral/pressed` |
-| `chip/remove/icon/default` | Remove icon default. | `icon/tertiary` |
-| `chip/remove/icon/hover` | Remove icon hover. | `icon/primary` |
-| `chip/remove/icon/selected` | Remove icon on selected Chip. | `text/on-brand/primary` |
-| `chip/remove/surface/hover` | Remove hover surface. | `container/neutral/hover` |
-| `chip.remove.surface.selectedHover` | Remove hover surface on selected Chip. | `container/brand/hover` |
+| `chip/surface/filled` | Surface для filled Chip. | `surface/inset` |
+| `chip/surface/hover` | Hover surface. | `action/quiet/fill/hover` |
+| `chip/surface/active` | Active surface. | `action/quiet/fill/pressed` |
+| `chip/surface/selected` | Selected surface. | `selection/solid/fill` |
+| `chip/surface/disabled` | Disabled surface. | `disabled/fill` |
+| `chip/border/default` | Default border. | `border/outline` |
+| `chip/border/hover` | Hover border. | `border/control/hover` |
+| `chip/border/active` | Active border. | `border/control/rest` |
+| `chip/border/selected` | Selected border. | `selection/indicator` |
+| `chip/border/disabled` | Disabled border. | `disabled/border` |
+| `chip/foreground/default` | Label color. | `content/primary` |
+| `chip/foreground/filled` | Filled label color. | `content/primary` |
+| `chip/foreground/selected` | Selected label color. | `selection/solid/content` |
+| `chip/foreground/disabled` | Disabled label color. | `disabled/content` |
+| `chip/icon/default` | Leading icon color. | `content/icon` |
+| `chip/icon/filled` | Filled leading icon color. | `content/icon` |
+| `chip/icon/selected` | Selected icon color. | `selection/solid/content` |
+| `chip/control/icon` | Control icon base color. | `content/secondary` |
+| `chip.control.icon.default` | Control icon default. | `content/icon` |
+| `chip.control.icon.hover` | Control icon hover. | `content/primary` |
+| `chip.control.icon.active` | Control icon active. | `content/primary` |
+| `chip/control/surface/hover` | Control hover surface. | `action/quiet/fill/hover` |
+| `chip/control/surface/active` | Control active surface. | `action/quiet/fill/pressed` |
+| `chip/remove/icon/default` | Remove icon default. | `content/icon` |
+| `chip/remove/icon/hover` | Remove icon hover. | `content/primary` |
+| `chip/remove/icon/selected` | Remove icon on selected Chip. | `selection/solid/content` |
+| `chip/remove/surface/hover` | Remove hover surface. | `action/quiet/fill/hover` |
+| `chip.remove.surface.selectedHover` | Remove hover surface on selected Chip. | `selection/solid/fill` |
 | `chip/focus/ring` | Focus ring. | `focus/ring` |
 
 ### Token gaps

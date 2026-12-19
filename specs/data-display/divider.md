@@ -169,11 +169,11 @@ Divider статичен. Interactive states не применяются.
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `divider/line/default` | Стандартная линия. | `border/subtle` |
-| `divider/line/strong` | Усиленная линия. | `border/default` |
-| `divider/line/inverse` | Линия на inverse surface. | `border/inverse` |
-| `divider/label/foreground` | Текст label. | `text/tertiary` |
-| `divider/label/surface` | Фон под label. | `surface/base` |
+| `divider/line/default` | Стандартная линия. | `border/divider` |
+| `divider/line/strong` | Усиленная линия. | `border/outline` |
+| `divider/line/inverse` | Линия на inverse surface. | `content/inverse` |
+| `divider/label/foreground` | Текст label. | `content/secondary` |
+| `divider/label/surface` | Фон под label. | `surface/panel` |
 
 ### Token gaps
 

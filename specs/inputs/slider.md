@@ -194,22 +194,22 @@ Figma component set: `Slider`. Variants: 40.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/slider/track/fill` | Component token | `container/brand/default` |
-| `$collections/components/$modes/Mode 1/slider/track/background` | Component token | `container/neutral/default` |
-| `$collections/components/$modes/Mode 1/slider/track/hover` | Component token | `container/brand/hover` |
-| `$collections/components/$modes/Mode 1/slider/track/disabled` | Component token | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/slider/thumb/surface` | Component token | `surface/base` |
-| `$collections/components/$modes/Mode 1/slider/thumb/border` | Component token | `border/brand/default` |
-| `$collections/components/$modes/Mode 1/slider/thumb/hover` | Component token | `border/brand/hover` |
-| `$collections/components/$modes/Mode 1/slider/thumb/active` | Component token | `border/brand/pressed` |
-| `$collections/components/$modes/Mode 1/slider/thumb/disabled` | Component token | `status/disabled/container` |
+| `$collections/components/$modes/Mode 1/slider/track/fill` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/slider/track/background` | Component token | `surface/inset` |
+| `$collections/components/$modes/Mode 1/slider/track/hover` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/slider/track/disabled` | Component token | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/slider/thumb/surface` | Component token | `surface/panel` |
+| `$collections/components/$modes/Mode 1/slider/thumb/border` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/slider/thumb/hover` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/slider/thumb/active` | Component token | `selection/indicator` |
+| `$collections/components/$modes/Mode 1/slider/thumb/disabled` | Component token | `disabled/fill` |
 | `$collections/components/$modes/Mode 1/slider/focus/ring` | Component token | `focus/ring` |
-| `$collections/components/$modes/Mode 1/slider/disabled/track` | Component token | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/slider/disabled/thumb` | Component token | `status/disabled/container` |
-| `$collections/components/$modes/Mode 1/slider/label/foreground` | Component token | `text/secondary` |
-| `$collections/components/$modes/Mode 1/slider/label/disabled` | Component token | `status/disabled/text` |
-| `$collections/components/$modes/Mode 1/slider/value/foreground` | Component token | `text/primary` |
-| `$collections/components/$modes/Mode 1/slider/value/disabled` | Component token | `status/disabled/text` |
+| `$collections/components/$modes/Mode 1/slider/disabled/track` | Component token | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/slider/disabled/thumb` | Component token | `disabled/fill` |
+| `$collections/components/$modes/Mode 1/slider/label/foreground` | Component token | `content/secondary` |
+| `$collections/components/$modes/Mode 1/slider/label/disabled` | Component token | `disabled/content` |
+| `$collections/components/$modes/Mode 1/slider/value/foreground` | Component token | `content/primary` |
+| `$collections/components/$modes/Mode 1/slider/value/disabled` | Component token | `disabled/content` |
 
 ### Token gaps
 

@@ -192,19 +192,19 @@ Card не имеет жестких размеров, но должна испо
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `card/surface/default` | Фон Card по умолчанию. | `surface/base` |
-| `card/surface/disabled` | Фон disabled Card. | `status/disabled/container` |
+| `card/surface/default` | Фон Card по умолчанию. | `surface/panel` |
+| `card/surface/disabled` | Фон disabled Card. | `disabled/fill` |
 | `card/surface/hover` | Фон hover Card. | `surface/raised` |
-| `card/surface/selected` | Фон selected Card. | `surface/base` |
-| `card/border/default` | Граница Card по умолчанию. | `border/default` |
-| `card/border/selected` | Граница selected Card. | `border/selected` |
-| `card/border/hover` | Граница hover Card. | `border/hover` |
-| `card/border/disabled` | Граница disabled Card. | `status/disabled/border` |
+| `card/surface/selected` | Фон selected Card. | `selection/tinted/fill/rest` |
+| `card/border/default` | Граница Card по умолчанию. | `border/outline` |
+| `card/border/selected` | Граница selected Card. | `selection/indicator` |
+| `card/border/hover` | Граница hover Card. | `border/control/hover` |
+| `card/border/disabled` | Граница disabled Card. | `disabled/border` |
 | `card/focus/ring` | Focus ring. | `focus/ring` |
-| `card/title/foreground` | Title text. | `text/primary` |
-| `card/description/foreground` | Description text. | `text/secondary` |
-| `card/metadata/foreground` | Metadata text. | `text/tertiary` |
-| `card/icon/foreground` | Icon foreground. | `icon/secondary` |
+| `card/title/foreground` | Title text. | `content/primary` |
+| `card/description/foreground` | Description text. | `content/secondary` |
+| `card/metadata/foreground` | Metadata text. | `content/secondary` |
+| `card/icon/foreground` | Icon foreground. | `content/icon` |
 
 Token gap: отдельные component tokens для padding, gap, radius, shadow и media aspect ratio пока не выделены. До появления таких tokens используйте foundation spacing/layout rules и не добавляйте новые token names в spec без token architecture review.
 

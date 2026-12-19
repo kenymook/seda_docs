@@ -47,7 +47,7 @@ Link — навигационный текстовый компонент для
 - **No vague labels** — избегайте `здесь`, `подробнее`, `читать`, если destination не понятен из контекста.
 - **External is explicit** — внешняя ссылка или новая вкладка должны быть обозначены в тексте, icon или hidden text.
 - **Visited is meaningful** — visited state помогает пользователю понимать, где он уже был.
-- **Executable navigation rule** — composition contract требует непустой destination у enabled Link и доступное имя; сам React-компонент допускает неполную конфигурацию, поэтому это более строгая проверка при компиляции. Для непрозрачного React slot имя остаётся непроверенным до runtime. Danger использует общий semantic `status/danger/text`, который компилятор возвращает с provenance.
+- **Executable navigation rule** — composition contract требует непустой destination у enabled Link и доступное имя; сам React-компонент допускает неполную конфигурацию, поэтому это более строгая проверка при компиляции. Для непрозрачного React slot имя остаётся непроверенным до runtime. Danger использует общий semantic `feedback/error/content`, который компилятор возвращает с provenance.
 - **Tokens before visuals** — foreground, disabled и focus берутся из `link` tokens.
 - **AI assists, system governs** — AI может предложить label, но system contract определяет семантику, props и tokens.
 
@@ -231,27 +231,27 @@ Figma component set использует variant property `textStyle`.
 
 | Component branch | Роль | Semantic token |
 |---|---|---|
-| `link.default.foreground.default` | Цвет обычной ссылки. | `link/default` |
+| `link.default.foreground.default` | Цвет обычной ссылки. | `link/rest` |
 | `link.default.foreground.hover` | Цвет при hover. | `link/hover` |
 | `link.default.foreground.pressed` | Цвет при pressed. | `link/pressed` |
 | `link.default.foreground.visited` | Цвет посещенной ссылки. | `link/visited` |
-| `link.default.foreground.visitedHover` | Цвет visited + hover. | `link/visited-hover` |
-| `link.default.foreground.visitedPressed` | Цвет visited + pressed. | `link/visited-pressed` |
-| `link.default.foreground.disabled` | Цвет disabled ссылки. | `status/disabled/text` |
+| `link.default.foreground.visitedHover` | Цвет visited + hover. | `link/hover` |
+| `link.default.foreground.visitedPressed` | Цвет visited + pressed. | `link/pressed` |
+| `link.default.foreground.disabled` | Цвет disabled ссылки. | `disabled/content` |
 
 ### Subtle, inverse and shared
 
 | Component branch | Роль | Semantic token |
 |---|---|---|
-| `link.subtle.foreground.default` | Цвет subtle ссылки. | `text/secondary` |
-| `link.subtle.foreground.hover` | Цвет subtle hover. | `text/primary` |
-| `link.subtle.foreground.pressed` | Цвет subtle pressed. | `text/secondary` |
-| `link.subtle.foreground.disabled` | Цвет subtle disabled. | `status/disabled/text` |
-| `link.inverse.foreground.default` | Цвет ссылки на inverse surface. | `text/on-inverse/primary` |
-| `link.inverse.foreground.hover` | Цвет inverse hover. | `text/on-inverse/primary` |
-| `link.inverse.foreground.pressed` | Цвет inverse pressed. | `text/on-inverse/secondary` |
+| `link.subtle.foreground.default` | Цвет subtle ссылки. | `content/secondary` |
+| `link.subtle.foreground.hover` | Цвет subtle hover. | `content/primary` |
+| `link.subtle.foreground.pressed` | Цвет subtle pressed. | `content/secondary` |
+| `link.subtle.foreground.disabled` | Цвет subtle disabled. | `disabled/content` |
+| `link.inverse.foreground.default` | Цвет ссылки на inverse surface. | `content/inverse` |
+| `link.inverse.foreground.hover` | Цвет inverse hover. | `content/inverse` |
+| `link.inverse.foreground.pressed` | Цвет inverse pressed. | `content/inverse` |
 | `link.focus.ring` | Focus ring. | `focus/ring` |
-| `link.disabled.foreground` | Shared disabled foreground. | `status/disabled/text` |
+| `link.disabled.foreground` | Shared disabled foreground. | `disabled/content` |
 
 В runtime disabled-цвета `default` и `subtle` используют собственные токены вариантов; общий `link.disabled.foreground` применяется к `inverse` и `danger`. При переходе со старой реализации пользовательские изменения только общего токена больше не влияют на первые два варианта и должны быть переназначены их токенам.
 
@@ -268,7 +268,7 @@ Figma component set использует variant property `textStyle`.
 
 ### Token gaps
 
-- В `tokens.json` нет отдельной component-ветки `link.danger`; danger variant должен использовать semantic fallback `status/danger/text` только как documented exception до добавления component tokens.
+- В `tokens.json` нет отдельной component-ветки `link.danger`; danger variant должен использовать semantic fallback `feedback/error/content` только как documented exception до добавления component tokens.
 - Underline, text decoration thickness, icon gap и typography пока описаны foundation rules, а не Link component tokens.
 - Нельзя добавлять новые token names в specs, code или AI-generated handoff без обновления `tokens.json`.
 
