@@ -1,0 +1,1023 @@
+{
+  "suiteVersion": 1,
+  "briefsSha256": "617b49159ea9c6ef5439e2ca6a0bc781d7c331673cc54eb7e378ab3e03f84643",
+  "source": "Codex · 01–10 and 11–20 in separate contexts, first drafts",
+  "mode": "attempts",
+  "package": {
+    "name": "@seda-ai/ui",
+    "version": "0.2.1",
+    "entrySha256": "775092d18ba0931f53be6051cd3de0393c2b639bc3b1736c763ae2472f36a506",
+    "cssSha256": "39b12ff8ba4930cf9625a33bfaab47f5bad86efe6371a630c5ec6b02faf76939",
+    "typesSha256": "d439e79d435d8e3b62193d13676946f1cc133bf6d3a0e60461079bf617eec0be",
+    "manifestSha256": "359bdabe17c07f4c217b628aa9187d2a7ce1571864d06105fec9be7b275cc54f"
+  },
+  "browser": "159.0.8154.110",
+  "typescript": "5.8.3",
+  "summary": {
+    "planned": 20,
+    "attempted": 20,
+    "missing": 0,
+    "passedFirst": 20,
+    "firstPassRate": 1,
+    "passedLatest": 20,
+    "firstAttemptIssues": {
+      "typeDiagnostics": 0,
+      "inventedProps": 0,
+      "unknownTokens": 0,
+      "colorMismatches": 0,
+      "keyboardFailures": 0,
+      "keyboardIncomplete": 0,
+      "scenarioFailures": 0
+    },
+    "manualEdits": {
+      "reported": 20,
+      "unreported": 0,
+      "total": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "01",
+      "title": "Участники",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "b92d67f8c72c44d91128913ec0181328363836c5f0ee525024ee30fc62b34274",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "title": "Приглашение",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "5b581b147279431de479f9a6c2ac6fbe3833f6aa46fee0d535302255826919db",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "title": "Мой профиль",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "0ee64fcd3f361559b14a759b90e9c870af2b7cec46891e73d402da7554271da1",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "title": "Дайджест",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "dc139a68c72ab61149705a4e41c5103c2b7a84b024f8a5dc20b022ee41358adf",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "title": "Заявка в поддержку",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "ac2f6c5d85c32399cedf74d1919dfdf81998e1abca3b769b3e27ed4eb91418ee",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "title": "Публикация",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "2b3d1a36b9d81316fb5af2dc821a616fa968a20f5d9fa60673b0a0c323b50c8c",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "title": "Прогресс импорта",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "7530c158dff580afb870b32cde3b3efd0bf5c6770c5c8e9fc40de14f76ed8941",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "title": "Посещаемость",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "f6a91e122639330898245dc75b332acab2d9563984e69467f275ac1ed99f1584",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "title": "Параметры тарифа",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "cb1b06d50accba24c52f4bb03401289477ed17bd87b6118a3f0193f0f67baf83",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "title": "Шаблоны документов",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "cd2519e3901b0f78f64dd8fcf3c155f165bf2ab7b28d21e39ff588fc7ca6203c",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "title": "История доставки",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "53a585ed2e0675f1343fda753ce960157ec6632ccfa16cb43c6d4e83d62d4d5b",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "title": "Удаление проекта",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "9a2c0c7214724cfec05ce80d035e909f33a47aaa4ab6deabd12faa34bc5e4ae6",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "title": "Карточка заказа",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "6df9953a5279999be842a54b08eebd3ecaf5a91dc8b3ff094043c963ec0dd659",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "title": "Разбор задач",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "6d869a2948d4c0d134073b9ad675ee96f6dd686bd7f02e7b1f23a86d247b2b65",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "title": "План встречи",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "05aba1405a3ba9fe56ea4401d512033061f6b3222189d51e9d1837bf87df9586",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "title": "Права доступа",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "8256663052275f25ae9553d863b2191d57565f60e2ff2d4f090015839c5e899f",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "title": "Выгрузка",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "9c53d5eafbb2b62c143765f09abc0332f328aa0b15e20f3833c324a72deea11e",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "title": "Рабочая заметка",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "6d21b6bdafe251c6f3f9cf647847ef0d505102827e59b52e5f3a4eea67a64846",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "title": "Состояние сервиса",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "88a8a5571b54d6afe34a5bd4e364f0887e2f3c3c525af63335a3326d3019aea1",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "title": "Предложение ассистента",
+      "manualEdits": 0,
+      "first": {
+        "sha256": "f3674dcedc6dde2f673ba199d16355669c813b2345f4c16ca273b4a9ba745afd",
+        "diagnostics": [],
+        "invalidProps": [],
+        "problems": [],
+        "tokens": [
+          "--surface-panel",
+          "--content-primary"
+        ],
+        "passed": true,
+        "unknownTokens": [],
+        "themes": [
+          {
+            "theme": "light",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            },
+            "target": {
+              "background": "rgb(255, 255, 255)",
+              "foreground": "rgb(10, 10, 11)"
+            }
+          },
+          {
+            "theme": "dark",
+            "errors": [],
+            "keyboard": true,
+            "scenario": true,
+            "unknownTokens": [],
+            "actual": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            },
+            "target": {
+              "background": "rgb(23, 23, 24)",
+              "foreground": "rgb(248, 248, 249)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "attemptSet": "0.2.0",
+  "replay": true
+}
