@@ -1,7 +1,5 @@
 # Elevation
 
-> Figma: TBD
-
 Elevation описывает визуальную глубину интерфейса: какие элементы лежат в потоке страницы, какие приподняты, какие перекрывают контент и какие блокируют взаимодействие. В SEDA elevation строится из поверхности, границы, тени, overlay и z-index.
 
 ---
@@ -20,34 +18,33 @@ Elevation должен:
 
 ---
 
-## Текущие Токены
+## Токены тени
 
-Сейчас в SEDA есть semantic shadow tokens:
+В Lab откройте «Тени» и выберите Light или Dark. У каждого уровня есть вертикальное смещение `offset` и размытие `blur`. Оба числа задаются в пикселях. Горизонтальное смещение и растяжение равны нулю. Две темы используют одинаковую исходную геометрию с разными цветами.
 
-| Токен | Назначение |
-|---|---|
-| `effect/shadow` | Лёгкая тень для raised или scrolled surface |
-| `effect/shadow` | Усиленная тень для overlays и floating surfaces |
+| Уровень | Смещение | Размытие | В библиотеке |
+|---|---:|---:|---|
+| `elevation/raised` | 4 px | 16 px | InlineToolbar |
+| `elevation/floating` | 8 px | 24 px | DropdownMenu, Popover, список Select при поддержке стилизации и календарь DatePicker, Toast |
+| `elevation/dialog` | 16 px | 64 px | Modal, Drawer |
 
-Примечание о текущем состоянии: `effect/shadow` и `effect/shadow` сейчас являются цвето-семантическими токенами. Новые specs должны описывать уровень elevation, а shadow token использовать как реализационное значение.
+Чтобы сделать тени открытых меню мягче только в тёмной теме, выберите Dark и увеличьте `elevation/floating/blur`. Изменение не затронет диалоги и светлую тему. Для обычных карточек и таблиц достаточно поверхности с рамкой.
 
----
+## Цвет и затемнение
 
-## Elevation Levels
+| Токен | Light | Dark | Назначение |
+|---|---|---|---|
+| `effect/shadow` | `color/black/15` | `color/black/50` | Цвет тени |
+| `effect/scrim` | `color/black/50` | `color/black/70` | Затемнение за модальным слоем |
 
-| Уровень | Роль | Surface | Border | Shadow | Примеры |
-|---|---|---|---|---|---|
-| `elevation/none` | В потоке страницы | `surface/panel` | По необходимости | Нет | Формы, таблицы, обычные секции |
-| `elevation/outlined` | Отделённая поверхность | `surface/panel` | `border/outline` | Нет | Card outlined, panels, table container |
-| `elevation/raised` | Лёгкий подъём | `surface/panel` | Optional | `effect/shadow` | Scrolled Top Bar, clickable card hover |
-| `elevation/floating` | Floating layer над страницей | `surface/panel` | `border/outline` | `effect/shadow` | Dropdown, Popover, Tooltip, Search dropdown |
-| `elevation/overlay` | Панель поверх контента | `surface/panel` | `border/outline` | `effect/shadow` | Drawer, Command palette, Notification Center |
-| `elevation/modal` | Блокирующий слой | `surface/panel` | `border/outline` | `effect/shadow` + scrim | Modal/Dialog |
-| `elevation/toast` | Временный notification layer | `surface/inverse` | Optional | `effect/shadow` | Toast/Snackbar |
+Компонент может иметь отдельное назначение цвета, например `select/dropdown/shadow`. Его смещение и размытие по-прежнему берутся из общего уровня. Цвет и прозрачность редактируются в [семантике цветов](color.md).
 
-elevation/* пока является documented role, а не обязательным token namespace. При token pipeline его можно превратить в отдельную группу.
-
----
+```css
+.floating-panel {
+  box-shadow: 0 var(--seda-elevation-floating-offset)
+    var(--seda-elevation-floating-blur) var(--effect-shadow);
+}
+```
 
 ## Surface, Border И Shadow
 
@@ -66,6 +63,8 @@ Elevation не состоит только из тени.
 ---
 
 ## Z-Index Layers
+
+Имена `z/*` ниже описывают рекомендуемый порядок слоёв приложения. В каталоге токенов SEDA для теней доступны только `offset` и `blur`.
 
 | Layer | Рекомендуемый token | Примеры |
 |---|---|---|
@@ -108,26 +107,16 @@ Scrim используется, когда фоновый контент дол�
 | Popover | Обычно не нужен | Возврат фокуса на trigger |
 | Toast | Не нужен | Не перехватывает фокус |
 
-Текущие specs часто используют `effect/shadow` как overlay color (`--modal-overlay`, `--drawer-overlay`). В следующей итерации лучше ввести отдельный token `overlay/scrim`.
+Для подложки Modal и Drawer применяйте `effect/scrim` через цветовое назначение компонента. Не умножайте его прозрачность на `opacity/overlay` повторно.
 
 ---
 
-## Elevation По Компонентам
+## Проверка слоя
 
-| Компонент | Уровень | Правило |
-|---|---|---|
-| Card `default` | `elevation/outlined` или `none` | Border предпочтительнее shadow в плотных screens |
-| Card `elevated` | `elevation/raised` | Использовать редко, для интерактивной карточки или акцента |
-| Top Bar scrolled | `elevation/raised` | Shadow появляется только после scroll |
-| Dropdown / Menu | `elevation/floating` | Border + shadow, закрывается по Escape/outside click |
-| Popover | `elevation/floating` | Не блокирует страницу |
-| Tooltip | `elevation/floating` | Минимальная глубина, без интерактивного контента |
-| Drawer | `elevation/overlay` | Может иметь scrim и focus trap |
-| Modal | `elevation/modal` | Scrim, focus trap, `aria-modal` |
-| Toast | `elevation/toast` | Поверх UI, не блокирует workflow |
-| Notification Center | `elevation/overlay` | Floating panel или drawer-like surface |
-
----
+1. Откройте меню рядом с краем окна. Тень должна отделить его от соседних элементов, а текст и рамка фокуса должны оставаться видимыми.
+2. Измените размытие и переключите тему. Убедитесь, что изменилось только заданное сочетание уровня и темы.
+3. Откройте диалог. Фон должен затемняться отдельно от тени. После закрытия фокус возвращается на вызвавший его элемент.
+4. В режиме принудительных цветов проверьте, что граница различима без тени.
 
 ## Hover Elevation
 
@@ -154,7 +143,7 @@ Hover elevation не должен смещать layout. Используйте 
 В dark theme тень часто менее заметна. Поэтому elevation должен опираться на комбинацию:
 
 - surface contrast;
-- `border/outline` или border/inverse/*;
+- `border/outline`;
 - shadow token;
 - scrim для blocking overlays.
 

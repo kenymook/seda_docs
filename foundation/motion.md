@@ -1,7 +1,5 @@
 # Motion
 
-> Figma: TBD
-
 Motion описывает движение, переходы и временную обратную связь в SEDA UI. Он помогает пользователю понять, что изменилось, где появился слой, какое действие выполняется и когда интерфейс готов к следующему шагу.
 
 ---
@@ -14,7 +12,7 @@ Motion должен:
 - связывать действие пользователя с результатом;
 - делать появление overlay и floating layers предсказуемым;
 - не задерживать выполнение задачи;
-- уважать `prefers-reduced-motion;
+- учитывать настройку `prefers-reduced-motion`,
 - не быть декоративным шумом в плотных B2B и AI-интерфейсах.
 
 Правило: движение используется только там, где оно помогает понять изменение. Если состояние понятно без анимации, выбирайте статичный переход.
@@ -31,20 +29,28 @@ Motion должен:
 
 ---
 
-## Duration Tokens
+## Длительность
 
-| Токен | Значение | Использование |
-|---|---:|---|
-| duration/instant` | 0ms | Reduced motion, мгновенное переключение, critical state |
-| `duration/fast` | 100ms | Hover/pressed feedback, micro-change без перемещения |
-| `duration/base` | 150ms | Toggle thumb, Modal open/close, small fade |
-| `duration/moderate` | 200ms | Drawer, Alert dismiss, collapse/expand |
-| `duration/slow` | 300ms | Сложный overlay, search debounce upper bound |
-| `duration/loading` | 1000-1600ms | Skeleton pulse/wave, spinner rotation cycle |
+В Lab откройте «Анимация» и выберите Light или Dark. Исходная шкала задаётся в миллисекундах. Изменение ступени действует на роли, которые на неё ссылаются.
 
-Примечание: `duration/loading` описывает цикл бесконечной анимации, а не задержку интерфейса.
+| Ступень | Значение |
+|---|---:|
+| `duration/instant` | 0 мс |
+| `duration/fast` | 100 мс |
+| `duration/base` | 200 мс |
+| `duration/moderate` | 300 мс |
+| `duration/slow` | 500 мс |
+| `duration/loading` | 1200 мс |
 
----
+## Роли движения
+
+| Роль | Источник | Применение |
+|---|---|---|
+| `motion/interaction` | `{duration.fast}` | Переход цвета текста, фона и рамки Button |
+| `motion/transition` | `{duration.base}` | Сдвиг переключателя Toggle и поворот стрелок Accordion и меню |
+| `motion/loading` | `{duration.loading}` | Цикл Spinner, Skeleton, индикаторов загрузки в Button, Select, Search, Card, FileUpload и NotificationCenter |
+
+Чтобы изменить длительность одного семейства переходов, задайте число для его роли. При сбросе восстановится ссылка на исходную ступень. Цикл загрузки определяет скорость анимации. Таймеры уведомлений и задержка отправки поискового запроса работают независимо.
 
 ## Easing Tokens
 
@@ -60,27 +66,36 @@ Motion должен:
 
 ---
 
-## Motion Tokens Для Реализации
+## Применение в CSS
 
-Рекомендуемые CSS custom properties:
+Сборка экспортирует разрешённые значения длительности как числа. Умножение на `1ms` выполняется один раз, в месте применения.
 
 ```css
---motion-duration-instant: 0ms;
---motion-duration-fast: 100ms;
---motion-duration-base: 150ms;
---motion-duration-moderate: 200ms;
---motion-duration-slow: 300ms;
---motion-easing-linear: linear;
---motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
---motion-easing-enter: cubic-bezier(0, 0, 0.2, 1);
---motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+.menu-arrow {
+  transition: transform calc(var(--seda-motion-transition) * 1ms) var(--seda-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-arrow { transition: none; }
+}
 ```
 
-Пока эти токены не экспортируются из `tokens.json`, specs могут ссылаться на documented roles duration/* и easing/*.
+## Прозрачность
 
----
+В Lab раздел «Прозрачность» управляет значениями от 0 до 1. Значения каждого режима настраиваются отдельно.
+
+| Токен | По умолчанию | Применение |
+|---|---:|---|
+| `opacity/disabled` | 0,4 | Ослабляет недоступное действие внутри Alert, Toast, Tag, кнопки изменения размера таблицы и изображение отключённого аватара |
+| `opacity/muted` | 0,6 | Минимальная интенсивность пульса Skeleton |
+| `opacity/overlay` | 0,6 | Базовая величина для отдельных декоративных слоёв |
+| `opacity/invisible` | 0 | Начальная точка прозрачного слоя |
+| `opacity/visible` | 1 | Полностью видимый слой |
+
+Для полей с собственной палитрой disabled используйте `disabled/content`, `disabled/fill` и `disabled/border`. Повторное ослабление всего поля исказит контраст. Чтобы сделать прозрачнее только фон ошибки, измените непрозрачность роли `field/fill/invalid` в [семантике цветов](color.md). Затемнение за диалогом управляется цветом [`effect/scrim`](elevation.md).
 
 ## Паттерны Движения
+
+Ниже приведены рекомендации для проектирования сценариев. Фактические связи компонентов с токенами перечислены в разделе «Роли движения».
 
 ### Fade
 
@@ -191,20 +206,7 @@ Drag motion должен быть прямым, без задержки.
 
 ## Reduced Motion
 
-Все компоненты с motion должны поддерживать:
-
-``css
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
-    scroll-behavior: auto;
-  }
-}
-``
-
-Компонентный fallback:
+При включённом ограничении движения отключайте анимацию только на её владельце. Системная настройка сохраняет приоритет над длительностями темы.
 
 | Pattern | Reduced-motion behavior |
 |---|---|
@@ -225,10 +227,10 @@ Reduced motion не должен скрывать информацию и не �
 |---|---|
 | Hover feedback | 0-100ms |
 | Pressed feedback | Мгновенно |
-| Toggle switch | 150ms |
-| Modal open/close | 150ms |
-| Drawer open/close | 200ms |
-| Alert dismiss | 200ms |
+| Toggle switch | `motion/transition`, 200 мс |
+| Modal open/close | До `duration/base`, 200 мс |
+| Drawer open/close | До `duration/moderate`, 300 мс |
+| Alert dismiss | До `duration/moderate`, 300 мс |
 | Search debounce | 200-300ms |
 | Toast auto-dismiss | 4000ms info/success, 6000ms warning/error |
 | Long operation | После 10s нужен progress или текст о статусе |
@@ -251,7 +253,7 @@ Reduced motion не должен скрывать информацию и не �
 | Компонент | Motion rule |
 |---|---|
 | Button / Icon Button | Spinner в `loading`; reduced motion допускает статичный индикатор |
-| Toggle | Thumb transition `duration/base`, `easing/enter` или `easing/standard` |
+| Toggle | `motion/transition` и `easing/standard` для бегунка |
 | Drawer | Slide `duration/moderate`, `easing/emphasized` |
 | Modal | Fade/short enter `duration/base`; фокус устанавливается сразу |
 | Alert | Dismiss fade + collapse `duration/moderate` |

@@ -1,7 +1,5 @@
 # Radius И Border
 
-> Figma: TBD
-
 Radius и border задают форму компонентов, силу разделения и визуальную читаемость границ. Этот документ описывает, когда использовать скругления, stroke width, outline, separator и focus border в SEDA UI.
 
 ---
@@ -20,21 +18,22 @@ Radius и border должны:
 
 ---
 
-## Источники Токенов
+## Семантические роли
 
-Текущие foundation-токены уже содержат:
+Откройте «Скругления» или «Толщина рамки» в Lab. Примитивы `border/radius/*` и `border/width/*` общие для Light и Dark. Ветки `shape/*` и `stroke/*` позволяют изменить конкретное назначение в выбранном режиме. По умолчанию каждая роль ссылается на ступень исходной шкалы.
 
-| Группа | Примеры | Назначение |
-|---|---|---|
-| border/radius/* | border/radius/s, border/radius/m, border/radius/xl | Скругления формы |
-| border/width/* | border/width/s, border/width/m, border/width/l | Толщина границ |
-| border/* | `border/outline`, `border/control/hover`, `selection/indicator` | Цвет границы |
-| status/*/border | `feedback/error/indicator`, `feedback/warning/indicator` | Валидационные и статусные границы |
-| `focus/ring` | `focus/ring` | Индикатор фокуса |
+| Роль | Источник | Значение | Применение |
+|---|---|---:|---|
+| `shape/compact` | `{border.radius.s}` | 6 px | Tooltip, компактные действия в Alert и Toast |
+| `shape/control` | `{border.radius.m}` | 8 px | Контролы M, в том числе Button, TextField и Select |
+| `shape/panel` | `{border.radius.l}` | 10 px | Card, NotificationCenter |
+| `shape/overlay` | `{border.radius.xl}` | 12 px | Modal |
+| `shape/pill` | `{border.radius.circle}` | 999 px | Badge, Tag, трек ProgressBar |
+| `stroke/hairline` | `{border.width.s}` | 0,5 px | Divider, тонкие разделители |
+| `stroke/control` | `{border.width.m}` | 1 px | Границы контролов и панелей |
+| `stroke/focus` | `{border.width.l}` | 2 px | Внешний контур клавиатурного фокуса |
 
-Примечание о текущем состоянии: часть specs использует имя `border-radius-lg`. Новые specs должны использовать border/radius/*; старые ссылки нужно мигрировать во время component specs cleanup.
-
----
+Например, для менее скруглённых полей и кнопок M в Dark задайте `shape/control` значение 5. Радиусы панелей и светлой темы сохранятся. Сброс значения вернёт ссылку на `border/radius/m`. Явное правило компонента имеет приоритет над общей ролью. Браузер может округлить тонкую границу до одного физического пикселя. Контур фокуса использует минимум 1 CSS px, даже если у `stroke/focus` задан ноль.
 
 ## Radius Scale
 
@@ -58,8 +57,8 @@ Radius и border должны:
 
 | Размер компонента | Рекомендуемый radius | Примеры |
 |---|---|---|
-| `small` | border/radius/s | Small Button, Tag, compact field |
-| `medium` | border/radius/m | Default Button, Text Field, Select |
+| `small` | `border/radius/s` | Button S, компактное поле |
+| `medium` | `shape/control` | Button, TextField, Select |
 | `large` | border/radius/l | Large Button, крупное поле формы |
 | `extraLarge` | border/radius/xl | Touch-first controls, крупные CTA |
 
@@ -91,11 +90,11 @@ Radius и border должны:
 
 | Роль | Токены | Использование |
 |---|---|---|
-| Default border | `border/outline` | Базовая граница neutral controls |
+| Default border | `border/control/rest` | Базовая граница поля |
 | Hover border | `border/control/hover` | Усиление при наведении |
 | Pressed border | `border/control/rest` | Момент нажатия |
-| Brand border | border/brand/* | Focus-adjacent, selected, current, primary outline |
-| Inverse border | border/inverse/* | Границы на inverse surfaces |
+| Selection | `selection/indicator` | Выбранный пункт |
+| Focused field | `field/border/focus` | Граница активного поля |
 | Status border | `feedback/error/indicator`, `feedback/warning/indicator`, `feedback/success/indicator` | Валидация и статусы |
 | Disabled border | `disabled/border` | Отключённые controls |
 
@@ -129,7 +128,7 @@ Separators отделяют группы, но не создают отдель�
 
 | Сценарий | Правило |
 |---|---|
-| Input focus | `selection/indicator` + `focus/ring`, если нужно усиление |
+| Input focus | `field/border/focus` и `focus/ring` |
 | Button focus | `focus/ring`; border меняется только по variant/state |
 | Error + focus | `feedback/error/indicator` сохраняется, `focus/ring` добавляется снаружи |
 | Selected + focus | Selected border сохраняется, `focus/ring` показывает текущий фокус |
@@ -162,7 +161,7 @@ Focus ring не должен обрезаться родительским `over
 | Button | По `size`, обычно `s`-`xl` | Secondary/destruction outline, focus ring отдельно |
 | Text Field / Select | По `size`, обычно `m` | Default, focus, validation borders |
 | Checkbox / Radio | Форма компонента | Border должен быть видимым в unchecked state |
-| Card | `m` или `xl` | `outlined` использует border, `elevated` использует elevation |
+| Card | `shape/panel` | Разделение поверхности рамкой |
 | Table | Обычно `none` внутри grid | Row/header separators |
 | Modal / Popover / Dropdown | `m`-`xl` | Border + elevation для отделения от фона |
 | Avatar | `circle` | Border только для group/overlap или contrast |
@@ -184,7 +183,7 @@ Focus ring не должен обрезаться родительским `over
 |---|---|
 | Использовать border/radius/* вместо legacy border-radius-* | Добавлять произвольные `7px` или `13px` radius |
 | Связывать radius с размером компонента | Делать все компоненты pill-shaped |
-| Использовать status/*/border для валидации | Использовать border/danger/* в новых specs |
+| Использовать `feedback/*/indicator` для валидации | Использовать border/danger/* в новых specs |
 | Сохранять `focus/ring` отдельно от border | Заменять focus только изменением border |
 | Использовать separators для структуры | Делить каждый блок линиями без необходимости |
 
@@ -194,7 +193,7 @@ Focus ring не должен обрезаться родительским `over
 
 - [ ] Radius взят из border/radius/*.
 - [ ] Border width взят из border/width/*.
-- [ ] Цвет границы взят из border/* или status/*/border.
+- [ ] Цвет границы взят из border/* или `feedback/*/indicator`.
 - [ ] Focus ring не заменён border.
 - [ ] Error/warning/success имеют текст или иконку, не только border color.
 - [ ] Selected/current state видим без зависимости только от цвета.

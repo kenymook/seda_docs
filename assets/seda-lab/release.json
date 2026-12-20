@@ -1,7 +1,7 @@
 {
-  "labBuild": "v-cb239f2d-7c25-4785-b4a7-55206c6a9c06",
+  "labBuild": "v-d1ab2005-a196-4286-bdc8-01d56d292b49",
   "released": "2026-12-20",
   "configuration": "public-shared",
-  "tokensSha256": "4836d3106a7abc5cd860a1e3eaeca9449f9f621c82c76d0d595103ffd2a1516e",
-  "configurationRevision": "shared-owner-login-v2"
+  "tokensSha256": "f5f0177d0f93b5625342342fed7aacf79bac2955b21c883b582cc7aae13d96e1",
+  "configurationRevision": "theme-versions-foundations-v1"
 }
