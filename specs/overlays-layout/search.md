@@ -170,7 +170,8 @@ State ownership:
 | Требование | Правило |
 | --- | --- |
 | Accessible name | Search input имеет label или `aria-label`. |
-| Results relationship | Input связан с results list через `aria-controls` или equivalent. |
+| Results relationship | Поле связано с контейнером выдачи через `aria-controls`. |
+| Разделы | В списке каждый результат представлен одним `listitem`. Заголовки разделов скрыты от дерева доступности. Название раздела входит в описание действия через `aria-describedby` вместе с подзаголовком и причиной недоступности. |
 | Loading | Loading state объявляется, если результат не мгновенный. |
 | Result count | Количество результатов может быть объявлено для screen reader. |
 | Active result | Keyboard active result программно определен. |

@@ -192,7 +192,7 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 | `stepper/icon/current` | Иконка текущего шага | `selection/solid/content` |
 | `stepper/icon/completed` | Иконка завершённого шага | `selection/solid/content` |
 | `stepper/icon/error` | Иконка ошибки | `feedback/error/content` |
-| `stepper/icon/disabled` | Иконка disabled | `disabled/content` |
+| `stepper/icon/disabled` | Иконка disabled | `content/secondary` |
 | `stepper/connector/default` | Connector по умолчанию | `border/outline` |
 | `stepper/connector/completed` | Connector завершённого пути | `selection/indicator` |
 | `stepper/connector/error` | Connector ошибки | `feedback/error/indicator` |
@@ -201,7 +201,7 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 | `stepper/label/upcoming` | Label будущего шага | `content/secondary` |
 | `stepper/label/completed` | Label завершённого шага | `content/secondary` |
 | `stepper/label/error` | Label ошибки | `feedback/error/content` |
-| `stepper/label/disabled` | Label disabled | `disabled/content` |
+| `stepper/label/disabled` | Label disabled | `content/secondary` |
 | `stepper/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps

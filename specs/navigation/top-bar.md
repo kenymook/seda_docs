@@ -130,7 +130,7 @@ Figma component set: `Top Bar`. Node id: `7061:410`.
 
 | Требование | Правило |
 | --- | --- |
-| Landmark | Верхняя глобальная панель может быть `header`; navigation zone — `nav` с `aria-label`. |
+| Landmark | Глобальная шапка сохраняет роль `banner` у `header`. Внутри `main`, `article`, `aside`, `nav` и `section` TopBar становится именованной группой. Варианты `page-header` и `as="div"` используют группу сразу. У вложенной навигации есть собственное имя через `navigationLabel`. |
 | Active route | Текущий item помечается через `aria-current="page"` или эквивалент. |
 | Keyboard | Все links/actions доступны по Tab в логичном порядке. |
 | Focus | Focus ring видим на links, buttons, menu triggers и search. |

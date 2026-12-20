@@ -230,9 +230,9 @@ Timeline должен следовать [foundation/accessibility.md](../../fou
 | `timeline/point/error` | Error point. | `feedback/error/indicator` |
 | `timeline/point/disabled` | Disabled point. | `disabled/fill` |
 | `timeline/title/foreground` | Title color. | `content/primary` |
-| `timeline/title/disabled` | Disabled title color. | `disabled/content` |
+| `timeline/title/disabled` | Disabled title color. | `content/secondary` |
 | `timeline/description/foreground` | Description color. | `content/secondary` |
-| `timeline/description/disabled` | Disabled description color. | `disabled/content` |
+| `timeline/description/disabled` | Disabled description color. | `content/secondary` |
 | `timeline/timestamp/foreground` | Timestamp color. | `content/secondary` |
 
 ### Token gaps

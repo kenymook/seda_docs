@@ -306,11 +306,11 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | Component token | Роль | Semantic mapping |
 |---|---|---|
 | `table/cell/foreground/default` | Main cell text. | `content/primary` |
-| `table/cell/foreground/disabled` | Disabled cell text. | `disabled/content` |
+| `table/cell/foreground/disabled` | Disabled cell text. | `content/secondary` |
 | `table/cell/foreground/numeric` | Numeric cell text. | `content/primary` |
 | `table/cell/icon/default` | Cell icon. | `content/icon` |
 | `table/cell/icon/active` | Active cell icon. | `content/primary` |
-| `table/cell/icon/disabled` | Disabled cell icon. | `disabled/content` |
+| `table/cell/icon/disabled` | Disabled cell icon. | `content/secondary` |
 | `table/cell/link/default` | Cell link. | `link/rest` |
 | `table/cell/link/hover` | Cell link hover. | `link/hover` |
 | `table/cell/link/visited` | Cell link visited. | `link/visited` |
