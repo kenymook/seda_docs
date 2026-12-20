@@ -4,7 +4,7 @@
   "source": {
     "packageVersion": "0.1.0",
     "tokensSha256": "2b738ca1fc3236ad117e9d0b9da8aa7771b4f75db2c0d46f32f5d1fb80da9787",
-    "inventorySha256": "987007c85bc320da0b99557894ca874daebfb1177bd420d70051a965f46e7c41",
+    "inventorySha256": "63af48df329e882251af078f91b4df3eed8df950a6263c7de2cad4d4b048bd0e",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "8e11e2158c5a7370d94e797a4d65c557f6e9ed85dd3cad6b796e51a388eabf9d",
@@ -1362,7 +1362,7 @@
         "exports": [
           "Button"
         ],
-        "sha256": "8ffb4e4409fec1688c45bd55f1c828b56989e685edae8647ccac09b5f1c6274b"
+        "sha256": "ff5d977ccb2b665f336efce03538647cfe208f4a5e22886cdc6c0ac740e02298"
       },
       "tokens": {
         "status": "own",
@@ -5402,7 +5402,7 @@
         "exports": [
           "DropdownMenu"
         ],
-        "sha256": "204581fde2c47a99ee836723af0d0752c08d908134be8cd439cebb4fd7686c5d"
+        "sha256": "449c45ce2d286b3e86d15034d1be2fc1637a8c827ac3e79a0e338381b6f1f2aa"
       },
       "tokens": {
         "status": "own",
