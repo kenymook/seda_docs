@@ -308,3 +308,7 @@ Acceptance: installed package React18/19; SSR/Strict hydration; invalid models; 
 ## Owner Design defaults — D104
 
 Scope variant использует реальный `placement` (panel/overlay через data-placement), а state остаётся runtime-состоянием. Owner Design настраивает root/header/actions/body/list/item/content/status layout; отдельные title/itemTitle/message/metadata/statusText/actionStatus typography; icon/unread/spinner glyph. Селекторы проходят только через собственные Tabs panels и непосредственные content slots. Вложенные Tabs, Badge и Button сохраняют независимые recipes: корневая типографика и общие descendant overrides не используются. Прочитанность, filters, busy, error recovery, transport, объявления и фокус остаются у компонента/host.
+
+## Проверка размеров и состояний в Lab
+
+Подпись первого фильтра выровнена с заголовком. Длинные названия вкладок при нехватке пространства прокручиваются внутри ряда. Проверьте все фильтры, включая неактивные, с увеличенным шрифтом.

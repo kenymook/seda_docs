@@ -272,3 +272,7 @@ Figma component set: `Verification Code`. Variants: 60.
 - Прятать обязательный label, error или instruction в Tooltip.
 - Добавлять неподтвержденные variants, props или token paths.
 - Передавать handoff без keyboard и accessibility behavior.
+
+## Проверка размеров и состояний в Lab
+
+Если для всех ячеек не хватает места, прокручивается только ряд кода. Введите восемь цифр в размере XL, переместите фокус к первой и последней ячейкам и убедитесь, что страница не расширяется.

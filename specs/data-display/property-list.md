@@ -316,3 +316,7 @@ AI не должен:
 ## Owner Design defaults
 
 Owner defaults используют native `variant=plain/divided`; root публикует `data-variant`. `data-size=s/m/l/xl` наследуется от Provider только как scope owner recipe; публичного PropertyList.size нет. Части: root (padding/gap между секциями), section (padding), header (padding/gap), title/empty (typography). Вложенный DescriptionList сохраняет собственную compact density и настройки; actions сохраняют собственную anatomy и поведение. Дизайн не создаёт отсутствующие секции и не меняет политику доступа к данным.
+
+## Проверка размеров и состояний в Lab
+
+Действия у значений используют правила DescriptionList. Например, кнопка «Пояснить масштаб» в размере XL может занять две строки и остаётся внутри колонки значения.

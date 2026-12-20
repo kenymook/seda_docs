@@ -370,3 +370,7 @@ Installed tarball consumer проверяет React 18/19, SSR/hydration/StrictM
 ## Owner Design defaults — D104
 
 `surface` управляет отступами, радиусом и границей portalled menu; `item` — отступами, gap, minHeight и радиусом строки. `label`, `description`, `shortcut`, `groupTitle` имеют отдельную типографику; `icon` меняет glyph, `separator` — высоту линии. Правила привязаны к реальной surface с `data-size` и `data-variant`, включая строки внутри group. Trigger остаётся Button/IconButton со своей recipe. Portal наследует реальный owning SedaProvider, а не геометрию trigger-кнопки.
+
+## Проверка размеров и состояний в Lab
+
+Для длинного списка меню сравнивает доступную высоту над и под кнопкой. Если в заданном направлении места мало, меню выбирает более просторную сторону. Список прокручивается внутри панели. Проверьте доступ к последнему действию и возврат фокуса по Escape.

@@ -341,3 +341,7 @@ AI не должен:
 ## Owner Design defaults
 
 Owner defaults используют native density `compact/medium/large` и layout `horizontal/vertical/tableLike`. Части: root (padding), row (padding/gap), term/value/description (typography), valueGroup (gap между значением и action). `dl/dt/dd`, emptyValue и responsive-переход сохраняются. Селекторы частей адресуют непосредственную anatomy; вложенный action сохраняет собственный компонентный дизайн. React-содержимое значения и описания остаётся ответственностью владельца композиции.
+
+## Проверка размеров и состояний в Lab
+
+Действие с длинной подписью ограничено шириной значения. При нехватке места оно переносится, сохраняя минимальную высоту кнопки. Проверьте колонку значений в двухколоночном и одноколоночном виде.

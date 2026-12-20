@@ -318,3 +318,7 @@ Runtime не принимает state/filled: hover/focus/active принадл�
 Header объединяет отдельный label и настоящий SEDA Button text. Очистка не перекрывает ввод и не входит в accessible name поля. clearLabel задаёт видимый локализованный текст; default — «Очистить». При clearable=true действие остаётся в header, а пустое/disabled/readOnly поле делает его недоступным. Controlled значение остаётся у onClear; событие не заменяется выдуманным onChange.
 
 Label/helper/counter используют эффективные размер, строку и Regular поля; header-to-control и control-to-helper — отдельные существующие интервалы 4 px. Native rows=3, ручной resize, autoResize/maxRows, reset, IME и FormData сохраняют прежнее владение. Заданная родителем style.height заполняется обычным полем; autoResize владеет высотой ввода и соблюдает maxRows. Для фиксированной области применяется resize="none". Полный source body padding, остальные Figma состояния и OS/AT остаются отдельной приёмкой. Решение и источник (в исходниках SEDA, INLINE-ACTION-CONTRACT.md).
+
+## Проверка размеров и состояний в Lab
+
+При увеличении текста проверьте длинное сообщение проверки и действия под полем. Сообщение может занять несколько строк и должно оставлять место для следующего элемента.
