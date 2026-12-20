@@ -220,7 +220,6 @@ Chip должен следовать [foundation/accessibility.md](../../foundat
 | `chip/icon/default` | Leading icon color. | `content/icon` |
 | `chip/icon/filled` | Filled leading icon color. | `content/icon` |
 | `chip/icon/selected` | Selected icon color. | `selection/solid/content` |
-| `chip/control/icon` | Control icon base color. | `content/secondary` |
 | `chip/control/icon/default` | Control icon default. | `content/icon` |
 | `chip/control/icon/hover` | Control icon hover. | `content/primary` |
 | `chip/control/icon/active` | Control icon active. | `content/primary` |
@@ -260,7 +259,7 @@ Instance contract зарегистрирован в общем компилят�
 
 В рабочем примере Lab «Состояния» Chip удаляет фильтр Core, который пересекается с фильтром «Мои проекты»: после удаления сохраняется другой фильтр и фокус возвращается на кнопку добавления. `verify-feedback-workspace.mjs` проверяет это с клавиатуры и в существующих сценариях страницы. Узкая подпись дополнительно проверена на truncation и доступность remove target. Скриншоты этой композиции просмотрены в Light и Dark; это не полная визуальная приёмка Chip во всех состояниях. Уведомления о количестве проверены при совместной работе фильтров.
 
-Expand control использует четыре цвета `chip/control/icon/default|hover|active|disabled` и соответствующие поверхности. Родительский лист `chip/control/icon` оставлен как fallback для окружений без конкретного state-токена; при наличии state-токена изменение родителя не меняет этот state. Он остаётся историческим compatibility leaf; Studio помечает его как fallback и объясняет, что отдельные state-токены имеют приоритет. Проверить его удаление или миграцию можно только с сохранением пользовательских настроек; полная конфигурируемость Chip до этого не подтверждена.
+Иконка раскрытия использует четыре состояния. Настройте каждое через `chip/control/icon/default`, `chip/control/icon/hover`, `chip/control/icon/active` и `chip/control/icon/disabled`.
 
 | Spec concept | Code prop / attribute | Notes |
 |---|---|---|

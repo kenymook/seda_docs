@@ -248,15 +248,8 @@ Acceptance checklist:
 | `color-picker/trigger/border/warning` | Граница warning state. | `feedback/warning/indicator` |
 | `color-picker/trigger/border/success` | Граница success state. | `feedback/success/indicator` |
 | `color-picker/trigger/foreground/default` | Текст значения. | `content/primary` |
-| `color-picker/trigger/foreground/placeholder` | Placeholder. | `field/placeholder` |
 | `color-picker/trigger/foreground/disabled` | Текст disabled state. | `disabled/content` |
 | `color-picker/trigger/foreground/readOnly` | Текст read-only state. | `content/secondary` |
-| `color-picker/trigger/icon/default` | Иконка trigger по умолчанию. | `content/icon` |
-| `color-picker/trigger/icon/active` | Иконка active/open trigger. | `content/primary` |
-| `color-picker/trigger/icon/disabled` | Иконка disabled state. | `disabled/content` |
-| `color-picker/trigger/icon/error` | Иконка error state. | `feedback/error/content` |
-| `color-picker/trigger/icon/warning` | Иконка warning state. | `feedback/warning/content` |
-| `color-picker/trigger/icon/success` | Иконка success state. | `feedback/success/content` |
 
 ### Swatch, panel и slider
 
@@ -268,8 +261,6 @@ Acceptance checklist:
 | `color-picker/swatch/border/disabled` | Граница disabled swatch. | `disabled/border` |
 | `color-picker/swatch/checkerboard/light` | Светлая ячейка checkerboard для alpha. | `color/neutral/0` |
 | `color-picker/swatch/checkerboard/dark` | Темная ячейка checkerboard для alpha. | `color/neutral/20` |
-| `color-picker/swatch/icon/selected` | Иконка выбранного swatch. | `selection/solid/content` |
-| `color-picker/swatch/icon/disabled` | Иконка disabled swatch. | `disabled/content` |
 | `color-picker/panel/surface` | Фон popover/panel. | `surface/raised` |
 | `color-picker/panel/border` | Граница popover/panel. | `border/outline` |
 | `color-picker/slider/border` | Граница slider. | `border/outline` |

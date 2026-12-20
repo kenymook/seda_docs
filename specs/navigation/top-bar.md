@@ -157,9 +157,6 @@ Figma component set: `Top Bar`. Node id: `7061:410`.
 | `top-bar/surface/default` | Фон панели | `surface/panel` |
 | `top-bar/surface/elevated` | Фон при elevation/scroll | `surface/raised` |
 | `top-bar/border/default` | Разделитель панели | `border/outline` |
-| `top-bar/link/foreground/default` | Link default | `content/secondary` |
-| `top-bar/link/foreground/hover` | Link hover | `content/primary` |
-| `top-bar/link/foreground/active` | Link active | `content/primary` |
 | `top-bar/logo/foreground` | Logo foreground | `content/primary` |
 | `top-bar/focus/ring` | Focus indicator | `focus/ring` |
 | `top-bar/title/foreground` | Title foreground | `content/primary` |

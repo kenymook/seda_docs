@@ -255,22 +255,19 @@ Accessibility checklist:
 | `select/border/read-only`, `select/border/loading` | `border/control/rest` |
 | `select/border/warning` | `feedback/warning/indicator` |
 | `select/border/success` | `feedback/success/indicator` |
-| `select/foreground/read-only`, `select/option/foreground/secondary`, `select/label/default` | `content/secondary` |
+| `select/foreground/read-only`, `select/label/default` | `content/secondary` |
 | `select/label/read-only`, `select/helper/default` | `content/secondary` |
-| `select/arrow/warning`, `select/helper/warning`, `select/icon/warning` | `feedback/warning/content` |
-| `select/arrow/success`, `select/helper/success`, `select/icon/success` | `feedback/success/content` |
+| `select/arrow/warning`, `select/helper/warning` | `feedback/warning/content` |
+| `select/arrow/success`, `select/helper/success` | `feedback/success/content` |
 | `select/option/surface/default`, `select/option/surface/disabled` | `color/transparent` |
 | `select/option/surface/active` | `action/quiet/fill/pressed` |
-| `select/option/icon/default`, `select/icon/default` | `content/icon` |
-| `select/option/icon/selected`, `select/option/checkmark/selected`, `select/icon/loading` | `selection/indicator` |
-| `select/option/icon/disabled`, `select/label/disabled`, `select/icon/disabled` | `disabled/content` |
-| `select/disabled/surface` | `disabled/fill` |
-| `select/helper/error`, `select/icon/error` | `feedback/error/content` |
-| `select/icon/active` | `content/primary` |
+| `select/option/checkmark/selected`, `select/icon/loading` | `selection/indicator` |
+| `select/label/disabled` | `disabled/content` |
+| `select/helper/error` | `feedback/error/content` |
 
 ### Ошибка выбора
 
-- Для отдельного оформления ошибки откройте Surface → Validation → error. Токен `select/surface/error` управляет фоном, `select/border/error` — рамкой, `select/helper/error` — текстом сообщения. В MultiSelect проверьте, какие назначения унаследованы от Select.
+- Для отдельного оформления ошибки откройте «Поверхность» → «Проверка значения» → «Ошибка». Токен `select/surface/error` управляет фоном, `select/border/error` — рамкой, `select/helper/error` — текстом сообщения. В MultiSelect проверьте, какие назначения унаследованы от Select.
 - Не добавляйте локальные colors для dropdown или selected option.
 - Searchable/async Select может потребовать дополнительных tokens для loading и empty state; это `Needs system review`.
 

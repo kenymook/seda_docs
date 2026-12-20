@@ -195,7 +195,6 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `search/input/surface` | Search input surface. | `field/fill/rest` |
 | `search/input/border/default` | Input border. | `border/control/rest` |
 | `search/input/border/focus` | Input focus border. | `field/border/focus` |
 | `search/input/border/hover` | Input hover border. | `border/control/hover` |
@@ -230,7 +229,6 @@ Accessibility checklist:
 | `search/input/surface/hover` | `field/fill/hover` |
 | `search/input/surface/disabled` | `disabled/fill` |
 | `search/input/foreground/disabled`, `search/input/icon/disabled` | `disabled/content` |
-| `search/icon/default`, `search/sectionTitle/foreground` | `content/secondary` |
 
 Token gaps:
 

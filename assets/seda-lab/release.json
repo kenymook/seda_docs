@@ -1,7 +1,7 @@
 {
-  "labBuild": "v-2de45fa2-6a4d-4f9b-bbb3-99b409cedf24",
+  "labBuild": "v-3d5d7d32-5a92-4555-9e32-2d31ed7e2ece",
   "released": "2026-12-20",
   "configuration": "public-shared",
-  "tokensSha256": "f5f0177d0f93b5625342342fed7aacf79bac2955b21c883b582cc7aae13d96e1",
-  "configurationRevision": "component-token-bindings-v1"
+  "tokensSha256": "c4ff166519e03d0e3135a62e0e8708a779ef4a898aebff07aa7706bfbe2b45c5",
+  "configurationRevision": "component-cleanup-v1"
 }

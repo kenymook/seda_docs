@@ -239,8 +239,6 @@ Size описывает плотность и максимальную шири�
 | AI surface | `chat-bubble/ai/surface` | `highlight/fill` |
 | AI foreground | `chat-bubble/ai/foreground` | `highlight/content` |
 | AI border | `chat-bubble/ai/border` | `highlight/indicator` |
-| AI icon | `chat-bubble/ai/icon` | `highlight/content` |
-| Action icon | `chat-bubble/action/icon/default` | `content/icon` |
 
 ### Дополнительные цветовые назначения
 
@@ -248,11 +246,8 @@ Size описывает плотность и максимальную шири�
 
 | Токены компонента | Исходное значение |
 |---|---|
-| `chat-bubble/outgoing/surface/hover` | `action/primary/fill/hover` |
 | `chat-bubble/outgoing/foreground/secondary` | `action/primary/content` |
-| `chat-bubble/incoming/surface/hover` | `action/quiet/fill/hover` |
 | `chat-bubble/incoming/foreground/secondary` | `content/secondary` |
-| `chat-bubble/action/icon/hover` | `content/primary` |
 
 ### Token gaps
 
@@ -438,6 +433,6 @@ Figma library7063:1570 ограничена Starter quota; два reference cont
 
 Переданный `aria-labelledby` сохраняется и имеет приоритет над `aria-label`; без обоих сообщение именуется автором. Разрешение внешних ID проверяется в браузере. File href остаётся настоящим Link: внутри outgoing/AI bubble ссылка наследует foreground сообщения и подчёркивание; neutral/plain сохраняют собственные роли Link.
 
-Из пятнадцати цветовых leaves renderer использует восемь: incoming/outgoing surface/default и foreground/default, ai surface/foreground/border, timestamp foreground. Incoming/outgoing hover surfaces и secondary foregrounds, ai/icon и action/icon/default/hover пока не подключены. Наличие этих leaves в палитре не доказывает их применимость. Neutral/plain, source label и media focus используют существующие semantic roles; вложенные actions и Avatar имеют собственные контракты.
+У ChatBubble десять цветовых назначений. Входящие и исходящие сообщения имеют отдельные цвета фона, текста и подписи вложения. Для ответа ИИ предусмотрены фон, текст и граница. Время сообщения использует общий цвет. Вложенные кнопки и аватар настраиваются отдельно.
 
 Текущая область проверки и оставшиеся ограничения — CHAT-BUBBLE-REVIEW (в исходниках SEDA, CHAT-BUBBLE-REVIEW.md). Статическая регистрация не закрывает visual/platform acceptance, транспорт, clipboard, storage или порядок сообщений в приложении.

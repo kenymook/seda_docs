@@ -157,13 +157,8 @@ Figma component set: `Pagination`. Node id: `6213:202`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `pagination/surface/default` | Root surface default | `surface/panel` |
-| `pagination/surface/hover` | Root surface hover | `surface/inset` |
-| `pagination/surface/selected` | Root surface selected | `selection/solid/fill` |
 | `pagination/foreground/default` | Foreground default | `content/secondary` |
-| `pagination/foreground/selected` | Foreground selected | `selection/solid/content` |
 | `pagination/focus/ring` | Focus indicator | `focus/ring` |
-| `pagination/disabled/foreground` | Disabled foreground | `disabled/content` |
 | `pagination/item/surface/default` | Item surface default | `color/transparent` |
 | `pagination/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
 | `pagination/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |

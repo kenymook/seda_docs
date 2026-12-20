@@ -151,14 +151,6 @@ Figma component set: `Grid`. Variants: 36.
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
 | `grid/surface/default` | Component token | `color/transparent` |
-| `grid/surface/rowHover` | Component token | `action/quiet/fill/hover` |
-| `grid/surface/rowSelected` | Component token | `selection/tinted/fill/rest` |
-| `grid/line/default` | Component token | `border/divider` |
-| `grid/line/strong` | Component token | `border/outline` |
-| `grid/guide/default` | Component token | `border/divider` |
-| `grid/guide/active` | Component token | `focus/ring` |
-| `grid/placeholder/surface` | Component token | `surface/inset` |
-| `grid/placeholder/border` | Component token | `border/outline` |
 | `grid/focus/ring` | Component token | `focus/ring` |
 
 ### Token gaps

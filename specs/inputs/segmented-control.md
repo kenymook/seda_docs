@@ -160,7 +160,6 @@ Figma component set: `Segmented Control - Single selection`. Node id: `805:10516
 | `segmented-control/segment/surface/selected` | Segment surface selected | `selection/neutral/fill/rest` |
 | `segmented-control/segment/surface/disabled` | Segment surface disabled | `color/transparent` |
 | `segmented-control/segment/foreground/active` | Segment text active | `content/primary` |
-| `segmented-control/segment/foreground/inactive` | Segment text inactive | `content/secondary` |
 | `segmented-control/segment/foreground/default` | Segment text default | `content/secondary` |
 | `segmented-control/segment/foreground/hover` | Segment text hover | `content/primary` |
 | `segmented-control/segment/foreground/selected` | Segment text selected | `content/primary` |

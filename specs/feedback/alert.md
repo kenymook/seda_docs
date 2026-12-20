@@ -231,14 +231,11 @@ Alert должен следовать [foundation/accessibility.md](../../founda
 | `alert/border/danger` | Error border. | `feedback/error/indicator` |
 | `alert/title/foreground/danger` | Error title. | `feedback/error/content` |
 | `alert/icon/danger` | Error icon. | `feedback/error/content` |
-| `alert/title/foreground/default` | Default title. | `content/primary` |
 
 ### Content and controls
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `alert/description/foreground` | Description base text. | `content/secondary` |
-| `alert/description/foreground/default` | Default description text. | `content/secondary` |
 | `alert/description/foreground/info` | Info description text. | `content/secondary` |
 | `alert/description/foreground/success` | Success description text. | `content/secondary` |
 | `alert/description/foreground/warning` | Warning description text. | `content/secondary` |
@@ -258,12 +255,9 @@ Alert должен следовать [foundation/accessibility.md](../../founda
 | Токены компонента | Исходное значение |
 |---|---|
 | `alert/description/foreground/ai` | `content/secondary` |
-| `alert/surface/neutral` | `surface/inset` |
 | `alert/surface/ai` | `highlight/fill` |
-| `alert/border/neutral` | `border/outline` |
 | `alert/border/ai` | `highlight/indicator` |
 | `alert/title/foreground/ai`, `alert/icon/ai` | `highlight/content` |
-| `alert/icon/neutral` | `content/icon` |
 
 ### Token gaps
 

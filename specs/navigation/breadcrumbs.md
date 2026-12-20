@@ -150,14 +150,11 @@ Figma component set: `Breadcrumbs`. Node id: `6220:927`.
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
 | `breadcrumbs/surface/default` | Root surface default | `color/transparent` |
-| `breadcrumbs/surface/disabled` | Root surface disabled | `color/transparent` |
 | `breadcrumbs/border/default` | Border default | `color/transparent` |
 | `breadcrumbs/border/hover` | Border hover | `color/transparent` |
 | `breadcrumbs/border/pressed` | Border pressed | `color/transparent` |
 | `breadcrumbs/border/disabled` | Border disabled | `color/transparent` |
 | `breadcrumbs/foreground/default` | Foreground default | `content/secondary` |
-| `breadcrumbs/foreground/disabled` | Foreground disabled | `disabled/content` |
-| `breadcrumbs/foreground/hover` | Foreground hover | `content/primary` |
 | `breadcrumbs/focus/ring` | Focus indicator | `focus/ring` |
 | `breadcrumbs/item/surface/default` | Item surface default | `color/transparent` |
 | `breadcrumbs/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |

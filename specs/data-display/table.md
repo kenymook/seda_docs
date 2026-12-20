@@ -289,9 +289,6 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | `table/header/foreground/sorted` | Sorted header text. | `content/primary` |
 | `table/header/foreground/disabled` | Disabled header text. | `disabled/content` |
 | `table/header/border/bottom` | Header bottom border. | `border/outline` |
-| `table/header/icon/default` | Header icon. | `content/icon` |
-| `table/header/icon/hover` | Header icon hover. | `content/icon` |
-| `table/header/icon/sorted` | Header icon sorted. | `content/primary` |
 | `table/header/icon/disabled` | Disabled header icon. | `disabled/content` |
 | `table/row/border/default` | Row border. | `border/divider` |
 | `table/row/border/selected` | Selected row border. | `selection/indicator` |
@@ -309,9 +306,6 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | Component token | Роль | Semantic mapping |
 |---|---|---|
 | `table/cell/foreground/default` | Main cell text. | `content/primary` |
-| `table/cell/foreground/secondary` | Secondary cell text. | `content/secondary` |
-| `table/cell/foreground/tertiary` | Tertiary cell text. | `content/secondary` |
-| `table/cell/foreground/muted` | Muted cell text. | `content/secondary` |
 | `table/cell/foreground/disabled` | Disabled cell text. | `disabled/content` |
 | `table/cell/foreground/numeric` | Numeric cell text. | `content/primary` |
 | `table/cell/icon/default` | Cell icon. | `content/icon` |
@@ -324,7 +318,6 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | `table/sort/icon/hover` | Sort icon hover. | `content/icon` |
 | `table/sort/icon/active` | Sort icon active. | `content/primary` |
 | `table/sort/icon/sorted` | Sort icon sorted. | `content/primary` |
-| `table/sort/foreground/sorted` | Sorted header foreground. | `content/primary` |
 | `table/selection/control/surface/default` | Checkbox surface. | `color/transparent` |
 | `table/selection/control/surface/hover` | Checkbox hover surface. | `action/quiet/fill/hover` |
 | `table/selection/control/surface/checked` | Checkbox checked surface. | `selection/solid/fill` |
@@ -337,19 +330,12 @@ Table должен следовать [foundation/accessibility.md](../../founda
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `table/status/info/foreground` | Info status text. | `feedback/info/content` |
-| `table/status/success/foreground` | Success status text. | `feedback/success/content` |
-| `table/status/warning/foreground` | Warning status text. | `feedback/warning/content` |
-| `table/status/danger/foreground` | Danger status text. | `feedback/error/content` |
 | `table/surface/default` | Table surface. | `surface/panel` |
 | `table/surface/loading` | Loading table surface. | `surface/panel` |
 | `table/surface/empty` | Empty table surface. | `surface/panel` |
 | `table/border/default` | Table border. | `border/outline` |
-| `table/border/strong` | Strong table border. | `border/control/rest` |
 | `table/divider/default` | Default divider. | `border/divider` |
-| `table/divider/strong` | Strong divider. | `border/outline` |
 | `table/empty/foreground/title` | Empty title. | `content/primary` |
-| `table/empty/foreground/description` | Empty description. | `content/secondary` |
 | `table/loading/surface` | Loading surface. | `surface/panel` |
 | `table/loading/foreground` | Loading text. | `content/secondary` |
 | `table/loading/spinner` | Loading spinner. | `selection/indicator` |

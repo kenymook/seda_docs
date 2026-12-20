@@ -157,15 +157,11 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `radio/surface/default` | Root surface | `surface/panel` |
-| `radio/surface/selected` | Selected surface | `selection/solid/fill` |
-| `radio/dot/default` | Dot color | `selection/solid/content` |
 | `radio/label/default` | Label default | `content/primary` |
 | `radio/label/disabled` | Label disabled | `disabled/content` |
 | `radio/helper/default` | Helper text | `content/secondary` |
 | `radio/helper/error` | Error helper | `feedback/error/content` |
 | `radio/focus/ring` | Focus indicator | `focus/ring` |
-| `radio/disabled/surface` | Disabled surface | `disabled/fill` |
 | `radio/control/surface/default` | Control surface default | `surface/panel` |
 | `radio/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
 | `radio/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
@@ -180,7 +176,6 @@ Figma component set: `radio`. Node id: `1082:14510`.
 | `radio/control/dot/selected` | Dot selected | `selection/solid/content` |
 | `radio/control/dot/error` | Selected error marker | `feedback/error/content` |
 | `radio/control/dot/disabled` | Dot disabled | `disabled/content` |
-| `radio/control/dot/default` | Dot default | `surface/panel` |
 
 ### Token gaps
 

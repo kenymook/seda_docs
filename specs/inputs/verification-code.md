@@ -180,7 +180,6 @@ Figma component set: `Verification Code`. Variants: 60.
 | `verification-code/cell/foreground/placeholder` | Component token | `field/placeholder` |
 | `verification-code/cell/foreground/disabled` | Component token | `disabled/content` |
 | `verification-code/focus/ring` | Component token | `focus/ring` |
-| `verification-code/disabled/surface` | Component token | `disabled/fill` |
 | `verification-code/helper/default` | Component token | `content/secondary` |
 | `verification-code/helper/error` | Component token | `feedback/error/content` |
 

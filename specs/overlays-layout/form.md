@@ -195,28 +195,11 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `form/label/foreground` | Label поля. | `content/secondary` |
 | `form/group-title/foreground` | Group title. | `content/primary` |
-| `form/groupTitle/foreground` | Group title alias. | `content/primary` |
-| `form/description/foreground` | Описание формы или группы. | `content/secondary` |
-| `form/helper/default` | Helper text. | `content/secondary` |
-| `form/helper/error` | Error helper. | `feedback/error/content` |
-| `form/helper/warning` | Warning helper. | `feedback/warning/content` |
-| `form/helper/success` | Success helper. | `feedback/success/content` |
-| `form/divider` | Divider между группами. | `border/divider` |
 | `form/errorSummary/border` | Border error summary. | `feedback/error/indicator` |
 | `form/errorSummary/foreground` | Text error summary. | `feedback/error/content` |
 | `form/errorSummary/surface` | Surface error summary. | `feedback/error/fill` |
 
-### Дополнительные цветовые назначения
-
-Собственные подписи полей получают цвет из соответствующего поля. Эти назначения Form описывают общую палитру формы.
-
-| Токены компонента | Исходное значение |
-|---|---|
-| `form/label/foreground/default` | `content/secondary` |
-| `form/label/foreground/required` | `feedback/error/content` |
-| `form/label/foreground/disabled` | `disabled/content` |
 
 Token gaps:
 
@@ -232,7 +215,7 @@ React API определён в Form.types.ts (в исходниках SEDA, For
 
 D48: `validateInstance('Form', props)` и `compileComposition('Form', props)` проверяют реальный API и разрешают общие layout gaps из foundation. Form использует layout aliases `verticalGap → Grid.lg`, `inlineGap → Grid.md`; изменение Form geometry, которое расходится с реальным владельцем CSS-переменных, отклоняется компилятором и сборкой. `validateFormGroupModel` и `validateFormErrorSummaryModel` проверяют авторские данные helpers отдельно; TypeScript audit `includeFormHelpers` читает их настоящие exports из того же модуля. Они не запускают вложенные controls или callback, не устанавливают существование DOM targets и не объявляют приложение валидным. Общие оси root Form описывают layout primitive; итоговую валидность и состояние отправки его opaque children они не моделируют.
 
-FormGroup legend использует `form/group-title/foreground`; summary — `form/errorSummary/{border,surface,foreground}`. Остальные исторические form color tokens не считаются применёнными только из-за их наличия в palette. Native disabled-fieldset блокирует control и исключает его из FormData, но унаследованное визуальное disabled-состояние отдельных SEDA controls ещё требует согласования — открытая запись FORM-VIS-01.
+FormGroup legend использует `form/group-title/foreground`; summary — `form/errorSummary/{border,surface,foreground}`. Цвета названия, подсказки и валидации задаются у вложенного поля. Native disabled-fieldset блокирует control и исключает его из FormData, но унаследованное визуальное disabled-состояние отдельных SEDA controls ещё требует согласования — открытая запись FORM-VIS-01.
 
 | Компонент / назначение | Реальный prop / API | Правило |
 | --- | --- | --- |

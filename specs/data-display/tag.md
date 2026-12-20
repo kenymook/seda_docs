@@ -274,14 +274,12 @@ Tag должен следовать [foundation/accessibility.md](../../foundati
 
 | Токены компонента | Исходное значение |
 |---|---|
-| `tag/gray/foreground` | `content/secondary` |
-| `tag/surface/disabled` | `disabled/fill` |
-| `tag/foreground/disabled`, `tag/icon/disabled` | `disabled/content` |
+| `tag/icon/disabled` | `disabled/content` |
 | `tag/border/disabled` | `disabled/border` |
 
 ### Legacy and token gaps
 
-- `tag/gray/foreground` существует как compatibility token, но для новой документации используйте `tag/foreground/neutral`.
+- Цвет нейтрального текста задаёт `tag/foreground/neutral`.
 - Size, height, radius, padding, gap, typography, icon size и dismiss button geometry пока описаны foundation rules и Figma variants, а не отдельными Tag size tokens.
 - Не придумывайте новые Tag color aliases без обновления `tokens.json` и Figma bindings.
 

@@ -210,16 +210,8 @@ Accessibility checklist:
 | `dropdown-menu/item/description/foreground` | Item description. | `content/secondary` |
 | `dropdown-menu/group-title/foreground` | Group title. | `content/secondary` |
 | `dropdown-menu/separator/default` | Separator. | `border/divider` |
-| `dropdown-menu/checkmark/default` | Checkmark default. | `content/primary` |
 | `dropdown-menu/checkmark/selected` | Checkmark selected. | `selection/indicator` |
 
-### Дополнительные цветовые назначения
-
-Ветка `groupTitle` сохранена для совместимости. В меню цвет заголовка задаёт `dropdown-menu/group-title/foreground`.
-
-| Токены компонента | Исходное значение |
-|---|---|
-| `dropdown-menu/groupTitle/foreground` | `content/secondary` |
 
 Token gaps:
 

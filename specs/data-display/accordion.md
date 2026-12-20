@@ -202,13 +202,8 @@ Accordion — набор сворачиваемых секций, где каж�
 | `accordion/trigger/icon/hover` | Иконка hover. | `content/icon` |
 | `accordion/trigger/icon/expanded` | Иконка expanded. | `content/primary` |
 | `accordion/trigger/icon/disabled` | Иконка disabled. | `disabled/content` |
-| `accordion/trigger/border/default` | Border trigger по умолчанию. | `border/divider` |
-| `accordion/trigger/border/hover` | Border trigger при hover. | `border/outline` |
 | `accordion/panel/surface/default` | Фон panel. | `surface/panel` |
-| `accordion/panel/surface/raised` | Raised panel surface. | `surface/raised` |
 | `accordion/panel/surface/elevated` | Elevated panel surface. | `surface/raised` |
-| `accordion/panel/border/default` | Panel border. | `border/divider` |
-| `accordion/panel/border/bordered` | Bordered panel border. | `border/outline` |
 | `accordion/panel/foreground/default` | Текст panel. | `content/secondary` |
 
 ### Container states
@@ -221,11 +216,9 @@ Accordion — набор сворачиваемых секций, где каж�
 | `accordion/border/elevated` | Border для elevated variant. | `border/divider` |
 | `accordion/border/disabled` | Disabled border. | `disabled/border` |
 | `accordion/focus/ring` | Focus ring. | `focus/ring` |
-| `accordion/disabled/foreground` | Disabled foreground. | `disabled/content` |
 | `accordion/surface/default` | Container surface default. | `color/transparent` |
 | `accordion/surface/bordered` | Container surface bordered. | `surface/panel` |
 | `accordion/surface/elevated` | Container surface elevated. | `surface/raised` |
-| `accordion/surface/disabled` | Container surface disabled. | `color/transparent` |
 
 Token gap: отдельные component tokens для trigger height, padding, gap, radius, chevron rotation и animation duration пока не выделены. До появления таких tokens используйте foundation spacing/motion rules.
 

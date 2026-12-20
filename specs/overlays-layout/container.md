@@ -173,8 +173,6 @@ Figma component set: `Container`. Variants: 48.
 | `container/border/default` | Component token | `border/outline` |
 | `container/border/subtle` | Component token | `border/divider` |
 | `container/border/strong` | Component token | `border/control/rest` |
-| `container/divider/default` | Component token | `border/divider` |
-| `container/scrim/default` | Component token | `effect/scrim` |
 | `$collections/semantic/$modes/Light/container/neutral/default` | Component token | `color/black/5` |
 | `$collections/semantic/$modes/Light/container/neutral/hover` | Component token | `color/black/10` |
 | `$collections/semantic/$modes/Light/container/neutral/pressed` | Component token | `color/black/15` |

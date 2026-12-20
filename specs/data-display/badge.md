@@ -230,12 +230,11 @@ Badge чаще всего декоративен визуально, но его
 
 | Токены компонента | Исходное значение |
 |---|---|
-| `badge/foreground/default`, `badge/foreground/neutral` | `content/primary` |
+| `badge/foreground/neutral` | `content/primary` |
 | `badge/foreground/info`, `badge/icon/info` | `feedback/info/content` |
 | `badge/foreground/success`, `badge/icon/success` | `feedback/success/content` |
 | `badge/foreground/warning`, `badge/icon/warning` | `feedback/warning/content` |
 | `badge/foreground/disabled`, `badge/icon/disabled` | `disabled/content` |
-| `badge/border/default` | `surface/panel` |
 | `badge/border/neutral` | `border/outline` |
 | `badge/border/info` | `feedback/info/indicator` |
 | `badge/border/success` | `feedback/success/indicator` |
@@ -375,6 +374,6 @@ AI не должен:
 
 Публичный runtime поддерживает `count`, `dot`, `label`, `icon` и восемь `tone`: `neutral`, `brand`, `info`, `success`, `warning`, `danger`, `ai`, `disabled`. Для каждого tone фактически используются `badge/surface/{tone}`, `badge/border/{tone}`, `badge/foreground/{tone}` и `badge/icon/{tone}`. Последний управляет цветом `variant="icon"`; остальные текстовые варианты используют `foreground`. У `dot` сохраняется реальная граница.
 
-Общий контракт требует все 32 существующие роли, поскольку одна ветка `default` обслуживает все публичные варианты и tones. Пропуск любой используемой роли становится ошибкой компиляции, а не неявным CSS fallback. `badge/border/default` и `badge/foreground/default` не читаются текущим runtime: они остаются зарезервированными aliases и не являются обязательными. Токены не удаляются и новые props для этих aliases не вводятся.
+Все 32 цветовых назначения доступны в обеих темах. Вариант и тон задают применимую комбинацию фона, текста и границы.
 
 Это исправление требований контракта, без изменения CSS, API и внешнего вида Badge. Отдельные проверки удаления каждой обязательной роли и цепочек назначения в Light/Dark подтверждают полноту требований, но не заменяют браузерную и визуальную приёмку.

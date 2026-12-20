@@ -218,7 +218,6 @@ Accessibility checklist:
 | `text-field/helper/error` | Error text. | `feedback/error/content` |
 | `text-field/helper/warning` | Warning helper. | `feedback/warning/content` |
 | `text-field/helper/success` | Success helper. | `feedback/success/content` |
-| `text-field/affix/surface` | Prefix/suffix surface. | `surface/inset` |
 | `text-field/affix/foreground` | Prefix/suffix foreground. | `content/secondary` |
 | `text-field/icon/default` | Декоративная иконка по умолчанию. | `content/icon` |
 | `text-field/icon/active` | Иконка активного поля. | `content/primary` |

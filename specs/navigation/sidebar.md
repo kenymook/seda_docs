@@ -54,7 +54,6 @@ AI может помогать с анализом IA, группировкой 
 | `item` | да | Навигационная ссылка или action. |
 | `itemIcon` | условно | Иконка пункта; обязательна для collapsed mode. |
 | `itemLabel` | да для full | Текст пункта в full mode. |
-| `itemAccent` | не используется в текущем runtime | Исторический токен маркера; отдельная полоска selected item не рисуется. |
 | `footer` | опционально | Settings, help, collapse control или user controls. |
 
 ### Правила anatomy
@@ -171,8 +170,6 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 | `sidebar/item/surface/default` | Item surface default | `color/transparent` |
 | `sidebar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
 | `sidebar/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `sidebar/item/accent/default` | Не используется текущим Sidebar | `selection/indicator` |
-| `sidebar/item/accent/selected` | Не используется текущим Sidebar | `selection/indicator` |
 | `sidebar/item/icon/default` | Item icon default | `content/icon` |
 | `sidebar/item/icon/hover` | Item icon hover | `content/icon` |
 | `sidebar/item/icon/selected` | Item icon selected | `content/primary` |
@@ -182,11 +179,10 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 | `sidebar/section-title/foreground` | Section title | `content/secondary` |
 | `sidebar/border/default` | Border | `border/outline` |
 | `sidebar/focus/ring` | Focus indicator | `focus/ring` |
-| `sidebar/sectionTitle/foreground` | Section title alias | `content/secondary` |
 
 ### Token gaps
 
-Disclosure использует одинаковые state colors для ведущей иконки группы и стрелки: `sidebar/icon/default` в покое/hover, `sidebar/icon/active` при `:active`, `item/icon/disabled` при loading. Геометрия остаётся у настоящего Button, цвета принадлежат Sidebar. В collapsed режиме ведущая иконка скрыта, стрелка сохраняет тот же contract. Статичный section title не получает active state. Корневая поверхность использует `sidebar/surface/default` или `sidebar/surface/elevated` согласно свойству `surface`. Цвет заголовков задаёт `sidebar/section-title/foreground`. Исторический alias `sectionTitle/foreground` и токены `item/accent` сохранены в каталоге для совместимости.
+Disclosure использует одинаковые state colors для ведущей иконки группы и стрелки: `sidebar/icon/default` в покое/hover, `sidebar/icon/active` при `:active`, `item/icon/disabled` при loading. Геометрия остаётся у настоящего Button, цвета принадлежат Sidebar. В collapsed режиме ведущая иконка скрыта, стрелка сохраняет тот же contract. Статичный section title не получает active state. Корневая поверхность использует `sidebar/surface/default` или `sidebar/surface/elevated` согласно свойству `surface`. Цвет заголовков задаёт `sidebar/section-title/foreground`.
 
 - Если нужен отдельный token для collapsed width или mobile surface, фиксируйте `Token gap`.
 - Не используйте raw colors для selected, hover или disabled states.
@@ -290,7 +286,7 @@ Collapsible section требует label, expanded, onExpandedChange и лока
 
 `loading=true` требует loadingLabel: named status вне busy nav, пункты и disclosure недоступны; previous rows/scroll остаются, current marker до завершения не рисуется. Header/footer actions принадлежат владельцам и не блокируются неявно. Нет фиктивной задержки или запроса внутри компонента.
 
-Геометрия использует foundation4/8 spacing и общую control height/radius/font/icon. Full item X=8+extraX, Y=4+extraY; minimum — common control height, текст может увеличить строку. Root не навязывает ширину. Scrollable header/footer ограничены40% панели каждый, центральная navigation имеет min32px и собственную прокрутку. Это experimental foundation fallback; отдельный instance contract/width token ещё не введён. Colors — существующие sidebar surface/item/text/icon/section-title/border/focus tokens без changes tokens.json. Токены item accent сохранены в данных, но компонент их сейчас не использует.
+Геометрия использует foundation4/8 spacing и общую control height/radius/font/icon. Full item X=8+extraX, Y=4+extraY; minimum — common control height, текст может увеличить строку. Root не навязывает ширину. Scrollable header/footer ограничены40% панели каждый, центральная navigation имеет min32px и собственную прокрутку. Это experimental foundation fallback; отдельный instance contract/width token ещё не введён. Colors — существующие sidebar surface/item/text/icon/section-title/border/focus tokens без changes tokens.json.
 
 Выбранный пункт показывает selected surface и более насыщенное начертание текста без цветной полоски; текущий маршрут также обозначается через `aria-current`. Закрытая группа с текущим маршрутом показывает selected surface. Клавиатурный фокус имеет отдельную рамку, а forced colors использует системный outline. В компактном режиме название пункта визуально скрыто, поэтому различимость выбора без опоры на цвет остаётся открытой задачей доступности; полная AT-приёмка не проведена.
 

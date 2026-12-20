@@ -223,7 +223,6 @@ Avatar использует named size scale, чтобы public API остава
 | `avatar/border/default` | Border для Avatar Group. | `surface/panel` |
 | `avatar/border/selected` | Border selected Avatar. | `selection/indicator` |
 | `avatar/border/focus` | Border focus Avatar. | `focus/ring` |
-| `avatar/indicator/online` | Online indicator. | `feedback/success/indicator` |
 | `avatar/focus/ring` | Focus ring. | `focus/ring` |
 | `avatar/status/online` | Online status icon. | `feedback/success/content` |
 | `avatar/status/busy` | Busy status icon. | `feedback/error/content` |

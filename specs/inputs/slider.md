@@ -197,7 +197,6 @@ Figma component set: `Slider`. Variants: 40.
 | `slider/track/fill` | Component token | `selection/indicator` |
 | `slider/track/background` | Component token | `surface/inset` |
 | `slider/track/hover` | Component token | `selection/indicator` |
-| `slider/track/disabled` | Component token | `disabled/fill` |
 | `slider/thumb/surface` | Component token | `surface/panel` |
 | `slider/thumb/border` | Component token | `selection/indicator` |
 | `slider/thumb/hover` | Component token | `selection/indicator` |

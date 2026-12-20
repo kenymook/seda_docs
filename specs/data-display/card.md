@@ -204,7 +204,6 @@ Card не имеет жестких размеров, но должна испо
 | `card/title/foreground` | Title text. | `content/primary` |
 | `card/description/foreground` | Description text. | `content/secondary` |
 | `card/metadata/foreground` | Metadata text. | `content/secondary` |
-| `card/icon/foreground` | Icon foreground. | `content/icon` |
 
 Для стандартной карточки `medium` внутренний отступ по умолчанию задаёт `spacing/group/regular`, а расстояние между частями — `spacing/inset/regular`. Цвет рамки и её толщина задаются отдельно через `card/border/default` и `stroke/control`. В Lab выберите `root` для геометрии, `title` и `description` для типографики. У кликабельной карточки набор редактируемых частей зависит от способа взаимодействия.
 

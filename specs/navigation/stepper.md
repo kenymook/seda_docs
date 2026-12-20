@@ -188,7 +188,6 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 | `stepper/indicator/completed` | Индикатор завершённого шага | `selection/solid/fill` |
 | `stepper/indicator/error` | Индикатор шага с ошибкой | `feedback/error/fill` |
 | `stepper/indicator/disabled` | Индикатор недоступного шага | `disabled/fill` |
-| `stepper/icon/default` | Иконка по умолчанию | `selection/solid/content` |
 | `stepper/icon/upcoming` | Иконка будущего шага | `content/icon` |
 | `stepper/icon/current` | Иконка текущего шага | `selection/solid/content` |
 | `stepper/icon/completed` | Иконка завершённого шага | `selection/solid/content` |

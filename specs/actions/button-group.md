@@ -228,7 +228,6 @@ Button Group использует тот же размерный словарь,
 | `button-group/surface/disabled` | Фон disabled группы. | `color/transparent` |
 | `button-group/border/default` | Внешняя граница группы. | `border/control/rest` |
 | `button-group/border/hover` | Граница item или группы при hover. | `border/control/hover` |
-| `button-group/border/selected` | Граница selected item. | `selection/indicator` |
 | `button-group/border/disabled` | Disabled border. | `disabled/border` |
 | `button-group/divider/default` | Разделитель между items. | `border/control/rest` |
 | `button-group/divider/disabled` | Disabled divider. | `disabled/border` |
@@ -240,16 +239,13 @@ Button Group использует тот же размерный словарь,
 | `button-group/item/surface/default` | Фон item по умолчанию. | `surface/panel` |
 | `button-group/item/surface/hover` | Фон item при hover. | `action/quiet/fill/hover` |
 | `button-group/item/surface/pressed` | Фон item при нажатии. | `action/quiet/fill/pressed` |
-| `button-group/item/surface/selected` | Фон selected item. | `selection/neutral/fill/rest` |
 | `button-group/item/surface/disabled` | Фон disabled item. | `disabled/fill` |
 | `button-group/item/foreground/default` | Текст item по умолчанию. | `content/primary` |
 | `button-group/item/foreground/hover` | Текст item при hover. | `content/primary` |
 | `button-group/item/foreground/pressed` | Текст item при нажатии. | `content/primary` |
-| `button-group/item/foreground/selected` | Текст selected item. | `content/primary` |
 | `button-group/item/foreground/disabled` | Текст disabled item. | `disabled/content` |
 | `button-group/item/icon/default` | Иконка item по умолчанию. | `content/icon` |
 | `button-group/item/icon/hover` | Иконка item при hover. | `content/primary` |
-| `button-group/item/icon/selected` | Иконка selected item. | `content/primary` |
 | `button-group/item/icon/disabled` | Иконка disabled item. | `disabled/content` |
 | `button-group/focus/ring` | Focus ring для item. | `focus/ring` |
 

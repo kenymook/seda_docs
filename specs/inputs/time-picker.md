@@ -171,7 +171,6 @@ Figma component set: `TimePicker`. Variants: 84.
 | `time-picker/border/warning` | Component token | `feedback/warning/indicator` |
 | `time-picker/border/success` | Component token | `feedback/success/indicator` |
 | `time-picker/foreground/default` | Component token | `content/primary` |
-| `time-picker/foreground/placeholder` | Component token | `field/placeholder` |
 | `time-picker/foreground/disabled` | Component token | `disabled/content` |
 | `time-picker/foreground/read-only` | Component token | `content/secondary` |
 | `time-picker/label/default` | Component token | `content/secondary` |
@@ -185,22 +184,10 @@ Figma component set: `TimePicker`. Variants: 84.
 
 | Токены компонента | Исходное значение |
 |---|---|
-| `time-picker/helper/error`, `time-picker/icon/error` | `feedback/error/content` |
-| `time-picker/helper/warning`, `time-picker/icon/warning` | `feedback/warning/content` |
-| `time-picker/helper/success`, `time-picker/icon/success` | `feedback/success/content` |
-| `time-picker/icon/default`, `time-picker/option/icon/default` | `content/icon` |
-| `time-picker/icon/active`, `time-picker/option/foreground/default`, `time-picker/option/foreground/selected` | `content/primary` |
-| `time-picker/icon/disabled`, `time-picker/option/foreground/disabled`, `time-picker/option/icon/disabled` | `disabled/content` |
-| `time-picker/icon/loading`, `time-picker/option/icon/selected`, `time-picker/option/checkmark/selected` | `selection/indicator` |
+| `time-picker/helper/error` | `feedback/error/content` |
+| `time-picker/helper/warning` | `feedback/warning/content` |
+| `time-picker/helper/success` | `feedback/success/content` |
 | `time-picker/focus/ring` | `focus/ring` |
-| `time-picker/dropdown/surface` | `surface/raised` |
-| `time-picker/dropdown/border` | `border/outline` |
-| `time-picker/dropdown/shadow` | `effect/shadow` |
-| `time-picker/column/label`, `time-picker/separator/foreground`, `time-picker/option/foreground/secondary` | `content/secondary` |
-| `time-picker/option/surface/default`, `time-picker/option/surface/disabled` | `color/transparent` |
-| `time-picker/option/surface/hover` | `action/quiet/fill/hover` |
-| `time-picker/option/surface/active` | `action/quiet/fill/pressed` |
-| `time-picker/option/surface/selected` | `selection/tinted/fill/rest` |
 
 ### Token gaps
 

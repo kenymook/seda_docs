@@ -168,20 +168,15 @@ Figma component set: `Notification Center`. Variants: 40.
 | `notification-center/surface/default` | Component token | `surface/raised` |
 | `notification-center/item/surface/unread` | Component token | `surface/panel` |
 | `notification-center/item/surface/read` | Component token | `surface/panel` |
-| `notification-center/item/surface/hover` | Component token | `action/quiet/fill/hover` |
-| `notification-center/item/surface/active` | Component token | `action/quiet/fill/pressed` |
-| `notification-center/item/surface/selected` | Component token | `selection/tinted/fill/rest` |
 | `notification-center/item/border/default` | Component token | `border/divider` |
 | `notification-center/item/foreground/unread` | Component token | `content/primary` |
 | `notification-center/item/foreground/read` | Component token | `content/secondary` |
-| `notification-center/item/foreground/disabled` | Component token | `disabled/content` |
 | `notification-center/item/timestamp/foreground` | Component token | `content/secondary` |
 | `notification-center/item/icon/unread` | Component token | `selection/indicator` |
 | `notification-center/item/icon/read` | Component token | `content/icon` |
 | `notification-center/header/foreground` | Component token | `content/primary` |
 | `notification-center/header/border` | Component token | `border/outline` |
 | `notification-center/empty/foreground` | Component token | `content/secondary` |
-| `notification-center/shadow` | Component token | `effect/shadow` |
 
 ### Token gaps
 

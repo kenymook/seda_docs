@@ -255,19 +255,6 @@ Figma component set использует variant property `textStyle`.
 
 В runtime disabled-цвета `default` и `subtle` используют собственные токены вариантов; общий `link/disabled/foreground` применяется к `inverse` и `danger`. При переходе со старой реализации пользовательские изменения только общего токена больше не влияют на первые два варианта и должны быть переназначены их токенам.
 
-### Цвета ветки brand
-
-Эти пути хранятся в коллекции компонентов. В React отдельного варианта `brand` нет. Для настройки обычной ссылки в Lab выберите ветку Default.
-
-| Component branch | Роль | Semantic token |
-|---|---|---|
-| `link/brand/default` | Brand foreground default. | `link/rest` |
-| `link/brand/hover` | Brand foreground hover. | `link/hover` |
-| `link/brand/pressed` | Brand foreground pressed. | `link/pressed` |
-| `link/brand/visited` | Brand visited foreground. | `link/visited` |
-| `link/brand/visited-hover` | Brand visited hover. | `link/hover` |
-| `link/brand/visited-pressed` | Brand visited pressed. | `link/pressed` |
-
 ### Token gaps
 
 - Вариант `danger` использует `feedback/error/content`. При отключении применяется `link/disabled/foreground`.

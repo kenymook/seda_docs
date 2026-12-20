@@ -103,7 +103,7 @@ Figma component set использует variant properties `state`, `size` и `
 
 ### Token-supported states
 
-В `tokens.json` есть `progress-bar/fill/warning` и `progress-bar/fill/danger`. В Figma component set нет отдельного `state=warning` или `state=danger`; до добавления вариантов используйте `state=error` для критичных состояний и помечайте warning/danger как `Needs system review`.
+При ошибке используйте `state=error`. Цвет заполненной части задаёт `progress-bar/fill/danger`.
 
 ---
 
@@ -211,7 +211,6 @@ Progress Bar следует [foundation/accessibility.md](../../foundation/acces
 | Fill default | `progress-bar/fill/default` | Активный progress fill. | `action/primary/fill/rest` |
 | Fill success | `progress-bar/fill/success` | Успешное завершение. | `feedback/success/indicator` |
 | Fill error | `progress-bar/fill/danger` | Ошибка или блокирующее состояние. | `feedback/error/indicator` |
-| Fill warning | `progress-bar/fill/warning` | Предупреждение; требует system review, так как Figma state отсутствует. | `feedback/warning/indicator` |
 | Fill disabled | `progress-bar/fill/disabled` | Disabled fill. | `disabled/content` |
 | Label foreground | `progress-bar/label/foreground` | Цвет label. | `content/secondary` |
 | Label disabled | `progress-bar/label/disabled` | Цвет label в disabled state. | `disabled/content` |
@@ -221,7 +220,6 @@ Progress Bar следует [foundation/accessibility.md](../../foundation/acces
 ### Token gaps
 
 - Нет component tokens для track height, radius, gap между label/value/track и transition duration.
-- Нет отдельного Figma state для warning, хотя token `progress-bar/fill/warning` существует.
 - Нет отдельного token alias `progress-bar/fill/error`; текущий `state=error` мапится на `progress-bar/fill/danger`.
 - Не создавайте новые token names без system review и обновления Figma/code mapping.
 

@@ -248,17 +248,14 @@ Accessibility checklist:
 | `date-picker/border/warning` | `feedback/warning/indicator` |
 | `date-picker/border/success` | `feedback/success/indicator` |
 | `date-picker/calendar/nav/icon/hover`, `date-picker/day/foreground/default`, `date-picker/day/foreground/today` | `content/primary` |
-| `date-picker/range/foreground/middle`, `date-picker/foreground/default`, `date-picker/icon/active` | `content/primary` |
+| `date-picker/foreground/default`, `date-picker/icon/active` | `content/primary` |
 | `date-picker/calendar/nav/icon/disabled`, `date-picker/day/foreground/disabled`, `date-picker/foreground/disabled` | `disabled/content` |
 | `date-picker/label/disabled`, `date-picker/icon/disabled` | `disabled/content` |
-| `date-picker/day/foreground/selected`, `date-picker/range/foreground/start`, `date-picker/range/foreground/end` | `selection/solid/content` |
-| `date-picker/day/foreground/secondary`, `date-picker/day/foreground/outside`, `date-picker/foreground/read-only` | `content/secondary` |
+| `date-picker/day/foreground/selected` | `selection/solid/content` |
+| `date-picker/day/foreground/outside`, `date-picker/foreground/read-only` | `content/secondary` |
 | `date-picker/label/default`, `date-picker/label/read-only`, `date-picker/helper/default` | `content/secondary` |
 | `date-picker/day/border/today`, `date-picker/icon/loading` | `selection/indicator` |
 | `date-picker/day/border/focus`, `date-picker/focus/ring` | `focus/ring` |
-| `date-picker/range/surface`, `date-picker/range/surface/start`, `date-picker/range/surface/end` | `selection/solid/fill` |
-| `date-picker/range/surface/middle` | `selection/tinted/fill/rest` |
-| `date-picker/range/surface/hover` | `selection/tinted/fill/hover` |
 | `date-picker/surface/default`, `date-picker/surface/active`, `date-picker/surface/focus` | `field/fill/rest` |
 | `date-picker/surface/loading` | `field/fill/rest` |
 | `date-picker/surface/hover` | `field/fill/hover` |
@@ -267,7 +264,6 @@ Accessibility checklist:
 | `date-picker/surface/error` | `field/fill/invalid` |
 | `date-picker/surface/warning` | `feedback/warning/fill` |
 | `date-picker/surface/success` | `feedback/success/fill` |
-| `date-picker/foreground/placeholder` | `field/placeholder` |
 | `date-picker/helper/error`, `date-picker/icon/error` | `feedback/error/content` |
 | `date-picker/helper/warning`, `date-picker/icon/warning` | `feedback/warning/content` |
 | `date-picker/helper/success`, `date-picker/icon/success` | `feedback/success/content` |

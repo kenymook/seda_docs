@@ -165,10 +165,8 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 | `tabs/foreground/active` | Текст при нажатии active | `content/primary` |
 | `tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `content/primary` |
 | `tabs/foreground/disabled` | Текст disabled | `disabled/content` |
-| `tabs/indicator/default` | Индикатор по умолчанию | `selection/indicator` |
 | `tabs/indicator/selected` | Индикатор selected | `selection/indicator` |
 | `tabs/indicator/hover` | Индикатор hover | `selection/indicator` |
-| `tabs/indicator/disabled` | Индикатор disabled | `disabled/border` |
 | `tabs/pill/surface/active` | Pill surface active | `action/quiet/fill/pressed` |
 | `tabs/pill/surface/hover` | Pill surface hover | `action/quiet/fill/hover` |
 | `tabs/pill/surface/default` | Pill surface default | `color/transparent` |
@@ -199,12 +197,12 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 | `tabs/focus/ring` | `focus/ring` |
 | `tabs/list/surface`, `tabs/item/surface/default`, `tabs/item/surface/selected` | `color/transparent` |
 | `tabs/item/surface/disabled` | `color/transparent` |
-| `tabs/list/border`, `tabs/list/divider` | `border/divider` |
+| `tabs/list/divider` | `border/divider` |
 | `tabs/item/surface/hover` | `action/quiet/fill/hover` |
 | `tabs/item/surface/active` | `action/quiet/fill/pressed` |
-| `tabs/item/foreground/default`, `tabs/item/foreground/hover`, `tabs/badge/foreground/default` | `content/secondary` |
-| `tabs/item/foreground/active`, `tabs/item/icon/active`, `tabs/item/icon/selected` | `content/primary` |
-| `tabs/item/foreground/disabled`, `tabs/item/icon/disabled`, `tabs/badge/foreground/disabled` | `disabled/content` |
+| `tabs/badge/foreground/default` | `content/secondary` |
+| `tabs/item/icon/active`, `tabs/item/icon/selected` | `content/primary` |
+| `tabs/item/icon/disabled`, `tabs/badge/foreground/disabled` | `disabled/content` |
 | `tabs/item/icon/default`, `tabs/item/icon/hover` | `content/icon` |
 | `tabs/badge/surface/default` | `surface/inset` |
 | `tabs/badge/surface/selected` | `selection/solid/fill` |
@@ -329,7 +327,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 `tabs/item/surface/selected` задаёт фон выбранной `line`-вкладки в покое и при keyboard focus. `tabs/item/surface/disabled` задаёт фон недоступной `line`-вкладки. Ранее оба существующих значения редактор сохранял, но компонент не применял. Для enabled hover/active сохраняются соответствующие interaction tokens; disabled не получает hover/active. `pill` продолжает использовать собственную ветку `tabs/pill/*`. Оба листа обязательны в исполняемом контракте `line`; новых токенов и props нет.
 
-На момент D64 `tabs/item/foreground/default`, `hover`, `active` и `disabled` были дублирующими листьями: для этих состояний `line` использует `tabs/foreground/*`. `tabs/badge/*` требовал отдельной anatomy/API; `tabs/indicator/default`, `tabs/indicator/disabled`, `tabs/list/border` и `tabs/list/divider` не рисовались. В срезе D64 эти 13 значений не являлись работающими настройками. Изменения после D64 описаны ниже.
+Для линии выбранной вкладки используйте `tabs/indicator/selected`. Цвет разделителя списка задаёт `tabs/list/divider`.
 
 ### Независимый цвет выбранной line-вкладки (D64, 2026-11-05)
 
@@ -352,5 +350,3 @@ Badge исключён из accessible name, а его ID включён в `ari
 ### Разделитель списка line
 
 В `line` список вкладок рисует нижний разделитель на всю ширину видимой области. Цвет задаёт существующий компонентный токен `tabs/list/divider` с семантической ролью по умолчанию `border/divider`; изменение назначения роли влияет на разделитель. Выбранный индикатор остаётся поверх разделителя, а при горизонтальном скролле линия сохраняется по ширине видимой области списка. Разделитель не добавляет высоту списку. В `pill` этот разделитель не рисуется.
-
-`tabs/list/border`, `tabs/indicator/{default,disabled}` и `tabs/item/foreground/{default,hover,active,disabled}` остаются неподключёнными. Эта правка не является общей визуальной или platform-приёмкой Tabs.

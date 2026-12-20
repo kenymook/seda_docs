@@ -210,11 +210,8 @@ Figma component set: `TextArea`. Variants: 40.
 | `text-area/helper/warning`, `text-area/counter/warning` | `feedback/warning/content` |
 | `text-area/helper/success`, `text-area/counter/success` | `feedback/success/content` |
 | `text-area/focus/ring` | `focus/ring` |
-| `text-area/disabled/surface` | `disabled/fill` |
-| `text-area/disabled/foreground`, `text-area/counter/disabled`, `text-area/resize-handle/disabled` | `disabled/content` |
+| `text-area/counter/disabled` | `disabled/content` |
 | `text-area/counter/default` | `content/secondary` |
-| `text-area/resize-handle/default`, `text-area/resize-handle/hover` | `content/icon` |
-| `text-area/resize-handle/active` | `content/primary` |
 
 ### Token gaps
 

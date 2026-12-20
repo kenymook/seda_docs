@@ -255,7 +255,6 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `icon-button/spinner/foreground` | Spinner color. | `content/inverse` |
 | `icon-button/focus/ring` | Focus ring. | `focus/ring` |
 
 ### Дополнительные цветовые назначения
