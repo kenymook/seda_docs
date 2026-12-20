@@ -157,32 +157,32 @@ Figma component set: `checkbox`. Node id: `1090:16624`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/checkbox/surface/default` | Root surface | `surface/panel` |
-| `$collections/components/$modes/Mode 1/checkbox/surface/checked` | Checked surface | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/checkbox/icon/default` | Checked icon | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/checkbox/label/default` | Label default | `content/primary` |
-| `$collections/components/$modes/Mode 1/checkbox/label/disabled` | Label disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/checkbox/helper/default` | Helper text | `content/secondary` |
-| `$collections/components/$modes/Mode 1/checkbox/helper/error` | Error helper | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/checkbox/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/checkbox/disabled/surface` | Disabled surface | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/checkbox/disabled/border` | Disabled border | `disabled/border` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/default` | Control surface default | `surface/panel` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/checked` | Control surface checked | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/indeterminate` | Control surface indeterminate | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/error` | Control surface error | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/checkbox/control/surface/disabled` | Control surface disabled | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/default` | Control border default | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/hover` | Control border hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/checked` | Control border checked | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/error` | Control border error | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/checkbox/control/border/disabled` | Control border disabled | `disabled/border` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/checked` | Check icon | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/indeterminate` | Indeterminate icon | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/error` | Checked/mixed error marker | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/checkbox/control/icon/disabled` | Disabled icon | `disabled/content` |
+| `checkbox/surface/default` | Root surface | `surface/panel` |
+| `checkbox/surface/checked` | Checked surface | `selection/solid/fill` |
+| `checkbox/icon/default` | Checked icon | `selection/solid/content` |
+| `checkbox/label/default` | Label default | `content/primary` |
+| `checkbox/label/disabled` | Label disabled | `disabled/content` |
+| `checkbox/helper/default` | Helper text | `content/secondary` |
+| `checkbox/helper/error` | Error helper | `feedback/error/content` |
+| `checkbox/focus/ring` | Focus indicator | `focus/ring` |
+| `checkbox/disabled/surface` | Disabled surface | `disabled/fill` |
+| `checkbox/disabled/border` | Disabled border | `disabled/border` |
+| `checkbox/control/surface/default` | Control surface default | `surface/panel` |
+| `checkbox/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `checkbox/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
+| `checkbox/control/surface/checked` | Control surface checked | `selection/solid/fill` |
+| `checkbox/control/surface/indeterminate` | Control surface indeterminate | `selection/solid/fill` |
+| `checkbox/control/surface/error` | Control surface error | `field/fill/invalid` |
+| `checkbox/control/surface/disabled` | Control surface disabled | `disabled/fill` |
+| `checkbox/control/border/default` | Control border default | `border/control/rest` |
+| `checkbox/control/border/hover` | Control border hover | `border/control/hover` |
+| `checkbox/control/border/checked` | Control border checked | `selection/indicator` |
+| `checkbox/control/border/error` | Control border error | `feedback/error/indicator` |
+| `checkbox/control/border/disabled` | Control border disabled | `disabled/border` |
+| `checkbox/control/icon/checked` | Check icon | `selection/solid/content` |
+| `checkbox/control/icon/indeterminate` | Indeterminate icon | `selection/solid/content` |
+| `checkbox/control/icon/error` | Checked/mixed error marker | `feedback/error/content` |
+| `checkbox/control/icon/disabled` | Disabled icon | `disabled/content` |
 
 ### Token gaps
 
@@ -279,6 +279,6 @@ Figma component set: `checkbox`. Node id: `1090:16624`.
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Checkbox.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Checkbox.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).
 
-У доступного unchecked control наведение использует существующие `checkbox/control/surface/hover` и `checkbox/control/border/hover`. Checked, indeterminate, error и native disabled сохраняют свои роли; `fieldset[disabled]` учитывается через `:disabled`, включая исключение первого legend. Проверка этих bindings и сохранения glyphs описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).
+У доступного unchecked control наведение использует существующие `checkbox/control/surface/hover` и `checkbox/control/border/hover`. Checked, indeterminate, error и native disabled сохраняют свои роли; `fieldset[disabled]` учитывается через `:disabled`, включая исключение первого legend. Проверка этих bindings и сохранения glyphs описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).

@@ -160,35 +160,55 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/tabs/foreground/default` | Текст вкладки по умолчанию | `content/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/hover` | Текст при hover | `content/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/active` | Текст при нажатии active | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/foreground/disabled` | Текст disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/default` | Индикатор по умолчанию | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/selected` | Индикатор selected | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/hover` | Индикатор hover | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/tabs/indicator/disabled` | Индикатор disabled | `disabled/border` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/active` | Pill surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/hover` | Pill surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/default` | Pill surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/selected` | Pill surface selected | `selection/neutral/fill/rest` |
-| `$collections/components/$modes/Mode 1/tabs/pill/surface/disabled` | Pill surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/default` | Pill border default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/hover` | Pill border hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/active` | Pill border active | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/selected` | Pill border selected | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/tabs/pill/border/disabled` | Pill border disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/default` | Pill text default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/hover` | Pill text hover | `content/secondary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/active` | Pill text active | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/selected` | Pill text selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/foreground/disabled` | Pill text disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/default` | Pill icon default | `content/icon` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/hover` | Pill icon hover | `content/icon` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/active` | Pill icon active | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/selected` | Pill icon selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/tabs/pill/icon/disabled` | Pill icon disabled | `disabled/content` |
+| `tabs/foreground/default` | Текст вкладки по умолчанию | `content/secondary` |
+| `tabs/foreground/hover` | Текст при hover | `content/secondary` |
+| `tabs/foreground/active` | Текст при нажатии active | `content/primary` |
+| `tabs/item/foreground/selected` | Текст выбранной line-вкладки в покое и при keyboard focus | `content/primary` |
+| `tabs/foreground/disabled` | Текст disabled | `disabled/content` |
+| `tabs/indicator/default` | Индикатор по умолчанию | `selection/indicator` |
+| `tabs/indicator/selected` | Индикатор selected | `selection/indicator` |
+| `tabs/indicator/hover` | Индикатор hover | `selection/indicator` |
+| `tabs/indicator/disabled` | Индикатор disabled | `disabled/border` |
+| `tabs/pill/surface/active` | Pill surface active | `action/quiet/fill/pressed` |
+| `tabs/pill/surface/hover` | Pill surface hover | `action/quiet/fill/hover` |
+| `tabs/pill/surface/default` | Pill surface default | `color/transparent` |
+| `tabs/pill/surface/selected` | Pill surface selected | `selection/neutral/fill/rest` |
+| `tabs/pill/surface/disabled` | Pill surface disabled | `color/transparent` |
+| `tabs/pill/border/default` | Pill border default | `color/transparent` |
+| `tabs/pill/border/hover` | Pill border hover | `border/control/hover` |
+| `tabs/pill/border/active` | Pill border active | `border/control/rest` |
+| `tabs/pill/border/selected` | Pill border selected | `selection/indicator` |
+| `tabs/pill/border/disabled` | Pill border disabled | `color/transparent` |
+| `tabs/pill/foreground/default` | Pill text default | `content/secondary` |
+| `tabs/pill/foreground/hover` | Pill text hover | `content/secondary` |
+| `tabs/pill/foreground/active` | Pill text active | `content/primary` |
+| `tabs/pill/foreground/selected` | Pill text selected | `content/primary` |
+| `tabs/pill/foreground/disabled` | Pill text disabled | `disabled/content` |
+| `tabs/pill/icon/default` | Pill icon default | `content/icon` |
+| `tabs/pill/icon/hover` | Pill icon hover | `content/icon` |
+| `tabs/pill/icon/active` | Pill icon active | `content/primary` |
+| `tabs/pill/icon/selected` | Pill icon selected | `content/primary` |
+| `tabs/pill/icon/disabled` | Pill icon disabled | `disabled/content` |
+
+### Дополнительные цветовые назначения
+
+Цвета элемента вкладки, значка и счётчика задаются раздельно. Выбор и клавиатурный фокус могут находиться на разных вкладках.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `tabs/focus/ring` | `focus/ring` |
+| `tabs/list/surface`, `tabs/item/surface/default`, `tabs/item/surface/selected` | `color/transparent` |
+| `tabs/item/surface/disabled` | `color/transparent` |
+| `tabs/list/border`, `tabs/list/divider` | `border/divider` |
+| `tabs/item/surface/hover` | `action/quiet/fill/hover` |
+| `tabs/item/surface/active` | `action/quiet/fill/pressed` |
+| `tabs/item/foreground/default`, `tabs/item/foreground/hover`, `tabs/badge/foreground/default` | `content/secondary` |
+| `tabs/item/foreground/active`, `tabs/item/icon/active`, `tabs/item/icon/selected` | `content/primary` |
+| `tabs/item/foreground/disabled`, `tabs/item/icon/disabled`, `tabs/badge/foreground/disabled` | `disabled/content` |
+| `tabs/item/icon/default`, `tabs/item/icon/hover` | `content/icon` |
+| `tabs/badge/surface/default` | `surface/inset` |
+| `tabs/badge/surface/selected` | `selection/solid/fill` |
+| `tabs/badge/foreground/selected` | `selection/solid/content` |
 
 ### Token gaps
 
@@ -299,7 +319,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 - ArrowLeft/Right, Home/End, wrap и skip disabled; automatic activation — default. В manual режиме Enter/Space активируют сфокусированную вкладку. После выхода и возвращения Tab фокус получает выбранная вкладка. RTL меняет направление стрелок согласно DOM direction.
 - После удаления/отключения сфокусированной вкладки фокус восстанавливается в этом списке. Тема/размер не забирают фокус из panel или внешнего элемента. Длинные названия сохраняют размер: tablist прокручивается горизонтально, focus ring расположен внутри tab.
 - State colors используют существующие `tabs/*`: foreground, indicator, item surface/icon, pill surface/border/foreground/icon, focus/ring и list/surface. Генератор отклоняет отсутствующие использованные component leaves.
-- [Consumer runner](../../packages/seda-ui/scripts/verify-tabs.mjs): установленный tarball React 18/19, SSR/hydration, keyboard/state и Light/Dark × S–XL × line/pill × 900/390. Tabs зарегистрирован в общем instance compiler: checks items/selection, state snapshots, обязательные token roles и browser-safe binding. Вложенные content/icon $slot проходят реальный TypeScript type check. Шесть DOM checks в статическом отчёте остаются not-checked; consumer отдельно сверяет DOM item states с compiler. Не заявлены screen reader аудит, Firefox/WebKit, vertical orientation, native desktop runtime и long-list virtualization.
+- Consumer runner (в исходниках SEDA, verify-tabs.mjs): установленный tarball React 18/19, SSR/hydration, keyboard/state и Light/Dark × S–XL × line/pill × 900/390. Tabs зарегистрирован в общем instance compiler: checks items/selection, state snapshots, обязательные token roles и browser-safe binding. Вложенные content/icon $slot проходят реальный TypeScript type check. Шесть DOM checks в статическом отчёте остаются not-checked; consumer отдельно сверяет DOM item states с compiler. Не заявлены screen reader аудит, Firefox/WebKit, vertical orientation, native desktop runtime и long-list virtualization.
 
 ### React overflow focus (2026-10-24)
 

@@ -38,7 +38,21 @@ TreeNode: уникальный непустой id, непустая string labe
 
 Цвета — реальные components/Mode 1/tree: row/surface/{default,hover,selected,disabled}, foreground/{default,selected,disabled}, icon/{default,selected,disabled}, focus/ring. Они ссылаются на существующие semantic/foundation роли; новых semantic цветов нет. Light/Dark разрешаются общим token resolver с provenance.
 
-Height/font/line-height/radius/padding/icon/gap берутся из общего size profile, без собственной таблицы S/M/L/XL. Indent = (level−1) × (iconSize+gap); label обрезается ellipsis, доступное имя сохраняется целиком. Token gap: отдельные indent и focus width пока используют профиль и технические 2 px. Small desktop rows не подтверждают foundation touch target 44×44; touch и screen reader ещё не приняты.
+Высота строки, кегль, радиус, отступы и размер иконки зависят от общего профиля S–XL. Базовый шаг вложенности равен сумме ширины иконки и промежутка. В Lab его можно изменить в части `indent`. Для клавиатурного фокуса применяются `tree/focus/ring` и `stroke/focus`. В компактном режиме отдельно проверьте область нажатия на сенсорном экране.
+
+### Карта цветовых назначений
+
+Сначала проверьте выделение строки, затем отдельно фокус клавиатуры и недоступные состояния.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `tree/row/surface/default`, `tree/row/surface/disabled` | `color/transparent` |
+| `tree/row/surface/hover` | `action/quiet/fill/hover` |
+| `tree/row/surface/selected` | `selection/tinted/fill/rest` |
+| `tree/foreground/default`, `tree/foreground/selected`, `tree/icon/selected` | `content/primary` |
+| `tree/foreground/disabled`, `tree/icon/disabled` | `disabled/content` |
+| `tree/icon/default` | `content/icon` |
+| `tree/focus/ring` | `focus/ring` |
 
 ## Состояния и поведение
 

@@ -215,7 +215,7 @@ Tooltip следует [foundation/accessibility.md](../../foundation/accessibil
 
 ### Token gaps
 
-- Нет component tokens для shadow, radius, padding, max width, arrow size, placement offset и motion.
+- Для текста подсказки используется `caption/default`. В Lab типографику задаёт часть `text`, геометрию подсказки — `content`.
 - Нет отдельного default surface token; `variant=default` маппится на dark surface.
 - Не создавайте новые token names для placement, delay или arrow geometry без system review.
 

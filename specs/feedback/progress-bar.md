@@ -178,7 +178,7 @@ Figma component set использует variant property `size`.
 
 ## 7. Accessibility
 
-Progress Bar следует [foundation/accessibility.md](../foundation/accessibility.md).
+Progress Bar следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
 | Требование | Правило |
 | --- | --- |

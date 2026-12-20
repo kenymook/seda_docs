@@ -19,7 +19,7 @@ React TextField требует содержательный `label`, `aria-label
 
 React implementation: CSS custom properties из native `style` наследуются всем составом поля — label/control/affix/message; обычные CSS properties остаются стилями самого input. Это необходимо, чтобы вычисленные geometry/color bindings меняли рамку и связанные слоты вместе с текстом. NumberField использует этот же TextField без второй границы или слота.
 
-Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `text-field/icon/default`, `text-field/icon/active`, `text-field/icon/error`, `disabled/content`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. [D34](../../packages/seda-contracts/FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
+Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `text-field/icon/default`, `text-field/icon/active`, `text-field/icon/error`, `disabled/content`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. D34 (в исходниках SEDA, FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
 
 Настройка `iconSize` для prefix или suffix меняет размер непосредственно вложенной декоративной иконки или изображения. Если иконка присутствует, поле увеличивает минимальную высоту, чтобы она не выходила за его границы; отсутствие слота и текстовая приставка сами по себе поле не увеличивают. Настройка влияет на выбранный размер TextField и не меняет правила NumberField.
 
@@ -199,36 +199,55 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/text-field/surface/default` | Фон control по умолчанию. | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/text-field/surface/hover` | Фон hover. | `field/fill/hover` |
-| `$collections/components/$modes/Mode 1/text-field/surface/focus` | Фон focus. | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/text-field/surface/disabled` | Фон disabled. | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/text-field/surface/error` | Фон error. | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/text-field/border/default` | Граница по умолчанию. | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/text-field/border/hover` | Граница hover. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/text-field/border/focus` | Граница focus. | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/text-field/border/error` | Граница error. | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/text-field/border/disabled` | Граница disabled. | `disabled/border` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/default` | Текст value. | `content/primary` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/placeholder` | Placeholder. | `field/placeholder` |
-| `$collections/components/$modes/Mode 1/text-field/foreground/disabled` | Текст disabled. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/text-field/label/default` | Label. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/text-field/label/disabled` | Label disabled. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/text-field/helper/default` | Helper text. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/text-field/helper/error` | Error text. | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/text-field/helper/warning` | Warning helper. | `feedback/warning/content` |
-| `$collections/components/$modes/Mode 1/text-field/helper/success` | Success helper. | `feedback/success/content` |
-| `$collections/components/$modes/Mode 1/text-field/affix/surface` | Prefix/suffix surface. | `surface/inset` |
-| `$collections/components/$modes/Mode 1/text-field/affix/foreground` | Prefix/suffix foreground. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/text-field/icon/default` | Декоративная иконка по умолчанию. | `content/icon` |
-| `$collections/components/$modes/Mode 1/text-field/icon/active` | Иконка активного поля. | `content/primary` |
-| `$collections/components/$modes/Mode 1/text-field/icon/error` | Иконка при ошибке. | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/text-field/icon/disabled` | Иконка недоступного поля. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/text-field/focus/ring` | Focus ring. | `focus/ring` |
+| `text-field/surface/default` | Фон control по умолчанию. | `field/fill/rest` |
+| `text-field/surface/hover` | Фон hover. | `field/fill/hover` |
+| `text-field/surface/focus` | Фон focus. | `field/fill/rest` |
+| `text-field/surface/disabled` | Фон disabled. | `disabled/fill` |
+| `text-field/surface/error` | Фон error. | `field/fill/invalid` |
+| `text-field/border/default` | Граница по умолчанию. | `border/control/rest` |
+| `text-field/border/hover` | Граница hover. | `border/control/hover` |
+| `text-field/border/focus` | Граница focus. | `field/border/focus` |
+| `text-field/border/error` | Граница error. | `feedback/error/indicator` |
+| `text-field/border/disabled` | Граница disabled. | `disabled/border` |
+| `text-field/foreground/default` | Текст value. | `content/primary` |
+| `text-field/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `text-field/foreground/disabled` | Текст disabled. | `disabled/content` |
+| `text-field/label/default` | Label. | `content/secondary` |
+| `text-field/label/disabled` | Label disabled. | `disabled/content` |
+| `text-field/helper/default` | Helper text. | `content/secondary` |
+| `text-field/helper/error` | Error text. | `feedback/error/content` |
+| `text-field/helper/warning` | Warning helper. | `feedback/warning/content` |
+| `text-field/helper/success` | Success helper. | `feedback/success/content` |
+| `text-field/affix/surface` | Prefix/suffix surface. | `surface/inset` |
+| `text-field/affix/foreground` | Prefix/suffix foreground. | `content/secondary` |
+| `text-field/icon/default` | Декоративная иконка по умолчанию. | `content/icon` |
+| `text-field/icon/active` | Иконка активного поля. | `content/primary` |
+| `text-field/icon/error` | Иконка при ошибке. | `feedback/error/content` |
+| `text-field/icon/disabled` | Иконка недоступного поля. | `disabled/content` |
+| `text-field/focus/ring` | Focus ring. | `focus/ring` |
 
-Token gaps:
+### Дополнительные цветовые назначения
 
-- В Figma есть только `default`, `hover`, `focus`, `error`, `disabled`. Если нужен visual `warning`, `success`, `loading` или `read-only`, используйте существующие helper tokens только для текста и пометьте visual state как `Needs system review`.
+Загрузка и режим чтения имеют собственные назначения. Для проверки обновите также составные поля, которые используют TextField.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `text-field/border/warning` | `feedback/warning/indicator` |
+| `text-field/border/success` | `feedback/success/indicator` |
+| `text-field/border/active` | `border/control/hover` |
+| `text-field/border/read-only`, `text-field/border/loading` | `border/control/rest` |
+| `text-field/surface/warning` | `feedback/warning/fill` |
+| `text-field/surface/success` | `feedback/success/fill` |
+| `text-field/surface/active`, `text-field/surface/loading` | `field/fill/rest` |
+| `text-field/surface/read-only` | `field/fill/read-only` |
+| `text-field/label/read-only`, `text-field/foreground/read-only` | `content/secondary` |
+| `text-field/icon/loading` | `selection/indicator` |
+| `text-field/icon/warning` | `feedback/warning/content` |
+| `text-field/icon/success` | `feedback/success/content` |
+
+### Оформление состояний
+
+- В React для warning, success, loading и read-only предусмотрены назначения поверхности, границы и связанных частей. Для предупреждения проверьте `text-field/surface/warning`, `text-field/border/warning` и `text-field/helper/warning`. Покрытие состояний в Figma проверяется отдельно.
 - Не добавляйте локальные spacing, radius или shadow values в spec без обновления token architecture.
 
 ---
@@ -328,4 +347,4 @@ Handoff для Text Field должен включать:
 - Генерировать handoff без validation triggers и value contract.
 
 
-Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).
+Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в исполняемом контракте валидации (в исходниках SEDA, FIELD-VALIDATION.md).

@@ -7,7 +7,7 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [Form](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6724-387)
 
-> **Runtime, 2026-11-03:** экспериментальный React Form — нативный `<form>` с раскладками `vertical` и `inline`; FormGroup группирует поля через `<fieldset>` и `<legend>`, FormErrorSummary выводит переданные ошибки со ссылками на поля. D48 регистрирует native layout contract и отдельные model/API audits вспомогательных exports. Валидация данных, момент объявления и фокуса, раскрытие вкладок, отправка и защита запросов принадлежат приложению. Полная приёмка не завершена; исторический статус документа `ready` не означает готовность runtime. [Проверки и открытые дефекты](../../docs/library/FORM-REVIEW.md).
+> **Runtime, 2026-11-03:** экспериментальный React Form — нативный `<form>` с раскладками `vertical` и `inline`; FormGroup группирует поля через `<fieldset>` и `<legend>`, FormErrorSummary выводит переданные ошибки со ссылками на поля. D48 регистрирует native layout contract и отдельные model/API audits вспомогательных exports. Валидация данных, момент объявления и фокуса, раскрытие вкладок, отправка и защита запросов принадлежат приложению. Полная приёмка не завершена; исторический статус документа `ready` не означает готовность runtime. Проверки и открытые дефекты (в исходниках SEDA, FORM-REVIEW.md).
 
 ---
 
@@ -195,22 +195,32 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/form/label/foreground` | Label поля. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/form/group-title/foreground` | Group title. | `content/primary` |
-| `$collections/components/$modes/Mode 1/form/groupTitle/foreground` | Group title alias. | `content/primary` |
-| `$collections/components/$modes/Mode 1/form/description/foreground` | Описание формы или группы. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/form/helper/default` | Helper text. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/form/helper/error` | Error helper. | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/form/helper/warning` | Warning helper. | `feedback/warning/content` |
-| `$collections/components/$modes/Mode 1/form/helper/success` | Success helper. | `feedback/success/content` |
-| `$collections/components/$modes/Mode 1/form/divider` | Divider между группами. | `border/divider` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/border` | Border error summary. | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/foreground` | Text error summary. | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/form/errorSummary/surface` | Surface error summary. | `feedback/error/fill` |
+| `form/label/foreground` | Label поля. | `content/secondary` |
+| `form/group-title/foreground` | Group title. | `content/primary` |
+| `form/groupTitle/foreground` | Group title alias. | `content/primary` |
+| `form/description/foreground` | Описание формы или группы. | `content/secondary` |
+| `form/helper/default` | Helper text. | `content/secondary` |
+| `form/helper/error` | Error helper. | `feedback/error/content` |
+| `form/helper/warning` | Warning helper. | `feedback/warning/content` |
+| `form/helper/success` | Success helper. | `feedback/success/content` |
+| `form/divider` | Divider между группами. | `border/divider` |
+| `form/errorSummary/border` | Border error summary. | `feedback/error/indicator` |
+| `form/errorSummary/foreground` | Text error summary. | `feedback/error/content` |
+| `form/errorSummary/surface` | Surface error summary. | `feedback/error/fill` |
+
+### Дополнительные цветовые назначения
+
+Собственные подписи полей получают цвет из соответствующего поля. Эти назначения Form описывают общую палитру формы.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `form/label/foreground/default` | `content/secondary` |
+| `form/label/foreground/required` | `feedback/error/content` |
+| `form/label/foreground/disabled` | `disabled/content` |
 
 Token gaps:
 
-- Layout spacing для groups, fields и actions должен быть сверян с foundation spacing или добавлен как token architecture task.
+- В Lab у части `root` задаётся `gap`. Для вертикальной формы в обычном режиме можно выбрать `spacing/group/regular`. Между крупными разделами используйте `spacing/section/regular`. См. [таблицу отступов](../../foundation/spacing-sizing.md).
 - Loading/submitting/success containers не имеют отдельных Form variants; используйте feedback components или помечайте `Needs system review`.
 - Не добавляйте local spacing или colors для error summary без обновления tokens.
 
@@ -218,7 +228,7 @@ Token gaps:
 
 ## 9. Code mapping
 
-React API определён в [Form.types.ts](../../packages/seda-ui/src/components/Form/Form.types.ts). Таблицы Figma выше сохраняют design metadata: `state` и `size` не являются props React Form, а React default для `layout` — `vertical`, независимо от исторического Figma default `inline`.
+React API определён в Form.types.ts (в исходниках SEDA, Form.types.ts). Таблицы Figma выше сохраняют design metadata: `state` и `size` не являются props React Form, а React default для `layout` — `vertical`, независимо от исторического Figma default `inline`.
 
 D48: `validateInstance('Form', props)` и `compileComposition('Form', props)` проверяют реальный API и разрешают общие layout gaps из foundation. Form использует layout aliases `verticalGap → Grid.lg`, `inlineGap → Grid.md`; изменение Form geometry, которое расходится с реальным владельцем CSS-переменных, отклоняется компилятором и сборкой. `validateFormGroupModel` и `validateFormErrorSummaryModel` проверяют авторские данные helpers отдельно; TypeScript audit `includeFormHelpers` читает их настоящие exports из того же модуля. Они не запускают вложенные controls или callback, не устанавливают существование DOM targets и не объявляют приложение валидным. Общие оси root Form описывают layout primitive; итоговую валидность и состояние отправки его opaque children они не моделируют.
 

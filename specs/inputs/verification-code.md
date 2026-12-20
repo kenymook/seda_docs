@@ -164,25 +164,25 @@ Figma component set: `Verification Code`. Variants: 60.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/default` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/hover` | Component token | `field/fill/hover` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/active` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/focus` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/error` | Component token | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/surface/disabled` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/default` | Component token | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/focus` | Component token | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/error` | Component token | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/hover` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/active` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/border/disabled` | Component token | `disabled/border` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/foreground/default` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/foreground/placeholder` | Component token | `field/placeholder` |
-| `$collections/components/$modes/Mode 1/verification-code/cell/foreground/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/verification-code/focus/ring` | Component token | `focus/ring` |
-| `$collections/components/$modes/Mode 1/verification-code/disabled/surface` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/verification-code/helper/default` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/verification-code/helper/error` | Component token | `feedback/error/content` |
+| `verification-code/cell/surface/default` | Component token | `field/fill/rest` |
+| `verification-code/cell/surface/hover` | Component token | `field/fill/hover` |
+| `verification-code/cell/surface/active` | Component token | `field/fill/rest` |
+| `verification-code/cell/surface/focus` | Component token | `field/fill/rest` |
+| `verification-code/cell/surface/error` | Component token | `field/fill/invalid` |
+| `verification-code/cell/surface/disabled` | Component token | `disabled/fill` |
+| `verification-code/cell/border/default` | Component token | `border/control/rest` |
+| `verification-code/cell/border/focus` | Component token | `field/border/focus` |
+| `verification-code/cell/border/error` | Component token | `feedback/error/indicator` |
+| `verification-code/cell/border/hover` | Component token | `border/control/hover` |
+| `verification-code/cell/border/active` | Component token | `border/control/hover` |
+| `verification-code/cell/border/disabled` | Component token | `disabled/border` |
+| `verification-code/cell/foreground/default` | Component token | `content/primary` |
+| `verification-code/cell/foreground/placeholder` | Component token | `field/placeholder` |
+| `verification-code/cell/foreground/disabled` | Component token | `disabled/content` |
+| `verification-code/focus/ring` | Component token | `focus/ring` |
+| `verification-code/disabled/surface` | Component token | `disabled/fill` |
+| `verification-code/helper/default` | Component token | `content/secondary` |
+| `verification-code/helper/error` | Component token | `feedback/error/content` |
 
 ### Token gaps
 

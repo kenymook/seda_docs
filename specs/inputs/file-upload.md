@@ -27,7 +27,7 @@ Accessible name берётся из label; required marker, action и helper н�
 
 `files` — отображаемая родителем коллекция, не управляемый native FileList. Проверка формата/размера, добавление/замена коллекции, отправка, отмена и очистка принадлежат родителю. `value` и `defaultValue` не входят в API. Повторный выбор того же файла подчиняется native input; явный reset выполняется через ref/form reset. Компонент не имитирует загрузку и не сбрасывает native input после каждого выбора.
 
-Цвета состояний исправлены через существующие semantic роли; новая component роль surface/success нужна, чтобы не использовать насыщенный status/success как фон текста. [Точный handoff для Figma](../../docs/library/FILEUPLOAD-VISUAL-HANDOFF.md). Статус review сохраняется до внешней визуальной/AT проверки.
+Цвета состояний исправлены через существующие semantic роли; новая component роль surface/success нужна, чтобы не использовать насыщенный status/success как фон текста. Точный handoff для Figma (в исходниках SEDA, FILEUPLOAD-VISUAL-HANDOFF.md). Статус review сохраняется до внешней визуальной/AT проверки.
 
 ### D47: граница исполняемой проверки
 
@@ -39,7 +39,7 @@ Accessible name берётся из label; required marker, action и helper н�
 
 Цвет действия использует отдельный component token `file-upload/action/foreground/default`, исходно связанный с semantic `link/rest`. Это новая роль для уже существующего текста `actionLabel`: общая semantic role не позволяла владельцу отдельно изменить этот текст. Canonical default визуально не меняется. В состояниях drag-over и disabled действие сохраняет общие `file-upload/foreground/drag` и `file-upload/foreground/disabled`; новый default не перекрашивает эти состояния. Дополнительные hover/active-цвета действия и новый API не вводятся. Compiler требует новый leaf с provenance вместо обязательного fallback `semanticAdapters['--text-brand']`.
 
-Источники до добавления роли проецируются в текущий source без перезаписи базы при GET: сохраняются существующие edits, revision и timestamp; первая следующая запись использует CAS и сохраняет оригинал в истории. Поддерживаются только две известные предыдущие версии источника; неизвестные версии блокируются прежней защитой. Ветки `file-upload/status/success` и `file-upload/status/error` не подтверждены как используемые renderer. Полная настройка всех цветовых частей остаётся открытой. [Проверки и ограничения](../../docs/library/FILEUPLOAD-REVIEW.md).
+Источники до добавления роли проецируются в текущий source без перезаписи базы при GET: сохраняются существующие edits, revision и timestamp; первая следующая запись использует CAS и сохраняет оригинал в истории. Поддерживаются только две известные предыдущие версии источника; неизвестные версии блокируются прежней защитой. Ветки `file-upload/status/success` и `file-upload/status/error` не подтверждены как используемые renderer. Полная настройка всех цветовых частей остаётся открытой. Проверки и ограничения (в исходниках SEDA, FILEUPLOAD-REVIEW.md).
 
 ### Что это
 
@@ -178,31 +178,39 @@ Figma component set: `File Upload`. Variants: 44.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/file-upload/border/default` | Component token | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/file-upload/border/hover` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/file-upload/border/drag` | Component token | `feedback/info/indicator` |
-| `$collections/components/$modes/Mode 1/file-upload/border/error` | Component token | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/file-upload/border/disabled` | Component token | `disabled/border` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/drag` | Component token | `feedback/info/fill` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/default` | Component token | `surface/panel` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/hover` | Component token | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/error` | Component token | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/success` | Component token | `feedback/success/fill` |
-| `$collections/components/$modes/Mode 1/file-upload/surface/disabled` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/file-upload/icon/default` | Component token | `content/icon` |
-| `$collections/components/$modes/Mode 1/file-upload/icon/drag` | Component token | `feedback/info/content` |
-| `$collections/components/$modes/Mode 1/file-upload/icon/error` | Component token | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/file-upload/icon/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/default` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/title` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/error` | Component token | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/file-upload/foreground/drag` | Component token | `feedback/info/content` |
-| `$collections/components/$modes/Mode 1/file-upload/progress/fill` | Component token | `action/primary/fill/rest` |
-| `$collections/components/$modes/Mode 1/file-upload/progress/track` | Component token | `surface/inset` |
-| `$collections/components/$modes/Mode 1/file-upload/status/success` | Component token | `feedback/success/indicator` |
-| `$collections/components/$modes/Mode 1/file-upload/status/error` | Component token | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/file-upload/focus/ring` | Component token | `focus/ring` |
+| `file-upload/border/default` | Component token | `border/control/rest` |
+| `file-upload/border/hover` | Component token | `border/control/hover` |
+| `file-upload/border/drag` | Component token | `feedback/info/indicator` |
+| `file-upload/border/error` | Component token | `feedback/error/indicator` |
+| `file-upload/border/disabled` | Component token | `disabled/border` |
+| `file-upload/surface/drag` | Component token | `feedback/info/fill` |
+| `file-upload/surface/default` | Component token | `surface/panel` |
+| `file-upload/surface/hover` | Component token | `action/quiet/fill/hover` |
+| `file-upload/surface/error` | Component token | `field/fill/invalid` |
+| `file-upload/surface/success` | Component token | `feedback/success/fill` |
+| `file-upload/surface/disabled` | Component token | `disabled/fill` |
+| `file-upload/icon/default` | Component token | `content/icon` |
+| `file-upload/icon/drag` | Component token | `feedback/info/content` |
+| `file-upload/icon/error` | Component token | `feedback/error/content` |
+| `file-upload/icon/disabled` | Component token | `disabled/content` |
+| `file-upload/foreground/default` | Component token | `content/secondary` |
+| `file-upload/foreground/title` | Component token | `content/primary` |
+| `file-upload/foreground/error` | Component token | `feedback/error/content` |
+| `file-upload/foreground/disabled` | Component token | `disabled/content` |
+| `file-upload/foreground/drag` | Component token | `feedback/info/content` |
+| `file-upload/progress/fill` | Component token | `action/primary/fill/rest` |
+| `file-upload/progress/track` | Component token | `surface/inset` |
+| `file-upload/status/success` | Component token | `feedback/success/indicator` |
+| `file-upload/status/error` | Component token | `feedback/error/indicator` |
+| `file-upload/focus/ring` | Component token | `focus/ring` |
+
+### Дополнительные цветовые назначения
+
+Ссылка выбора файла использует собственный цвет текста.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `file-upload/action/foreground/default` | `link/rest` |
 
 ### Token gaps
 

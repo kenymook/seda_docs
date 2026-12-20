@@ -51,10 +51,10 @@ Divider — визуальный разделитель между связан�
 
 ### Связанные спецификации
 
-- [Card](../specs/data-display/card.md) — группировка контента без лишних разделителей.
-- [Description List](../specs/data-display/description-list.md) — term-value структура.
-- [Accordion](../specs/data-display/accordion.md) — раскрытие вторичного контента.
-- [Container](../specs/overlays-layout/container.md) — layout wrapper для секций.
+- [Card](../../specs/data-display/card.md) — группировка контента без лишних разделителей.
+- [Description List](../../specs/data-display/description-list.md) — term-value структура.
+- [Accordion](../../specs/data-display/accordion.md) — раскрытие вторичного контента.
+- [Container](../../specs/overlays-layout/container.md) — layout wrapper для секций.
 
 ---
 

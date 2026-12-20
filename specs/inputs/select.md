@@ -13,9 +13,9 @@
 
 React Select требует содержательный `label`, `aria-label` или `aria-labelledby`: явно пустые значения без альтернативы отклоняются. Для программного имени приоритет имеют непустой `aria-labelledby`, затем непустой `aria-label`, затем `label`; пробельные ARIA-атрибуты не перекрывают подпись. Вызывающая сторона отвечает за существование и содержимое элементов `aria-labelledby`, а также за содержимое непрозрачных React-элементов и компонентов в `label`. Instance compiler отдельно проверяет содержимое `label` и не считает внешние ARIA-альтернативы заменой; текст непрозрачных слотов требует проверки DOM.
 
-Исполняемые readOnly/loading сохраняют DOM, фокус и значение формы, но блокируют пользовательское изменение: [API, форма, клавиатура, picker и границы](../../packages/seda-contracts/SELECT-AVAILABILITY.md). Блокировка отправки всей формы при асинхронной загрузке остаётся у приложения.
+Исполняемые readOnly/loading сохраняют DOM, фокус и значение формы, но блокируют пользовательское изменение: API, форма, клавиатура, picker и границы (в исходниках SEDA, SELECT-AVAILABILITY.md). Блокировка отправки всей формы при асинхронной загрузке остаётся у приложения.
 
-Исполняемая валидация `warningText` / `successText` дополнена к существующему `errorText`: [API, приоритеты, токены, проверки и границы](../../packages/seda-contracts/SELECT-VALIDATION.md). Внутренний error задаёт aria-invalid; warning/success сами не ставят его и не блокируют выбор. Явный disabled подавляет validation tone.
+Исполняемая валидация `warningText` / `successText` дополнена к существующему `errorText`: API, приоритеты, токены, проверки и границы (в исходниках SEDA, SELECT-VALIDATION.md). Внутренний error задаёт aria-invalid; warning/success сами не ставят его и не блокируют выбор. Явный disabled подавляет validation tone.
 
 Переданный приложением `aria-invalid` сохраняется вне props lock; `errorText` имеет приоритет. Явные disabled/readOnly/loading подавляют признак ошибки вместе с validation tone. Отключённый родительский `fieldset` также скрывает сообщение валидации и `aria-invalid`, сохраняя `helperText`. Приложение отвечает за описание внешней ошибки; true/"true"/grammar/spelling подавляют success confirmation.
 
@@ -23,7 +23,7 @@ React Select требует содержательный `label`, `aria-label` �
 
 Select — контрол выбора одного или нескольких значений из раскрывающегося списка. Он используется, когда варианты заранее известны, но их больше, чем удобно показывать через Radio или Checkbox.
 
-[D34](../../packages/seda-contracts/FIELD-ANATOMY.md) связывает label/helper с эффективной типографикой контрола и Regular; два интервала группы — отдельные роли по 4 px. Источник проверен read-only по Select M/XL и текстовым слоям XL. Это общее правило полей TextField/Select/NumberField; полная приёмка вариантов и popup остаётся открытой, нативный список продолжает принадлежать браузеру/ОС.
+D34 (в исходниках SEDA, FIELD-ANATOMY.md) связывает label/helper с эффективной типографикой контрола и Regular; два интервала группы — отдельные роли по 4 px. Источник проверен read-only по Select M/XL и текстовым слоям XL. Это общее правило полей TextField/Select/NumberField; полная приёмка вариантов и popup остаётся открытой, нативный список продолжает принадлежать браузеру/ОС.
 
 React implementation: CSS custom properties из native `style` наследуются всему составу Select — label/control/arrow/helper. Как и у TextField, обычные CSS properties сохраняют назначение самого native select. Поэтому локальные geometry/color bindings меняют рамку и связанные слоты вместе с текстом, а `size` продолжает задавать собственный preset поля.
 
@@ -214,37 +214,63 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/select/surface/default` | Фон trigger. | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/select/surface/hover` | Фон hover. | `field/fill/hover` |
-| `$collections/components/$modes/Mode 1/select/surface/focus` | Фон focus. | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/select/surface/disabled` | Фон disabled. | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/select/surface/error` | Фон error. | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/select/border/default` | Граница trigger. | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/select/border/hover` | Граница hover. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/select/border/active` | Граница active. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/select/border/focus` | Граница focus. | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/select/border/error` | Граница error. | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/select/border/disabled` | Граница disabled. | `disabled/border` |
-| `$collections/components/$modes/Mode 1/select/foreground/default` | Текст выбранного значения. | `content/primary` |
-| `$collections/components/$modes/Mode 1/select/foreground/placeholder` | Placeholder. | `field/placeholder` |
-| `$collections/components/$modes/Mode 1/select/foreground/disabled` | Текст disabled. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/select/arrow/default` | Arrow icon. | `content/icon` |
-| `$collections/components/$modes/Mode 1/select/arrow/active` | Arrow в open/active. | `content/primary` |
-| `$collections/components/$modes/Mode 1/select/arrow/disabled` | Arrow disabled. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/select/arrow/error` | Arrow error. | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/select/focus/ring` | Focus ring. | `focus/ring` |
-| `$collections/components/$modes/Mode 1/select/dropdown/surface` | Фон dropdown. | `surface/raised` |
-| `$collections/components/$modes/Mode 1/select/dropdown/border` | Граница dropdown. | `border/outline` |
-| `$collections/components/$modes/Mode 1/select/dropdown/shadow` | Тень dropdown. | `effect/shadow` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/default` | Текст option. | `content/primary` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/selected` | Текст выбранного option. | `content/primary` |
-| `$collections/components/$modes/Mode 1/select/option/foreground/disabled` | Текст disabled option. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/select/option/surface/hover` | Фон hover option. | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/select/option/surface/selected` | Фон selected option. | `selection/tinted/fill/rest` |
+| `select/surface/default` | Фон trigger. | `field/fill/rest` |
+| `select/surface/hover` | Фон hover. | `field/fill/hover` |
+| `select/surface/focus` | Фон focus. | `field/fill/rest` |
+| `select/surface/disabled` | Фон disabled. | `disabled/fill` |
+| `select/surface/error` | Фон error. | `field/fill/invalid` |
+| `select/border/default` | Граница trigger. | `border/control/rest` |
+| `select/border/hover` | Граница hover. | `border/control/hover` |
+| `select/border/active` | Граница active. | `border/control/hover` |
+| `select/border/focus` | Граница focus. | `field/border/focus` |
+| `select/border/error` | Граница error. | `feedback/error/indicator` |
+| `select/border/disabled` | Граница disabled. | `disabled/border` |
+| `select/foreground/default` | Текст выбранного значения. | `content/primary` |
+| `select/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `select/foreground/disabled` | Текст disabled. | `disabled/content` |
+| `select/arrow/default` | Arrow icon. | `content/icon` |
+| `select/arrow/active` | Arrow в open/active. | `content/primary` |
+| `select/arrow/disabled` | Arrow disabled. | `disabled/content` |
+| `select/arrow/error` | Arrow error. | `feedback/error/content` |
+| `select/focus/ring` | Focus ring. | `focus/ring` |
+| `select/dropdown/surface` | Фон dropdown. | `surface/raised` |
+| `select/dropdown/border` | Граница dropdown. | `border/outline` |
+| `select/dropdown/shadow` | Тень dropdown. | `effect/shadow` |
+| `select/option/foreground/default` | Текст option. | `content/primary` |
+| `select/option/foreground/selected` | Текст выбранного option. | `content/primary` |
+| `select/option/foreground/disabled` | Текст disabled option. | `disabled/content` |
+| `select/option/surface/hover` | Фон hover option. | `action/quiet/fill/hover` |
+| `select/option/surface/selected` | Фон selected option. | `selection/tinted/fill/rest` |
 
-Token gaps:
+### Дополнительные цветовые назначения
 
-- Если конкретный option-level token отсутствует в `tokens.json`, используйте ближайший существующий semantic token только с пометкой `Token gap`.
+Фон поля, стрелка и сообщение об ошибке меняются независимо. Оформление списка зависит от поддержки нативного меню в браузере.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `select/surface/active`, `select/surface/loading` | `field/fill/rest` |
+| `select/surface/read-only` | `field/fill/read-only` |
+| `select/surface/warning` | `feedback/warning/fill` |
+| `select/surface/success` | `feedback/success/fill` |
+| `select/border/read-only`, `select/border/loading` | `border/control/rest` |
+| `select/border/warning` | `feedback/warning/indicator` |
+| `select/border/success` | `feedback/success/indicator` |
+| `select/foreground/read-only`, `select/option/foreground/secondary`, `select/label/default` | `content/secondary` |
+| `select/label/read-only`, `select/helper/default` | `content/secondary` |
+| `select/arrow/warning`, `select/helper/warning`, `select/icon/warning` | `feedback/warning/content` |
+| `select/arrow/success`, `select/helper/success`, `select/icon/success` | `feedback/success/content` |
+| `select/option/surface/default`, `select/option/surface/disabled` | `color/transparent` |
+| `select/option/surface/active` | `action/quiet/fill/pressed` |
+| `select/option/icon/default`, `select/icon/default` | `content/icon` |
+| `select/option/icon/selected`, `select/option/checkmark/selected`, `select/icon/loading` | `selection/indicator` |
+| `select/option/icon/disabled`, `select/label/disabled`, `select/icon/disabled` | `disabled/content` |
+| `select/disabled/surface` | `disabled/fill` |
+| `select/helper/error`, `select/icon/error` | `feedback/error/content` |
+| `select/icon/active` | `content/primary` |
+
+### Ошибка выбора
+
+- Для отдельного оформления ошибки откройте Surface → Validation → error. Токен `select/surface/error` управляет фоном, `select/border/error` — рамкой, `select/helper/error` — текстом сообщения. В MultiSelect проверьте, какие назначения унаследованы от Select.
 - Не добавляйте локальные colors для dropdown или selected option.
 - Searchable/async Select может потребовать дополнительных tokens для loading и empty state; это `Needs system review`.
 
@@ -346,4 +372,4 @@ Handoff для Select должен включать:
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Select.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Select.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).

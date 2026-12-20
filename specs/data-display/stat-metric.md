@@ -241,7 +241,7 @@ Stat / Metric должен следовать [foundation/accessibility.md](../.
 
 ### Token gaps
 
-- Stat / Metric пока не имеет component tokens для typography, gap, padding, radius, background, loading surface и error text.
+- Для подписи применяется `metric/label`. Размеры S, M, L и XL используют `metric/small`, `metric/default`, `metric/large` и `heading/page` для значения. Роли описаны в [типографике](../../foundation/typography.md).
 - Для loading используйте Skeleton tokens и foundation layout rules.
 - Для error state используйте documented status tokens через компонент или pattern, а не новые token paths для Stat / Metric.
 - Не придумывайте новые Stat / Metric token paths без обновления `tokens.json` и Figma bindings.

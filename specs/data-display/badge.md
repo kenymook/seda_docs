@@ -12,7 +12,7 @@
 
 Badge использует общий preset font/line/icon, компактную высоту от строки и scale/X/Y. Dot остаётся кругом, pill shape сохраняется. Count/max — safe integers; max >0; count ≤0 скрывает count badge. Значение 0 в label variant сохраняется. Нейтральная поверхность непрозрачна для безопасного использования внутри цветного Tag. Внутренний view tag-counter документирован и не допускает произвольного styling nested Badge.
 
-[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Для Badge зарегистрирован instance-контракт; он не заменяет внешнюю визуальную или AT-приёмку.
+Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Для Badge зарегистрирован instance-контракт; он не заменяет внешнюю визуальную или AT-приёмку.
 
 ---
 
@@ -58,11 +58,11 @@ Badge — компактный визуальный индикатор коли�
 
 ### Связанные спецификации
 
-- [Tag](../specs/data-display/tag.md) — самостоятельный статус или категория.
-- [Chip](../specs/data-display/chip.md) — интерактивный фильтр или выбранная сущность.
-- [Avatar](../specs/data-display/avatar.md) — identity component, рядом с которым может быть status indicator.
-- [Tabs](../specs/navigation/tabs.md) — tab counters.
-- [Notification Center](../specs/overlays-layout/notification-center.md) — источники notification count.
+- [Tag](../../specs/data-display/tag.md) — самостоятельный статус или категория.
+- [Chip](../../specs/data-display/chip.md) — интерактивный фильтр или выбранная сущность.
+- [Avatar](../../specs/data-display/avatar.md) — identity component, рядом с которым может быть status indicator.
+- [Tabs](../../specs/navigation/tabs.md) — tab counters.
+- [Notification Center](../../specs/overlays-layout/notification-center.md) — источники notification count.
 
 ---
 
@@ -223,6 +223,32 @@ Badge чаще всего декоративен визуально, но его
 | `badge/surface/ai` | AI Badge surface. | `highlight/fill` |
 | `badge/foreground/ai` | AI Badge text. | `highlight/content` |
 | `badge/surface/disabled` | Disabled Badge surface. | `disabled/fill` |
+
+### Дополнительные цветовые назначения
+
+У индикатора без текста нет текстового слоя. Выбирайте цвет той части, которая видна в конкретном варианте Badge.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `badge/foreground/default`, `badge/foreground/neutral` | `content/primary` |
+| `badge/foreground/info`, `badge/icon/info` | `feedback/info/content` |
+| `badge/foreground/success`, `badge/icon/success` | `feedback/success/content` |
+| `badge/foreground/warning`, `badge/icon/warning` | `feedback/warning/content` |
+| `badge/foreground/disabled`, `badge/icon/disabled` | `disabled/content` |
+| `badge/border/default` | `surface/panel` |
+| `badge/border/neutral` | `border/outline` |
+| `badge/border/info` | `feedback/info/indicator` |
+| `badge/border/success` | `feedback/success/indicator` |
+| `badge/border/warning` | `feedback/warning/indicator` |
+| `badge/border/danger` | `feedback/error/indicator` |
+| `badge/border/ai` | `highlight/indicator` |
+| `badge/border/disabled` | `disabled/border` |
+| `badge/surface/neutral` | `surface/inset` |
+| `badge/surface/info` | `feedback/info/fill` |
+| `badge/surface/success` | `feedback/success/fill` |
+| `badge/surface/warning` | `feedback/warning/fill` |
+| `badge/icon/neutral` | `content/icon` |
+| `badge/icon/brand`, `badge/icon/ai` | `highlight/content` |
 
 ### Token gaps
 

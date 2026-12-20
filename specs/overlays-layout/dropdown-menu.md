@@ -193,29 +193,37 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/dropdown-menu/surface/default` | Menu surface. | `surface/raised` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/border/default` | Menu border. | `border/outline` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/default` | Item label. | `content/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/secondary` | Secondary item text. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/disabled` | Disabled item text. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/foreground/selected` | Selected item text. | `content/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/default` | Item default surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/hover` | Item hover surface. | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/active` | Item active surface. | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/selected` | Selected item surface. | `selection/tinted/fill/rest` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/surface/disabled` | Disabled item surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/default` | Item icon. | `content/icon` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/selected` | Selected item icon. | `content/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/icon/disabled` | Disabled item icon. | `disabled/content` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/item/description/foreground` | Item description. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/group-title/foreground` | Group title. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/separator/default` | Separator. | `border/divider` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/default` | Checkmark default. | `content/primary` |
-| `$collections/components/$modes/Mode 1/dropdown-menu/checkmark/selected` | Checkmark selected. | `selection/indicator` |
+| `dropdown-menu/surface/default` | Menu surface. | `surface/raised` |
+| `dropdown-menu/border/default` | Menu border. | `border/outline` |
+| `dropdown-menu/item/foreground/default` | Item label. | `content/primary` |
+| `dropdown-menu/item/foreground/secondary` | Secondary item text. | `content/secondary` |
+| `dropdown-menu/item/foreground/disabled` | Disabled item text. | `disabled/content` |
+| `dropdown-menu/item/foreground/selected` | Selected item text. | `content/primary` |
+| `dropdown-menu/item/surface/default` | Item default surface. | `color/transparent` |
+| `dropdown-menu/item/surface/hover` | Item hover surface. | `action/quiet/fill/hover` |
+| `dropdown-menu/item/surface/active` | Item active surface. | `action/quiet/fill/pressed` |
+| `dropdown-menu/item/surface/selected` | Selected item surface. | `selection/tinted/fill/rest` |
+| `dropdown-menu/item/surface/disabled` | Disabled item surface. | `color/transparent` |
+| `dropdown-menu/item/icon/default` | Item icon. | `content/icon` |
+| `dropdown-menu/item/icon/selected` | Selected item icon. | `content/primary` |
+| `dropdown-menu/item/icon/disabled` | Disabled item icon. | `disabled/content` |
+| `dropdown-menu/item/description/foreground` | Item description. | `content/secondary` |
+| `dropdown-menu/group-title/foreground` | Group title. | `content/secondary` |
+| `dropdown-menu/separator/default` | Separator. | `border/divider` |
+| `dropdown-menu/checkmark/default` | Checkmark default. | `content/primary` |
+| `dropdown-menu/checkmark/selected` | Checkmark selected. | `selection/indicator` |
+
+### Дополнительные цветовые назначения
+
+Ветка `groupTitle` сохранена для совместимости. В меню цвет заголовка задаёт `dropdown-menu/group-title/foreground`.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `dropdown-menu/groupTitle/foreground` | `content/secondary` |
 
 Token gaps:
 
-- Danger-specific item tokens не перечислены в текущей таблице; используйте existing status/danger semantic tokens только с пометкой `Token gap`, если visual design требует отдельного danger treatment.
+- Для опасных действий используется `feedback/error/content`. При наведении добавляется `feedback/error/fill`.
 - Nested submenu tokens требуют system review.
 - Не используйте raw colors для danger, hover, selected или separator.
 
@@ -234,7 +242,7 @@ Token gaps:
 | Disabled | `item.disabled` | Блокирует action. |
 | Danger | `item.danger` | Требует confirmation rule при высоком риске. |
 | Shortcut | `item.shortcut` | Отображается только если работает. |
-| Selected | `item.selected` | Только для checkable menu pattern. |
+| Отмеченный пункт | `item.checked`, `onCheckedChange` | Только для `type="checkbox"`. |
 
 Contract rules:
 
@@ -342,11 +350,11 @@ Surface размещается portal в ownerDocument.body и использу�
 
 ### Токены и границы проверки
 
-Menu colors используют существующие dropdown-menu component tokens. Geometry берётся из общего профиля. `focus-ring` и semantic `status-danger-text/container` используются явно как adapter: отдельных component tokens focus/danger в текущем DropdownMenu наборе нет (**Token gap**). Shadow производный от border; токены не добавлялись. Добавление отсутствующего used component token блокирует build вместо молчаливого fallback.
+Цвет заголовка группы задаёт `dropdown-menu/group-title/foreground`. Заголовок использует `caption/default`, в базовой теме это 12/16 px и Regular. Текст обычного пункта зависит от размера контрола. Рамка фокуса использует `focus/ring`. Цвет тени берётся из `effect/shadow`, смещение и размытие — из `elevation/floating/offset` и `elevation/floating/blur`.
 
-Вложенные углы item и поверхности связаны: `itemRadius = max(0, surfaceRadius − surfacePadding − surfaceBorder)`. Текущий внутренний отступ поверхности равен `4 × presetBorderWidth`, граница — `presetBorderWidth`, поэтому item вычитает `5 × presetBorderWidth`. Изменение общего radius или локального `--seda-control-radius` сохраняет это отношение; это производная геометрия, а не новая шкала токенов. Размер строки, padding строки, типографика, gap и иконка при исправлении D61 не менялись.
+Радиус пункта равен радиусу меню за вычетом внутреннего отступа `space/xs` и толщины границы. Минимум — ноль. При изменении толщины рамки внутренний отступ остаётся независимым.
 
-Из 20 существующих цветовых листьев DropdownMenu 14 подключены к поддержанным частям и состояниям. `item/foreground/selected`, `item/surface/selected`, `item/icon/selected`, `checkmark/default` и `checkmark/selected` остаются резервом для отдельно не реализованного checkable pattern; `groupTitle/foreground` — неиспользуемый дублирующий alias, тогда как runtime читает `group-title/foreground`. Не назначайте этим шести значениям поведение обычного command item. Это открытая граница полной настройки, а не доказанная готовность всех токенов.
+Пункт `type="checkbox"` с `checked=true` использует `dropdown-menu/item/surface/selected`, `dropdown-menu/item/foreground/selected`, `dropdown-menu/item/icon/selected` и `dropdown-menu/checkmark/selected`. При наведении на отмеченный пункт фон меняется на `selection/tinted/fill/hover`. Обычная команда не имеет состояния выбора.
 
 Installed tarball consumer проверяет React 18/19, SSR/hydration/StrictMode, API rejection, клавиатуру, disabled guards, реальные shortcuts, controlled rejection, focus repair/диалог, 16 profile/viewport комбинаций на runtime, наследование common geometry при открытом меню, fallback и cleanup. Фактические результаты находятся в verifier reports; наличие сценария в этом описании не означает успешный прогон.
 

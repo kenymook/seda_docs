@@ -240,7 +240,19 @@ Size описывает плотность и максимальную шири�
 | AI foreground | `chat-bubble/ai/foreground` | `highlight/content` |
 | AI border | `chat-bubble/ai/border` | `highlight/indicator` |
 | AI icon | `chat-bubble/ai/icon` | `highlight/content` |
-| Action icon | `chat-bubble/action/icon/default`, `hover` | `content/icon`, `content/icon` |
+| Action icon | `chat-bubble/action/icon/default` | `content/icon` |
+
+### Дополнительные цветовые назначения
+
+На насыщенной исходящей плашке и на спокойном фоне входящего сообщения используются разные цвета текста.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `chat-bubble/outgoing/surface/hover` | `action/primary/fill/hover` |
+| `chat-bubble/outgoing/foreground/secondary` | `action/primary/content` |
+| `chat-bubble/incoming/surface/hover` | `action/quiet/fill/hover` |
+| `chat-bubble/incoming/foreground/secondary` | `content/secondary` |
+| `chat-bubble/action/icon/hover` | `content/primary` |
 
 ### Token gaps
 
@@ -283,7 +295,7 @@ Size описывает плотность и максимальную шири�
 
 ## 10. Handoff notes
 
-Public React API и реальные content/state models описаны в [runtime contract](#react-runtime). Runtime experimental; исторический Figma status не является приёмкой пакета. D51 регистрирует отдельный исполняемый контракт ChatBubble; актуальное покрытие и границы приёмки — в [каталоге](../../docs/library/COMPONENT-CATALOG.md). Ранние результаты сохранены в `reports/2026-10-25-chat-bubble.md` и не заменяют текущую проверку.
+Public React API и реальные content/state models описаны в [runtime contract](#react-runtime). Runtime experimental; исторический Figma status не является приёмкой пакета. D51 регистрирует отдельный исполняемый контракт ChatBubble; актуальное покрытие и границы приёмки — в каталоге (в исходниках SEDA, COMPONENT-CATALOG.md). Ранние результаты сохранены в `reports/2026-10-25-chat-bubble.md` и не заменяют текущую проверку.
 
 Handoff для Chat Bubble должен фиксировать:
 
@@ -428,4 +440,4 @@ Figma library7063:1570 ограничена Starter quota; два reference cont
 
 Из пятнадцати цветовых leaves renderer использует восемь: incoming/outgoing surface/default и foreground/default, ai surface/foreground/border, timestamp foreground. Incoming/outgoing hover surfaces и secondary foregrounds, ai/icon и action/icon/default/hover пока не подключены. Наличие этих leaves в палитре не доказывает их применимость. Neutral/plain, source label и media focus используют существующие semantic roles; вложенные actions и Avatar имеют собственные контракты.
 
-Текущая область проверки и оставшиеся ограничения — [CHAT-BUBBLE-REVIEW](../../docs/library/CHAT-BUBBLE-REVIEW.md). Статическая регистрация не закрывает visual/platform acceptance, транспорт, clipboard, storage или порядок сообщений в приложении.
+Текущая область проверки и оставшиеся ограничения — CHAT-BUBBLE-REVIEW (в исходниках SEDA, CHAT-BUBBLE-REVIEW.md). Статическая регистрация не закрывает visual/platform acceptance, транспорт, clipboard, storage или порядок сообщений в приложении.

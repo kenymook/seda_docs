@@ -13,7 +13,7 @@
 
 | Prop | Контракт |
 |---|---|
-| `variant` | Одна из23 ролей foundation без префикса `type/`; default `body/default`. Набор экспортирован как readonly `textVariants` |
+| `variant` | Одна из 23 ролей foundation без префикса `type/`; default `body/default`. Набор экспортирован как readonly `textVariants` |
 | `as` | `span` по умолчанию; допустимы `p`, `div`, `h1`–`h6`, `code`, `strong`, `em`, `small` |
 | Native attributes/ref | Передаются одному элементу. ref типа HTMLElement; `id`, lang, dir, ARIA, selection и native events сохраняются |
 
@@ -21,9 +21,9 @@
 
 ## Масштаб и геометрия
 
-`SedaProvider textScale={115}` задаёт абсолютные115%, не множитель родителя. Неуказанное значение наследуется; standalone default100. Допустимы конечные числа80–200. Invalid role/tag/scale отклоняются до render. `controlSize` независим от роли текста; X/Y/radius не меняют её. Существующая геометрия контролов компилируется отдельно, не масштабируется повторно Provider.
+`SedaProvider textScale={115}` задаёт абсолютный масштаб 115 %. Вложенный провайдер наследует масштаб, пока не получит своё значение. Допустимы значения от 80 до 200 %, исходное — 100 %. Размер контрола `controlSize` и роль текста независимы.
 
-Для роли с token size S и line-height L: `factor=max(textScale/100, minimumSize/S)`, `fontSize=S×factor`, `lineHeight=L×factor`, `letterSpacing=tokenSpacing×factor`. Дробные значения сохраняются. Важный UI text имеет minimum12px; `body/xsmall`, `label/xsmall`, `caption/tiny` —10px, `caption/micro` —8px и не используются как единственный источник важной информации. Clamp отражается в deriveTypography, а не скрывается округлением.
+Кегль и высота строки переводятся в `rem` относительно базового размера 16 px. При масштабе 100 % исходные 14 px дают `0.875rem` и отрисовываются как 21 px при корневом шрифте 24 px. Минимальный кегль для большинства ролей равен `0.75rem`. Для `body/xsmall`, `label/xsmall`, `caption/tiny` он равен `0.625rem`, а для `caption/micro` — `0.5rem`. [Правила типографики](../../foundation/typography.md) описывают масштабирование строки и трекинга.
 
 Text обнуляет собственный margin; layout gap задаёт композиция. Длинные слова переносятся, фиксированной высоты, line-clamp и ellipsis нет. Метрики используют tabular numbers. Политика переноса кода в этом primitive — безопасный перенос длинных строк; редактор кода со scroll должен иметь отдельную композицию.
 
@@ -33,7 +33,7 @@ Text обнуляет собственный margin; layout gap задаёт к�
 
 Общий compiler выдаёт `typography.roles` с token chains; `createTypographyBindings` выдаёт CSS и provenance; `deriveTypography` — применённые метрики/минимум. Пакет строит CSS из того же compiler. D52 добавляет публичный Text в serializable registry как typography composition: `compileComposition('Text', props, {theme, textScale})` возвращает выбранные метрики и bindings этого же ядра. Типографический descriptor проверяет canonical source и совпадение public variants с foundation roles. Text scale задаётся контекстом компиляции/Provider, не новым prop Text.
 
-Цвет остаётся `inherit` от host, без отдельной component color ветки. Empty content допускается; пустой native heading требует composition review. Внешние style/class и opaque React/HTML content остаются runtime границами. Public textVariants заморожен: потребитель не может дописать собственную роль и обойти runtime guard. [Проверки и ограничения D52](../../docs/library/TEXT-REVIEW.md).
+Цвет остаётся `inherit` от host, без отдельной component color ветки. Empty content допускается; пустой native heading требует composition review. Внешние style/class и opaque React/HTML content остаются runtime границами. Public textVariants заморожен: потребитель не может дописать собственную роль и обойти runtime guard. Проверки и ограничения D52 (в исходниках SEDA, TEXT-REVIEW.md).
 
 ## Доступность и acceptance
 

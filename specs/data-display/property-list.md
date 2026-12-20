@@ -60,12 +60,12 @@ Property List — прикладной pattern для компактного о�
 
 ### Связанные спецификации
 
-- [Description List](../specs/data-display/description-list.md) — базовая term-value семантика.
-- [Table](../specs/data-display/table.md) — несколько записей, сравнение, сортировка.
-- [Tag](../specs/data-display/tag.md) — status value внутри строки.
-- [Badge](../specs/data-display/badge.md) — count/dot signal.
-- [Button](../specs/actions/button.md) — section action.
-- [Icon Button](../specs/actions/icon-button.md) — copy/reveal/open row actions.
+- [Description List](../../specs/data-display/description-list.md) — базовая term-value семантика.
+- [Table](../../specs/data-display/table.md) — несколько записей, сравнение, сортировка.
+- [Tag](../../specs/data-display/tag.md) — status value внутри строки.
+- [Badge](../../specs/data-display/badge.md) — count/dot signal.
+- [Button](../../specs/actions/button.md) — section action.
+- [Icon Button](../../specs/actions/icon-button.md) — copy/reveal/open row actions.
 
 ---
 
@@ -190,26 +190,16 @@ Property List — прикладной pattern для компактного о�
 
 ## 8. Design Tokens
 
-В `tokens.json` пока нет отдельного namespace `property-list`. Используйте semantic tokens и отмечайте это как token gap, пока component tokens не появятся. Не придумывайте token paths для Property List в specs, code, Figma или AI-generated handoff.
+В React PropertyList собирается из секций. Заголовок использует `content/primary`, пустая секция — `content/secondary`. Строки рисует [DescriptionList](description-list.md). У неё собственная компактная плотность, в варианте `divided` видны границы. Вложенные кнопки сохраняют свои токены.
 
-| Роль | Semantic token |
-|---|---|
-| Section title text | `content/primary` |
-| Label text | `content/secondary` |
-| Value text | `content/primary` |
-| Supporting text | `content/secondary` |
-| Leading icon | `content/icon` |
-| Divider | `border/outline` |
-| Card row surface | `surface/panel` |
-| Card row border | `border/outline` |
-| Actionable row hover | `surface/inset` |
-| Focus ring | `focus/ring` |
+| Элемент строки | Токен компонента | Исходная роль |
+|---|---|---|
+| Подпись | `description-list/term/foreground` | `content/secondary` |
+| Значение | `description-list/definition/foreground` | `content/primary` |
+| Пояснение | `description-list/description/foreground` | `content/secondary` |
+| Разделитель | `description-list/row/border` | `border/divider` |
 
-### Token gaps
-
-- Нужны component tokens для section title, row label, row value, row action, divider, density spacing и card-row styling.
-- До появления tokens используйте foundation spacing/layout rules.
-- Если Figma использует Description List bindings, это допустимо только как alias до появления отдельного token namespace.
+Для типографики заголовка и пустого состояния в Lab выберите `title` или `empty`. Параметры всей секции задаются отдельно от параметров её содержимого.
 
 ---
 

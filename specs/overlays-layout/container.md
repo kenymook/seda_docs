@@ -11,7 +11,7 @@
 
 Историческая спецификация ниже одновременно описывает layout-ограничитель и визуальные варианты с интерактивными состояниями. Они не являются уже реализованным React API. Цветовая ветка `container` сама по себе не определяет геометрию или поведение.
 
-Обновление D55: экспериментальный неинтерактивный `Container` с выбором существующих surface и border имеет [исполняемый контракт](../../docs/library/CONTAINER-REVIEW.md). Он не задаёт ширину, отступы, радиус, интерактивность, выбранное состояние, divider или scrim и не реализует историческую матрицу Figma. Полная приёмка остаётся открытой; предложение ниже не добавляет отсутствующие props.
+Обновление D55: экспериментальный неинтерактивный `Container` с выбором существующих surface и border имеет исполняемый контракт (в исходниках SEDA, CONTAINER-REVIEW.md). Он не задаёт ширину, отступы, радиус, интерактивность, выбранное состояние, divider или scrim и не реализует историческую матрицу Figma. Полная приёмка остаётся открытой; предложение ниже не добавляет отсутствующие props.
 
 Обычные поверхности наследуют цвет через семантический `content/primary`, инверсная — через `content/inverse`; вложенный обычный Container снова использует `content/primary`. Проверка стандартной инверсной пары выполнена в двух темах; произвольное изменение цветовых токенов требует отдельной проверки контраста.
 
@@ -164,17 +164,17 @@ Figma component set: `Container`. Variants: 48.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/container/surface/page` | Component token | `surface/canvas` |
-| `$collections/components/$modes/Mode 1/container/surface/base` | Component token | `surface/panel` |
-| `$collections/components/$modes/Mode 1/container/surface/subtle` | Component token | `surface/inset` |
-| `$collections/components/$modes/Mode 1/container/surface/raised` | Component token | `surface/raised` |
-| `$collections/components/$modes/Mode 1/container/surface/overlay` | Component token | `surface/raised` |
-| `$collections/components/$modes/Mode 1/container/surface/inverse` | Component token | `surface/inverse` |
-| `$collections/components/$modes/Mode 1/container/border/default` | Component token | `border/outline` |
-| `$collections/components/$modes/Mode 1/container/border/subtle` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/container/border/strong` | Component token | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/container/divider/default` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/container/scrim/default` | Component token | `effect/scrim` |
+| `container/surface/page` | Component token | `surface/canvas` |
+| `container/surface/base` | Component token | `surface/panel` |
+| `container/surface/subtle` | Component token | `surface/inset` |
+| `container/surface/raised` | Component token | `surface/raised` |
+| `container/surface/overlay` | Component token | `surface/raised` |
+| `container/surface/inverse` | Component token | `surface/inverse` |
+| `container/border/default` | Component token | `border/outline` |
+| `container/border/subtle` | Component token | `border/divider` |
+| `container/border/strong` | Component token | `border/control/rest` |
+| `container/divider/default` | Component token | `border/divider` |
+| `container/scrim/default` | Component token | `effect/scrim` |
 | `$collections/semantic/$modes/Light/container/neutral/default` | Component token | `color/black/5` |
 | `$collections/semantic/$modes/Light/container/neutral/hover` | Component token | `color/black/10` |
 | `$collections/semantic/$modes/Light/container/neutral/pressed` | Component token | `color/black/15` |

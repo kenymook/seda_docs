@@ -1374,6 +1374,13 @@ function inline(value) {
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => {
+    // Resolve Markdown links against the document, not the viewer's /docs-site/ URL.
+    const current = flatDocs.find((doc) => doc.id === activeDocId);
+    if (current && /\.md(?:#.*)?$/i.test(href) && !/^(?:[a-z]+:|\/\/)/i.test(href)) {
+      const url = new URL(href, new URL(current.path, location.href));
+      const linked = flatDocs.find((doc) => new URL(doc.path, location.href).pathname === url.pathname);
+      if (linked && url.origin === location.origin) return `<a href="#${escapeHtml(linked.id)}">${text}</a>`;
+    }
     const target = href.startsWith("http") ? ` target="_blank" rel="noreferrer"` : "";
     return `<a href="${escapeHtml(href)}"${target}>${text}</a>`;
   });

@@ -13,7 +13,7 @@
 
 Alert использует общий preset font/line/icon/radius/gap и X/Y лаборатории с естественной многострочной высотой. Все пять intents, включая AI, имеют реальные component aliases. Иконки статусов/close — исходные SVG SEDA. Action/dismiss без callback недоступны. Числовой контент 0 сохраняется. Отсутствующие slots не оставляют grid tracks.
 
-[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
+Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
 
 ---
 
@@ -250,6 +250,20 @@ Alert должен следовать [foundation/accessibility.md](../../founda
 | `alert/close/surface/hover` | Close hover surface. | `action/quiet/fill/hover` |
 | `alert/close/surface/active` | Close active surface. | `action/quiet/fill/pressed` |
 | `alert/focus/ring` | Focus ring. | `focus/ring` |
+
+### Дополнительные цветовые назначения
+
+Нейтральное сообщение и сообщение с пометкой AI используют отдельные назначения.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `alert/description/foreground/ai` | `content/secondary` |
+| `alert/surface/neutral` | `surface/inset` |
+| `alert/surface/ai` | `highlight/fill` |
+| `alert/border/neutral` | `border/outline` |
+| `alert/border/ai` | `highlight/indicator` |
+| `alert/title/foreground/ai`, `alert/icon/ai` | `highlight/content` |
+| `alert/icon/neutral` | `content/icon` |
 
 ### Token gaps
 

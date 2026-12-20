@@ -157,30 +157,30 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/radio/surface/default` | Root surface | `surface/panel` |
-| `$collections/components/$modes/Mode 1/radio/surface/selected` | Selected surface | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/radio/dot/default` | Dot color | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/radio/label/default` | Label default | `content/primary` |
-| `$collections/components/$modes/Mode 1/radio/label/disabled` | Label disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/radio/helper/default` | Helper text | `content/secondary` |
-| `$collections/components/$modes/Mode 1/radio/helper/error` | Error helper | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/radio/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/radio/disabled/surface` | Disabled surface | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/default` | Control surface default | `surface/panel` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/selected` | Control surface selected | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/error` | Control surface error | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/radio/control/surface/disabled` | Control surface disabled | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/radio/control/border/default` | Control border default | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/radio/control/border/hover` | Control border hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/radio/control/border/selected` | Control border selected | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/radio/control/border/error` | Control border error | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/radio/control/border/disabled` | Control border disabled | `disabled/border` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/selected` | Dot selected | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/error` | Selected error marker | `feedback/error/content` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/disabled` | Dot disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/radio/control/dot/default` | Dot default | `surface/panel` |
+| `radio/surface/default` | Root surface | `surface/panel` |
+| `radio/surface/selected` | Selected surface | `selection/solid/fill` |
+| `radio/dot/default` | Dot color | `selection/solid/content` |
+| `radio/label/default` | Label default | `content/primary` |
+| `radio/label/disabled` | Label disabled | `disabled/content` |
+| `radio/helper/default` | Helper text | `content/secondary` |
+| `radio/helper/error` | Error helper | `feedback/error/content` |
+| `radio/focus/ring` | Focus indicator | `focus/ring` |
+| `radio/disabled/surface` | Disabled surface | `disabled/fill` |
+| `radio/control/surface/default` | Control surface default | `surface/panel` |
+| `radio/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `radio/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
+| `radio/control/surface/selected` | Control surface selected | `selection/solid/fill` |
+| `radio/control/surface/error` | Control surface error | `field/fill/invalid` |
+| `radio/control/surface/disabled` | Control surface disabled | `disabled/fill` |
+| `radio/control/border/default` | Control border default | `border/control/rest` |
+| `radio/control/border/hover` | Control border hover | `border/control/hover` |
+| `radio/control/border/selected` | Control border selected | `selection/indicator` |
+| `radio/control/border/error` | Control border error | `feedback/error/indicator` |
+| `radio/control/border/disabled` | Control border disabled | `disabled/border` |
+| `radio/control/dot/selected` | Dot selected | `selection/solid/content` |
+| `radio/control/dot/error` | Selected error marker | `feedback/error/content` |
+| `radio/control/dot/disabled` | Dot disabled | `disabled/content` |
+| `radio/control/dot/default` | Dot default | `surface/panel` |
 
 ### Token gaps
 
@@ -273,6 +273,6 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Radio.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Radio.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).
 
-У доступного unchecked option наведение использует существующие `radio/control/surface/hover` и `radio/control/border/hover`. Selected, error и native disabled сохраняют свои роли; наследуемый `fieldset[disabled]` остаётся нативным. Проверка bindings, выбранного dot и круглой формы control описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).
+У доступного unchecked option наведение использует существующие `radio/control/surface/hover` и `radio/control/border/hover`. Selected, error и native disabled сохраняют свои роли; наследуемый `fieldset[disabled]` остаётся нативным. Проверка bindings, выбранного dot и круглой формы control описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).

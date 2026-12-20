@@ -53,11 +53,11 @@ Link — навигационный текстовый компонент для
 
 ### Связанные спецификации
 
-- [Button](../specs/actions/button.md) — product action вместо navigation.
-- [Icon Button](../specs/actions/icon-button.md) — icon-only action.
-- [Breadcrumbs](../specs/navigation/breadcrumbs.md) — навигационный путь.
-- [Top Bar](../specs/navigation/top-bar.md) — навигация верхнего уровня.
-- [Tabs](../specs/navigation/tabs.md) — переключение разделов в текущем интерфейсе.
+- [Button](../../specs/actions/button.md) — product action вместо navigation.
+- [Icon Button](../../specs/actions/icon-button.md) — icon-only action.
+- [Breadcrumbs](../../specs/navigation/breadcrumbs.md) — навигационный путь.
+- [Top Bar](../../specs/navigation/top-bar.md) — навигация верхнего уровня.
+- [Tabs](../../specs/navigation/tabs.md) — переключение разделов в текущем интерфейсе.
 
 ---
 
@@ -102,7 +102,7 @@ Link — навигационный текстовый компонент для
 
 ### Variant notes
 
-- `danger` есть в Figma component set, но в `tokens.json` нет отдельной component-ветки `link.danger`. Пока это token gap: используйте semantic fallback только после system review.
+- Для `danger` применяется роль `feedback/error/content` из общей семантики ошибок.
 - `inverse` есть в component tokens и component-lab; если Figma variant отсутствует в конкретной библиотеке, нужно синхронизировать Figma component set.
 - Decision: canonical Figma component set exposes typography/state API as `textStyle/state/strong/visited/size`. Semantic `variant` remains a code/handoff-level token intent for now; do not add a Figma `variant` axis until visual variant QA proves that default/subtle/inverse/danger need separate reusable Figma variants.
 
@@ -225,50 +225,52 @@ Figma component set использует variant property `textStyle`.
 
 ## 8. Design Tokens
 
-Перед изменением этого раздела нужно сверять реальные component tokens в `tokens.json`. Для Link доступны component tokens в namespace `link`. В таблицах ниже component branches указаны в dot-notation, чтобы не создавать ложные token warnings в docs health; semantic tokens остаются в slash-notation. Устаревшие aliases вида `--link-*` не являются source of truth.
+Таблицы показывают назначения базовой темы. Вариант `default` получает цвета из ветки `link/default/foreground/default`. Изменение `link/rest` затронет и другие элементы с этой ролью, включая ссылку выбора файла.
 
 ### Default
 
 | Component branch | Роль | Semantic token |
 |---|---|---|
-| `link.default.foreground.default` | Цвет обычной ссылки. | `link/rest` |
-| `link.default.foreground.hover` | Цвет при hover. | `link/hover` |
-| `link.default.foreground.pressed` | Цвет при pressed. | `link/pressed` |
-| `link.default.foreground.visited` | Цвет посещенной ссылки. | `link/visited` |
-| `link.default.foreground.visitedHover` | Цвет visited + hover. | `link/hover` |
-| `link.default.foreground.visitedPressed` | Цвет visited + pressed. | `link/pressed` |
-| `link.default.foreground.disabled` | Цвет disabled ссылки. | `disabled/content` |
+| `link/default/foreground/default` | Цвет обычной ссылки. | `link/rest` |
+| `link/default/foreground/hover` | Цвет при hover. | `link/hover` |
+| `link/default/foreground/pressed` | Цвет при pressed. | `link/pressed` |
+| `link/default/foreground/visited` | Цвет посещенной ссылки. | `link/visited` |
+| `link/default/foreground/visitedHover` | Цвет visited + hover. | `link/hover` |
+| `link/default/foreground/visitedPressed` | Цвет visited + pressed. | `link/pressed` |
+| `link/default/foreground/disabled` | Цвет disabled ссылки. | `disabled/content` |
 
 ### Subtle, inverse and shared
 
 | Component branch | Роль | Semantic token |
 |---|---|---|
-| `link.subtle.foreground.default` | Цвет subtle ссылки. | `content/secondary` |
-| `link.subtle.foreground.hover` | Цвет subtle hover. | `content/primary` |
-| `link.subtle.foreground.pressed` | Цвет subtle pressed. | `content/secondary` |
-| `link.subtle.foreground.disabled` | Цвет subtle disabled. | `disabled/content` |
-| `link.inverse.foreground.default` | Цвет ссылки на inverse surface. | `content/inverse` |
-| `link.inverse.foreground.hover` | Цвет inverse hover. | `content/inverse` |
-| `link.inverse.foreground.pressed` | Цвет inverse pressed. | `content/inverse` |
-| `link.focus.ring` | Focus ring. | `focus/ring` |
-| `link.disabled.foreground` | Shared disabled foreground. | `disabled/content` |
+| `link/subtle/foreground/default` | Цвет subtle ссылки. | `content/secondary` |
+| `link/subtle/foreground/hover` | Цвет subtle hover. | `content/primary` |
+| `link/subtle/foreground/pressed` | Цвет subtle pressed. | `content/secondary` |
+| `link/subtle/foreground/disabled` | Цвет subtle disabled. | `disabled/content` |
+| `link/inverse/foreground/default` | Цвет ссылки на inverse surface. | `content/inverse` |
+| `link/inverse/foreground/hover` | Цвет inverse hover. | `content/inverse` |
+| `link/inverse/foreground/pressed` | Цвет inverse pressed. | `content/inverse` |
+| `link/focus/ring` | Focus ring. | `focus/ring` |
+| `link/disabled/foreground` | Shared disabled foreground. | `disabled/content` |
 
-В runtime disabled-цвета `default` и `subtle` используют собственные токены вариантов; общий `link.disabled.foreground` применяется к `inverse` и `danger`. При переходе со старой реализации пользовательские изменения только общего токена больше не влияют на первые два варианта и должны быть переназначены их токенам.
+В runtime disabled-цвета `default` и `subtle` используют собственные токены вариантов; общий `link/disabled/foreground` применяется к `inverse` и `danger`. При переходе со старой реализации пользовательские изменения только общего токена больше не влияют на первые два варианта и должны быть переназначены их токенам.
 
-### Brand branch
+### Цвета ветки brand
+
+Эти пути хранятся в коллекции компонентов. В React отдельного варианта `brand` нет. Для настройки обычной ссылки в Lab выберите ветку Default.
 
 | Component branch | Роль | Semantic token |
 |---|---|---|
-| `link.brand.default` | Brand foreground default. | `color/blue/50` |
-| `link.brand.hover` | Brand foreground hover. | `color/blue/60` |
-| `link.brand.pressed` | Brand foreground pressed. | `color/blue/70` |
-| `link.brand.visited` | Brand visited foreground. | `color/purple/50` |
-| `link.brand.visited-hover` | Brand visited hover. | `color/purple/60` |
-| `link.brand.visited-pressed` | Brand visited pressed. | `color/purple/70` |
+| `link/brand/default` | Brand foreground default. | `link/rest` |
+| `link/brand/hover` | Brand foreground hover. | `link/hover` |
+| `link/brand/pressed` | Brand foreground pressed. | `link/pressed` |
+| `link/brand/visited` | Brand visited foreground. | `link/visited` |
+| `link/brand/visited-hover` | Brand visited hover. | `link/hover` |
+| `link/brand/visited-pressed` | Brand visited pressed. | `link/pressed` |
 
 ### Token gaps
 
-- В `tokens.json` нет отдельной component-ветки `link.danger`; danger variant должен использовать semantic fallback `feedback/error/content` только как documented exception до добавления component tokens.
+- Вариант `danger` использует `feedback/error/content`. При отключении применяется `link/disabled/foreground`.
 - Underline, text decoration thickness, icon gap и typography пока описаны foundation rules, а не Link component tokens.
 - Нельзя добавлять новые token names в specs, code или AI-generated handoff без обновления `tokens.json`.
 
@@ -279,7 +281,7 @@ Figma component set использует variant property `textStyle`.
 | Design concept | Prop / API | Правило |
 |---|---|---|
 | Destination | `href` | Обязателен для Link. |
-| Variant | `variant` | Code/handoff intent: `default`, `subtle`, `inverse`; `danger` требует token gap review. Not a canonical Figma axis yet. |
+| Variant | `variant` | `default`, `subtle`, `inverse`, `danger`. |
 | Size | `size` | `s`, `m`, `l`, `xl`, если Link не наследует typography из контекста. |
 | Text style | `textStyle` | `body-extra-small`, `body-small`, `body`, `body-large`. |
 | Label | `children` или `label` | Видимый текст ссылки. |
@@ -328,7 +330,7 @@ Handoff для Link должен фиксировать:
 - [ ] Link не используется для save, submit, delete, retry или других product actions.
 - [ ] External links имеют `rel="noopener noreferrer"` при `target="_blank"`.
 - [ ] Пользователь получает сигнал о новой вкладке или внешнем ресурсе.
-- [ ] Focus ring использует component branch `link.focus.ring` и видим в UI.
+- [ ] Focus ring использует component branch `link/focus/ring` и видим в UI.
 - [ ] Foreground использует реальные `link` component tokens.
 - [ ] `danger` variant отмечен как token gap, если используется.
 - [ ] Disabled link не активируется и имеет понятную причину.
@@ -371,7 +373,7 @@ AI не должен:
 | Внешняя документация | `href="https://..."`, `external=true`, `target="_blank"`, `rel="noopener noreferrer"`. |
 | Файл | `href="/files/report.pdf"`, label `Скачать отчет PDF`, `download=true`. |
 | Вторичная ссылка в карточке | `variant="subtle"`, label `Открыть историю изменений`. |
-| Ссылка на темном фоне | `variant="inverse"`, token branch `link.inverse.foreground.default`. |
+| Ссылка на темном фоне | `variant="inverse"`, token branch `link/inverse/foreground/default`. |
 
 ### Требует review
 
@@ -381,7 +383,7 @@ AI не должен:
 | Link без `href`. | Нет navigation destination. |
 | Label `здесь`. | Destination не понятен. |
 | External link без сигнала о новой вкладке. | Пользователь не предупрежден. |
-| Danger Link без token mapping. | В `tokens.json` нет component-ветки `link.danger`. |
+| Локальный цвет опасной ссылки. | Проверьте `feedback/error/content` в светлой и тёмной теме. |
 
 ---
 

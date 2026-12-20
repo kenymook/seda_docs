@@ -159,23 +159,23 @@ Track центрируется относительно первой строк�
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/toggle/track/off/default` | Track off default | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/toggle/track/off/hover` | Track off hover | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/toggle/track/off/active` | Track off active | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/default` | Track on default | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/hover` | Track on hover | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/toggle/track/on/active` | Track on active | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/toggle/track/disabled` | Track disabled | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/default` | Thumb off | `surface/panel` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/on` | Thumb on | `selection/solid/content` |
-| `$collections/components/$modes/Mode 1/toggle/border/default` | Essential track boundary | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/toggle/border/disabled` | Inactive track boundary | `disabled/border` |
-| `$collections/components/$modes/Mode 1/toggle/thumb/disabled` | Thumb disabled | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/toggle/label/default` | Label default | `content/primary` |
-| `$collections/components/$modes/Mode 1/toggle/label/disabled` | Label disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/toggle/helper/default` | Helper default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/toggle/helper/disabled` | Helper disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/toggle/focus/ring` | Focus indicator | `focus/ring` |
+| `toggle/track/off/default` | Track off default | `border/control/rest` |
+| `toggle/track/off/hover` | Track off hover | `border/control/hover` |
+| `toggle/track/off/active` | Track off active | `border/control/hover` |
+| `toggle/track/on/default` | Track on default | `selection/solid/fill` |
+| `toggle/track/on/hover` | Track on hover | `selection/solid/fill` |
+| `toggle/track/on/active` | Track on active | `selection/solid/fill` |
+| `toggle/track/disabled` | Track disabled | `disabled/fill` |
+| `toggle/thumb/default` | Thumb off | `surface/panel` |
+| `toggle/thumb/on` | Thumb on | `selection/solid/content` |
+| `toggle/border/default` | Essential track boundary | `border/control/rest` |
+| `toggle/border/disabled` | Inactive track boundary | `disabled/border` |
+| `toggle/thumb/disabled` | Thumb disabled | `disabled/fill` |
+| `toggle/label/default` | Label default | `content/primary` |
+| `toggle/label/disabled` | Label disabled | `disabled/content` |
+| `toggle/helper/default` | Helper default | `content/secondary` |
+| `toggle/helper/disabled` | Helper disabled | `disabled/content` |
+| `toggle/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps
 
@@ -270,4 +270,4 @@ Track центрируется относительно первой строк�
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Toggle.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Toggle.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).

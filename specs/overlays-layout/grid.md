@@ -150,16 +150,16 @@ Figma component set: `Grid`. Variants: 36.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/grid/surface/default` | Component token | `color/transparent` |
-| `$collections/components/$modes/Mode 1/grid/surface/rowHover` | Component token | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/grid/surface/rowSelected` | Component token | `selection/tinted/fill/rest` |
-| `$collections/components/$modes/Mode 1/grid/line/default` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/grid/line/strong` | Component token | `border/outline` |
-| `$collections/components/$modes/Mode 1/grid/guide/default` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/grid/guide/active` | Component token | `focus/ring` |
-| `$collections/components/$modes/Mode 1/grid/placeholder/surface` | Component token | `surface/inset` |
-| `$collections/components/$modes/Mode 1/grid/placeholder/border` | Component token | `border/outline` |
-| `$collections/components/$modes/Mode 1/grid/focus/ring` | Component token | `focus/ring` |
+| `grid/surface/default` | Component token | `color/transparent` |
+| `grid/surface/rowHover` | Component token | `action/quiet/fill/hover` |
+| `grid/surface/rowSelected` | Component token | `selection/tinted/fill/rest` |
+| `grid/line/default` | Component token | `border/divider` |
+| `grid/line/strong` | Component token | `border/outline` |
+| `grid/guide/default` | Component token | `border/divider` |
+| `grid/guide/active` | Component token | `focus/ring` |
+| `grid/placeholder/surface` | Component token | `surface/inset` |
+| `grid/placeholder/border` | Component token | `border/outline` |
+| `grid/focus/ring` | Component token | `focus/ring` |
 
 ### Token gaps
 

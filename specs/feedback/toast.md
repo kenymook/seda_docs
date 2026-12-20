@@ -11,7 +11,7 @@
 
 ## Runtime — 2026-10-24
 
-Toast использует общую геометрию и intent-aware container/foreground/description/icon роли. Иконки/close — исходные SVG SEDA. Сам Toast остаётся presentation-компонентом: duration у него metadata. Для исполняемого lifecycle используйте ToastProvider + один ToastViewport и useToast. D54 подключает [исполняемый контракт и единые правила host](../../docs/library/TOAST-REVIEW.md); полная visual/AT/OS-приёмка остаётся открытой. Известный пустой title теперь отклоняется, `0` сохраняется; custom React content требует DOM-проверки. Действующий API указан в runtime-разделе; последующие design concepts/handoff не добавляют отсутствующий Toast prop `position` или timeout callback.
+Toast использует общую геометрию и intent-aware container/foreground/description/icon роли. Иконки/close — исходные SVG SEDA. Сам Toast остаётся presentation-компонентом: duration у него metadata. Для исполняемого lifecycle используйте ToastProvider + один ToastViewport и useToast. D54 подключает исполняемый контракт и единые правила host (в исходниках SEDA, TOAST-REVIEW.md); полная visual/AT/OS-приёмка остаётся открытой. Известный пустой title теперь отклоняется, `0` сохраняется; custom React content требует DOM-проверки. Действующий API указан в runtime-разделе; последующие design concepts/handoff не добавляют отсутствующий Toast prop `position` или timeout callback.
 
 ### React host: исполняемые правила
 
@@ -35,7 +35,7 @@ Host добавлен отдельно, потому что отдельный T
 // const id = notify({title: 'Макет сохранён', intent: 'success', dedupeKey: 'save'});
 ```
 
-[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация и зарегистрированный D54 instance contract не являются внешней визуальной/AT-приёмкой.
+Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация и зарегистрированный D54 instance contract не являются внешней визуальной/AT-приёмкой.
 
 ---
 
@@ -269,6 +269,17 @@ Toast следует [foundation/accessibility.md](../../foundation/accessibilit
 | Close icon default | `toast/close/icon/default` | Close icon default. | `content/inverse` |
 | Close icon hover | `toast/close/icon/hover` | Close icon hover. | `content/inverse` |
 | Focus ring | `toast/focus/ring` | Focus outline для action и close. | `focus/ring` |
+
+### Дополнительные цветовые назначения
+
+Сопоставляйте основной и вспомогательный текст с собственным фоном каждого статуса.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `toast/foreground/info`, `toast/foreground/info-secondary` | `feedback/info/content` |
+| `toast/foreground/success`, `toast/foreground/success-secondary` | `feedback/success/content` |
+| `toast/foreground/warning`, `toast/foreground/warning-secondary` | `feedback/warning/content` |
+| `toast/foreground/danger`, `toast/foreground/danger-secondary` | `feedback/error/content` |
 
 ### Token gaps
 

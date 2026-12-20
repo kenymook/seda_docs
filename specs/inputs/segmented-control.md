@@ -11,7 +11,7 @@
 
 ## Текущая граница реализации
 
-Исторический статус документа `ready` относится к спецификации. В `@seda-ai/ui` добавлен экспериментальный runtime SegmentedControl на нативной группе radio. Наличие component tokens и базового runtime не означает готовности компонента или полной приёмки Studio preview. Актуальную сводку следует проверять по [каталогу покрытия](../../docs/library/COMPONENT-CATALOG.md).
+Исторический статус документа `ready` относится к спецификации. В `@seda-ai/ui` добавлен экспериментальный runtime SegmentedControl на нативной группе radio. Наличие component tokens и базового runtime не означает готовности компонента или полной приёмки Studio preview. Актуальную сводку следует проверять по каталогу покрытия (в исходниках SEDA, COMPONENT-CATALOG.md).
 
 Для реализации выбора режима нужна семантика единственного выбора: именованная группа, выбранное значение, клавиатурная навигация и работа disabled options. `Tabs` предназначен для связанных панелей и не является автоматической заменой. Исполняемый контракт проверяет модель единственного выбора и разрешение используемых цветовых токенов, не заявляя визуальную или платформенную приёмку. Runtime поддерживает label, items, value/defaultValue, name, size, disabled и onValueChange; activationMode и icon-only не реализованы. `segmented-control/disabled/foreground` применяется к целиком недоступной группе, `segment/foreground/disabled` — к отдельному недоступному варианту. `segment/foreground/inactive` пока не используется runtime и не должен выдаваться за работающую настройку. Native form и базовые взаимодействия ещё требуют расширенной проверки; визуальное соответствие и поддержка assistive technology не подтверждены.
 
@@ -153,24 +153,24 @@ Figma component set: `Segmented Control - Single selection`. Node id: `805:10516
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/segmented-control/surface/default` | Root surface | `surface/panel` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/surface/active` | Segment surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/surface/hover` | Segment surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/surface/default` | Segment surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/surface/selected` | Segment surface selected | `selection/neutral/fill/rest` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/surface/disabled` | Segment surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/active` | Segment text active | `content/primary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/inactive` | Segment text inactive | `content/secondary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/default` | Segment text default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/hover` | Segment text hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/selected` | Segment text selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/foreground/disabled` | Segment text disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/icon/default` | Segment icon default | `content/icon` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/icon/selected` | Segment icon selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/segmented-control/segment/icon/disabled` | Segment icon disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/segmented-control/border/default` | Border default | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/segmented-control/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/segmented-control/disabled/foreground` | Disabled foreground | `disabled/content` |
+| `segmented-control/surface/default` | Root surface | `surface/panel` |
+| `segmented-control/segment/surface/active` | Segment surface active | `action/quiet/fill/pressed` |
+| `segmented-control/segment/surface/hover` | Segment surface hover | `action/quiet/fill/hover` |
+| `segmented-control/segment/surface/default` | Segment surface default | `color/transparent` |
+| `segmented-control/segment/surface/selected` | Segment surface selected | `selection/neutral/fill/rest` |
+| `segmented-control/segment/surface/disabled` | Segment surface disabled | `color/transparent` |
+| `segmented-control/segment/foreground/active` | Segment text active | `content/primary` |
+| `segmented-control/segment/foreground/inactive` | Segment text inactive | `content/secondary` |
+| `segmented-control/segment/foreground/default` | Segment text default | `content/secondary` |
+| `segmented-control/segment/foreground/hover` | Segment text hover | `content/primary` |
+| `segmented-control/segment/foreground/selected` | Segment text selected | `content/primary` |
+| `segmented-control/segment/foreground/disabled` | Segment text disabled | `disabled/content` |
+| `segmented-control/segment/icon/default` | Segment icon default | `content/icon` |
+| `segmented-control/segment/icon/selected` | Segment icon selected | `content/primary` |
+| `segmented-control/segment/icon/disabled` | Segment icon disabled | `disabled/content` |
+| `segmented-control/border/default` | Border default | `border/control/rest` |
+| `segmented-control/focus/ring` | Focus indicator | `focus/ring` |
+| `segmented-control/disabled/foreground` | Disabled foreground | `disabled/content` |
 
 ### Token gaps
 

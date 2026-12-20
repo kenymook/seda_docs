@@ -241,30 +241,25 @@
 
 ## 9. Design Tokens
 
-Component tokens — локальные переменные компонента. Ссылаются на семантические токены SEDA UI. Для кастомизации переопределяйте component tokens, не semantic. Правила именования и lifecycle описаны в `foundation/tokens.md`.
+### Цвета и состояния
 
-### [Группа токенов: например, Background]
+Укажите пути из `tokens.json`, коллекции `components`, режима `Mode 1`. Для каждого пути приведите исходное назначение. Роль разрешается отдельно в Light и Dark. Если компонент наследует цвет вложенного элемента, укажите этот элемент и условия переопределения. См. [правила токенов](../foundation/tokens.md).
 
-| Component token | Роль | Semantic token (Light) | Semantic token (Dark) |
+| Часть и состояние | Токен компонента | Исходная роль |
+|---|---|---|
+| [например, фон поля с ошибкой] | [путь из коллекции компонентов] | [путь из семантики] |
+
+Отдельно опишите фокус, недоступные состояния и ограничения платформы. Отметьте неиспользуемые назначения и резервные пути. Если необходимого назначения нет, зафиксируйте `Token gap`.
+
+### Размеры и типографика
+
+Перечислите поддерживаемые размеры или плотности. Укажите, что наследуется от SedaProvider и что меняется локально. Сверьте профиль с [таблицей размеров](../foundation/spacing-sizing.md) и [ролями текста](../foundation/typography.md).
+
+| Часть в Design defaults | Свойство | Исходный профиль или путь | Как проверить в Lab |
 |---|---|---|---|
-| `--[component]-[role]` | [что задаёт] | `[semantic/token]` | `[semantic/token]` |
-| `--[component]-[role]-hover` | [что задаёт] | `[semantic/token]` | `[semantic/token]` |
-| `--[component]-[role]-pressed` | [что задаёт] | `[semantic/token]` | `[semantic/token]` |
+| [имя части] | [кегль, высота строки, отступ или граница] | [источник значения] | [размер, вариант и наблюдаемый результат] |
 
-### [Группа токенов: например, Text]
-
-| Component token | Роль | Semantic token (Light) | Semantic token (Dark) |
-|---|---|---|---|
-| `--[component]-[role]` | [что задаёт] | `[semantic/token]` | `[semantic/token]` |
-
-### [Группа токенов: например, Shared / Focus / Disabled]
-
-| Component token | Роль | Semantic token (Light) | Semantic token (Dark) |
-|---|---|---|---|
-| `--[component]-focus-ring` | Кольцо фокуса | `focus/ring` | `focus/ring` |
-| `--[component]-disabled-bg` | Фон disabled | `disabled/fill` | `disabled/fill` |
-| `--[component]-disabled-text` | Текст disabled | `disabled/content` | `disabled/content` |
-| `--[component]-disabled-border` | Граница disabled | `disabled/border` | `disabled/border` |
+Добавьте пример смены токена в Lab и возврата к наследованию. Проверьте изменение при увеличенном шрифте и отсутствие побочных изменений у соседнего варианта.
 
 ---
 

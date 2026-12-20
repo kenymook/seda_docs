@@ -217,8 +217,8 @@ Avatar использует named size scale, чтобы public API остава
 | `avatar/surface/ai` | Фон AI Avatar. | `highlight/fill` |
 | `avatar/surface/disabled` | Фон disabled Avatar. | `disabled/fill` |
 | `avatar/foreground/fallback` | Текст или icon fallback. | `content/secondary` |
-| `avatar.foreground.onBrand` | Текст на brand surface. | `highlight/content` |
-| `avatar.foreground.onAi` | Текст на AI surface. | `highlight/content` |
+| `avatar/foreground/onBrand` | Текст на brand surface. | `highlight/content` |
+| `avatar/foreground/onAi` | Текст на AI surface. | `highlight/content` |
 | `avatar/foreground/disabled` | Текст disabled Avatar. | `disabled/content` |
 | `avatar/border/default` | Border для Avatar Group. | `surface/panel` |
 | `avatar/border/selected` | Border selected Avatar. | `selection/indicator` |

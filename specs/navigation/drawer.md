@@ -182,16 +182,16 @@ Figma component set: `Drawer`. Node id: `6657:116`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/drawer/surface/default` | Фон панели | `surface/raised` |
-| `$collections/components/$modes/Mode 1/drawer/border/default` | Граница панели | `border/outline` |
-| `$collections/components/$modes/Mode 1/drawer/scrim/default` | Overlay затемнение | `effect/scrim` |
-| `$collections/components/$modes/Mode 1/drawer/title/foreground` | Цвет заголовка | `content/primary` |
-| `$collections/components/$modes/Mode 1/drawer/description/foreground` | Цвет описания | `content/secondary` |
-| `$collections/components/$modes/Mode 1/drawer/close/icon/default` | Иконка close по умолчанию | `content/icon` |
-| `$collections/components/$modes/Mode 1/drawer/close/icon/hover` | Иконка close при hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/drawer/close/surface/hover` | Фон close при hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/drawer/close/surface/active` | Фон close при active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/drawer/focus/ring` | Focus indicator | `focus/ring` |
+| `drawer/surface/default` | Фон панели | `surface/raised` |
+| `drawer/border/default` | Граница панели | `border/outline` |
+| `drawer/scrim/default` | Overlay затемнение | `effect/scrim` |
+| `drawer/title/foreground` | Цвет заголовка | `content/primary` |
+| `drawer/description/foreground` | Цвет описания | `content/secondary` |
+| `drawer/close/icon/default` | Иконка close по умолчанию | `content/icon` |
+| `drawer/close/icon/hover` | Иконка close при hover | `content/primary` |
+| `drawer/close/surface/hover` | Фон close при hover | `action/quiet/fill/hover` |
+| `drawer/close/surface/active` | Фон close при active | `action/quiet/fill/pressed` |
+| `drawer/focus/ring` | Focus indicator | `focus/ring` |
 
 ### Token gaps
 

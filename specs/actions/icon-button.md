@@ -34,7 +34,7 @@ Icon Button является частью [Button System](button-system.md): о�
 
 Не используйте Icon Button, когда:
 
-- действие неочевидно по иконке и контексту — используйте [Button](../specs/actions/button.md) с label;
+- действие неочевидно по иконке и контексту — используйте [Button](../../specs/actions/button.md) с label;
 - это главный primary action страницы или сложного сценария;
 - нельзя добавить Tooltip или accessible name;
 - иконка используется как декоративный элемент;
@@ -53,11 +53,11 @@ Icon Button является частью [Button System](button-system.md): о�
 ### Связанные спецификации
 
 - [Button System](button-system.md) — shared action model для Button и Icon Button.
-- [Button](../specs/actions/button.md) — действия с видимым текстовым label.
-- [Button Group](../specs/actions/button-group.md) — группировка связанных icon actions.
-- [Tooltip](../specs/feedback/tooltip.md) — обязательное пояснение для icon-only action.
-- [Dropdown Menu](../specs/overlays-layout/dropdown-menu.md) — overflow actions.
-- [Table](../specs/data-display/table.md) — row actions.
+- [Button](../../specs/actions/button.md) — действия с видимым текстовым label.
+- [Button Group](../../specs/actions/button-group.md) — группировка связанных icon actions.
+- [Tooltip](../../specs/feedback/tooltip.md) — обязательное пояснение для icon-only action.
+- [Dropdown Menu](../../specs/overlays-layout/dropdown-menu.md) — overflow actions.
+- [Table](../../specs/data-display/table.md) — row actions.
 
 ---
 
@@ -104,6 +104,8 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 ---
 
 ## 4. Sizes / Размеры
+
+В React значения `small`, `medium`, `large` и `extraLarge` из таблицы записываются как `s`, `m`, `l` и `xl`. Базовые размеры указаны для корневого шрифта 16 px. См. [плотность и размеры](../../foundation/spacing-sizing.md).
 
 | Size | Control | Icon | Radius | Контекст |
 |---|---:|---:|---:|---|
@@ -256,7 +258,27 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 | `icon-button/spinner/foreground` | Spinner color. | `content/inverse` |
 | `icon-button/focus/ring` | Focus ring. | `focus/ring` |
 
-Token gap: size, radius, padding, hit area и icon size пока описаны foundation rules, а не Icon Button component tokens.
+### Дополнительные цветовые назначения
+
+Выбранное состояние имеет отдельные назначения в ветках neutral и ghost. Цвета иконки проверяйте вместе с фоном кнопки.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `icon-button/primary/foreground/hover`, `icon-button/primary/foreground/pressed` | `action/primary/content` |
+| `icon-button/neutral/surface/disabled`, `icon-button/danger/surface/disabled` | `disabled/fill` |
+| `icon-button/neutral/foreground/hover`, `icon-button/neutral/foreground/pressed` | `action/secondary/content` |
+| `icon-button/neutral/foreground/disabled`, `icon-button/ghost/foreground/disabled`, `icon-button/danger/foreground/disabled` | `disabled/content` |
+| `icon-button/neutral/foreground/selected`, `icon-button/ghost/foreground/pressed`, `icon-button/ghost/foreground/selected` | `content/primary` |
+| `icon-button/neutral/border/hover`, `icon-button/neutral/border/pressed` | `border/control/hover` |
+| `icon-button/neutral/border/disabled`, `icon-button/danger/border/disabled` | `disabled/border` |
+| `icon-button/ghost/surface/disabled`, `icon-button/ghost/border/default`, `icon-button/ghost/border/hover` | `color/transparent` |
+| `icon-button/ghost/border/pressed`, `icon-button/ghost/border/disabled`, `icon-button/ghost/border/selected` | `color/transparent` |
+| `icon-button/ghost/surface/selected` | `selection/neutral/fill/rest` |
+| `icon-button/danger/foreground/hover`, `icon-button/danger/foreground/pressed` | `action/destructive/content` |
+| `icon-button/danger/border/hover` | `action/destructive/fill/hover` |
+| `icon-button/danger/border/pressed` | `action/destructive/fill/pressed` |
+
+Размер слота наследуется из общего профиля. В Lab у `root` настраиваются геометрия и отступы, у `icon` и `spinner` — размер значка. Проверяйте одинаковый центр значка в покое и при загрузке.
 
 ---
 
@@ -265,9 +287,9 @@ Token gap: size, radius, padding, hit area и icon size пока описаны 
 | Design concept | Prop / API | Правило |
 |---|---|---|
 | Variant | `variant` | `primary`, `secondary`, `outline`, `ghost`, `text`, `destruction`. |
-| Size | `size` | `small`, `medium`, `large`, `extraLarge`. |
-| Icon | `icon` | Имя иконки из icon system. |
-| Accessible name | `ariaLabel` или `aria-label` | Обязателен всегда. |
+| Size | `size` | `s`, `m`, `l`, `xl`. При отсутствии значения действует размер из SedaProvider. |
+| Icon | `icon` | Элемент Icon с именем из каталога SEDA. |
+| Accessible name | `aria-label` | Обязательное доступное имя. |
 | Tooltip | `tooltip` | Текст совпадает по смыслу с accessible name. |
 | Loading | `loading` | Boolean; spinner вместо icon. |
 | Disabled | `disabled` | Boolean. |

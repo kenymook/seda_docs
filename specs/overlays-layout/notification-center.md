@@ -165,23 +165,23 @@ Figma component set: `Notification Center`. Variants: 40.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/notification-center/surface/default` | Component token | `surface/raised` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/unread` | Component token | `surface/panel` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/read` | Component token | `surface/panel` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/hover` | Component token | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/active` | Component token | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/notification-center/item/surface/selected` | Component token | `selection/tinted/fill/rest` |
-| `$collections/components/$modes/Mode 1/notification-center/item/border/default` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/unread` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/read` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/foreground/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/notification-center/item/timestamp/foreground` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/notification-center/item/icon/unread` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/notification-center/item/icon/read` | Component token | `content/icon` |
-| `$collections/components/$modes/Mode 1/notification-center/header/foreground` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/notification-center/header/border` | Component token | `border/outline` |
-| `$collections/components/$modes/Mode 1/notification-center/empty/foreground` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/notification-center/shadow` | Component token | `effect/shadow` |
+| `notification-center/surface/default` | Component token | `surface/raised` |
+| `notification-center/item/surface/unread` | Component token | `surface/panel` |
+| `notification-center/item/surface/read` | Component token | `surface/panel` |
+| `notification-center/item/surface/hover` | Component token | `action/quiet/fill/hover` |
+| `notification-center/item/surface/active` | Component token | `action/quiet/fill/pressed` |
+| `notification-center/item/surface/selected` | Component token | `selection/tinted/fill/rest` |
+| `notification-center/item/border/default` | Component token | `border/divider` |
+| `notification-center/item/foreground/unread` | Component token | `content/primary` |
+| `notification-center/item/foreground/read` | Component token | `content/secondary` |
+| `notification-center/item/foreground/disabled` | Component token | `disabled/content` |
+| `notification-center/item/timestamp/foreground` | Component token | `content/secondary` |
+| `notification-center/item/icon/unread` | Component token | `selection/indicator` |
+| `notification-center/item/icon/read` | Component token | `content/icon` |
+| `notification-center/header/foreground` | Component token | `content/primary` |
+| `notification-center/header/border` | Component token | `border/outline` |
+| `notification-center/empty/foreground` | Component token | `content/secondary` |
+| `notification-center/shadow` | Component token | `effect/shadow` |
 
 ### Token gaps
 
@@ -193,7 +193,7 @@ Figma component set: `Notification Center`. Variants: 40.
 
 ## 9. Code mapping
 
-D55 подключает [исполняемый snapshot/filter/read контракт](../../docs/library/NOTIFICATION-CENTER-REVIEW.md). Таблица ниже описывает реальный React API; derived display state и unread count не являются независимыми входными props.
+D55 подключает исполняемый snapshot/filter/read контракт (в исходниках SEDA, NOTIFICATION-CENTER-REVIEW.md). Таблица ниже описывает реальный React API; derived display state и unread count не являются независимыми входными props.
 
 Внутренние Tabs, Button и unread Badge получают эффективный `size` самого NotificationCenter. Поэтому локальный `size="s"` внутри XL SedaProvider сохраняет согласованный размер авторских controls; непрозрачные icons и другой контент приложения остаются ответственностью их владельца. Общие параметры и цветовые bindings продолжают применяться через прежний provider и токены.
 

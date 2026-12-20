@@ -206,7 +206,7 @@ Card не имеет жестких размеров, но должна испо
 | `card/metadata/foreground` | Metadata text. | `content/secondary` |
 | `card/icon/foreground` | Icon foreground. | `content/icon` |
 
-Token gap: отдельные component tokens для padding, gap, radius, shadow и media aspect ratio пока не выделены. До появления таких tokens используйте foundation spacing/layout rules и не добавляйте новые token names в spec без token architecture review.
+Для стандартной карточки `medium` внутренний отступ по умолчанию задаёт `spacing/group/regular`, а расстояние между частями — `spacing/inset/regular`. Цвет рамки и её толщина задаются отдельно через `card/border/default` и `stroke/control`. В Lab выберите `root` для геометрии, `title` и `description` для типографики. У кликабельной карточки набор редактируемых частей зависит от способа взаимодействия.
 
 ---
 

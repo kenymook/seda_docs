@@ -59,11 +59,11 @@ Button Group — связанный набор кнопок, который во
 
 ### Связанные спецификации
 
-- [Button](../specs/actions/button.md) — базовое действие с текстовым label.
-- [Icon Button](../specs/actions/icon-button.md) — icon-only действие внутри compact toolbar.
-- [Segmented Control](../specs/inputs/segmented-control.md) — выбор одного режима как input control.
-- [Tabs](../specs/navigation/tabs.md) — переключение разделов контента.
-- [Dropdown Menu](../specs/overlays-layout/dropdown-menu.md) — список действий, который не помещается в группу.
+- [Button](../../specs/actions/button.md) — базовое действие с текстовым label.
+- [Icon Button](../../specs/actions/icon-button.md) — icon-only действие внутри compact toolbar.
+- [Segmented Control](../../specs/inputs/segmented-control.md) — выбор одного режима как input control.
+- [Tabs](../../specs/navigation/tabs.md) — переключение разделов контента.
+- [Dropdown Menu](../../specs/overlays-layout/dropdown-menu.md) — список действий, который не помещается в группу.
 
 ---
 
@@ -113,6 +113,8 @@ Button Group — связанный набор кнопок, который во
 ---
 
 ## 4. Sizes / Размеры
+
+В React значения `small`, `medium`, `large` и `extraLarge` из таблицы записываются как `s`, `m`, `l` и `xl`. Базовые размеры указаны для корневого шрифта 16 px. См. [плотность и размеры](../../foundation/spacing-sizing.md).
 
 Button Group использует тот же размерный словарь, что Button и Icon Button. Размер задается на уровне группы и применяется ко всем items.
 
@@ -251,10 +253,10 @@ Button Group использует тот же размерный словарь,
 | `button-group/item/icon/disabled` | Иконка disabled item. | `disabled/content` |
 | `button-group/focus/ring` | Focus ring для item. | `focus/ring` |
 
-### Token gaps
+### Отступы и типографика
 
-- Size, radius, padding, gap и typography пока описаны foundation rules, а не `button-group` component tokens.
-- Если появятся component-level size tokens, spec должен заменить raw px на явный token mapping.
+В Lab часть `root` задаёт `paddingInline`, `paddingBlock`, `gap` и `radius`. Размер отдельных кнопок следует размеру группы. Гарнитура и метрики надписи принадлежат вложенным кнопкам.
+
 - Нельзя добавлять в handoff или code новые token names без обновления `tokens.json`.
 
 ---
@@ -264,18 +266,17 @@ Button Group использует тот же размерный словарь,
 | Design concept | Prop / API | Правило |
 |---|---|---|
 | Orientation | `orientation` | `horizontal`, `vertical`. |
-| Mode | `mode` | `singleSelect`, `actions`. |
-| Size | `size` | `small`, `medium`, `large`, `extraLarge`. |
-| Items | `items` или children | 2-5 items, единый contract. |
-| Selected value | `selectedValue` | Только для `singleSelect`. |
-| Change handler | `onValueChange` | Для выбора режима. |
-| Action handler | `onAction` или item `onClick` | Для `actions` mode. |
+| Режим | — | В React группа объединяет независимые команды. Для выбора одного варианта используйте SegmentedControl. |
+| Size | `size` | `s`, `m`, `l`, `xl`. При отсутствии значения действует размер из SedaProvider. |
+| Список команд | `items` | Для каждой команды обязательны `id`, `label` и `onAction`. |
 | Equal width | `equalWidth` | Boolean. |
 | Full width | `fullWidth` | Boolean. |
 | Disabled group | `disabled` | Boolean на всю группу. |
 | Disabled item | item `disabled` | Boolean на конкретный item. |
 
 ### Contract rules
+
+Ниже перечислены сценарии передачи макета. В текущем React API поддерживается только сценарий `actions`. `mode` и `selectedValue` используются для описания дизайна и не передаются в `ButtonGroup`.
 
 - `mode` должен быть задан явно, если группа может быть прочитана двояко.
 - `singleSelect` требует `selectedValue` или documented empty selection behavior.
@@ -354,7 +355,7 @@ AI не должен:
 | Переключение вида таблицы | `mode="singleSelect"`, items `Список`, `Сетка`, `Канбан`. |
 | Toolbar alignment | `mode="singleSelect"`, icon-only items с `aria-label`: `Выровнять слева`, `По центру`, `Справа`. |
 | Card actions | `mode="actions"`, items `Открыть`, `Дублировать`, `Архивировать`. |
-| Compact status view | `orientation="vertical"`, `size="small"`, 3 связанных режима. |
+| Компактная группа команд | `orientation="vertical"`, `size="s"` и три команды. |
 
 ### Требует review
 

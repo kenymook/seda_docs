@@ -35,7 +35,7 @@ Numeric grammar: trimmed signed decimal/exponent с точкой по умолч
 
 Actual input type=text / role=spinbutton / inputMode=decimal. Visible label связан штатным TextField; helper/error IDs не дублируются, external description сохраняется. aria-valuenow только для конечного известного числа; unknown/Mixed не выдаётся за0. aria-valuemin/max из props, Mixed получает локализованный aria-valuetext. Required/error/disabled/readOnly имеют реальное поведение. Связанные основы: [WAI spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) и [ARIA numeric value](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow). Chromium keyboard checks не заменяют touch screen reader/native OS acceptance.
 
-Все color roles — явный visual alias существующего `components/text-field`, без своей palette. Geometry — общие system presets и compiler overrides. Typography/icon/affix/border/radius/hover/focus/error/disabled повторяют TextField. Новый token family и отдельная Figma anatomy не выданы за согласованные. CSS не фиксирует дополнительную высоту/ширину.
+Цвета берутся из [TextField](text-field.md). Например, фон ошибки задаётся через `text-field/surface/error`, граница — через `text-field/border/error`. Для подписи, значения и сообщения используется общий размерный профиль. Чтобы изменить типографику числа без изменения обычного поля, в Lab выберите NumberField, его размер и часть `control`.
 
 Настройка `iconSize` у `prefix` и `suffix` NumberField задаёт размер самого значка. При необходимости поле увеличивается по высоте, учитывая обе иконки, вертикальные отступы и границу; текстовые affix и отсутствующие значки не увеличиваются из-за этой настройки. Без переопределения сохраняются размеры пресета. Это настройка визуальной геометрии, а не добавление кнопок stepper.
 
@@ -50,4 +50,4 @@ Executable contract D32 и browser-safe numeric core принадлежат pack
 
 Текстовые prefix/suffix наследуют принципы типографики TextField: при заданном `fontSize` без `lineHeight` вычисляется пропорциональный интервал, а поле увеличивается для содержимого. NumberField может отдельно переопределить размер; приложения отвечают за геометрию пользовательских слотов.
 
-Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).
+Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в исполняемом контракте валидации (в исходниках SEDA, FIELD-VALIDATION.md).

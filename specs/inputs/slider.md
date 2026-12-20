@@ -11,7 +11,7 @@
 
 ## React runtime — experimental
 
-Публичный `Slider` из установленного `@seda-ai/ui` реализует horizontal single/range. [D31](../../packages/seda-contracts/SLIDER-CONTRACT.md) подключает исполняемый instance contract к общему компилятору и использует один числовой модуль в React/Node. Это расширение React-библиотеки по существующей spec; свежая Figma-сверка, target OS/AT/Firefox/WebKit и touch screen-reader review остаются открытыми. Для точного свободного числового ввода сохраняется TextField с владельцем черновика; Slider не парсит выражения, единицы CSS или Mixed.
+Публичный `Slider` из установленного `@seda-ai/ui` реализует horizontal single/range. D31 (в исходниках SEDA, SLIDER-CONTRACT.md) подключает исполняемый instance contract к общему компилятору и использует один числовой модуль в React/Node. Это расширение React-библиотеки по существующей spec; свежая Figma-сверка, target OS/AT/Firefox/WebKit и touch screen-reader review остаются открытыми. Для точного свободного числового ввода сохраняется TextField с владельцем черновика; Slider не парсит выражения, единицы CSS или Mixed.
 
 ### Исполняемый API
 
@@ -45,7 +45,7 @@
 
 Используются существующие slider track/thumb/focus/label/value component tokens; tokens.json не изменяется. Font/line-height, thumb icon slot, control height и дополнительный X наследуются от общих bindings. Rail имеет минимум44px по высоте; thumb минимум12px либо общий icon size. В горизонтальном направлении rail отступает на extra X, а native thumb centers и painted track совпадают.
 
-Token gaps: track4px, thumb border2px, ring2px/offset3px, header gap8px, min targets44px/12px и круглые thumb/track пока документированные экспериментальные recipe values. Error foreground использует существующий semantic status/danger/text: отдельного slider error token нет. Это не pixel fidelity claim. Thumb остаётся круглым, глобальный radius не превращает маркер шкалы в прямоугольник.
+Token gaps: толщина шкалы 4 px, граница маркера 2 px, отступ фокуса 3 px, промежуток заголовка 8 px, минимальные размеры 44 px и 12 px и круглые thumb/track пока документированные экспериментальные recipe values. Error foreground использует роль `feedback/error/content`: отдельного slider error token нет. Это не pixel fidelity claim. Thumb остаётся круглым, глобальный radius не превращает маркер шкалы в прямоугольник.
 
 Ориентир семантики: [WAI Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) и [WAI Multi-thumb Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/). Эти документы отдельно требуют реальной touch AT проверки; Chromium keyboard/geometry tests её не заменяют.
 
@@ -194,22 +194,22 @@ Figma component set: `Slider`. Variants: 40.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/slider/track/fill` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/slider/track/background` | Component token | `surface/inset` |
-| `$collections/components/$modes/Mode 1/slider/track/hover` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/slider/track/disabled` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/slider/thumb/surface` | Component token | `surface/panel` |
-| `$collections/components/$modes/Mode 1/slider/thumb/border` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/slider/thumb/hover` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/slider/thumb/active` | Component token | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/slider/thumb/disabled` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/slider/focus/ring` | Component token | `focus/ring` |
-| `$collections/components/$modes/Mode 1/slider/disabled/track` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/slider/disabled/thumb` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/slider/label/foreground` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/slider/label/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/slider/value/foreground` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/slider/value/disabled` | Component token | `disabled/content` |
+| `slider/track/fill` | Component token | `selection/indicator` |
+| `slider/track/background` | Component token | `surface/inset` |
+| `slider/track/hover` | Component token | `selection/indicator` |
+| `slider/track/disabled` | Component token | `disabled/fill` |
+| `slider/thumb/surface` | Component token | `surface/panel` |
+| `slider/thumb/border` | Component token | `selection/indicator` |
+| `slider/thumb/hover` | Component token | `selection/indicator` |
+| `slider/thumb/active` | Component token | `selection/indicator` |
+| `slider/thumb/disabled` | Component token | `disabled/fill` |
+| `slider/focus/ring` | Component token | `focus/ring` |
+| `slider/disabled/track` | Component token | `disabled/fill` |
+| `slider/disabled/thumb` | Component token | `disabled/fill` |
+| `slider/label/foreground` | Component token | `content/secondary` |
+| `slider/label/disabled` | Component token | `disabled/content` |
+| `slider/value/foreground` | Component token | `content/primary` |
+| `slider/value/disabled` | Component token | `disabled/content` |
 
 ### Token gaps
 

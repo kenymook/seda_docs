@@ -221,17 +221,26 @@ Chip должен следовать [foundation/accessibility.md](../../foundat
 | `chip/icon/filled` | Filled leading icon color. | `content/icon` |
 | `chip/icon/selected` | Selected icon color. | `selection/solid/content` |
 | `chip/control/icon` | Control icon base color. | `content/secondary` |
-| `chip.control.icon.default` | Control icon default. | `content/icon` |
-| `chip.control.icon.hover` | Control icon hover. | `content/primary` |
-| `chip.control.icon.active` | Control icon active. | `content/primary` |
+| `chip/control/icon/default` | Control icon default. | `content/icon` |
+| `chip/control/icon/hover` | Control icon hover. | `content/primary` |
+| `chip/control/icon/active` | Control icon active. | `content/primary` |
 | `chip/control/surface/hover` | Control hover surface. | `action/quiet/fill/hover` |
 | `chip/control/surface/active` | Control active surface. | `action/quiet/fill/pressed` |
 | `chip/remove/icon/default` | Remove icon default. | `content/icon` |
 | `chip/remove/icon/hover` | Remove icon hover. | `content/primary` |
 | `chip/remove/icon/selected` | Remove icon on selected Chip. | `selection/solid/content` |
 | `chip/remove/surface/hover` | Remove hover surface. | `action/quiet/fill/hover` |
-| `chip.remove.surface.selectedHover` | Remove hover surface on selected Chip. | `selection/solid/fill` |
+| `chip/remove/surface/selectedHover` | Remove hover surface on selected Chip. | `selection/solid/fill` |
 | `chip/focus/ring` | Focus ring. | `focus/ring` |
+
+### Дополнительные цветовые назначения
+
+Значок внутри управляющей кнопки и ведущая иконка имеют разные назначения.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `chip/border/filled`, `chip/control/surface/default`, `chip/control/surface/disabled` | `color/transparent` |
+| `chip/control/icon/disabled`, `chip/icon/disabled` | `disabled/content` |
 
 ### Token gaps
 

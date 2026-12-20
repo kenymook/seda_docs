@@ -191,7 +191,7 @@ Figma component set использует variant property `size`.
 
 ## 7. Accessibility
 
-Popover следует [foundation/accessibility.md](../foundation/accessibility.md).
+Popover следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
 | Элемент | Атрибут | Правило |
 | --- | --- | --- |

@@ -196,7 +196,7 @@ Skeleton не получает `hover`, `focus`, `active`, `selected`, `checked`
 
 ## 7. Accessibility
 
-Skeleton следует [foundation/accessibility.md](../foundation/accessibility.md).
+Skeleton следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
 | Требование | Правило |
 | --- | --- |

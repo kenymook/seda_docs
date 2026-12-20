@@ -37,7 +37,7 @@ InlineToolbar собирает короткие действия рядом с �
 
 ## Токены и код
 
-Контейнер использует существующие semantic tokens `surface.raised`, `border.subtle`, `text.primary`, `shadow.overlay`, общий control radius и font family. Вложенные действия используют свои component tokens. Отдельных component tokens InlineToolbar в `tokens.json` пока нет — **Token gap** перед переводом в стабильный статус.
+Для поверхности используется `surface/raised`, для границы — `border/divider`, для текста — `content/primary`. У тени цвет `effect/shadow` и параметры `elevation/raised/offset`, `elevation/raised/blur`. В Lab часть `root` управляет отступами, промежутком, радиусом и толщиной границы. Для вложенных действий изменяйте соответствующие кнопки.
 
 ```tsx
 import {InlineToolbar, Button} from '@seda-ai/ui';

@@ -237,7 +237,7 @@ Timeline должен следовать [foundation/accessibility.md](../../fou
 
 ### Token gaps
 
-- Timeline пока не имеет component tokens для marker size, connector width, item gap, content gap, radius, typography, avatar size и horizontal spacing.
+- Заголовок, описание и время используют роли `label/small`, `body/small` и `caption/default`. В Lab соответствующие части называются `title`, `description` и `timestamp`.
 - `upcoming` в Figma должен использовать documented default/disabled visual mapping до появления отдельного component token.
 - Не придумывайте новые Timeline token paths без обновления `tokens.json` и Figma bindings.
 

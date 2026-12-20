@@ -138,11 +138,13 @@ Table — компонент для отображения структурир�
 
 ## 4. Sizes / Размеры
 
-| Size | Row height | Контекст |
+| Плотность | Базовый минимум строки | Контекст |
 |---|---:|---|
-| `compact` | 32-36px | Плотные таблицы с большим количеством строк. |
-| `medium` | 40-44px | Default для рабочих интерфейсов. |
-| `comfortable` | 48-56px | Таблицы с avatar, secondary text или touch usage. |
+| `compact` | 32 px | Большой объём однородных данных |
+| `medium` | 40 px | Обычная рабочая таблица |
+| `comfortable` | 48 px | Ячейки с аватаром или второй строкой текста |
+
+Фактическая высота увеличивается, если для шрифта, вложенного контрола или вертикальных отступов требуется больше места.
 
 ### Правила размеров
 
@@ -353,10 +355,10 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | `table/loading/spinner` | Loading spinner. | `selection/indicator` |
 | `table/focus/ring` | Focus ring. | `focus/ring` |
 
-### Token gaps
+### Геометрия и типографика
 
-- Row height, cell padding, sticky shadow, column resize handle, gridline width, pinned column shadow и responsive card representation пока не имеют отдельных Table component tokens.
-- До появления таких tokens используйте foundation spacing/layout rules.
+- В Lab выберите плотность таблицы. Настройки `headerCell` относятся к заголовкам, `bodyCell` — к обычным ячейкам. После изменения кегля проверьте высоту строки с текстом, значком сортировки и вложенным контролом.
+- Базовые горизонтальные отступы задают `spacing/inset/compact`, `spacing/inset/regular` и `spacing/inset/comfortable`. Для узких колонок отдельно проверьте обрезку и доступность полного текста.
 - Не придумывайте новые Table token paths без обновления `tokens.json` и Figma bindings.
 
 ---
@@ -542,7 +544,7 @@ Tab/Shift+Tab работают нативно; Enter/Space активируют 
 
 В режиме resize таблица использует fixed layout и собственную ширину из суммы колонок; служебные колонки selection и expansion занимают по 40 px, отдельная колонка rowActions — 96 px. Если заданный приложением `minWidth` больше суммы, браузер может распределить дополнительное место и фактическая ширина отличаться от переданной; содержимое может переноситься внутри границ. Для примера Lab начальный `minWidth` равен 120 px, так что при исходном наборе колонок и их изменении ширины отображаются без дополнительного распределения. При явно увеличенном `minWidth` действует то же ограничение, что и в приложении. Доступность screen reader и полноценная межбраузерная/платформенная приёмка пока не заявлены. Изменение ширин в предпросмотре Lab действует только на пример и не записывается в настройки автоматически.
 
-Sort icon использует `table/sort/icon/default` или `table/sort/icon/sorted` без pointer interaction; hover и временный active используют существующие одноимённые роли. Native `:disabled` и `aria-disabled=true` имеют приоритет и используют `table/header/icon/disabled`, в том числе при loading/error и наследуемом disabled fieldset. Focus ring, `aria-sort` и guard callbacks сохраняются. Проверка Light/Dark и сохранения остальных состояний описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).
+Sort icon использует `table/sort/icon/default` или `table/sort/icon/sorted` без pointer interaction; hover и временный active используют существующие одноимённые роли. Native `:disabled` и `aria-disabled=true` имеют приоритет и используют `table/header/icon/disabled`, в том числе при loading/error и наследуемом disabled fieldset. Focus ring, `aria-sort` и guard callbacks сохраняются. Проверка Light/Dark и сохранения остальных состояний описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).
 
 Labels pagination/retry/selection сейчас русские по умолчанию; видимые заголовки и state slots задаёт приложение. Полная i18n/RTL и target AT/OS acceptance открыты. Figma MCP 25.10 отклонил свежий context по node7318:412 из-за лимита Starter plan: текущая реализация проверяется по repository spec/tokens, но не объявляется fresh Figma pixel match.
 

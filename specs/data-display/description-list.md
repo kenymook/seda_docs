@@ -61,11 +61,11 @@ Description List — компонент для отображения пар `te
 
 ### Связанные спецификации
 
-- [Table](../specs/data-display/table.md) — много записей и табличное сравнение.
-- [Form](../specs/overlays-layout/form.md) — редактируемые значения.
-- [Stat / Metric](../specs/data-display/stat-metric.md) — один выделенный показатель.
-- [Link](../specs/actions/link.md) — значения, ведущие к ресурсу.
-- [Icon Button](../specs/actions/icon-button.md) — copy action для ID, token или URL.
+- [Table](../../specs/data-display/table.md) — много записей и табличное сравнение.
+- [Form](../../specs/overlays-layout/form.md) — редактируемые значения.
+- [Stat / Metric](../../specs/data-display/stat-metric.md) — один выделенный показатель.
+- [Link](../../specs/actions/link.md) — значения, ведущие к ресурсу.
+- [Icon Button](../../specs/actions/icon-button.md) — copy action для ID, token или URL.
 
 ---
 

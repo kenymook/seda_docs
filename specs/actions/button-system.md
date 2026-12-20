@@ -43,7 +43,7 @@ Button and Icon Button must expose the same public values for these axes:
 | Axis | Values | Rule |
 |---|---|---|
 | `variant` | `primary`, `secondary`, `outline`, `ghost`, `text`, `destruction` | Same visual hierarchy across labeled and icon-only actions. |
-| `size` | `small`, `medium`, `large`, `extraLarge` | Code API names. Figma may show `s`, `m`, `l`, `xl` if the existing component set uses compact labels. |
+| `size` | `s`, `m`, `l`, `xl` | React sizes. The documentation labels are small, medium, large and extraLarge. |
 | `state` | `default`, `hover`, `active`, `loading`, `focus`, `disabled` | `pressed` in Figma should map to `active` in docs/code. |
 
 If one component receives a new public variant, the other component must be reviewed in the same change. New action hierarchy values require system review.

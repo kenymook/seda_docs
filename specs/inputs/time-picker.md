@@ -150,34 +150,57 @@ Figma component set: `TimePicker`. Variants: 84.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/time-picker/surface/default` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/hover` | Component token | `field/fill/hover` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/active` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/focus` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/disabled` | Component token | `disabled/fill` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/read-only` | Component token | `field/fill/read-only` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/loading` | Component token | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/error` | Component token | `field/fill/invalid` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/warning` | Component token | `feedback/warning/fill` |
-| `$collections/components/$modes/Mode 1/time-picker/surface/success` | Component token | `feedback/success/fill` |
-| `$collections/components/$modes/Mode 1/time-picker/border/default` | Component token | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/border/hover` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/time-picker/border/active` | Component token | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/time-picker/border/focus` | Component token | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/time-picker/border/disabled` | Component token | `disabled/border` |
-| `$collections/components/$modes/Mode 1/time-picker/border/read-only` | Component token | `border/divider` |
-| `$collections/components/$modes/Mode 1/time-picker/border/loading` | Component token | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/time-picker/border/error` | Component token | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/time-picker/border/warning` | Component token | `feedback/warning/indicator` |
-| `$collections/components/$modes/Mode 1/time-picker/border/success` | Component token | `feedback/success/indicator` |
-| `$collections/components/$modes/Mode 1/time-picker/foreground/default` | Component token | `content/primary` |
-| `$collections/components/$modes/Mode 1/time-picker/foreground/placeholder` | Component token | `field/placeholder` |
-| `$collections/components/$modes/Mode 1/time-picker/foreground/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/time-picker/foreground/read-only` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/time-picker/label/default` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/time-picker/label/disabled` | Component token | `disabled/content` |
-| `$collections/components/$modes/Mode 1/time-picker/label/read-only` | Component token | `content/secondary` |
-| `$collections/components/$modes/Mode 1/time-picker/helper/default` | Component token | `content/secondary` |
+| `time-picker/surface/default` | Component token | `field/fill/rest` |
+| `time-picker/surface/hover` | Component token | `field/fill/hover` |
+| `time-picker/surface/active` | Component token | `field/fill/rest` |
+| `time-picker/surface/focus` | Component token | `field/fill/rest` |
+| `time-picker/surface/disabled` | Component token | `disabled/fill` |
+| `time-picker/surface/read-only` | Component token | `field/fill/read-only` |
+| `time-picker/surface/loading` | Component token | `field/fill/rest` |
+| `time-picker/surface/error` | Component token | `field/fill/invalid` |
+| `time-picker/surface/warning` | Component token | `feedback/warning/fill` |
+| `time-picker/surface/success` | Component token | `feedback/success/fill` |
+| `time-picker/border/default` | Component token | `border/control/rest` |
+| `time-picker/border/hover` | Component token | `border/control/hover` |
+| `time-picker/border/active` | Component token | `border/control/hover` |
+| `time-picker/border/focus` | Component token | `field/border/focus` |
+| `time-picker/border/disabled` | Component token | `disabled/border` |
+| `time-picker/border/read-only` | Component token | `border/divider` |
+| `time-picker/border/loading` | Component token | `border/control/rest` |
+| `time-picker/border/error` | Component token | `feedback/error/indicator` |
+| `time-picker/border/warning` | Component token | `feedback/warning/indicator` |
+| `time-picker/border/success` | Component token | `feedback/success/indicator` |
+| `time-picker/foreground/default` | Component token | `content/primary` |
+| `time-picker/foreground/placeholder` | Component token | `field/placeholder` |
+| `time-picker/foreground/disabled` | Component token | `disabled/content` |
+| `time-picker/foreground/read-only` | Component token | `content/secondary` |
+| `time-picker/label/default` | Component token | `content/secondary` |
+| `time-picker/label/disabled` | Component token | `disabled/content` |
+| `time-picker/label/read-only` | Component token | `content/secondary` |
+| `time-picker/helper/default` | Component token | `content/secondary` |
+
+### Дополнительные цветовые назначения
+
+У нативного поля оформление всплывающих частей задаёт браузер. Токены dropdown, column, separator и option описывают палитру и сами по себе не меняют системное окно выбора времени.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `time-picker/helper/error`, `time-picker/icon/error` | `feedback/error/content` |
+| `time-picker/helper/warning`, `time-picker/icon/warning` | `feedback/warning/content` |
+| `time-picker/helper/success`, `time-picker/icon/success` | `feedback/success/content` |
+| `time-picker/icon/default`, `time-picker/option/icon/default` | `content/icon` |
+| `time-picker/icon/active`, `time-picker/option/foreground/default`, `time-picker/option/foreground/selected` | `content/primary` |
+| `time-picker/icon/disabled`, `time-picker/option/foreground/disabled`, `time-picker/option/icon/disabled` | `disabled/content` |
+| `time-picker/icon/loading`, `time-picker/option/icon/selected`, `time-picker/option/checkmark/selected` | `selection/indicator` |
+| `time-picker/focus/ring` | `focus/ring` |
+| `time-picker/dropdown/surface` | `surface/raised` |
+| `time-picker/dropdown/border` | `border/outline` |
+| `time-picker/dropdown/shadow` | `effect/shadow` |
+| `time-picker/column/label`, `time-picker/separator/foreground`, `time-picker/option/foreground/secondary` | `content/secondary` |
+| `time-picker/option/surface/default`, `time-picker/option/surface/disabled` | `color/transparent` |
+| `time-picker/option/surface/hover` | `action/quiet/fill/hover` |
+| `time-picker/option/surface/active` | `action/quiet/fill/pressed` |
+| `time-picker/option/surface/selected` | `selection/tinted/fill/rest` |
 
 ### Token gaps
 

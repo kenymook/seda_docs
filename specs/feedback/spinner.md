@@ -166,7 +166,7 @@ Spinner не получает `hover`, `focus`, `active`, `selected`, `checked` 
 
 ## 7. Accessibility
 
-Spinner следует [foundation/accessibility.md](../foundation/accessibility.md).
+Spinner следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
 | Элемент | Атрибут | Когда |
 | --- | --- | --- |

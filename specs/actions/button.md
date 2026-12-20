@@ -36,11 +36,11 @@ Button является частью [Button System](button-system.md): он о�
 
 Не используйте Button, когда:
 
-- элемент ведет на страницу, URL, файл или якорь — используйте [Link](../specs/actions/link.md);
-- нужно выбрать один вариант из группы — используйте [Radio](../specs/inputs/radio.md) или [Segmented Control](../specs/inputs/segmented-control.md);
-- нужен постоянный режим `selected` — используйте [Button Group](../specs/actions/button-group.md), Toggle или Segmented Control;
-- действие состоит только из иконки — используйте [Icon Button](../specs/actions/icon-button.md);
-- нужно показать статус, label или счетчик — используйте [Tag](../specs/data-display/tag.md) или [Badge](../specs/data-display/badge.md).
+- элемент ведет на страницу, URL, файл или якорь — используйте [Link](../../specs/actions/link.md);
+- нужно выбрать один вариант из группы — используйте [Radio](../../specs/inputs/radio.md) или [Segmented Control](../../specs/inputs/segmented-control.md);
+- нужен постоянный режим `selected` — используйте [Button Group](../../specs/actions/button-group.md), Toggle или Segmented Control;
+- действие состоит только из иконки — используйте [Icon Button](../../specs/actions/icon-button.md);
+- нужно показать статус, label или счетчик — используйте [Tag](../../specs/data-display/tag.md) или [Badge](../../specs/data-display/badge.md).
 
 ### Основные принципы
 
@@ -57,11 +57,11 @@ Button является частью [Button System](button-system.md): он о�
 ### Связанные спецификации
 
 - [Button System](button-system.md) — shared action model для Button и Icon Button.
-- [Icon Button](../specs/actions/icon-button.md) — icon-only действия.
-- [Button Group](../specs/actions/button-group.md) — связанные действия и grouped controls.
-- [Link](../specs/actions/link.md) — навигация к ресурсу.
-- [Form](../specs/overlays-layout/form.md) — submit/cancel actions.
-- [Modal](../specs/feedback/modal.md) — footer actions и destructive confirmation.
+- [Icon Button](../../specs/actions/icon-button.md) — icon-only действия.
+- [Button Group](../../specs/actions/button-group.md) — связанные действия и grouped controls.
+- [Link](../../specs/actions/link.md) — навигация к ресурсу.
+- [Form](../../specs/overlays-layout/form.md) — submit/cancel actions.
+- [Modal](../../specs/feedback/modal.md) — footer actions и destructive confirmation.
 
 ---
 
@@ -119,6 +119,8 @@ Button является частью [Button System](button-system.md): он о�
 ---
 
 ## 4. Sizes / Размеры
+
+В React значения `small`, `medium`, `large` и `extraLarge` из таблицы записываются как `s`, `m`, `l` и `xl`. Базовые размеры указаны для корневого шрифта 16 px. См. [плотность и размеры](../../foundation/spacing-sizing.md).
 
 Button следует foundation rules для spacing, sizing, radius и iconography.
 
@@ -214,7 +216,7 @@ React-адаптер пока сохраняет однострочную исп
 
 ## 7. Accessibility
 
-Button следует [foundation/accessibility.md](../foundation/accessibility.md) и должен соответствовать WCAG 2.2 AA для interactive controls.
+Button следует [foundation/accessibility.md](../../foundation/accessibility.md) и должен соответствовать WCAG 2.2 AA для interactive controls.
 
 | Элемент | Семантика | Правило |
 |---|---|---|
@@ -273,12 +275,58 @@ Button следует [foundation/accessibility.md](../foundation/accessibility.
 | Spinner foreground | `button/primary/solid/spinner/foreground` | Spinner color. |
 | Focus ring | `button/primary/solid/focus/ring` | Keyboard focus. |
 
-Используйте такую же структуру ролей для веток neutral secondary, neutral outline, neutral ghost, neutral text и danger solid.
+Для остальных вариантов сверяйтесь с картой ниже. Список доступных состояний зависит от ветки.
 
-### Token gaps
+### Карта цветовых назначений
 
-- Size, radius, padding, gap, icon size и typography пока описаны foundation rules, а не Button component tokens.
-- Если component-level size tokens появятся позже, нужно добавить явный mapping вместо raw px.
+У кнопки с вариантом `text` цвет текста меняется при наведении и нажатии. Собственных состояний hover и pressed для фона у неё нет. Для `destruction` используется ветка `danger`.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `button/primary/solid/surface/default`, `button/primary/solid/surface/loading`, `button/primary/solid/border/default` | `action/primary/fill/rest` |
+| `button/primary/solid/border/loading` | `action/primary/fill/rest` |
+| `button/primary/solid/surface/hover`, `button/primary/solid/border/hover` | `action/primary/fill/hover` |
+| `button/primary/solid/surface/pressed`, `button/primary/solid/border/pressed` | `action/primary/fill/pressed` |
+| `button/primary/solid/surface/disabled`, `button/neutral/secondary/surface/disabled`, `button/neutral/outline/surface/disabled` | `disabled/fill` |
+| `button/danger/solid/surface/disabled` | `disabled/fill` |
+| `button/primary/solid/foreground/default`, `button/primary/solid/foreground/loading`, `button/primary/solid/spinner/foreground` | `action/primary/content` |
+| `button/primary/solid/foreground/disabled`, `button/neutral/secondary/foreground/disabled`, `button/neutral/ghost/foreground/disabled` | `disabled/content` |
+| `button/neutral/text/foreground/disabled`, `button/neutral/outline/foreground/disabled`, `button/danger/solid/foreground/disabled` | `disabled/content` |
+| `button/primary/solid/focus/ring`, `button/neutral/secondary/focus/ring`, `button/neutral/ghost/focus/ring` | `focus/ring` |
+| `button/neutral/text/focus/ring`, `button/neutral/outline/focus/ring`, `button/danger/solid/focus/ring` | `focus/ring` |
+| `button/primary/solid/border/disabled`, `button/neutral/secondary/border/disabled`, `button/neutral/outline/border/disabled` | `disabled/border` |
+| `button/danger/solid/border/disabled` | `disabled/border` |
+| `button/neutral/secondary/surface/default`, `button/neutral/secondary/surface/loading` | `action/secondary/fill/rest` |
+| `button/neutral/secondary/surface/hover` | `action/secondary/fill/hover` |
+| `button/neutral/secondary/surface/pressed` | `action/secondary/fill/pressed` |
+| `button/neutral/secondary/border/default`, `button/neutral/secondary/border/loading`, `button/neutral/outline/border/default` | `border/control/rest` |
+| `button/neutral/outline/border/loading` | `border/control/rest` |
+| `button/neutral/secondary/border/hover`, `button/neutral/secondary/border/pressed`, `button/neutral/outline/border/hover` | `border/control/hover` |
+| `button/neutral/outline/border/pressed` | `border/control/hover` |
+| `button/neutral/secondary/foreground/default`, `button/neutral/secondary/foreground/loading`, `button/neutral/secondary/spinner/foreground` | `action/secondary/content` |
+| `button/neutral/ghost/surface/default`, `button/neutral/ghost/surface/disabled`, `button/neutral/ghost/surface/loading` | `color/transparent` |
+| `button/neutral/ghost/border/default`, `button/neutral/ghost/border/hover`, `button/neutral/ghost/border/pressed` | `color/transparent` |
+| `button/neutral/ghost/border/disabled`, `button/neutral/ghost/border/loading`, `button/neutral/text/surface/default` | `color/transparent` |
+| `button/neutral/text/surface/loading`, `button/neutral/text/border/default`, `button/neutral/text/border/loading` | `color/transparent` |
+| `button/neutral/outline/surface/default`, `button/neutral/outline/surface/hover`, `button/neutral/outline/surface/pressed` | `color/transparent` |
+| `button/neutral/outline/surface/loading` | `color/transparent` |
+| `button/neutral/ghost/surface/hover` | `action/quiet/fill/hover` |
+| `button/neutral/ghost/surface/pressed` | `action/quiet/fill/pressed` |
+| `button/neutral/ghost/foreground/default`, `button/neutral/ghost/foreground/loading`, `button/neutral/ghost/spinner/foreground` | `content/primary` |
+| `button/neutral/text/foreground/hover`, `button/neutral/outline/foreground/default`, `button/neutral/outline/foreground/loading` | `content/primary` |
+| `button/neutral/outline/spinner/foreground` | `content/primary` |
+| `button/neutral/text/foreground/default`, `button/neutral/text/foreground/pressed`, `button/neutral/text/foreground/loading` | `content/secondary` |
+| `button/neutral/text/spinner/foreground` | `content/icon` |
+| `button/danger/solid/surface/default`, `button/danger/solid/surface/loading`, `button/danger/solid/border/default` | `action/destructive/fill/rest` |
+| `button/danger/solid/border/loading` | `action/destructive/fill/rest` |
+| `button/danger/solid/surface/hover`, `button/danger/solid/border/hover` | `action/destructive/fill/hover` |
+| `button/danger/solid/surface/pressed`, `button/danger/solid/border/pressed` | `action/destructive/fill/pressed` |
+| `button/danger/solid/foreground/default`, `button/danger/solid/foreground/loading`, `button/danger/solid/spinner/foreground` | `action/destructive/content` |
+
+### Отступы и типографика
+
+Боковой отступ стандартной кнопки M берётся из `spacing/control/button-inline/m`, расстояние от иконки до подписи — из `spacing/control/gap`. У варианта `text` боковой отступ равен нулю. Для M кегль и строка берутся из `font/body/base/size` и `font/body/base/lineHeight`. В Lab отдельно настраиваются `root`, `label`, `iconLeft`, `iconRight` и `spinner`.
+
 - Нельзя придумывать Button token names в specs, code, Figma или AI-generated handoff.
 
 ---
@@ -288,8 +336,8 @@ Button следует [foundation/accessibility.md](../foundation/accessibility.
 | Design concept | Prop / API | Правило |
 |---|---|---|
 | Variant | `variant` | `primary`, `secondary`, `outline`, `ghost`, `text`, `destruction`. |
-| Size | `size` | `small`, `medium`, `large`, `extraLarge`. |
-| Label | `children` или `label` | Обязательный видимый текст для regular Button. |
+| Size | `size` | `s`, `m`, `l`, `xl`. При отсутствии значения действует размер из SedaProvider. |
+| Label | `children` | Обязательный видимый текст кнопки. |
 | Leading icon | `iconLeft` | Decorative, если смысл уже есть в label. |
 | Trailing icon | `iconRight` | Direction, disclosure или continuation. |
 | Full width | `fullWidth` | Boolean. |
@@ -355,7 +403,7 @@ AI может:
 AI не должен:
 
 - использовать variants вне списка `primary`, `secondary`, `outline`, `ghost`, `text`, `destruction`;
-- использовать sizes вне списка `small`, `medium`, `large`, `extraLarge`;
+- передавать в React значения `size` вне списка `s`, `m`, `l`, `xl`,
 - придумывать props, states, token paths или visual overrides;
 - рекомендовать Button для navigation к ресурсу;
 - рекомендовать regular Button для icon-only action;
@@ -375,7 +423,7 @@ AI не должен:
 | Cancel in modal | `variant="outline"` или `secondary`, `type="button"`, label `Отмена`. |
 | Retry request | `variant="secondary"`, label `Повторить`, `loading=true` while request runs. |
 | Delete project | `variant="destruction"`, label `Удалить проект`, confirmation required. |
-| Dense toolbar action | `variant="ghost"`, `size="small"`, label `Фильтр`. |
+| Dense toolbar action | `variant="ghost"`, `size="s"`, label `Фильтр`. |
 
 ### Требует review
 
@@ -413,4 +461,4 @@ AI не должен:
 
 ## Исполняемая геометрия text — D35
 
-Button text использует высоту строки и Regular вместо корпуса обычного действия. Geometry, размер icon slots, gap и внутренний stroke описаны в [контракте inline action](../../packages/seda-contracts/INLINE-ACTION-CONTRACT.md). Пустые boolean/Fragment icon slots не резервируют место; непрозрачные пользовательские React-компоненты сохраняют ответственность за собственное содержимое. Loading сохраняет фактические размеры, имя и запрет повторной активации. Primary/secondary/text входят в проверяемый compiler scope; остальные визуальные варианты требуют собственной приёмки.
+Button text использует высоту строки и Regular вместо корпуса обычного действия. Geometry, размер icon slots, gap и внутренний stroke описаны в контракте inline action (в исходниках SEDA, INLINE-ACTION-CONTRACT.md). Пустые boolean/Fragment icon slots не резервируют место; непрозрачные пользовательские React-компоненты сохраняют ответственность за собственное содержимое. Loading сохраняет фактические размеры, имя и запрет повторной активации. Primary/secondary/text входят в проверяемый compiler scope; остальные визуальные варианты требуют собственной приёмки.

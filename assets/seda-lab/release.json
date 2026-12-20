@@ -1,7 +1,7 @@
 {
-  "labBuild": "v-d1ab2005-a196-4286-bdc8-01d56d292b49",
+  "labBuild": "v-2de45fa2-6a4d-4f9b-bbb3-99b409cedf24",
   "released": "2026-12-20",
   "configuration": "public-shared",
   "tokensSha256": "f5f0177d0f93b5625342342fed7aacf79bac2955b21c883b582cc7aae13d96e1",
-  "configurationRevision": "theme-versions-foundations-v1"
+  "configurationRevision": "component-token-bindings-v1"
 }

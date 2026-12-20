@@ -214,31 +214,68 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/date-picker/border/default` | Trigger border. | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/date-picker/border/focus` | Trigger focus border. | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/date-picker/border/hover` | Trigger hover border. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/border/error` | Trigger error border. | `feedback/error/indicator` |
-| `$collections/components/$modes/Mode 1/date-picker/border/disabled` | Trigger disabled border. | `disabled/border` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/surface` | Calendar panel surface. | `surface/raised` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/border` | Calendar panel border. | `border/outline` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/shadow` | Calendar panel shadow. | `effect/shadow` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/header/foreground` | Header text. | `content/primary` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/weekday/foreground` | Weekday text. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/default` | Calendar nav default. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/hover` | Calendar nav hover. | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/surface/active` | Calendar nav active. | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/date-picker/calendar/nav/icon/default` | Calendar nav icon. | `content/icon` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/default` | Day default surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/hover` | Day hover surface. | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/active` | Day active surface. | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/selected` | Selected day surface. | `selection/solid/fill` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/today` | Today indicator. | `selection/tinted/fill/rest` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/disabled` | Disabled day surface. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/date-picker/day/surface/outside` | Outside day surface. | `color/transparent` |
+| `date-picker/border/default` | Trigger border. | `border/control/rest` |
+| `date-picker/border/focus` | Trigger focus border. | `field/border/focus` |
+| `date-picker/border/hover` | Trigger hover border. | `border/control/hover` |
+| `date-picker/border/error` | Trigger error border. | `feedback/error/indicator` |
+| `date-picker/border/disabled` | Trigger disabled border. | `disabled/border` |
+| `date-picker/calendar/surface` | Calendar panel surface. | `surface/raised` |
+| `date-picker/calendar/border` | Calendar panel border. | `border/outline` |
+| `date-picker/calendar/shadow` | Calendar panel shadow. | `effect/shadow` |
+| `date-picker/calendar/header/foreground` | Header text. | `content/primary` |
+| `date-picker/calendar/weekday/foreground` | Weekday text. | `content/secondary` |
+| `date-picker/calendar/nav/surface/default` | Calendar nav default. | `color/transparent` |
+| `date-picker/calendar/nav/surface/hover` | Calendar nav hover. | `action/quiet/fill/hover` |
+| `date-picker/calendar/nav/surface/active` | Calendar nav active. | `action/quiet/fill/pressed` |
+| `date-picker/calendar/nav/icon/default` | Calendar nav icon. | `content/icon` |
+| `date-picker/day/surface/default` | Day default surface. | `color/transparent` |
+| `date-picker/day/surface/hover` | Day hover surface. | `action/quiet/fill/hover` |
+| `date-picker/day/surface/active` | Day active surface. | `action/quiet/fill/pressed` |
+| `date-picker/day/surface/selected` | Selected day surface. | `selection/solid/fill` |
+| `date-picker/day/surface/today` | Today indicator. | `selection/tinted/fill/rest` |
+| `date-picker/day/surface/disabled` | Disabled day surface. | `color/transparent` |
+| `date-picker/day/surface/outside` | Outside day surface. | `color/transparent` |
+
+### Дополнительные цветовые назначения
+
+Поле и календарь настраиваются отдельно. Ветка range описывает палитру диапазона. Календарь React поддерживает выбор одной даты.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `date-picker/border/active` | `border/control/hover` |
+| `date-picker/border/read-only` | `border/divider` |
+| `date-picker/border/loading` | `border/control/rest` |
+| `date-picker/border/warning` | `feedback/warning/indicator` |
+| `date-picker/border/success` | `feedback/success/indicator` |
+| `date-picker/calendar/nav/icon/hover`, `date-picker/day/foreground/default`, `date-picker/day/foreground/today` | `content/primary` |
+| `date-picker/range/foreground/middle`, `date-picker/foreground/default`, `date-picker/icon/active` | `content/primary` |
+| `date-picker/calendar/nav/icon/disabled`, `date-picker/day/foreground/disabled`, `date-picker/foreground/disabled` | `disabled/content` |
+| `date-picker/label/disabled`, `date-picker/icon/disabled` | `disabled/content` |
+| `date-picker/day/foreground/selected`, `date-picker/range/foreground/start`, `date-picker/range/foreground/end` | `selection/solid/content` |
+| `date-picker/day/foreground/secondary`, `date-picker/day/foreground/outside`, `date-picker/foreground/read-only` | `content/secondary` |
+| `date-picker/label/default`, `date-picker/label/read-only`, `date-picker/helper/default` | `content/secondary` |
+| `date-picker/day/border/today`, `date-picker/icon/loading` | `selection/indicator` |
+| `date-picker/day/border/focus`, `date-picker/focus/ring` | `focus/ring` |
+| `date-picker/range/surface`, `date-picker/range/surface/start`, `date-picker/range/surface/end` | `selection/solid/fill` |
+| `date-picker/range/surface/middle` | `selection/tinted/fill/rest` |
+| `date-picker/range/surface/hover` | `selection/tinted/fill/hover` |
+| `date-picker/surface/default`, `date-picker/surface/active`, `date-picker/surface/focus` | `field/fill/rest` |
+| `date-picker/surface/loading` | `field/fill/rest` |
+| `date-picker/surface/hover` | `field/fill/hover` |
+| `date-picker/surface/disabled` | `disabled/fill` |
+| `date-picker/surface/read-only` | `field/fill/read-only` |
+| `date-picker/surface/error` | `field/fill/invalid` |
+| `date-picker/surface/warning` | `feedback/warning/fill` |
+| `date-picker/surface/success` | `feedback/success/fill` |
+| `date-picker/foreground/placeholder` | `field/placeholder` |
+| `date-picker/helper/error`, `date-picker/icon/error` | `feedback/error/content` |
+| `date-picker/helper/warning`, `date-picker/icon/warning` | `feedback/warning/content` |
+| `date-picker/helper/success`, `date-picker/icon/success` | `feedback/success/content` |
+| `date-picker/icon/default` | `content/icon` |
 
 Token gaps:
 
-- Range-specific start/end/in-range tokens должны быть сверены в `tokens.json` перед добавлением в spec.
+- Для диапазона предусмотрены отдельные цвета начала, середины и конца. Наличие этих токенов не включает выбор диапазона в React.
 - Если нужны month/year cell tokens, но их нет в namespace, пометьте как `Token gap`.
 - Не используйте raw colors для selected, today или disabled dates.
 

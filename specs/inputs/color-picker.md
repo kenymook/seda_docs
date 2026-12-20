@@ -14,11 +14,11 @@
 
 На этапе D90 контракт панели использовал существующие `panel/{surface,border}`, `slider/{border,thumb,thumbBorder,thumbShadow}` и `swatch/border/selected`; тогда было заявлено 34 из 49 цветовых leaves. Track/fill/labels ползунков сохраняют общие Slider tokens. Неиспользованные leaves не считаются подключёнными. При перемещении в portal наследуются локальные ColorPicker tokens и Provider configuration. Source tokens.json не меняется.
 
-Исторические описания runtime ниже относятся к прежним версиям. Текущие ограничения и результаты D90: [review](../../docs/library/COLORPICKER-PANEL-D90-REVIEW.md). Наличие исторического `ready` не является независимой приёмкой runtime.
+Исторические описания runtime ниже относятся к прежним версиям. Текущие ограничения и результаты D90: review (в исходниках SEDA, COLORPICKER-PANEL-D90-REVIEW.md). Наличие исторического `ready` не является независимой приёмкой runtime.
 
 ## D89 — authored format (runtime acceptance pending)
 
-`format?: 'hex' | 'oklch'` defaults to `hex`. OKLCH `value` and callbacks preserve authored strings; alpha edits preserve L/C/H. Native RGB selection explicitly replaces color with an sRGB-derived value, retaining alpha. Viewing the native preview does not rewrite the value. The parser supports the existing workbench numeric subset, not all CSS Color syntax. See [D89 review](../../docs/library/COLORPICKER-OKLCH-D89-REVIEW.md).
+`format?: 'hex' | 'oklch'` defaults to `hex`. OKLCH `value` and callbacks preserve authored strings; alpha edits preserve L/C/H. Native RGB selection explicitly replaces color with an sRGB-derived value, retaining alpha. Viewing the native preview does not rewrite the value. The parser supports the existing workbench numeric subset, not all CSS Color syntax. See D89 review (в исходниках SEDA, COLORPICKER-OKLCH-D89-REVIEW.md).
 
 > **Category** · Inputs & Forms
 > **Version** · 1.0
@@ -291,7 +291,7 @@ Acceptance checklist:
 
 Token gaps:
 
-- Нет отдельного documented token для размера swatch и thumb. Пока размер задается через компонентную геометрию Figma и должен быть вынесен в token architecture только после system review.
+- В Lab часть `swatch` управляет размером образца в поле, `swatchFill` — его внутренним радиусом, `previewSwatch` — иконкой предпросмотра на панели. Для фона прозрачного образца используются `color/neutral/0` и `color/neutral/20`. Они не задают цвет самого образца.
 - Нет отдельного token для checkerboard size. Не добавляйте новый путь без обновления `tokens.json`.
 
 ---

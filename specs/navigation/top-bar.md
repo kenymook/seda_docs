@@ -1,6 +1,6 @@
 # Top Bar / Navbar
 
-D55: [реальный API, условные defaults и исполняемый контракт](../../docs/library/TOP-BAR-REVIEW.md). Регистрация контракта не заменяет fresh Figma/visual/platform review.
+D55: реальный API, условные defaults и исполняемый контракт (в исходниках SEDA, TOP-BAR-REVIEW.md). Регистрация контракта не заменяет fresh Figma/visual/platform review.
 
 > **Category** · Navigation
 > **Version** · 1.0
@@ -154,27 +154,27 @@ Figma component set: `Top Bar`. Node id: `7061:410`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/top-bar/surface/default` | Фон панели | `surface/panel` |
-| `$collections/components/$modes/Mode 1/top-bar/surface/elevated` | Фон при elevation/scroll | `surface/raised` |
-| `$collections/components/$modes/Mode 1/top-bar/border/default` | Разделитель панели | `border/outline` |
-| `$collections/components/$modes/Mode 1/top-bar/link/foreground/default` | Link default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/top-bar/link/foreground/hover` | Link hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/link/foreground/active` | Link active | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/logo/foreground` | Logo foreground | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/top-bar/title/foreground` | Title foreground | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/surface/default` | Item surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/top-bar/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/top-bar/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/top-bar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
-| `$collections/components/$modes/Mode 1/top-bar/item/foreground/default` | Item text default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/foreground/hover` | Item text hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/foreground/selected` | Item text selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/foreground/disabled` | Item text disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/top-bar/item/icon/default` | Item icon default | `content/icon` |
-| `$collections/components/$modes/Mode 1/top-bar/item/icon/hover` | Item icon hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/icon/selected` | Item icon selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/top-bar/item/icon/disabled` | Item icon disabled | `disabled/content` |
+| `top-bar/surface/default` | Фон панели | `surface/panel` |
+| `top-bar/surface/elevated` | Фон при elevation/scroll | `surface/raised` |
+| `top-bar/border/default` | Разделитель панели | `border/outline` |
+| `top-bar/link/foreground/default` | Link default | `content/secondary` |
+| `top-bar/link/foreground/hover` | Link hover | `content/primary` |
+| `top-bar/link/foreground/active` | Link active | `content/primary` |
+| `top-bar/logo/foreground` | Logo foreground | `content/primary` |
+| `top-bar/focus/ring` | Focus indicator | `focus/ring` |
+| `top-bar/title/foreground` | Title foreground | `content/primary` |
+| `top-bar/item/surface/default` | Item surface default | `color/transparent` |
+| `top-bar/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
+| `top-bar/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
+| `top-bar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
+| `top-bar/item/foreground/default` | Item text default | `content/secondary` |
+| `top-bar/item/foreground/hover` | Item text hover | `content/primary` |
+| `top-bar/item/foreground/selected` | Item text selected | `content/primary` |
+| `top-bar/item/foreground/disabled` | Item text disabled | `disabled/content` |
+| `top-bar/item/icon/default` | Item icon default | `content/icon` |
+| `top-bar/item/icon/hover` | Item icon hover | `content/primary` |
+| `top-bar/item/icon/selected` | Item icon selected | `content/primary` |
+| `top-bar/item/icon/disabled` | Item icon disabled | `disabled/content` |
 
 ### Token gaps
 

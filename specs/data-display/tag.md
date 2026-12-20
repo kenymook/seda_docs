@@ -17,7 +17,7 @@ Tag использует общий font/line/icon и scale/X/Y, сохраня�
 
 Исправление не меняет палитру, семантические роли, JSON назначения владельца или их значения и не выполняет миграцию сохранённых назначений. Если ранее был изменён только `tag/surface/neutral`, его значение сохраняется; для исходного фона выбираемого нейтрального Tag теперь используется уже существующее назначение `tag/selectable/surface/default`.
 
-[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
+Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
 
 ---
 
@@ -267,6 +267,17 @@ Tag должен следовать [foundation/accessibility.md](../../foundati
 | `tag/focus/ring` | Focus ring. | `focus/ring` |
 | `tag/disabled/surface` | Disabled surface. | `disabled/fill` |
 | `tag/disabled/foreground` | Disabled text. | `disabled/content` |
+
+### Дополнительные цветовые назначения
+
+Ветка gray сохранена для ранее созданных тем. Для новых нейтральных меток основным остаётся назначение `tag/foreground/neutral`.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `tag/gray/foreground` | `content/secondary` |
+| `tag/surface/disabled` | `disabled/fill` |
+| `tag/foreground/disabled`, `tag/icon/disabled` | `disabled/content` |
+| `tag/border/disabled` | `disabled/border` |
 
 ### Legacy and token gaps
 

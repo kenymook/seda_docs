@@ -181,7 +181,7 @@ Empty State описывает результат состояния данны�
 
 ## 7. Accessibility
 
-Empty State следует [foundation/accessibility.md](../foundation/accessibility.md).
+Empty State следует [foundation/accessibility.md](../../foundation/accessibility.md).
 
 | Требование | Правило |
 | --- | --- |

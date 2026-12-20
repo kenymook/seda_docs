@@ -159,30 +159,30 @@ Figma component set: `Sidebar`. Node id: `933:8891`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/sidebar/surface/default` | Фон Sidebar | `surface/panel` |
-| `$collections/components/$modes/Mode 1/sidebar/surface/elevated` | Elevated фон | `surface/raised` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/default` | Item text default | `content/secondary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/hover` | Item text hover | `content/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/active` | Item text active | `content/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/selected` | Item text selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/foreground/disabled` | Item text disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/default` | Item surface default | `color/transparent` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
-| `$collections/components/$modes/Mode 1/sidebar/item/surface/disabled` | Item surface disabled | `color/transparent` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/default` | Не используется текущим Sidebar | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/sidebar/item/accent/selected` | Не используется текущим Sidebar | `selection/indicator` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/default` | Item icon default | `content/icon` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/hover` | Item icon hover | `content/icon` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/selected` | Item icon selected | `content/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/item/icon/disabled` | Item icon disabled | `disabled/content` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/default` | System/disclosure icons default и hover | `content/secondary` |
-| `$collections/components/$modes/Mode 1/sidebar/icon/active` | Disclosure icons при transient pointer down; selected/expanded этим не подменяются | `content/primary` |
-| `$collections/components/$modes/Mode 1/sidebar/section-title/foreground` | Section title | `content/secondary` |
-| `$collections/components/$modes/Mode 1/sidebar/border/default` | Border | `border/outline` |
-| `$collections/components/$modes/Mode 1/sidebar/focus/ring` | Focus indicator | `focus/ring` |
-| `$collections/components/$modes/Mode 1/sidebar/sectionTitle/foreground` | Section title alias | `content/secondary` |
+| `sidebar/surface/default` | Фон Sidebar | `surface/panel` |
+| `sidebar/surface/elevated` | Elevated фон | `surface/raised` |
+| `sidebar/item/foreground/default` | Item text default | `content/secondary` |
+| `sidebar/item/foreground/hover` | Item text hover | `content/primary` |
+| `sidebar/item/foreground/active` | Item text active | `content/primary` |
+| `sidebar/item/foreground/selected` | Item text selected | `content/primary` |
+| `sidebar/item/foreground/disabled` | Item text disabled | `disabled/content` |
+| `sidebar/item/surface/hover` | Item surface hover | `action/quiet/fill/hover` |
+| `sidebar/item/surface/active` | Item surface active | `action/quiet/fill/pressed` |
+| `sidebar/item/surface/default` | Item surface default | `color/transparent` |
+| `sidebar/item/surface/selected` | Item surface selected | `selection/neutral/fill/rest` |
+| `sidebar/item/surface/disabled` | Item surface disabled | `color/transparent` |
+| `sidebar/item/accent/default` | Не используется текущим Sidebar | `selection/indicator` |
+| `sidebar/item/accent/selected` | Не используется текущим Sidebar | `selection/indicator` |
+| `sidebar/item/icon/default` | Item icon default | `content/icon` |
+| `sidebar/item/icon/hover` | Item icon hover | `content/icon` |
+| `sidebar/item/icon/selected` | Item icon selected | `content/primary` |
+| `sidebar/item/icon/disabled` | Item icon disabled | `disabled/content` |
+| `sidebar/icon/default` | System/disclosure icons default и hover | `content/secondary` |
+| `sidebar/icon/active` | Disclosure icons при transient pointer down; selected/expanded этим не подменяются | `content/primary` |
+| `sidebar/section-title/foreground` | Section title | `content/secondary` |
+| `sidebar/border/default` | Border | `border/outline` |
+| `sidebar/focus/ring` | Focus indicator | `focus/ring` |
+| `sidebar/sectionTitle/foreground` | Section title alias | `content/secondary` |
 
 ### Token gaps
 

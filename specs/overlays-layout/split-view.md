@@ -87,9 +87,9 @@ aria-valuenow/min/max — проценты от полного логическ�
 
 ## 6. Токены и визуальный adapter
 
-Отдельной component token family SplitView нет (**Token gap**). Используются существующие semantic surface/base, border/subtle, focus/ring. Public build генерирует их из canonical tokens; common compiled profile предоставляет foundationTokens с provenance, web adapter связывает их с CSS. Нет приватной цветовой палитры на каждом instance.
+В SplitView разделитель опирается на общие роли. Фон берётся из `surface/panel`, линия — из `border/divider`, выделение при наведении, перетаскивании и фокусе — из `focus/ring`. В Lab доступны отступы `root` и `panel`. Ширина панелей остаётся частью раскладки.
 
-Приватные geometry constants: separator hit area 8 px, линия 1 px, focus outline 2 px. Это явно описанные временные code adapters; не новые canonical token paths. Touch target 44px не обещан. Нет motion/resize animation; forced-colors использует системные Canvas/CanvasText/Highlight. Public stylesheet самодостаточен, root theme scope наследуется.
+У разделителя область перетаскивания шириной 8 px и видимая линия с толщиной `stroke/hairline`. Для клавиатурного фокуса используется `stroke/focus`. При увеличении шрифта проверяйте обе панели на переполнение. В режиме forced colors сохраняются системные цвета Canvas, CanvasText и Highlight.
 
 ## 7. Handoff и проверка
 

@@ -191,34 +191,46 @@ Accessibility checklist:
 
 ## 8. Design Tokens
 
-Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`. Search композирует публичный TextField: размеры, форма и механика поля принадлежат TextField, а именованные `search/input/*` роли передаются через общий слой переменных поля. Рамки default/hover/active разрешаются из общего `border.field`; focus и disabled сохраняют свои смысловые роли. Это предотвращает расхождение между указанным токеном Search и фактически нарисованной рамкой.
+В основе Search лежит TextField. Размеры и поведение поля задаёт TextField. Для цвета используются роли Search. Рамка по умолчанию связана с `border/control/rest`, при наведении и нажатии — с `border/control/hover`, в фокусе — с `field/border/focus`, в недоступном состоянии — с `disabled/border`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `$collections/components/$modes/Mode 1/search/input/surface` | Search input surface. | `field/fill/rest` |
-| `$collections/components/$modes/Mode 1/search/input/border/default` | Input border. | `border/control/rest` |
-| `$collections/components/$modes/Mode 1/search/input/border/focus` | Input focus border. | `field/border/focus` |
-| `$collections/components/$modes/Mode 1/search/input/border/hover` | Input hover border. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/search/input/border/active` | Input pressed border. | `border/control/hover` |
-| `$collections/components/$modes/Mode 1/search/input/border/disabled` | Input disabled border. | `disabled/border` |
-| `$collections/components/$modes/Mode 1/search/input/foreground/default` | Query text. | `content/primary` |
-| `$collections/components/$modes/Mode 1/search/input/foreground/placeholder` | Placeholder. | `field/placeholder` |
-| `$collections/components/$modes/Mode 1/search/input/icon/default` | Search icon. | `content/icon` |
-| `$collections/components/$modes/Mode 1/search/input/icon/active` | Active icon. | `content/primary` |
-| `$collections/components/$modes/Mode 1/search/dropdown/surface` | Results dropdown surface. | `surface/raised` |
-| `$collections/components/$modes/Mode 1/search/dropdown/border` | Results dropdown border. | `border/outline` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/title` | Result title. | `content/primary` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/subtitle` | Result subtitle. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/search/result/foreground/match` | Matched text. | `highlight/content` |
-| `$collections/components/$modes/Mode 1/search/result/surface/default` | Result row default. | `color/transparent` |
-| `$collections/components/$modes/Mode 1/search/result/surface/hover` | Result row hover. | `action/quiet/fill/hover` |
-| `$collections/components/$modes/Mode 1/search/result/surface/active` | Result row active. | `action/quiet/fill/pressed` |
-| `$collections/components/$modes/Mode 1/search/result/surface/selected` | Result row selected. | `selection/tinted/fill/rest` |
-| `$collections/components/$modes/Mode 1/search/result/icon/default` | Result icon. | `content/icon` |
-| `$collections/components/$modes/Mode 1/search/result/icon/selected` | Selected result icon. | `content/primary` |
-| `$collections/components/$modes/Mode 1/search/highlight/surface` | Highlight surface. | `highlight/fill` |
-| `$collections/components/$modes/Mode 1/search/section-title/foreground` | Section title. | `content/secondary` |
-| `$collections/components/$modes/Mode 1/search/focus/ring` | Focus ring. | `focus/ring` |
+| `search/input/surface` | Search input surface. | `field/fill/rest` |
+| `search/input/border/default` | Input border. | `border/control/rest` |
+| `search/input/border/focus` | Input focus border. | `field/border/focus` |
+| `search/input/border/hover` | Input hover border. | `border/control/hover` |
+| `search/input/border/active` | Input pressed border. | `border/control/hover` |
+| `search/input/border/disabled` | Input disabled border. | `disabled/border` |
+| `search/input/foreground/default` | Query text. | `content/primary` |
+| `search/input/foreground/placeholder` | Placeholder. | `field/placeholder` |
+| `search/input/icon/default` | Search icon. | `content/icon` |
+| `search/input/icon/active` | Active icon. | `content/primary` |
+| `search/dropdown/surface` | Results dropdown surface. | `surface/raised` |
+| `search/dropdown/border` | Results dropdown border. | `border/outline` |
+| `search/result/foreground/title` | Result title. | `content/primary` |
+| `search/result/foreground/subtitle` | Result subtitle. | `content/secondary` |
+| `search/result/foreground/match` | Matched text. | `highlight/content` |
+| `search/result/surface/default` | Result row default. | `color/transparent` |
+| `search/result/surface/hover` | Result row hover. | `action/quiet/fill/hover` |
+| `search/result/surface/active` | Result row active. | `action/quiet/fill/pressed` |
+| `search/result/surface/selected` | Result row selected. | `selection/tinted/fill/rest` |
+| `search/result/icon/default` | Result icon. | `content/icon` |
+| `search/result/icon/selected` | Selected result icon. | `content/primary` |
+| `search/highlight/surface` | Highlight surface. | `highlight/fill` |
+| `search/section-title/foreground` | Section title. | `content/secondary` |
+| `search/focus/ring` | Focus ring. | `focus/ring` |
+
+### Дополнительные цветовые назначения
+
+Текст поля, значок внутри поля и значок результата настраиваются по разным путям.
+
+| Токены компонента | Исходное значение |
+|---|---|
+| `search/input/surface/default`, `search/input/surface/active`, `search/input/surface/focus` | `field/fill/rest` |
+| `search/input/surface/hover` | `field/fill/hover` |
+| `search/input/surface/disabled` | `disabled/fill` |
+| `search/input/foreground/disabled`, `search/input/icon/disabled` | `disabled/content` |
+| `search/icon/default`, `search/sectionTitle/foreground` | `content/secondary` |
 
 Token gaps:
 
