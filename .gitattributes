@@ -1,0 +1,3 @@
+# Keep published checksums stable on Windows.
+assets/seda-kit/** -text
+assets/seda-lab/** -text
