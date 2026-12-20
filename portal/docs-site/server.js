@@ -517,7 +517,7 @@ function extractTokenReferences(markdown) {
   const refs = new Set();
   const inlineMarkdown = markdown.replace(/```[\s\S]*?```/g, "");
   const codeRefs = [...inlineMarkdown.matchAll(/\x60([^\x60\r\n]+)\x60/g)].map((match) => match[1].trim());
-  const knownRoots = /^(surface|action|content|disabled|effect|feedback|field|selection|highlight|container|border|text|icon|status|focus|link|shadow|opacity|duration|easing|radius|size|space|color|button|breadcrumbs|checkbox|divider|input|select|textarea|tabs|table|toggle|tooltip|popover|modal|drawer|sidebar|pagination|badge|avatar|chip|tag|skeleton|spinner|progress|card|menu|search|form|timepicker|datepicker)\//;
+  const knownRoots = /^(spacing|motion|elevation|shape|stroke|surface|action|content|disabled|effect|feedback|field|selection|highlight|container|border|text|icon|status|focus|link|shadow|opacity|duration|easing|radius|size|space|color|button|breadcrumbs|checkbox|divider|input|select|textarea|tabs|table|toggle|tooltip|popover|modal|drawer|sidebar|pagination|badge|avatar|chip|tag|skeleton|spinner|progress|card|menu|search|form|timepicker|datepicker)\//;
 
   for (const rawRef of codeRefs) {
     const ref = rawRef.toLowerCase();
@@ -537,6 +537,13 @@ function validateTokenReferences(refs, registry) {
     if (ref.endsWith("/*")) {
       return !Array.from(registry.all).some((path) => path.startsWith(ref.slice(0, -1)));
     }
+    if (ref.includes("/*/")) {
+      const segments = ref.split("/");
+      return !Array.from(registry.all).some((path) => {
+        const parts = path.split("/");
+        return parts.length === segments.length && segments.every((key, i) => key === "*" || key === parts[i]);
+      });
+    }
     const alternatives = ref.match(/^(.*\/)(?:\{([\w,-]+)\}|([\w|-]+\|[\w|-]+))$/);
     if (alternatives) {
       const [, prefix, group, states] = alternatives;
@@ -546,7 +553,15 @@ function validateTokenReferences(refs, registry) {
       return (group || states).split(/[,|]/).some((part) => !registry.all.has(prefix + part));
     }
     const root = ref.split("/")[0];
-    if (registry.components.has(ref)) return false;
+    if (registry.components.has(ref) || registry.foundation.has(ref)) return false;
+    // A shadow level groups its offset and blur. Its child references must
+    // both resolve, including when a document names only the level.
+    if (root === "elevation" && ref.split("/").length === 2) {
+      return !registry.semantic.has(ref + "/offset") || !registry.semantic.has(ref + "/blur");
+    }
+    if (/^spacing\/(group|inset|section)$/.test(ref)) {
+      return ["compact", "regular", "comfortable"].some((mode) => !registry.semantic.has(ref + "/" + mode));
+    }
     if (semanticTokenRoots.has(root)) return !registry.semantic.has(ref);
     if (foundationTokenRoots.has(root)) return !registry.foundation.has(ref);
     return !registry.components.has(ref) && !registry.all.has(ref);
@@ -554,6 +569,7 @@ function validateTokenReferences(refs, registry) {
 }
 
 const semanticTokenRoots = new Set([
+  "spacing", "motion", "elevation", "shape", "stroke",
   "action", "content", "disabled", "effect", "feedback", "field", "selection", "highlight",
   "surface",
   "container",
