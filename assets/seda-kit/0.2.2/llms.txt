@@ -1,0 +1,46 @@
+# SEDA 0.2.2 · React и TypeScript
+
+Совместимый комплект для SEDA AI Lab. Установите React и React DOM 18+ и единственную версию @seda-ai/ui. В составе есть типы TypeScript, токены для light и dark, CSS, компоненты (62), контракты, локальные инструменты и проверенный пример.
+
+- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/seda-kit-0.2.2.zip
+- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/seda-kit-0.2.2.zip.sha256
+- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/manifest.json
+- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/component-catalog.json
+- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/tokens.json
+- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/styles.css
+- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/benchmark.json
+
+## Подключение
+
+npm install https://sedalab.kenymook.ru/assets/seda-kit/0.2.2/seda-ai-ui-0.2.2.tgz
+
+Или установите локальный .tgz из распакованного комплекта. Импортируйте CSS один раз в точке входа приложения. Скопируйте examples/members.tsx рядом с ней.
+
+```tsx
+import '@seda-ai/ui/styles.css'
+import { SedaProvider } from '@seda-ai/ui'
+import Members from './members'
+
+export default function App() {
+  return <SedaProvider theme="light" controlSize="m"><Members /></SedaProvider>
+}
+```
+
+Для тёмной темы задайте theme="dark". Для панели используйте --surface-panel и --content-primary внутри провайдера. Для основной кнопки используйте Button variant="primary". Цвет определяется ролью action.primary.fill.rest. Применяйте роли из поставки и размеры s, m, l, xl. Состояния ошибки, пустой выдачи и загрузки должны быть различимы. Проверьте Tab, Shift+Tab, видимость фокуса и доступные имена.
+
+## Перед генерацией
+
+1. Сверьте packageVersion в manifest.json с установленным пакетом. Для публичного API выбирайте записи runtime.status="exported". Проверьте типы свойства по dist/index.d.ts и описанию конкретного компонента.
+2. Из распакованного комплекта выполните в Node.js 22+
+   node scripts/agent-tools/seda-agent.mjs list --version 0.2.2
+   node scripts/agent-tools/seda-agent.mjs describe TextField
+   echo '{"label":"Name"}' | node scripts/agent-tools/seda-agent.mjs validate TextField --props -
+3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.2.2 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
+4. По умолчанию применяется профиль general. Для пилота формы настроек добавьте --profile settings-form. Только этот профиль требует управляемый TextField по правилу D07. Непроверенные типы и обработчики проверьте через tsc и в браузере.
+5. Соберите проект и повторите проверку в обеих темах. Для панели участников проверьте фильтр по имени и роли, пустой результат, сброс и порядок клавиатуры.
+
+## Переход с отдельного выпуска 0.1.16
+
+Архивный пакет для проектов на 0.1.16 https://seda-design-system.kenymook.chatgpt.site/releases/0.1.16/seda-ai-ui-0.1.16.tgz
+При переходе обновите пакет, CSS, токены, типы и инструкции одновременно. Перенесите surface.base на surface.panel для панелей, text.primary на content.primary, container.brand.default на action.primary.fill.rest. У Table удалите appearance="panel" и задайте фон у окружающей секции. PageHeader и StatMetricGroup отсутствуют в этом наборе. Соберите заголовок через header и h1, а группу показателей через несколько StatMetric. Перепроверьте остальные роли по назначению в выбранной теме. Установка старого CSS вместе с новым пакетом не поддерживается.
+

@@ -115,14 +115,18 @@ Figma component set exposes `tone` as a variant axis. Live Figma now has `256` v
 
 ## 4. Sizes / Размеры
 
-| Size | Высота | Типичный контекст |
+| Размер | Высота текстового Badge | Типичный контекст |
 |---|---:|---|
-| `s` | 16px | Toolbar, icon button, compact table. |
-| `m` | 20px | Default для navigation, tabs, Avatar. |
-| `l` | 24px | Prominent card или panel context. |
-| `xl` | 28px | Prominent panel context или touch-heavy layout. |
+| `s` | 18 px | Toolbar, icon button, compact table. |
+| `m` | 22 px | Default для navigation, tabs, Avatar. |
+| `l` | 26 px | Prominent card или panel context. |
+| `xl` | 30 px | Prominent panel context или touch-heavy layout. |
 
 ### Правила размеров
+
+Badge показывает статус или количество. У всех вариантов по умолчанию нет рамки. У текстового статуса слева и справа по 8 px при стандартных настройках. Точка окрашивается в цвет содержимого выбранного тона. Вложенный счётчик в Tag сохраняет компактные отступы.
+
+Если «В работе» переключает фильтр списка, используйте [Tag с выбором](tag.md). В строке задачи для того же статуса без действия подойдёт Badge.
 
 - Dot size должен быть стабильным внутри одного host pattern.
 - Count Badge должен вмещать минимум 1-2 цифры без изменения высоты.
@@ -372,8 +376,8 @@ AI не должен:
 
 ## D66 — обязательные роли исполняемого контракта
 
-Публичный runtime поддерживает `count`, `dot`, `label`, `icon` и восемь `tone`: `neutral`, `brand`, `info`, `success`, `warning`, `danger`, `ai`, `disabled`. Для каждого tone фактически используются `badge/surface/{tone}`, `badge/border/{tone}`, `badge/foreground/{tone}` и `badge/icon/{tone}`. Последний управляет цветом `variant="icon"`; остальные текстовые варианты используют `foreground`. У `dot` сохраняется реальная граница.
+Публичный runtime поддерживает `count`, `dot`, `label`, `icon` и восемь `tone`: `neutral`, `brand`, `info`, `success`, `warning`, `danger`, `ai`, `disabled`. Текст и точка используют `badge/foreground/{tone}`, иконка использует `badge/icon/{tone}`. Фон текстовой метки, счётчика и иконки задаёт `badge/surface/{tone}`. Токен `badge/border/{tone}` задаёт цвет при явном включении границы в настройках компонента.
 
 Все 32 цветовых назначения доступны в обеих темах. Вариант и тон задают применимую комбинацию фона, текста и границы.
 
-Это исправление требований контракта, без изменения CSS, API и внешнего вида Badge. Отдельные проверки удаления каждой обязательной роли и цепочек назначения в Light/Dark подтверждают полноту требований, но не заменяют браузерную и визуальную приёмку.
+Отдельные проверки удаления каждой обязательной роли и цепочек назначения в Light/Dark подтверждают полноту требований, но не заменяют браузерную и визуальную приёмку.
