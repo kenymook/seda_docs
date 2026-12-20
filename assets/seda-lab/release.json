@@ -1,7 +1,7 @@
 {
-  "labBuild": "v-c149dc67-b53b-42a4-8785-147c9353ad9c",
+  "labBuild": "v-d275c87c-2bb6-4e98-843b-3493b2f801a8",
   "released": "2026-12-20",
-  "configuration": "public-static",
+  "configuration": "public-shared",
   "tokensSha256": "4836d3106a7abc5cd860a1e3eaeca9449f9f621c82c76d0d595103ffd2a1516e",
-  "configurationRevision": "public-semantic-core-v1"
+  "configurationRevision": "shared-owner-v1"
 }
