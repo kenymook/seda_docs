@@ -183,6 +183,8 @@ Accordion — набор сворачиваемых секций, где каж�
 
 ## 8. Design Tokens
 
+При наведении и нажатии на доступный заголовок нейтральный Badge использует `action/quiet/fill/hover` поверх фона заголовка. Цвет текста задаёт `content/primary`.
+
 Перед изменением этого раздела нужно сверять реальные component tokens в `tokens.json`. Для Accordion доступны component tokens в namespace `accordion`.
 
 ### Trigger и panel

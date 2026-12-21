@@ -156,6 +156,8 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 
 ## 8. Design Tokens
 
+При наведении и нажатии на доступную невыбранную вкладку нейтральный счётчик получает полупрозрачный фон `action/quiet/fill/hover` поверх текущей заливки вкладки. Выбранная вкладка сохраняет свою пару цветов счётчика.
+
 Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`.
 
 | Token | Роль | Semantic mapping |
