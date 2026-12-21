@@ -287,6 +287,8 @@ Table должен следовать [foundation/accessibility.md](../../founda
 
 Обычная строка лежит на `surface/panel`. Шапка и заголовки групп получают общий фон через `table/header/surface/default`. Для чередования строк и раскрытых деталей предусмотрены отдельные назначения. Все три используют `surface/subtle`, поэтому в Dark выделенные области светлее обычной строки, а в Light чуть темнее.
 
+Цвет горизонтальных линий задаётся один раз в Table → Строка → Граница. Выбор строки меняет её фон и состояние чекбокса. При переходе с клавиатуры добавляется отдельный контур фокуса. С версии 0.2.11 прежние ключи `table/header/border/bottom` и `table/row/border/selected` в сохранённых темах не влияют на цвет линий.
+
 При наведении на доступную невыбранную строку временно применяется `table/row/surface/hover`. У выбранной строки сохраняется `table/row/surface/selected`. Выбор, фокус и закрепление шапки при прокрутке не меняют [уровень поверхности](../../foundation/elevation.md).
 
 | Component token | Роль | Semantic mapping |
@@ -298,11 +300,9 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | `table/header/foreground/hover` | Header text on hover. | `content/primary` |
 | `table/header/foreground/sorted` | Sorted header text. | `content/primary` |
 | `table/header/foreground/disabled` | Disabled header text. | `disabled/content` |
-| `table/header/border/bottom` | Header bottom border. | `border/outline` |
 | `table/header/icon/disabled` | Disabled header icon. | `disabled/content` |
-| `table/row/border/default` | Row border. | `border/divider` |
-| `table/row/border/selected` | Selected row border. | `selection/indicator` |
-| `table/row/border/focus` | Focus row border. | `focus/ring` |
+| `table/row/border/default` | Общий разделитель под шапкой и между строками во всех состояниях, включая выбор. | `border/divider` |
+| `table/row/border/focus` | Контур строки при видимом фокусе вложенного элемента. | `focus/ring` |
 | `table/row/surface/default` | Row surface. | `surface/panel` |
 | `table/row/surface/hover` | Row hover surface. | `action/quiet/fill/hover` |
 | `table/row/surface/active` | Row active surface. | `action/quiet/fill/pressed` |
