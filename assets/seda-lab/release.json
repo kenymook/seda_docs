@@ -1,9 +1,9 @@
 {
-  "labBuild": "v-64d20cd3-7432-4b7f-8639-0a1a4b3b5308",
+  "labBuild": "v-2e659be1-aff8-4760-8c9b-8e4809ad0dc5",
   "released": "2026-12-21",
   "configuration": "public-shared",
   "tokensSha256": "da6edcfd5fd17a1791a1afcd25179d9ca2cafdd1719126c4cd3dd6e5e9a9e082",
-  "configurationRevision": "lab-ai-kit-0.2.8",
-  "packageVersion": "0.2.8",
-  "kitManifest": "/assets/seda-kit/0.2.8/manifest.json"
+  "configurationRevision": "lab-ai-kit-0.2.9",
+  "packageVersion": "0.2.9",
+  "kitManifest": "/assets/seda-kit/0.2.9/manifest.json"
 }
