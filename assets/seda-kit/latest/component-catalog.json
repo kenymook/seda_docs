@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.2.12",
+    "packageVersion": "0.2.13",
     "tokensSha256": "da6edcfd5fd17a1791a1afcd25179d9ca2cafdd1719126c4cd3dd6e5e9a9e082",
-    "inventorySha256": "9211f1d5f47055d5a408a86201ac00f0901aaa6ef58835f2b9f57e72a151911c",
+    "inventorySha256": "53f7d9500f0baec5dad09fb744a40309139df9db6083fa142ab5fc257b07cb8a",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
-      "sha256": "75fe71dbb982a523c069d861f8cbc3bf8e24ba8d68a1d6b12acf8a50dfd33175",
-      "graphSha256": "ab322257a77a45e5554568dd5e1d228ed676218d89ca1ce6dc8291ccd1ffde34",
+      "sha256": "c70fae29f142df632553854bcc008f1a031c16d701773ab677a91fc91875034a",
+      "graphSha256": "e962ce39156e2e2b98ca7bd777a276a5c99a5569fa27fb17acff8f72f89ce6e8",
       "inputs": 10
     },
     "stateEditorRegistry": {
@@ -3479,7 +3479,7 @@
         "exports": [
           "ColorPicker"
         ],
-        "sha256": "fcce33be4ed33a2719e7242bc538e5d7e3d2c047dc7f9fb8a6efcd20c23cf003"
+        "sha256": "5039e203fb814ef8900c016961d46737426f21362031599e5ebb165ac60dfa8b"
       },
       "tokens": {
         "status": "own",

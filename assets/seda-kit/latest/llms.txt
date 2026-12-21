@@ -1,18 +1,22 @@
-# SEDA 0.2.12 · React и TypeScript
+# SEDA 0.2.13 · React и TypeScript
+
+В архиве откройте `examples/ProductCompositions.tsx`. Для экрана задач начните с WorkQueue. AppShell, DataTable, FilterBar, SettingsForm, Inspector, MasterDetail, SearchAndCommand и DialogOverlay можно использовать отдельно. Импортируйте функции из скопированного файла. Это примеры для продукта, они не входят в экспорты @seda-ai/ui. Оставьте хранение и права в приложении. После фильтрации не показывайте скрытый объект в инспекторе. Сброс возвращает фокус в поиск, Escape в диалоге отменяет несохранённый ввод.
+
+Второй набор примеров лежит в `examples/product-briefs.json`. Для подтверждения решений используйте `examples/meeting-review.tsx`, для отмены изменений в диалоге доступа откройте `examples/project-access.tsx`. Данные обоих примеров учебные.
 
 Совместимый комплект для SEDA AI Lab. Установите React и React DOM 18+ и единственную версию @seda-ai/ui. В составе есть типы TypeScript, токены для light и dark, CSS, компоненты (62), контракты, локальные инструменты и проверенный пример.
 
-- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/seda-kit-0.2.12.zip
-- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/seda-kit-0.2.12.zip.sha256
-- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/manifest.json
-- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/component-catalog.json
-- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/tokens.json
-- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/styles.css
-- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/benchmark.json
+- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/seda-kit-0.2.13.zip
+- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/seda-kit-0.2.13.zip.sha256
+- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/manifest.json
+- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/component-catalog.json
+- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/tokens.json
+- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/styles.css
+- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/benchmark.json
 
 ## Подключение
 
-npm install https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/seda-ai-ui-0.2.12.tgz
+npm install https://sedalab.kenymook.ru/assets/seda-kit/0.2.13/seda-ai-ui-0.2.13.tgz
 
 Или установите локальный .tgz из распакованного комплекта. Импортируйте CSS один раз в точке входа приложения. Скопируйте examples/members.tsx рядом с ней.
 
@@ -34,10 +38,10 @@ export default function App() {
 
 1. Сверьте packageVersion в manifest.json с установленным пакетом. Для публичного API выбирайте записи runtime.status="exported". Проверьте типы свойства по dist/index.d.ts и описанию конкретного компонента.
 2. Из распакованного комплекта выполните в Node.js 22+
-   node scripts/agent-tools/seda-agent.mjs list --version 0.2.12
+   node scripts/agent-tools/seda-agent.mjs list --version 0.2.13
    node scripts/agent-tools/seda-agent.mjs describe TextField
    echo '{"label":"Name"}' | node scripts/agent-tools/seda-agent.mjs validate TextField --props -
-3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.2.12 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
+3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.2.13 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
 4. По умолчанию применяется профиль general. Для пилота формы настроек добавьте --profile settings-form. Только этот профиль требует управляемый TextField по правилу D07. Непроверенные типы и обработчики проверьте через tsc и в браузере.
 5. Соберите проект и повторите проверку в обеих темах. Для панели участников проверьте фильтр по имени и роли, пустой результат, сброс и порядок клавиатуры.
 
