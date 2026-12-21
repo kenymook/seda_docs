@@ -153,7 +153,7 @@ Figma component set: `Segmented Control - Single selection`. Node id: `805:10516
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `segmented-control/surface/default` | Root surface | `surface/panel` |
+| `segmented-control/surface/default` | Root surface | `field/fill/rest` |
 | `segmented-control/segment/surface/active` | Segment surface active | `action/quiet/fill/pressed` |
 | `segmented-control/segment/surface/hover` | Segment surface hover | `action/quiet/fill/hover` |
 | `segmented-control/segment/surface/default` | Segment surface default | `color/transparent` |

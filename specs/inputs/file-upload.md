@@ -184,8 +184,8 @@ Figma component set: `File Upload`. Variants: 44.
 | `file-upload/border/error` | Component token | `feedback/error/indicator` |
 | `file-upload/border/disabled` | Component token | `disabled/border` |
 | `file-upload/surface/drag` | Component token | `feedback/info/fill` |
-| `file-upload/surface/default` | Component token | `surface/panel` |
-| `file-upload/surface/hover` | Component token | `action/quiet/fill/hover` |
+| `file-upload/surface/default` | Component token | `field/fill/rest` |
+| `file-upload/surface/hover` | Component token | `field/fill/hover` |
 | `file-upload/surface/error` | Component token | `field/fill/invalid` |
 | `file-upload/surface/success` | Component token | `feedback/success/fill` |
 | `file-upload/surface/disabled` | Component token | `disabled/fill` |

@@ -162,8 +162,8 @@ Figma component set: `checkbox`. Node id: `1090:16624`.
 | `checkbox/helper/default` | Helper text | `content/secondary` |
 | `checkbox/helper/error` | Error helper | `feedback/error/content` |
 | `checkbox/focus/ring` | Focus indicator | `focus/ring` |
-| `checkbox/control/surface/default` | Control surface default | `surface/panel` |
-| `checkbox/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `checkbox/control/surface/default` | Control surface default | `field/fill/rest` |
+| `checkbox/control/surface/hover` | Control surface hover | `field/fill/hover` |
 | `checkbox/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
 | `checkbox/control/surface/checked` | Control surface checked | `selection/solid/fill` |
 | `checkbox/control/surface/indeterminate` | Control surface indeterminate | `selection/solid/fill` |

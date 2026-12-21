@@ -226,7 +226,7 @@ Skeleton следует [foundation/accessibility.md](../../foundation/accessibi
 | --- | --- | --- | --- |
 | Surface default | `skeleton/surface/default` | Базовая поверхность placeholder. | `disabled/fill` |
 | Surface subtle | `skeleton/surface/subtle` | Фон заполнителя в варианте `subtle`. | `surface/subtle` |
-| Shine default | `skeleton/shine/default` | Блик wave/shimmer animation. | `surface/panel` |
+| Shine default | `skeleton/shine/default` | Блик wave/shimmer animation. | `disabled/fill` |
 
 ### Token gaps
 

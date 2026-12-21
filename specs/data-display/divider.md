@@ -173,7 +173,7 @@ Divider статичен. Interactive states не применяются.
 | `divider/line/strong` | Усиленная линия. | `border/outline` |
 | `divider/line/inverse` | Линия на inverse surface. | `content/inverse` |
 | `divider/label/foreground` | Текст label. | `content/secondary` |
-| `divider/label/surface` | Фон под label. | `surface/panel` |
+| `divider/label/surface` | Фон под label. | `color/transparent` |
 
 ### Token gaps
 

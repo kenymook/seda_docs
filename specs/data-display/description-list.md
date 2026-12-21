@@ -211,7 +211,7 @@ Description List статичен по умолчанию. Состояния о
 | Term foreground | `description-list/term/foreground` | `content/secondary` |
 | Definition foreground | `description-list/definition/foreground` | `content/primary` |
 | Description foreground | `description-list/description/foreground` | `content/secondary` |
-| Stripe surface | `description-list/stripe/surface` | `surface/panel` |
+| Stripe surface | `description-list/stripe/surface` | `color/transparent` |
 | Row surface default | `description-list/row/surface/default` | `color/transparent` |
 | Row surface striped | `description-list/row/surface/striped` | `surface/subtle` |
 | Row surface hover | `description-list/row/surface/hover` | `action/quiet/fill/hover` |

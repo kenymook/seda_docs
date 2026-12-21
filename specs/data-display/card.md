@@ -194,7 +194,7 @@ Card не имеет жестких размеров, но должна испо
 |---|---|---|
 | `card/surface/default` | Фон Card по умолчанию. | `surface/panel` |
 | `card/surface/disabled` | Фон disabled Card. | `disabled/fill` |
-| `card/surface/hover` | Фон hover Card. | `surface/raised` |
+| `card/surface/hover` | Фон hover Card. | `surface/subtle` |
 | `card/surface/selected` | Фон selected Card. | `selection/tinted/fill/rest` |
 | `card/border/default` | Граница Card по умолчанию. | `border/outline` |
 | `card/border/selected` | Граница selected Card. | `selection/indicator` |

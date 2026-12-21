@@ -161,13 +161,15 @@ Figma component set: `Notification Center`. Variants: 40.
 
 ## 8. Design Tokens
 
+При `placement="panel"` используется `notification-center/surface/default`. Для `placement="overlay"` контейнер получает `surface/raised`, чтобы совпадать с поверхностью всплывающего слоя. Прочитанные строки прозрачны. Для непрочитанных используется `surface/subtle` вместе с маркером. Когда фон слоя совпадает с фоном непрочитанной строки, маркер сохраняет различие.
+
 Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `notification-center/surface/default` | Component token | `surface/raised` |
-| `notification-center/item/surface/unread` | Component token | `surface/panel` |
-| `notification-center/item/surface/read` | Component token | `surface/panel` |
+| `notification-center/surface/default` | Component token | `surface/panel` |
+| `notification-center/item/surface/unread` | Component token | `surface/subtle` |
+| `notification-center/item/surface/read` | Component token | `color/transparent` |
 | `notification-center/item/border/default` | Component token | `border/divider` |
 | `notification-center/item/foreground/unread` | Component token | `content/primary` |
 | `notification-center/item/foreground/read` | Component token | `content/secondary` |

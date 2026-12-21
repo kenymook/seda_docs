@@ -162,8 +162,8 @@ Figma component set: `radio`. Node id: `1082:14510`.
 | `radio/helper/default` | Helper text | `content/secondary` |
 | `radio/helper/error` | Error helper | `feedback/error/content` |
 | `radio/focus/ring` | Focus indicator | `focus/ring` |
-| `radio/control/surface/default` | Control surface default | `surface/panel` |
-| `radio/control/surface/hover` | Control surface hover | `action/quiet/fill/hover` |
+| `radio/control/surface/default` | Control surface default | `field/fill/rest` |
+| `radio/control/surface/hover` | Control surface hover | `field/fill/hover` |
 | `radio/control/surface/active` | Control surface active | `action/quiet/fill/pressed` |
 | `radio/control/surface/selected` | Control surface selected | `selection/solid/fill` |
 | `radio/control/surface/error` | Control surface error | `field/fill/invalid` |

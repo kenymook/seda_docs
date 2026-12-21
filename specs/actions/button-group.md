@@ -236,9 +236,9 @@ Button Group использует тот же размерный словарь,
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `button-group/item/surface/default` | Фон item по умолчанию. | `surface/panel` |
-| `button-group/item/surface/hover` | Фон item при hover. | `action/quiet/fill/hover` |
-| `button-group/item/surface/pressed` | Фон item при нажатии. | `action/quiet/fill/pressed` |
+| `button-group/item/surface/default` | Фон item по умолчанию. | `action/secondary/fill/rest` |
+| `button-group/item/surface/hover` | Фон item при hover. | `action/secondary/fill/hover` |
+| `button-group/item/surface/pressed` | Фон item при нажатии. | `action/secondary/fill/pressed` |
 | `button-group/item/surface/disabled` | Фон disabled item. | `disabled/fill` |
 | `button-group/item/foreground/default` | Текст item по умолчанию. | `content/primary` |
 | `button-group/item/foreground/hover` | Текст item при hover. | `content/primary` |
