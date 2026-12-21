@@ -204,7 +204,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 | `tabs/item/icon/active`, `tabs/item/icon/selected` | `content/primary` |
 | `tabs/item/icon/disabled`, `tabs/badge/foreground/disabled` | `disabled/content` |
 | `tabs/item/icon/default`, `tabs/item/icon/hover` | `content/icon` |
-| `tabs/badge/surface/default` | `surface/inset` |
+| `tabs/badge/surface/default` | `surface/subtle` |
 | `tabs/badge/surface/selected` | `selection/solid/fill` |
 | `tabs/badge/foreground/selected` | `selection/solid/content` |
 
@@ -317,7 +317,7 @@ Figma component set: `Tabs`. Node id: `6196:25`.
 - ArrowLeft/Right, Home/End, wrap и skip disabled; automatic activation — default. В manual режиме Enter/Space активируют сфокусированную вкладку. После выхода и возвращения Tab фокус получает выбранная вкладка. RTL меняет направление стрелок согласно DOM direction.
 - После удаления/отключения сфокусированной вкладки фокус восстанавливается в этом списке. Тема/размер не забирают фокус из panel или внешнего элемента. Длинные названия сохраняют размер: tablist прокручивается горизонтально, focus ring расположен внутри tab.
 - State colors используют существующие `tabs/*`: foreground, indicator, item surface/icon, pill surface/border/foreground/icon, focus/ring и list/surface. Генератор отклоняет отсутствующие использованные component leaves.
-- Consumer runner (в исходниках SEDA, verify-tabs.mjs): установленный tarball React 18/19, SSR/hydration, keyboard/state и Light/Dark × S–XL × line/pill × 900/390. Tabs зарегистрирован в общем instance compiler: checks items/selection, state snapshots, обязательные token roles и browser-safe binding. Вложенные content/icon $slot проходят реальный TypeScript type check. Шесть DOM checks в статическом отчёте остаются not-checked; consumer отдельно сверяет DOM item states с compiler. Не заявлены screen reader аудит, Firefox/WebKit, vertical orientation, native desktop runtime и long-list virtualization.
+- [Consumer runner](../../packages/seda-ui/scripts/verify-tabs.mjs): установленный tarball React 18/19, SSR/hydration, keyboard/state и Light/Dark × S–XL × line/pill × 900/390. Tabs зарегистрирован в общем instance compiler: checks items/selection, state snapshots, обязательные token roles и browser-safe binding. Вложенные content/icon $slot проходят реальный TypeScript type check. Шесть DOM checks в статическом отчёте остаются not-checked; consumer отдельно сверяет DOM item states с compiler. Не заявлены screen reader аудит, Firefox/WebKit, vertical orientation, native desktop runtime и long-list virtualization.
 
 ### React overflow focus (2026-10-24)
 

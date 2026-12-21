@@ -17,7 +17,7 @@ Tag использует общий font/line/icon и scale/X/Y, сохраня�
 
 Исправление не меняет палитру, семантические роли, JSON назначения владельца или их значения и не выполняет миграцию сохранённых назначений. Если ранее был изменён только `tag/surface/neutral`, его значение сохраняется; для исходного фона выбираемого нейтрального Tag теперь используется уже существующее назначение `tag/selectable/surface/default`.
 
-Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
+[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
 
 ---
 
@@ -239,7 +239,7 @@ Tag должен следовать [foundation/accessibility.md](../../foundati
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `tag/surface/neutral` | Neutral surface. | `surface/inset` |
+| `tag/surface/neutral` | Фон нейтральной метки. | `surface/subtle` |
 | `tag/foreground/neutral` | Neutral text. | `content/secondary` |
 | `tag/border/neutral` | Neutral border. | `border/outline` |
 | `tag/icon/neutral` | Neutral icon. | `content/icon` |
@@ -272,7 +272,7 @@ Tag должен следовать [foundation/accessibility.md](../../foundati
 
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `tag/selectable/surface/default` | Selectable default surface. | `surface/inset` |
+| `tag/selectable/surface/default` | Фон доступной для выбора метки в покое. | `surface/subtle` |
 | `tag/selectable/surface/hover` | Selectable hover surface. | `action/quiet/fill/hover` |
 | `tag/selectable/surface/selected` | Selectable selected surface. | `selection/solid/fill` |
 | `tag/selectable/foreground/selected` | Selectable selected text. | `selection/solid/content` |

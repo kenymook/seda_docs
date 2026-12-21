@@ -213,7 +213,7 @@ Description List статичен по умолчанию. Состояния о
 | Description foreground | `description-list/description/foreground` | `content/secondary` |
 | Stripe surface | `description-list/stripe/surface` | `surface/panel` |
 | Row surface default | `description-list/row/surface/default` | `color/transparent` |
-| Row surface striped | `description-list/row/surface/striped` | `surface/inset` |
+| Row surface striped | `description-list/row/surface/striped` | `surface/subtle` |
 | Row surface hover | `description-list/row/surface/hover` | `action/quiet/fill/hover` |
 | Row border | `description-list/row/border` | `border/divider` |
 

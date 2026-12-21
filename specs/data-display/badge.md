@@ -12,7 +12,7 @@
 
 Badge использует общий preset font/line/icon, компактную высоту от строки и scale/X/Y. Dot остаётся кругом, pill shape сохраняется. Count/max — safe integers; max >0; count ≤0 скрывает count badge. Значение 0 в label variant сохраняется. Нейтральная поверхность непрозрачна для безопасного использования внутри цветного Tag. Внутренний view tag-counter документирован и не допускает произвольного styling nested Badge.
 
-Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Для Badge зарегистрирован instance-контракт; он не заменяет внешнюю визуальную или AT-приёмку.
+[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Для Badge зарегистрирован instance-контракт; он не заменяет внешнюю визуальную или AT-приёмку.
 
 ---
 
@@ -246,7 +246,7 @@ Badge чаще всего декоративен визуально, но его
 | `badge/border/danger` | `feedback/error/indicator` |
 | `badge/border/ai` | `highlight/indicator` |
 | `badge/border/disabled` | `disabled/border` |
-| `badge/surface/neutral` | `surface/inset` |
+| `badge/surface/neutral` | `surface/subtle` |
 | `badge/surface/info` | `feedback/info/fill` |
 | `badge/surface/success` | `feedback/success/fill` |
 | `badge/surface/warning` | `feedback/warning/fill` |

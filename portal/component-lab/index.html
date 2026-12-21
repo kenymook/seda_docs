@@ -1,15 +1,21 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f5f7">
+    <meta name="color-scheme" content="dark light">
+    <script>try { if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+    <style>
+      html[data-theme=dark]{color-scheme:dark;background:#0a0a0b;color:#f8f8f9}
+      html[data-theme=light]{color-scheme:light;background:#f8f8f9;color:#0a0a0b}
+      a{color:inherit}
+    </style>
     <link rel="icon" href="data:," />
     <title>SEDA Lab</title>
     <script>location.replace('/assets/seda-lab/' + location.search + location.hash)</script>
     <noscript><meta http-equiv="refresh" content="0;url=/assets/seda-lab/"></noscript>
   </head>
   <body>
-    <a href="/assets/seda-lab/">Открыть SEDA Lab</a>
+    <noscript><a href="/assets/seda-lab/">Открыть SEDA Lab</a></noscript>
   </body>
 </html>

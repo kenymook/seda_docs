@@ -211,8 +211,8 @@ Avatar использует named size scale, чтобы public API остава
 
 | Component token | Роль | Semantic token |
 |---|---|---|
-| `avatar/surface/fallback` | Фон fallback Avatar. | `surface/inset` |
-| `avatar/surface/default` | Фон default Avatar. | `surface/inset` |
+| `avatar/surface/fallback` | Фон до загрузки изображения, при ошибке, для инициалов и иконки. | `surface/subtle` |
+| `avatar/surface/default` | Подложка загруженного изображения. | `surface/subtle` |
 | `avatar/surface/brand` | Фон brand Avatar. | `highlight/fill` |
 | `avatar/surface/ai` | Фон AI Avatar. | `highlight/fill` |
 | `avatar/surface/disabled` | Фон disabled Avatar. | `disabled/fill` |

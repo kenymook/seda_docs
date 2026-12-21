@@ -279,9 +279,13 @@ Table должен следовать [foundation/accessibility.md](../../founda
 
 ### Header и row
 
+Обычная строка лежит на `surface/panel`. Шапка и заголовки групп получают общий фон через `table/header/surface/default`. Для чередования строк и раскрытых деталей предусмотрены отдельные назначения. Все три используют `surface/subtle`, поэтому в Dark выделенные области светлее обычной строки, а в Light чуть темнее.
+
+При наведении на доступную невыбранную строку временно применяется `table/row/surface/hover`. У выбранной строки сохраняется `table/row/surface/selected`. Выбор, фокус и закрепление шапки при прокрутке не меняют [уровень поверхности](../../foundation/elevation.md).
+
 | Component token | Роль | Semantic mapping |
 |---|---|---|
-| `table/header/surface/default` | Header surface. | `surface/inset` |
+| `table/header/surface/default` | Фон шапки и заголовков групп строк. | `surface/subtle` |
 | `table/header/surface/hover` | Sortable header hover surface. | `action/quiet/fill/hover` |
 | `table/header/surface/active` | Sortable header active surface. | `action/quiet/fill/pressed` |
 | `table/header/foreground/default` | Header text. | `content/secondary` |
@@ -297,9 +301,9 @@ Table должен следовать [foundation/accessibility.md](../../founda
 | `table/row/surface/hover` | Row hover surface. | `action/quiet/fill/hover` |
 | `table/row/surface/active` | Row active surface. | `action/quiet/fill/pressed` |
 | `table/row/surface/selected` | Selected row surface. | `selection/tinted/fill/rest` |
-| `table/row/surface/striped` | Striped row surface. | `surface/inset` |
+| `table/row/surface/striped` | Фон чередующихся строк. | `surface/subtle` |
 | `table/row/surface/disabled` | Disabled row surface. | `disabled/fill` |
-| `table/row/surface/expanded` | Expanded row surface. | `surface/inset` |
+| `table/row/surface/expanded` | Фон раскрытых деталей. | `surface/subtle` |
 
 ### Cell, sort и selection
 
@@ -530,7 +534,7 @@ Tab/Shift+Tab работают нативно; Enter/Space активируют 
 
 В режиме resize таблица использует fixed layout и собственную ширину из суммы колонок; служебные колонки selection и expansion занимают по 40 px, отдельная колонка rowActions — 96 px. Если заданный приложением `minWidth` больше суммы, браузер может распределить дополнительное место и фактическая ширина отличаться от переданной; содержимое может переноситься внутри границ. Для примера Lab начальный `minWidth` равен 120 px, так что при исходном наборе колонок и их изменении ширины отображаются без дополнительного распределения. При явно увеличенном `minWidth` действует то же ограничение, что и в приложении. Доступность screen reader и полноценная межбраузерная/платформенная приёмка пока не заявлены. Изменение ширин в предпросмотре Lab действует только на пример и не записывается в настройки автоматически.
 
-Sort icon использует `table/sort/icon/default` или `table/sort/icon/sorted` без pointer interaction; hover и временный active используют существующие одноимённые роли. Native `:disabled` и `aria-disabled=true` имеют приоритет и используют `table/header/icon/disabled`, в том числе при loading/error и наследуемом disabled fieldset. Focus ring, `aria-sort` и guard callbacks сохраняются. Проверка Light/Dark и сохранения остальных состояний описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).
+Sort icon использует `table/sort/icon/default` или `table/sort/icon/sorted` без pointer interaction; hover и временный active используют существующие одноимённые роли. Native `:disabled` и `aria-disabled=true` имеют приоритет и используют `table/header/icon/disabled`, в том числе при loading/error и наследуемом disabled fieldset. Focus ring, `aria-sort` и guard callbacks сохраняются. Проверка Light/Dark и сохранения остальных состояний описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).
 
 Labels pagination/retry/selection сейчас русские по умолчанию; видимые заголовки и state slots задаёт приложение. Полная i18n/RTL и target AT/OS acceptance открыты. Figma MCP 25.10 отклонил свежий context по node7318:412 из-за лимита Starter plan: текущая реализация проверяется по repository spec/tokens, но не объявляется fresh Figma pixel match.
 

@@ -225,7 +225,7 @@ Skeleton следует [foundation/accessibility.md](../../foundation/accessibi
 | Элемент | Component token | Роль | Semantic token |
 | --- | --- | --- | --- |
 | Surface default | `skeleton/surface/default` | Базовая поверхность placeholder. | `disabled/fill` |
-| Surface subtle | `skeleton/surface/subtle` | Более мягкая поверхность placeholder. | `surface/inset` |
+| Surface subtle | `skeleton/surface/subtle` | Фон заполнителя в варианте `subtle`. | `surface/subtle` |
 | Shine default | `skeleton/shine/default` | Блик wave/shimmer animation. | `surface/panel` |
 
 ### Token gaps

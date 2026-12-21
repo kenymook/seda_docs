@@ -233,7 +233,7 @@ Size описывает плотность и максимальную шири�
 |---|---|---|
 | Outgoing surface default | `chat-bubble/outgoing/surface/default` | `action/primary/fill/rest` |
 | Outgoing foreground default | `chat-bubble/outgoing/foreground/default` | `action/primary/content` |
-| Incoming surface default | `chat-bubble/incoming/surface/default` | `surface/inset` |
+| Incoming surface default | `chat-bubble/incoming/surface/default` | `surface/subtle` |
 | Incoming foreground default | `chat-bubble/incoming/foreground/default` | `content/primary` |
 | Timestamp foreground | `chat-bubble/timestamp/foreground` | `content/secondary` |
 | AI surface | `chat-bubble/ai/surface` | `highlight/fill` |
@@ -290,7 +290,7 @@ Size описывает плотность и максимальную шири�
 
 ## 10. Handoff notes
 
-Public React API и реальные content/state models описаны в [runtime contract](#react-runtime). Runtime experimental; исторический Figma status не является приёмкой пакета. D51 регистрирует отдельный исполняемый контракт ChatBubble; актуальное покрытие и границы приёмки — в каталоге (в исходниках SEDA, COMPONENT-CATALOG.md). Ранние результаты сохранены в `reports/2026-10-25-chat-bubble.md` и не заменяют текущую проверку.
+Public React API и реальные content/state models описаны в [runtime contract](#react-runtime). Runtime experimental; исторический Figma status не является приёмкой пакета. D51 регистрирует отдельный исполняемый контракт ChatBubble; актуальное покрытие и границы приёмки — в [каталоге](../../docs/library/COMPONENT-CATALOG.md). Ранние результаты сохранены в `reports/2026-10-25-chat-bubble.md` и не заменяют текущую проверку.
 
 Handoff для Chat Bubble должен фиксировать:
 
@@ -435,7 +435,7 @@ Figma library7063:1570 ограничена Starter quota; два reference cont
 
 У ChatBubble десять цветовых назначений. Входящие и исходящие сообщения имеют отдельные цвета фона, текста и подписи вложения. Для ответа ИИ предусмотрены фон, текст и граница. Время сообщения использует общий цвет. Вложенные кнопки и аватар настраиваются отдельно.
 
-Текущая область проверки и оставшиеся ограничения — CHAT-BUBBLE-REVIEW (в исходниках SEDA, CHAT-BUBBLE-REVIEW.md). Статическая регистрация не закрывает visual/platform acceptance, транспорт, clipboard, storage или порядок сообщений в приложении.
+Текущая область проверки и оставшиеся ограничения — [CHAT-BUBBLE-REVIEW](../../docs/library/CHAT-BUBBLE-REVIEW.md). Статическая регистрация не закрывает visual/platform acceptance, транспорт, clipboard, storage или порядок сообщений в приложении.
 
 ## Проверка размеров и состояний в Lab
 

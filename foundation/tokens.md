@@ -63,7 +63,7 @@
 
 ### 2. Семантические роли
 
-Семантическая роль задаёт назначение, например фон приложения `surface/canvas`, цвет обычного текста `content/primary` или границу ошибки `feedback/error/indicator`. Каждый режим содержит 65 цветовых ролей в 12 группах. В [карте семантики](color-semantics.md) перечислены все назначения палитры и примеры сочетания состояний.
+Семантическая роль задаёт назначение, например фон приложения `surface/canvas`, цвет обычного текста `content/primary` или границу ошибки `feedback/error/indicator`. Каждый режим содержит 66 цветовых ролей в 12 группах. В [карте семантики](color-semantics.md) перечислены все назначения палитры и примеры сочетания состояний.
 
 Редактируйте общую роль, если изменение должно затронуть все связанные компоненты в выбранном режиме. Например, правка `field/fill/invalid` затронет ошибочные поля. Уведомление использует `feedback/error/fill`, а кнопка удаления — `action/destructive/fill/rest`.
 
@@ -77,6 +77,7 @@
 | `select/border/default` | `border/control/rest` | `--select-border-default` |
 | `select/border/error` | `feedback/error/indicator` | `--select-border-error` |
 | `select/surface/error` | `field/fill/invalid` | `--select-surface-error` |
+| `table/header/surface/default` | `surface/subtle` | `--table-header-surface-default` |
 
 Имя CSS-переменной задаёт сборка пакета. Например, из пути основной кнопки при экспорте исключается сегмент `solid`. Для проверки используйте цепочку источников в `packages/seda-ui/dist/profiles.json` и стили реального компонента.
 

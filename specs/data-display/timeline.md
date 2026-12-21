@@ -224,7 +224,7 @@ Timeline должен следовать [foundation/accessibility.md](../../fou
 | `timeline/connector/default` | Default connector. | `border/outline` |
 | `timeline/connector/completed` | Completed connector. | `selection/indicator` |
 | `timeline/connector/disabled` | Disabled connector. | `disabled/border` |
-| `timeline/point/default` | Default point. | `surface/inset` |
+| `timeline/point/default` | Фон обычной точки. | `surface/subtle` |
 | `timeline/point/current` | Current point. | `selection/indicator` |
 | `timeline/point/completed` | Completed point. | `selection/indicator` |
 | `timeline/point/error` | Error point. | `feedback/error/indicator` |

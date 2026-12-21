@@ -203,7 +203,7 @@ Chip должен следовать [foundation/accessibility.md](../../foundat
 | Component token | Роль | Semantic mapping |
 |---|---|---|
 | `chip/surface/default` | Surface для default Chip. | `color/transparent` |
-| `chip/surface/filled` | Surface для filled Chip. | `surface/inset` |
+| `chip/surface/filled` | Фон Chip в варианте `filled`. | `surface/subtle` |
 | `chip/surface/hover` | Hover surface. | `action/quiet/fill/hover` |
 | `chip/surface/active` | Active surface. | `action/quiet/fill/pressed` |
 | `chip/surface/selected` | Selected surface. | `selection/solid/fill` |

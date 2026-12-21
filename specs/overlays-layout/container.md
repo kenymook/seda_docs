@@ -11,7 +11,7 @@
 
 Историческая спецификация ниже одновременно описывает layout-ограничитель и визуальные варианты с интерактивными состояниями. Они не являются уже реализованным React API. Цветовая ветка `container` сама по себе не определяет геометрию или поведение.
 
-Обновление D55: экспериментальный неинтерактивный `Container` с выбором существующих surface и border имеет исполняемый контракт (в исходниках SEDA, CONTAINER-REVIEW.md). Он не задаёт ширину, отступы, радиус, интерактивность, выбранное состояние, divider или scrim и не реализует историческую матрицу Figma. Полная приёмка остаётся открытой; предложение ниже не добавляет отсутствующие props.
+Обновление D55: экспериментальный неинтерактивный `Container` с выбором существующих surface и border имеет [исполняемый контракт](../../docs/library/CONTAINER-REVIEW.md). Он не задаёт ширину, отступы, радиус, интерактивность, выбранное состояние, divider или scrim и не реализует историческую матрицу Figma. Полная приёмка остаётся открытой; предложение ниже не добавляет отсутствующие props.
 
 Обычные поверхности наследуют цвет через семантический `content/primary`, инверсная — через `content/inverse`; вложенный обычный Container снова использует `content/primary`. Проверка стандартной инверсной пары выполнена в двух темах; произвольное изменение цветовых токенов требует отдельной проверки контраста.
 
@@ -160,36 +160,45 @@ Figma component set: `Container`. Variants: 48.
 
 ## 8. Design Tokens
 
-Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`.
+Для страницы выберите `surface="page"`, для рабочей панели — `surface="base"`, для группы внутри неё — `surface="subtle"`. В Dark фон каждой следующей области светлее родительского. В Light вложенная группа чуть темнее белой панели.
+
+Варианты `raised` и `overlay` задают фон плавающего слоя. За наложение, тень и управление фокусом отвечает компонент, который открывает этот слой. Наведение и выбор относятся к вложенным контролам. См. [уровни поверхностей](../../foundation/elevation.md).
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
 | `container/surface/page` | Component token | `surface/canvas` |
 | `container/surface/base` | Component token | `surface/panel` |
-| `container/surface/subtle` | Component token | `surface/inset` |
+| `container/surface/subtle` | Component token | `surface/subtle` |
 | `container/surface/raised` | Component token | `surface/raised` |
 | `container/surface/overlay` | Component token | `surface/raised` |
 | `container/surface/inverse` | Component token | `surface/inverse` |
 | `container/border/default` | Component token | `border/outline` |
 | `container/border/subtle` | Component token | `border/divider` |
 | `container/border/strong` | Component token | `border/control/rest` |
-| `$collections/semantic/$modes/Light/container/neutral/default` | Component token | `color/black/5` |
-| `$collections/semantic/$modes/Light/container/neutral/hover` | Component token | `color/black/10` |
-| `$collections/semantic/$modes/Light/container/neutral/pressed` | Component token | `color/black/15` |
-| `$collections/semantic/$modes/Light/container/neutral/selected` | Component token | `color/black/20` |
-| `$collections/semantic/$modes/Light/container/subtle/default` | Component token | `color/neutral/5` |
-| `$collections/semantic/$modes/Light/container/subtle/hover` | Component token | `color/neutral/10` |
-| `$collections/semantic/$modes/Light/container/subtle/pressed` | Component token | `color/neutral/15` |
-| `$collections/semantic/$modes/Light/container/subtle/selected` | Component token | `color/neutral/20` |
-| `$collections/semantic/$modes/Light/container/brand/default` | Component token | `color/blue/50` |
-| `$collections/semantic/$modes/Light/container/brand/hover` | Component token | `color/blue/60` |
-| `$collections/semantic/$modes/Light/container/brand/pressed` | Component token | `color/blue/70` |
-| `$collections/semantic/$modes/Light/container/brand/selected` | Component token | `color/blue/15` |
-| `$collections/semantic/$modes/Light/container/accent/default` | Component token | `color/purple/50` |
-| `$collections/semantic/$modes/Light/container/accent/hover` | Component token | `color/purple/60` |
-| `$collections/semantic/$modes/Light/container/accent/pressed` | Component token | `color/purple/70` |
-| `$collections/semantic/$modes/Light/container/accent/selected` | Component token | `color/purple/10` |
-| `$collections/semantic/$modes/Light/container/info/default` | Component token | `color/blue/50` |
+
+### Исторические назначения
+
+Пути ниже относятся к прежней палитре Light. В текущем `tokens.json` их нет. В макете и коде используйте назначения из таблицы выше.
+
+| Прежний путь | Прежнее назначение | Прежняя ступень |
+| --- | --- | --- |
+| `$collections/semantic/$modes/Light/container/neutral/default` | Семантическая роль | `color/black/5` |
+| `$collections/semantic/$modes/Light/container/neutral/hover` | Семантическая роль | `color/black/10` |
+| `$collections/semantic/$modes/Light/container/neutral/pressed` | Семантическая роль | `color/black/15` |
+| `$collections/semantic/$modes/Light/container/neutral/selected` | Семантическая роль | `color/black/20` |
+| `$collections/semantic/$modes/Light/container/subtle/default` | Семантическая роль | `color/neutral/5` |
+| `$collections/semantic/$modes/Light/container/subtle/hover` | Семантическая роль | `color/neutral/10` |
+| `$collections/semantic/$modes/Light/container/subtle/pressed` | Семантическая роль | `color/neutral/15` |
+| `$collections/semantic/$modes/Light/container/subtle/selected` | Семантическая роль | `color/neutral/20` |
+| `$collections/semantic/$modes/Light/container/brand/default` | Семантическая роль | `color/blue/50` |
+| `$collections/semantic/$modes/Light/container/brand/hover` | Семантическая роль | `color/blue/60` |
+| `$collections/semantic/$modes/Light/container/brand/pressed` | Семантическая роль | `color/blue/70` |
+| `$collections/semantic/$modes/Light/container/brand/selected` | Семантическая роль | `color/blue/15` |
+| `$collections/semantic/$modes/Light/container/accent/default` | Семантическая роль | `color/purple/50` |
+| `$collections/semantic/$modes/Light/container/accent/hover` | Семантическая роль | `color/purple/60` |
+| `$collections/semantic/$modes/Light/container/accent/pressed` | Семантическая роль | `color/purple/70` |
+| `$collections/semantic/$modes/Light/container/accent/selected` | Семантическая роль | `color/purple/10` |
+| `$collections/semantic/$modes/Light/container/info/default` | Семантическая роль | `color/blue/50` |
 
 ### Token gaps
 

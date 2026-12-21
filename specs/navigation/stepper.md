@@ -183,7 +183,7 @@ Figma metadata фиксирует `activeStep: 2` как пример состо
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `stepper/indicator/upcoming` | Индикатор будущего шага | `surface/inset` |
+| `stepper/indicator/upcoming` | Индикатор будущего шага | `surface/subtle` |
 | `stepper/indicator/current` | Индикатор текущего шага | `selection/solid/fill` |
 | `stepper/indicator/completed` | Индикатор завершённого шага | `selection/solid/fill` |
 | `stepper/indicator/error` | Индикатор шага с ошибкой | `feedback/error/fill` |
