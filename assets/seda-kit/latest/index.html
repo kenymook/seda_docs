@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SEDA 0.2.12. Компоненты React, типы, токены, стили и инструкции для ИИ-агентов из одной сборки Lab.">
+  <title>SEDA 0.2.12 · Подключение дизайн-системы</title>
+  <link rel="alternate" type="text/plain" title="Инструкция для ИИ-агента" href="../0.2.12/llms.txt">
+  <link rel="stylesheet" href="../0.2.12/styles.css">
+  <style>
+    body.seda-provider { margin:0; background:var(--surface-canvas); color:var(--content-primary); font-size:var(--seda-type-body-default-size); line-height:var(--seda-type-body-default-line) }
+    main { max-width:45rem; margin:auto; padding:clamp(1.25rem, 5vw, 4rem) clamp(1rem, 5vw, 3rem); overflow-wrap:anywhere }
+    header, .logo, .actions, li a, footer { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem }
+    header, li a, footer { justify-content:space-between }
+    .logo { font-weight:var(--seda-type-label-default-weight); gap:.625rem }
+    .logo span { display:grid; place-items:center; color:var(--content-inverse); background:var(--surface-inverse); width:2rem; height:2rem; border-radius:50% }
+    h1 { font-size:var(--seda-type-display-medium-size); font-weight:var(--seda-type-display-medium-weight); line-height:var(--seda-type-display-medium-line); letter-spacing:var(--seda-type-display-medium-spacing); margin:2.25rem 0 .5rem }
+    h2 { font-size:var(--seda-type-heading-panel-size); line-height:var(--seda-type-heading-panel-line); font-weight:var(--seda-type-heading-panel-weight); margin:2.25rem 0 .75rem }
+    p { max-width:36rem; margin:0; color:var(--content-secondary); font-size:var(--seda-type-body-large-size); line-height:var(--seda-type-body-large-line) }
+    a { color:var(--link-rest); text-underline-offset:.22em }
+    a:hover { color:var(--link-hover) }
+    a:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px }
+    .actions { margin-top:1.5rem; gap:.625rem }
+    .actions a { text-decoration:none; height:auto; min-height:2.5rem; padding-block:.5rem; min-width:0; box-sizing:border-box }
+    code { font:var(--seda-type-code-default-size)/var(--seda-type-code-default-line) var(--seda-type-code-default-family) }
+    .command { display:block; padding:1rem; background:var(--surface-panel); border-radius:.5rem; border:1px solid var(--border-divider); user-select:all }
+    ul { margin:0; list-style:none; padding:0; border-block:1px solid var(--border-divider) }
+    li + li { border-top:1px solid var(--border-divider) }
+    li a { gap:.125rem 1rem; padding:.75rem 0; color:var(--content-primary); text-decoration:none }
+    li code { color:var(--content-secondary) }
+    li a:hover span { text-decoration:underline }
+    footer { margin-top:1.5rem; color:var(--content-secondary) }
+    footer a, header a { color:inherit }
+    @media (max-width:32rem) {
+      h1 { font-size:var(--seda-type-display-small-size); line-height:var(--seda-type-display-small-line); letter-spacing:var(--seda-type-display-small-spacing); margin-top:1.5rem }
+      li a { align-items:flex-start; flex-direction:column }
+      .actions a { flex-basis:100% }
+    }
+  </style>
+</head>
+<body class="seda-provider" data-seda-theme="dark" data-seda-size="m" data-seda-text-scale="100">
+  <main>
+    <header>
+      <div class="logo"><span aria-hidden="true">S</span>SEDA 0.2.12</div>
+      <a href="https://sedalab.kenymook.ru/">Открыть Lab ↗</a>
+    </header>
+    <h1>Подключение SEDA</h1>
+    <p>Компоненты React (62), типы TypeScript, токены и стили для обеих тем Lab. В архив входят инструменты CLI и MCP для ИИ-агента и примеры экранов с результатами проверок.</p>
+    <div class="actions">
+      <a class="seda-button" data-size="l" data-variant="primary" href="../0.2.12/seda-kit-0.2.12.zip" download>Скачать комплект · ZIP</a>
+      <a class="seda-button" data-size="l" data-variant="secondary" href="../0.2.12/llms.txt">Инструкция для агента</a>
+    </div>
+    <h2>Установка в проект с React 18+</h2>
+    <code class="command">npm install https://sedalab.kenymook.ru/assets/seda-kit/0.2.12/seda-ai-ui-0.2.12.tgz</code>
+    <h2>Файлы выпуска</h2>
+    <ul>
+      <li><a href="../0.2.12/seda-ai-ui-0.2.12.tgz" download><span>Пакет React с типами</span><code>@seda-ai/ui 0.2.12</code></a></li>
+      <li><a href="../0.2.12/component-catalog.json"><span>Каталог компонентов</span><code>component-catalog.json</code></a></li>
+      <li><a href="../0.2.12/tokens.json"><span>Токены</span><code>tokens.json</code></a></li>
+      <li><a href="../0.2.12/styles.css"><span>Светлая и тёмная темы</span><code>styles.css</code></a></li>
+      <li><a href="../0.2.12/benchmark.json"><span>Проверка экранов</span><code>benchmark.json</code></a></li>
+      <li><a href="../0.2.12/manifest.json"><span>Версии и контрольные суммы</span><code>manifest.json</code></a></li>
+      <li><a href="../0.2.12/seda-kit-0.2.12.zip.sha256"><span>Контрольная сумма ZIP</span><code>SHA-256</code></a></li>
+    </ul>
+    <footer><span>У версии 0.1.16 другой набор компонентов и токенов.</span><a href="https://seda-design-system.kenymook.chatgpt.site/releases/0.1.16/">Архив 0.1.16 и демо</a></footer>
+  </main>
+</body>
+</html>

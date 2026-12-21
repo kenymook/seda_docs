@@ -2,3 +2,4 @@
 assets/seda-kit/** -text
 assets/seda-lab/** -text
 tokens.json -text
+scripts/ai-index.html text eol=lf
