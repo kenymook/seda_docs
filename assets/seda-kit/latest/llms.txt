@@ -1,4 +1,13 @@
-# SEDA 0.3.0 · React и TypeScript
+# SEDA 0.4.0 · React и TypeScript
+
+## Выбор композиции
+
+Перед сборкой сверьте версию пакета с manifest.json и откройте `examples/ProductCompositions.tsx`. Для задач используйте WorkQueue, для прав команды — AccessReview. Обе композиции принимают данные приложения. Изменение прав в интерфейсе требует независимой проверки на сервере. CompositionStudio содержит демонстрационные данные и имитацию ошибок, исключите их из продукта.
+
+- Импортируйте WorkspaceDetail и useDataBrowser из `@seda-ai/ui/workspace`. Для рабочей области подключите `@seda-ai/ui/styles.css`. Для полноэкранного WorkspaceFrame дополнительно подключите `@seda-ai/ui/workspace.css`.
+- Для локального набора используйте одну цепочку поиска, сортировки, разбиения на страницы и выделения. Передавайте результат view.table в Table. Для серверной страницы эту цепочку выполняет сервер. В обоих случаях сохраняйте постоянный ключ строки и проверяйте границы массовой операции.
+- Состояния загрузки, пустого набора, отсутствия совпадений и ошибки с повтором различаются. При неудаче сохранения оставьте черновик и диалог открытыми. Проверьте возврат фокуса и сохранность выбора при изменении ширины панели в обеих темах.
+- Для настройки в Lab используйте только зарегистрированные компонент, размер, вариант, часть и совместимый токен. Пример запроса `Button M primary root: радиус border/radius/m`. Перед записью требуется подтверждение владельца. При отсутствии поддержки укажите Needs system review.
 
 В архиве откройте `examples/ProductCompositions.tsx`. Для экрана задач начните с WorkQueue. AppShell, DataTable, FilterBar, SettingsForm, Inspector, MasterDetail, SearchAndCommand и DialogOverlay можно использовать отдельно. Импортируйте функции из скопированного файла. Это примеры для продукта, они не входят в экспорты @seda-ai/ui. Оставьте хранение и права в приложении. После фильтрации не показывайте скрытый объект в инспекторе. Сброс возвращает фокус в поиск, Escape в диалоге отменяет несохранённый ввод.
 
@@ -6,17 +15,17 @@
 
 Совместимый комплект для SEDA AI Lab. Установите React и React DOM 18+ и единственную версию @seda-ai/ui. В составе есть типы TypeScript, токены для light и dark, CSS, компоненты (62), контракты, локальные инструменты и проверенный пример.
 
-- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/seda-kit-0.3.0.zip
-- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/seda-kit-0.3.0.zip.sha256
-- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/manifest.json
-- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/component-catalog.json
-- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/tokens.json
-- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/styles.css
-- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/benchmark.json
+- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-kit-0.4.0.zip
+- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-kit-0.4.0.zip.sha256
+- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/manifest.json
+- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/component-catalog.json
+- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/tokens.json
+- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/styles.css
+- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/benchmark.json
 
 ## Подключение
 
-npm install https://sedalab.kenymook.ru/assets/seda-kit/0.3.0/seda-ai-ui-0.3.0.tgz
+npm install https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-ai-ui-0.4.0.tgz
 
 Или установите локальный .tgz из распакованного комплекта. Импортируйте CSS один раз в точке входа приложения. Скопируйте examples/members.tsx рядом с ней.
 
@@ -38,10 +47,10 @@ export default function App() {
 
 1. Сверьте packageVersion в manifest.json с установленным пакетом. Для публичного API выбирайте записи runtime.status="exported". Проверьте типы свойства по dist/index.d.ts и описанию конкретного компонента.
 2. Из распакованного комплекта выполните в Node.js 22+
-   node scripts/agent-tools/seda-agent.mjs list --version 0.3.0
+   node scripts/agent-tools/seda-agent.mjs list --version 0.4.0
    node scripts/agent-tools/seda-agent.mjs describe TextField
    echo '{"label":"Name"}' | node scripts/agent-tools/seda-agent.mjs validate TextField --props -
-3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.3.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
+3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.4.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
 4. По умолчанию применяется профиль general. Для пилота формы настроек добавьте --profile settings-form. Только этот профиль требует управляемый TextField по правилу D07. Непроверенные типы и обработчики проверьте через tsc и в браузере.
 5. Соберите проект и повторите проверку в обеих темах. Для панели участников проверьте фильтр по имени и роли, пустой результат, сброс и порядок клавиатуры.
 
