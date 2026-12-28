@@ -6,7 +6,9 @@
   (() => {
     let theme = 'dark';
     try {
-      if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') theme = 'light';
+      if (document.querySelector('meta[name="seda-system"]')) {
+        theme = sessionStorage.getItem('seda-product-theme') === 'Dark' ? 'dark' : 'light';
+      } else if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') theme = 'light';
     } catch {}
     document.documentElement.dataset.theme = theme;
   })();
@@ -18,12 +20,12 @@
 </style>
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SEDA · Component Lab</title>
+    <title>SEDA · Лаборатория компонентов</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./owner.ea2d06c21e4fb01ec74a3141b72af6ceb5ae079600ee866daab1902287defe10.css">
+    <link rel="stylesheet" href="./owner.ac99eeecf34ba7e1b58b957c484f5918454e267c86e339aa772bf8f9bde1d5ea.css">
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./owner.3e80b11c5b06035978eeb52a1da81e4aabb8f7af74b399d6071675fd2356c6bf.js"></script>
+    <script type="module" src="./owner.fe25612d0b799c95d78fc3ca78d4aa713135e07605ee6648e1eb06893ffbe9d5.js"></script>
   </body>
 </html>

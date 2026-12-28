@@ -1,4 +1,26 @@
-# SEDA 0.4.0 · React и TypeScript
+# SEDA 0.5.0 · React и TypeScript
+
+## Какой комплект перед вами
+
+Для выпуска системы с version.json и theme.tsx проверьте номер выпуска и контрольную сумму библиотеки. Следуйте llms.txt из этого выпуска. Используйте один ProductTheme, сохраните пару theme.tsx и theme.css. Для базового комплекта без темы продукта используйте SedaProvider. Установите один экземпляр библиотеки.
+
+Проверьте, где в DOM открываются меню и диалоги. При использовании React-портала контейнер должен наследовать переменные активной темы. Сравните изменённый токен на кнопке и в открытом меню в обеих темах. Проверьте возврат фокуса по Escape.
+
+## Layout и выбор областей
+
+Собирайте экран в проекте продукта. Сначала определите основное действие и проверьте имеющуюся оболочку. Lab служит для проверки компонентов и настроек SEDA. Для списка с деталями внутри страницы используйте WorkspaceDetail. Для временного действия подойдёт Drawer или Modal.
+
+Для новой полноэкранной оболочки на десктопе проверьте наличие WorkspaceLayout в типах и экспортах установленного `@seda-ai/ui/workspace`. В версии 0.4.0 доступен WorkspaceFrame. Если WorkspaceLayout отсутствует, используйте доступную композицию и явно укажите ограничение.
+
+При наличии WorkspaceLayout подключите SedaProvider, `@seda-ai/ui/styles.css` и `@seda-ai/ui/workspace.css`. Ограничьте высоту родителя. Передайте основной контент в children, название в labels.main. Используйте header для общих действий, rail для разделов, navigation для навигации внутри раздела и inspector для деталей. Задайте labels.rail, labels.navigation и labels.inspector для переданных панелей. Неиспользуемые области опускайте. Оставьте базовые sizes, пока содержимое не потребует другого размера.
+
+Проверьте в светлой и тёмной темах Tab, Enter, сохранение фокуса и выбора при смене ширины и отсутствие пустой колонки при закрытии инспектора. Данные и сохранение принадлежат приложению. Не создавайте собственные копии компонентов, токены и внутренние CSS-переопределения. Неподдерживаемые требования отметьте как Needs system review.
+
+В комплекте есть examples/workspace.tsx и docs/LAYOUT.md. Для одной области используйте children. Для переключения разделов добавьте navigation, для постоянных свойств записи добавьте inspector. Вместе они дают три панели. В Lab эти варианты представлены отдельно в «Компоненты → Оболочки». App Shell настраивает сам Lab. Не подключайте Lab к приложению.
+
+Задание для проверки. Найдите Nova, откройте запись через Tab и Enter, измените команду, перейдите в «Доступ» и поменяйте роль. Вернитесь к проектам и убедитесь, что запрос, выбранная строка и её черновик сохранены. Скройте и верните инспектор с клавиатуры. Проверьте обе темы и запишите первую ошибку сборки, выдуманные имена и ручные исправления.
+
+Для Select учитывайте тип `string | string[]` у onValueChange. При одиночном выборе уточняйте `typeof value === 'string'` перед обновлением строкового состояния.
 
 ## Выбор композиции
 
@@ -15,17 +37,17 @@
 
 Совместимый комплект для SEDA AI Lab. Установите React и React DOM 18+ и единственную версию @seda-ai/ui. В составе есть типы TypeScript, токены для light и dark, CSS, компоненты (62), контракты, локальные инструменты и проверенный пример.
 
-- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-kit-0.4.0.zip
-- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-kit-0.4.0.zip.sha256
-- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/manifest.json
-- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/component-catalog.json
-- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/tokens.json
-- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/styles.css
-- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/benchmark.json
+- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/seda-kit-0.5.0.zip
+- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/seda-kit-0.5.0.zip.sha256
+- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/manifest.json
+- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/component-catalog.json
+- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/tokens.json
+- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/styles.css
+- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/benchmark.json
 
 ## Подключение
 
-npm install https://sedalab.kenymook.ru/assets/seda-kit/0.4.0/seda-ai-ui-0.4.0.tgz
+npm install https://sedalab.kenymook.ru/assets/seda-kit/0.5.0/seda-ai-ui-0.5.0.tgz
 
 Или установите локальный .tgz из распакованного комплекта. Импортируйте CSS один раз в точке входа приложения. Скопируйте examples/members.tsx рядом с ней.
 
@@ -47,10 +69,10 @@ export default function App() {
 
 1. Сверьте packageVersion в manifest.json с установленным пакетом. Для публичного API выбирайте записи runtime.status="exported". Проверьте типы свойства по dist/index.d.ts и описанию конкретного компонента.
 2. Из распакованного комплекта выполните в Node.js 22+
-   node scripts/agent-tools/seda-agent.mjs list --version 0.4.0
+   node scripts/agent-tools/seda-agent.mjs list --version 0.5.0
    node scripts/agent-tools/seda-agent.mjs describe TextField
    echo '{"label":"Name"}' | node scripts/agent-tools/seda-agent.mjs validate TextField --props -
-3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.4.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
+3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.5.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
 4. По умолчанию применяется профиль general. Для пилота формы настроек добавьте --profile settings-form. Только этот профиль требует управляемый TextField по правилу D07. Непроверенные типы и обработчики проверьте через tsc и в браузере.
 5. Соберите проект и повторите проверку в обеих темах. Для панели участников проверьте фильтр по имени и роли, пустой результат, сброс и порядок клавиатуры.
 
@@ -58,7 +80,7 @@ export default function App() {
 
 **Поиск по списку.** Для локального фильтра задайте `Search` свойства `mode="filter"`, `label`, `labels`, `query` и `onQueryChange`. Фильтруйте данные в приложении. Передайте число видимых записей в `resultCount`, а идентификатор контейнера выдачи — в `resultsId`. Сохраните контейнер и при пустой выдаче. Внутри покажите `EmptyState` с `reason="no-results"`, заголовком `title` и `primaryAction={{ label: 'Сбросить поиск', onAction: resetSearch }}`. В `resetSearch` очистите запрос и вызовите `search.current?.focus()`, где `search` — ссылка на поле `Search`.
 
-**Подтверждение для одной записи.** При открытии запомните идентификатор записи и `event.currentTarget` нажатой кнопки. Для `Modal` берите `title` и содержимое из одной выбранной записи. Передайте `open`, `onOpenChange`, `closeLabel` и `closeOnEscape`. Направьте `initialFocusRef` на «Отмена», а `returnFocusRef` — на кнопку открытия. При закрытии очистите выбор. Изменяйте статус только по идентификатору и только при подтверждении. Откройте вторую запись с клавиатуры, проверьте заголовок и текст, нажмите Escape и проверьте возврат фокуса. Повторно откройте и подтвердите. Статус первой записи должен сохраниться.
+**Подтверждение для одной записи.** При открытии запомните идентификатор записи и `event.currentTarget` нажатой кнопки. Для `Modal` берите `title` и содержимое из одной выбранной записи. Передайте `open`, `onOpenChange`, `closeLabel` и `closeOnEscape`. Для `variant="confirmation"` и `variant="alert"` задайте непустой `description` даже при `open={false}`. У этих вариантов оставьте модальный режим и запретите закрытие по нажатию на фон. Проверьте первый рендер в браузере до открытия окна. Направьте `initialFocusRef` на «Отмена», а `returnFocusRef` — на кнопку открытия. При закрытии очистите выбор. Изменяйте статус только по идентификатору и только при подтверждении. Откройте вторую запись с клавиатуры, проверьте заголовок и текст, нажмите Escape и проверьте возврат фокуса. Повторно откройте и подтвердите. Статус первой записи должен сохраниться.
 
 **Настройки уведомлений.** Храните сохранённые настройки отдельно от черновика. Для `Toggle` используйте `checked` и `onCheckedChange`. Для `TextField` с `type="email"` задайте `disabled={!draft.enabled}` и `required={draft.enabled}`. Проверяйте адрес только при включённых уведомлениях. Если при отправке формы адрес некорректен, задайте `state="error"`, передайте `errorText` и переведите фокус в поле. После успешного сохранения обновите сохранённую копию. Измените адрес и переключатель ещё раз, нажмите «Отменить» (`Button type="button"`) и проверьте восстановление обоих последних сохранённых значений.
 

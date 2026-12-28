@@ -3,7 +3,9 @@
   (() => {
     let theme = 'dark';
     try {
-      if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') theme = 'light';
+      if (document.querySelector('meta[name="seda-system"]')) {
+        theme = sessionStorage.getItem('seda-product-theme') === 'Dark' ? 'dark' : 'light';
+      } else if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') theme = 'light';
     } catch {}
     document.documentElement.dataset.theme = theme;
   })();
@@ -13,4 +15,4 @@
   html[data-theme=light] {color-scheme:light;background:#F8F8F9;color:#0A0A0B}
   .studio-access-pending,.shared-design-loading {display:grid;place-items:center;min-height:100dvh;font:0.875rem/1.5 Inter,system-ui,sans-serif}
 </style>
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>SEDA · Выпуски — UX-прототип</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./release-preview.dc4e1e3907ee3f0f4fff4bfe1e0a0752057e70230aaa632bb0b29ef6091577bc.css"></head><body><div id="root"></div><script type="module" src="./release-preview.48f9e3cb4b0cd2ed728c719595d5bc7b21aac827b86036e4a5743f39cd5ef523.js"></script></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SEDA · Выпуски — UX-прототип</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./release-preview.0ba722ef11b1d193c8b52c2edb816181245b99201cd531d191b0dc33b8b3a2cf.css"></head><body><div id="root"></div><script type="module" src="./release-preview.e67d5d82742ddeea0be5f6bd4a498c0d5047ea2d8100392f331c6da9222997e4.js"></script></body></html>
