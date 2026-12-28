@@ -53,24 +53,49 @@ assert.equal(benchmark.summary.manualEdits.total,0)
 assert.ok(bytes(kit+files.guide).includes(manifest.baseUrl+'/'+files.package))
 const sync=process.argv.includes('--write')
 const updates=[]
-// Caddy serves this file at /. Only the two asset URLs change on the
-// way out of the Lab directory. Links and the no-script fallback stay intact.
+// Caddy serves this file at /. Keep old browser-local deep links on the
+// original origin without treating them as routes into a server account.
 const home='portal/component-lab/index.html'
+const product='/api/product/'
+const bridge=`<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>SEDA · Дизайн-системы</title>
+    <link rel="icon" href="data:,">
+    <script>
+      const query = new URLSearchParams(location.search)
+      const path = query.has('view') ? '/assets/seda-lab/welcome.html'
+        : query.has('area') || query.has('component') ? '/assets/seda-lab/tokens.html'
+        : '${product}'
+      location.replace(path + location.search + location.hash)
+    </script>
+  </head>
+  <body>
+    <main>
+      <a href="${product}">Открыть SEDA</a>
+      <a href="/assets/seda-lab/welcome.html?view=systems">Черновики в этом браузере</a>
+      <a href="/assets/seda-kit/latest/">Библиотека и инструкции</a>
+    </main>
+  </body>
+</html>
+`
+if(!existsSync(join(root,home))||bytes(home).toString()!==bridge)updates.push([home,bridge])
 const publicPaths=new Set()
 if(['welcome.html','personal.html'].some(page=>lock.files[lab+page]||existsSync(join(root,lab+page)))){
   for(const [page,entry] of [['welcome.html','welcome'],['personal.html','tokens']]){
     assert.ok(lock.files[lab+page],page)
     publicPaths.add(lab+page)
-    let html=bytes(lab+page).toString()
+    const html=bytes(lab+page).toString()
     for(const [ext,attr] of [['js','src'],['css','href']]){
       const file=html.match(new RegExp(attr+'="\\./('+entry+'\\.[a-f0-9]{64}\\.'+ext+')"'))?.[1]
       assert.ok(file&&lock.files[lab+file]&&file===entry+'.'+lock.files[lab+file]+'.'+ext,page+' '+ext)
       publicPaths.add(lab+file)
-      html=html.replace(attr+'="./'+file+'"',attr+'="/'+lab+file+'"')
     }
     if(page==='welcome.html'){
       assert.match(html,/<noscript>[\s\S]*?<a\b[^>]*href="\/assets\/seda-lab\/[^"]*"[\s\S]*?<\/noscript>/)
-      if(!existsSync(join(root,home))||bytes(home).toString()!==html)updates.push([home,html])
     }
   }
 }
@@ -124,10 +149,10 @@ if(process.argv.includes('--live')){
   const site='https://seda-design-system.kenymook.chatgpt.site/'
   const url='https://sedalab.kenymook.ru/'
   assert.equal(JSON.parse(await get(url+lab+'release.json')).labBuild,release.labBuild)
-  if(publicPaths.size){
-    assert.equal(digest(await get(url)),digest(bytes(home)),url)
-    for(const path of publicPaths)assert.equal(digest(await get(url+path)),lock.files[path],path)
-  }
+  assert.equal(digest(await get(url)),digest(bytes(home)),url)
+  const entry=(await get(new URL(product,url))).toString()
+  assert.ok(entry.includes('src="'+product+'app.js"')&&entry.includes('href="'+product+'app.css"'),'Product entry missing')
+  for(const path of publicPaths)assert.equal(digest(await get(url+path)),lock.files[path],path)
   for(const file of ['manifest.json',...Object.values(files),manifest.archive,manifest.archive+'.sha256']){
     for(const base of [site,url+kit,site+'releases/'+v+'/']){
       assert.equal(digest(await get(base+file)),digest(bytes(kit+file)),base+file)

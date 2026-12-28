@@ -5,8 +5,29 @@ import {createHash} from 'node:crypto'
 import {readFileSync as read,writeFileSync as write,mkdirSync,mkdtempSync,rmSync,copyFileSync,readdirSync} from 'node:fs'
 import {join,dirname,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
+import {runInNewContext} from 'node:vm'
 const root=resolve(import.meta.dirname,'..')
 const lock=JSON.parse(read(join(root,'scripts/seda-release-lock.json')))
+test('the public entry routes into the product and preserves legacy draft and editor links',()=>{
+  const landing=read(join(root,'portal/component-lab/index.html'),'utf8')
+  assert.match(landing,/<a href="\/api\/product\/">/)
+  assert.match(landing,/<a href="\/assets\/seda-lab\/welcome\.html\?view=systems">/)
+  const script=landing.match(/<script>([\s\S]+?)<\/script>/)?.[1]
+  assert.ok(script)
+  for(const [search,hash,expected] of [
+    ['','','/api/product/'],
+    ['?src=team%20one','#start','/api/product/'],
+    ['?next=//example.com','','/api/product/'],
+    ['?view=systems','','/assets/seda-lab/welcome.html'],
+    ['?view=overview&draft=d1&area=foundation','#draft','/assets/seda-lab/welcome.html'],
+    ['?area=components&component=table','#column','/assets/seda-lab/tokens.html'],
+    ['?component=button','','/assets/seda-lab/tokens.html']
+  ]){
+    const calls=[]
+    runInNewContext(script,{URLSearchParams,location:{search,hash,replace:path=>calls.push(path)}})
+    assert.deepEqual(calls,[expected+search+hash])
+  }
+})
 test('rejects drift in a staged release and repairs only generated aliases and docs',t=>{
   const dir=mkdtempSync(join(tmpdir(),'seda-consistency-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
@@ -40,10 +61,7 @@ test('rejects drift in a staged release and repairs only generated aliases and d
     write(join(dir,'scripts/seda-release-lock.json'),JSON.stringify(staged))
     run('--write')
   }
-  const landing=read(join(dir,home),'utf8')
-  assert.match(landing,/src="\/assets\/seda-lab\/welcome\.[a-f0-9]{64}\.js"/)
-  assert.match(landing,/href="\/assets\/seda-lab\/welcome\.[a-f0-9]{64}\.css"/)
-  assert.equal(landing,read(join(dir,welcome),'utf8').replaceAll('"./welcome.','"/assets/seda-lab/welcome.'))
+  assert.equal(read(join(dir,home),'utf8'),read(join(root,home),'utf8'))
   const paths=[release,docs,latest+'llms.txt','tokens.json','assets/seda-lab/tokens.html',
     home,welcome,personal,'assets/seda-kit/'+lock.version+'/seda-kit-'+lock.version+'.zip']
   for(const path of paths){

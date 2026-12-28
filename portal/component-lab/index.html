@@ -1,30 +1,24 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark light">
-    <title>SEDA · Дизайн-система для React</title>
-    <meta name="description" content="Подберите цвета, настройте компоненты SEDA и перенесите тему в свой проект на React. Попробуйте редактор без регистрации.">
+    <meta name="color-scheme" content="light dark">
+    <title>SEDA · Дизайн-системы</title>
     <link rel="icon" href="data:,">
     <script>
-      try {
-        if(sessionStorage.getItem('seda-lab-selection-v1:theme')==='Light') document.documentElement.dataset.theme='light'
-      } catch {}
-      const query=new URLSearchParams(location.search)
-      if(!query.has('view') && (query.has('area')||query.has('component')))
-        location.replace('/assets/seda-lab/tokens.html'+location.search+location.hash)
+      const query = new URLSearchParams(location.search)
+      const path = query.has('view') ? '/assets/seda-lab/welcome.html'
+        : query.has('area') || query.has('component') ? '/assets/seda-lab/tokens.html'
+        : '/api/product/'
+      location.replace(path + location.search + location.hash)
     </script>
-    <style>
-      html[data-theme=dark]{color-scheme:dark;background:#0b0b0c;color:#f8f8f9}
-      html[data-theme=light]{color-scheme:light;background:#f8f8f9;color:#0b0b0c}
-      .welcome-boot{padding:2rem;font:1rem system-ui}a{color:inherit}
-    </style>
-    <link rel="stylesheet" href="/assets/seda-lab/welcome.a2751ea050336c725794f5dbe176aebd0138b6b12fd9edd7d989654e7249a23a.css">
   </head>
   <body>
-    <div id="root"><div class="welcome-boot">SEDA</div></div>
-    <noscript>Включите JavaScript для работы с редактором. <a href="/assets/seda-lab/tokens.html?area=components">Открыть Lab</a> · <a href="/assets/seda-kit/latest/">Библиотека и инструкции</a></noscript>
-    <script type="module" src="/assets/seda-lab/welcome.e7c6c40c4f849f6d08f30c4146bfecf2d3f85683caab1883ff12e1ee16c1face.js"></script>
+    <main>
+      <a href="/api/product/">Открыть SEDA</a>
+      <a href="/assets/seda-lab/welcome.html?view=systems">Черновики в этом браузере</a>
+      <a href="/assets/seda-kit/latest/">Библиотека и инструкции</a>
+    </main>
   </body>
 </html>
