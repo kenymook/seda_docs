@@ -1,5 +1,6 @@
 # Keep published checksums stable on Windows.
 assets/seda-kit/** -text
 assets/seda-lab/** -text
+portal/component-lab/index.html -text
 tokens.json -text
 scripts/ai-index.html text eol=lf

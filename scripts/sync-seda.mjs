@@ -53,6 +53,27 @@ assert.equal(benchmark.summary.manualEdits.total,0)
 assert.ok(bytes(kit+files.guide).includes(manifest.baseUrl+'/'+files.package))
 const sync=process.argv.includes('--write')
 const updates=[]
+// Caddy serves this file at /. Only the two asset URLs change on the
+// way out of the Lab directory. Links and the no-script fallback stay intact.
+const home='portal/component-lab/index.html'
+const publicPaths=new Set()
+if(['welcome.html','personal.html'].some(page=>lock.files[lab+page]||existsSync(join(root,lab+page)))){
+  for(const [page,entry] of [['welcome.html','welcome'],['personal.html','tokens']]){
+    assert.ok(lock.files[lab+page],page)
+    publicPaths.add(lab+page)
+    let html=bytes(lab+page).toString()
+    for(const [ext,attr] of [['js','src'],['css','href']]){
+      const file=html.match(new RegExp(attr+'="\\./('+entry+'\\.[a-f0-9]{64}\\.'+ext+')"'))?.[1]
+      assert.ok(file&&lock.files[lab+file]&&file===entry+'.'+lock.files[lab+file]+'.'+ext,page+' '+ext)
+      publicPaths.add(lab+file)
+      html=html.replace(attr+'="./'+file+'"',attr+'="/'+lab+file+'"')
+    }
+    if(page==='welcome.html'){
+      assert.match(html,/<noscript>[\s\S]*?<a\b[^>]*href="\/assets\/seda-lab\/[^"]*"[\s\S]*?<\/noscript>/)
+      if(!existsSync(join(root,home))||bytes(home).toString()!==html)updates.push([home,html])
+    }
+  }
+}
 // The stable path serves clients whose network cannot reach the remote manifest directly.
 const latest='assets/seda-kit/latest/'
 for(const name of ['manifest.json',files.guide,files.catalog,files.tokens,files.benchmark,files.stylesheet]){
@@ -103,6 +124,10 @@ if(process.argv.includes('--live')){
   const site='https://seda-design-system.kenymook.chatgpt.site/'
   const url='https://sedalab.kenymook.ru/'
   assert.equal(JSON.parse(await get(url+lab+'release.json')).labBuild,release.labBuild)
+  if(publicPaths.size){
+    assert.equal(digest(await get(url)),digest(bytes(home)),url)
+    for(const path of publicPaths)assert.equal(digest(await get(url+path)),lock.files[path],path)
+  }
   for(const file of ['manifest.json',...Object.values(files),manifest.archive,manifest.archive+'.sha256']){
     for(const base of [site,url+kit,site+'releases/'+v+'/']){
       assert.equal(digest(await get(base+file)),digest(bytes(kit+file)),base+file)

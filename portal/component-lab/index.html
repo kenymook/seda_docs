@@ -4,18 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
-    <script>try { if (sessionStorage.getItem('seda-lab-selection-v1:theme') === 'Light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+    <title>SEDA · Дизайн-система для React</title>
+    <meta name="description" content="Подберите цвета, настройте компоненты SEDA и перенесите тему в свой проект на React. Попробуйте редактор без регистрации.">
+    <link rel="icon" href="data:,">
+    <script>
+      try {
+        if(sessionStorage.getItem('seda-lab-selection-v1:theme')==='Light') document.documentElement.dataset.theme='light'
+      } catch {}
+      const query=new URLSearchParams(location.search)
+      if(!query.has('view') && (query.has('area')||query.has('component')))
+        location.replace('/assets/seda-lab/tokens.html'+location.search+location.hash)
+    </script>
     <style>
-      html[data-theme=dark]{color-scheme:dark;background:#0a0a0b;color:#f8f8f9}
-      html[data-theme=light]{color-scheme:light;background:#f8f8f9;color:#0a0a0b}
-      a{color:inherit}
+      html[data-theme=dark]{color-scheme:dark;background:#0b0b0c;color:#f8f8f9}
+      html[data-theme=light]{color-scheme:light;background:#f8f8f9;color:#0b0b0c}
+      .welcome-boot{padding:2rem;font:1rem system-ui}a{color:inherit}
     </style>
-    <link rel="icon" href="data:," />
-    <title>SEDA Lab</title>
-    <script>location.replace('/assets/seda-lab/' + location.search + location.hash)</script>
-    <noscript><meta http-equiv="refresh" content="0;url=/assets/seda-lab/"></noscript>
+    <link rel="stylesheet" href="/assets/seda-lab/welcome.a2751ea050336c725794f5dbe176aebd0138b6b12fd9edd7d989654e7249a23a.css">
   </head>
   <body>
-    <noscript><a href="/assets/seda-lab/">Открыть SEDA Lab</a></noscript>
+    <div id="root"><div class="welcome-boot">SEDA</div></div>
+    <noscript>Включите JavaScript для работы с редактором. <a href="/assets/seda-lab/tokens.html?area=components">Открыть Lab</a> · <a href="/assets/seda-kit/latest/">Библиотека и инструкции</a></noscript>
+    <script type="module" src="/assets/seda-lab/welcome.e7c6c40c4f849f6d08f30c4146bfecf2d3f85683caab1883ff12e1ee16c1face.js"></script>
   </body>
 </html>

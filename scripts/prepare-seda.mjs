@@ -38,6 +38,12 @@ for(const {path,sha256} of meta.artifacts){
   staged.set(lab+path,data)
 }
 assert(staged.has(lab+'tokens.html')&&[...staged.keys()].some(k=>k.startsWith(lab+'chunks/')))
+// The public entry and its local editor ship together. Never leave an old
+// welcome page pointing at assets outside the active release lock.
+const publicPages=[lab+'welcome.html',lab+'personal.html']
+if(publicPages.some(path=>staged.has(path)||existsSync(join(root,path)))){
+  for(const path of publicPages)assert(staged.has(path),'Missing public entry: '+path)
+}
 const lock={version,files:Object.fromEntries([...staged].map(([path,data])=>[path,hash(data)]))}
 write(join(root,'scripts/seda-release-lock.json'),JSON.stringify(lock,null,2)+'\n')
 const current=JSON.parse(read(join(root,lab+'release.json')))

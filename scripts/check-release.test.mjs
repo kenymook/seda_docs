@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync,spawnSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
 import {readFileSync as read,writeFileSync as write,mkdirSync,mkdtempSync,rmSync,copyFileSync,readdirSync} from 'node:fs'
 import {join,dirname,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
@@ -12,8 +13,10 @@ test('rejects drift in a staged release and repairs only generated aliases and d
   const latest='assets/seda-kit/latest/'
   const docs='ai-readiness/README.md'
   const release='assets/seda-lab/release.json'
+  const home='portal/component-lab/index.html'
+  const welcome='assets/seda-lab/welcome.html',personal='assets/seda-lab/personal.html'
   for(const path of [...Object.keys(lock.files),...readdirSync(join(root,latest)).map(name=>latest+name),
-    release,docs,'foundation/components.md','scripts/sync-seda.mjs','scripts/seda-release-lock.json','scripts/ai-index.html','tokens.json']){
+    home,release,docs,'foundation/components.md','scripts/sync-seda.mjs','scripts/seda-release-lock.json','scripts/ai-index.html','tokens.json']){
     const file=join(dir,path)
     mkdirSync(dirname(file),{recursive:true})
     copyFileSync(join(root,path),file)
@@ -21,14 +24,34 @@ test('rejects drift in a staged release and repairs only generated aliases and d
   const script=join(dir,'scripts/sync-seda.mjs')
   const run=(...args)=>execFileSync(process.execPath,[script,...args],{cwd:dir})
   run()
+  // Exercise the first upgrade even when testing from a previous Lab release.
+  if(!lock.files[welcome]){
+    const staged=structuredClone(lock)
+    const put=(path,data)=>{
+      staged.files[path]=createHash('sha256').update(data).digest('hex')
+      write(join(dir,path),data)
+    }
+    const tokens=read(join(dir,'assets/seda-lab/tokens.html'),'utf8').replace(/<script [^>]*id="studio-pages">.*?<\/script>/,'')
+    put(personal,tokens)
+    for(const file of tokens.matchAll(/\.\/(tokens\.[a-f0-9]{64}\.(?:css|js))"/g)){
+      put('assets/seda-lab/'+file[1].replace('tokens.','welcome.'),read(join(dir,'assets/seda-lab',file[1])))
+    }
+    put(welcome,tokens.replaceAll('./tokens.','./welcome.')+'<noscript><a href="/assets/seda-lab/">Lab</a></noscript>')
+    write(join(dir,'scripts/seda-release-lock.json'),JSON.stringify(staged))
+    run('--write')
+  }
+  const landing=read(join(dir,home),'utf8')
+  assert.match(landing,/src="\/assets\/seda-lab\/welcome\.[a-f0-9]{64}\.js"/)
+  assert.match(landing,/href="\/assets\/seda-lab\/welcome\.[a-f0-9]{64}\.css"/)
+  assert.equal(landing,read(join(dir,welcome),'utf8').replaceAll('"./welcome.','"/assets/seda-lab/welcome.'))
   const paths=[release,docs,latest+'llms.txt','tokens.json','assets/seda-lab/tokens.html',
-    'assets/seda-kit/'+lock.version+'/seda-kit-'+lock.version+'.zip']
+    home,welcome,personal,'assets/seda-kit/'+lock.version+'/seda-kit-'+lock.version+'.zip']
   for(const path of paths){
     const file=join(dir,path),original=read(file)
     const replace=path===release||path===docs
     write(file,replace?original.toString().replaceAll(lock.version,'9.9.9'):'stale')
     assert.equal(spawnSync(process.execPath,[script],{cwd:dir}).status,1,path)
-    if([docs,latest+'llms.txt','tokens.json'].includes(path)){
+    if([home,docs,latest+'llms.txt','tokens.json'].includes(path)){
       run('--write')
       assert(read(file).equals(original),path)
     }else{
