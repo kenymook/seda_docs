@@ -153,6 +153,16 @@ if(process.argv.includes('--live')){
   const entry=(await get(new URL(product,url))).toString()
   assert.ok(entry.includes('src="'+product+'app.js"')&&entry.includes('href="'+product+'app.css"'),'Product entry missing')
   for(const path of publicPaths)assert.equal(digest(await get(url+path)),lock.files[path],path)
+  const editor=bytes(lab+'tokens.html')
+  assert.equal(digest(await get(url+lab+'tokens.html?area=opacity')),digest(editor),'Direct Lab bookmark')
+  for(const ext of ['css','js']){
+    const name=editor.toString().match(new RegExp('tokens\\.[a-f0-9]{64}\\.'+ext))?.[0]
+    assert.ok(name,'Missing editor '+ext)
+    const expected=digest(bytes(lab+name))
+    for(const base of [url+lab,new URL(product+lab,url).href]){
+      assert.equal(digest(await get(base+name)),expected,base+name)
+    }
+  }
   for(const file of ['manifest.json',...Object.values(files),manifest.archive,manifest.archive+'.sha256']){
     for(const base of [site,url+kit,site+'releases/'+v+'/']){
       assert.equal(digest(await get(base+file)),digest(bytes(kit+file)),base+file)
