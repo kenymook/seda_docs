@@ -240,9 +240,9 @@ Button Group использует тот же размерный словарь,
 | `button-group/item/surface/hover` | Фон item при hover. | `action/secondary/fill/hover` |
 | `button-group/item/surface/pressed` | Фон item при нажатии. | `action/secondary/fill/pressed` |
 | `button-group/item/surface/disabled` | Фон disabled item. | `disabled/fill` |
-| `button-group/item/foreground/default` | Текст item по умолчанию. | `content/primary` |
-| `button-group/item/foreground/hover` | Текст item при hover. | `content/primary` |
-| `button-group/item/foreground/pressed` | Текст item при нажатии. | `content/primary` |
+| `button-group/item/foreground/default` | Текст элемента в покое. | `action/secondary/content` |
+| `button-group/item/foreground/hover` | Текст элемента при наведении. | `action/secondary/content` |
+| `button-group/item/foreground/pressed` | Текст элемента при нажатии. | `action/secondary/content` |
 | `button-group/item/foreground/disabled` | Текст disabled item. | `disabled/content` |
 | `button-group/item/icon/default` | Иконка item по умолчанию. | `content/icon` |
 | `button-group/item/icon/hover` | Иконка item при hover. | `content/primary` |

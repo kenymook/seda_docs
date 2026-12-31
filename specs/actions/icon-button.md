@@ -213,6 +213,8 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 
 ### Primary
 
+У IconButton и Button с вариантом `primary` совпадают заливки состояний и цвет содержимого. Сохраняйте один цвет иконки при наведении и нажатии. Внутренний край остаётся цвета заливки покоя. Проверяйте его на окружающей поверхности, а иконку на текущей заливке кнопки. Индикатор фокуса с клавиатуры остаётся самостоятельным.
+
 | Component token | Роль | Semantic token |
 |---|---|---|
 | `icon-button/primary/surface/default` | Фон primary default. | `action/primary/fill/rest` |
@@ -224,8 +226,8 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 | `icon-button/primary/foreground/disabled` | Иконка primary disabled. | `disabled/content` |
 | `icon-button/primary/foreground/loading` | Иконка/spinner primary loading. | `action/primary/content` |
 | `icon-button/primary/border/default` | Border primary default. | `action/primary/fill/rest` |
-| `icon-button/primary/border/hover` | Border primary hover. | `action/primary/fill/hover` |
-| `icon-button/primary/border/pressed` | Border primary pressed. | `action/primary/fill/pressed` |
+| `icon-button/primary/border/hover` | Край при наведении. | `action/primary/fill/rest` |
+| `icon-button/primary/border/pressed` | Край при нажатии. | `action/primary/fill/rest` |
 | `icon-button/primary/border/disabled` | Border primary disabled. | `disabled/border` |
 | `icon-button/primary/border/loading` | Border primary loading. | `action/primary/fill/rest` |
 

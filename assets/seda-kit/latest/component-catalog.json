@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.11.0",
-    "tokensSha256": "c700c743d4e25aeda0e5e2afedbf871e355de577d9c354cdfbb5abbe4eb23b66",
-    "inventorySha256": "e140816e6504b6cf6d7d86381891275784e875fb60ac2c1cde3f2f8d76026ab5",
+    "packageVersion": "0.11.1",
+    "tokensSha256": "02c8bead3255fe034bdb79fa106206f1b641e824cded755911d7a5d058b059b0",
+    "inventorySha256": "6d0f33f0da9abad0078d009fded418040887b4b6827dbb58fb4eedb63b8761c6",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "bfa723a6095cf6a4f58cd3d65ef06bf230bba87f0214f215ec1943dc08011787",
@@ -1354,7 +1354,7 @@
         "title": "Button",
         "path": "specs/actions/button.md",
         "authoredStatus": "ready",
-        "sha256": "58f77f1a593a4b10d19b8fcf887dfa206987e290b72fd76d514080f11217f502",
+        "sha256": "bb9c64b706318b5d1cf47c6e225de71e8c867d70be5ab3147caf9b802866008e",
         "status": "present"
       },
       "runtime": {
@@ -1807,7 +1807,7 @@
         "title": "Button Group",
         "path": "specs/actions/button-group.md",
         "authoredStatus": "ready",
-        "sha256": "b1261b1e10b1cef628e3a711d0785258ac49000ea91807486956a280e2760060",
+        "sha256": "6a6514177297ad86c1719b966ab5373fc44c6dc837752a371691ffaa51ec181d",
         "status": "present"
       },
       "runtime": {
@@ -2912,8 +2912,8 @@
         "id": "chat-composer",
         "title": "ChatComposer",
         "path": "specs/inputs/chat-composer.md",
-        "authoredStatus": null,
-        "sha256": "76854d55f7ce8031ef07ba5fe95e926befba99561fdded3c37b3bbd3b0631260",
+        "authoredStatus": "Кандидат на приёмку",
+        "sha256": "9fd60840a6ea28c0951f0fc62c22a82a7dcb3f6f90f9d20620adfd5fbe695532",
         "status": "present"
       },
       "runtime": {
@@ -3264,7 +3264,7 @@
         "title": "Chip",
         "path": "specs/data-display/chip.md",
         "authoredStatus": "experimental runtime; полная приёмка не завершена",
-        "sha256": "ec78f5730e57a8a9015e6453a2ea493114033e6530def08d1d6e4216a3518774",
+        "sha256": "93c73dc8e8eca66dc51a37717df42a21c012e5cd1ae75c08c1ad48e9706b97d2",
         "status": "present"
       },
       "runtime": {
@@ -3912,7 +3912,7 @@
         "title": "CommandBar",
         "path": "specs/actions/command-bar.md",
         "authoredStatus": "needs-review",
-        "sha256": "ff56ddd45983296a17ba381db8753964f2c779c86fc1aa7b8f9a277052165d19",
+        "sha256": "d37a4cb0ff2a8c53d300a61bab32933ccdf696bd32b479958e2b73bd5870cc66",
         "status": "present"
       },
       "runtime": {
@@ -5812,7 +5812,7 @@
         "title": "EditableText",
         "path": "specs/inputs/editable-text.md",
         "authoredStatus": "needs-review",
-        "sha256": "54b9a55208707f8e8e568d23384800a6535ebeb783a01ac60fe158927cefcc40",
+        "sha256": "c4372b269f7a3e1959df056a92ccfe86dab44429160a84e208b1c764a04a5be1",
         "status": "present"
       },
       "runtime": {
@@ -6939,7 +6939,7 @@
         "title": "Icon Button",
         "path": "specs/actions/icon-button.md",
         "authoredStatus": "ready",
-        "sha256": "96e6b85cbb96d1c0c577022ef17169d556168e807beb204a6cd0c2c1a4dc18e4",
+        "sha256": "7625ba53a9caeadad55ad0b645d60fc1b3739e661917e5ed37eac5f236b12ef6",
         "status": "present"
       },
       "runtime": {
@@ -7159,7 +7159,7 @@
         "title": "InlineToolbar",
         "path": "specs/overlays-layout/inline-toolbar.md",
         "authoredStatus": "experimental",
-        "sha256": "891008c2755730622b6fa1bc9aef2908d7c360b9e93b610ab8f85c26cf06d27a",
+        "sha256": "39ce87b9e5f265ef97410b837cb597d86fe35a305272d91257f31ca920af4bbc",
         "status": "present"
       },
       "runtime": {
@@ -7865,8 +7865,8 @@
         "id": "multi-select",
         "title": "MultiSelect — компактный выбор нескольких значений",
         "path": "specs/inputs/multi-select.md",
-        "authoredStatus": null,
-        "sha256": "7b39920298901f3924a842a1ad227ad45d0150020972a420baff67fbb0fe2981",
+        "authoredStatus": "Экспериментальный компонент",
+        "sha256": "14ce375350f6fc4e5df0d5eed892a8da90f6650e4f1c822c879df4ee653badde",
         "status": "present"
       },
       "runtime": {
@@ -8616,8 +8616,8 @@
         "id": "number-field",
         "title": "Number Field",
         "path": "specs/inputs/number-field.md",
-        "authoredStatus": "needs-review / experimental React implementation",
-        "sha256": "daa16795ac5ce79616775ba421cc2f9b023681abe5381462dd2a472ad989cef5",
+        "authoredStatus": "needs-review / экспериментальная реализация React",
+        "sha256": "8b1a0814474b2202c59b8a94c4c473d2deac2bcb56dd26139f86a373c3007157",
         "status": "present"
       },
       "runtime": {
@@ -9046,7 +9046,7 @@
         "title": "Popover",
         "path": "specs/feedback/popover.md",
         "authoredStatus": "experimental / needs-review",
-        "sha256": "ca7899648994e5da978beea982930f67964d04d590b9da186d15ad691c9724d1",
+        "sha256": "1685e352d4b360267dc393dc59a85fca5a3590ae32d132431d50a48c5736a888",
         "status": "present"
       },
       "runtime": {
@@ -11949,7 +11949,7 @@
         "title": "SplitView",
         "path": "specs/overlays-layout/split-view.md",
         "authoredStatus": "needs-review",
-        "sha256": "6619b278c0b8a6585dc4afcfd34ecbd779af0c311554a5664a654521e67d7757",
+        "sha256": "d5f83d0402fdba2edcf5b16595c1d1a48cb87fb29c8773dc77d816c126f92571",
         "status": "present"
       },
       "runtime": {
@@ -13674,8 +13674,8 @@
         "id": "text",
         "title": "Text",
         "path": "specs/data-display/text.md",
-        "authoredStatus": "needs-review · **Owner** · Kenymook",
-        "sha256": "f445e6dcc9b6aae1583f499cfc3f95c7ed30e38803abfdf4dcaf3c1779b94680",
+        "authoredStatus": "needs-review",
+        "sha256": "c9cc1a894532b3cd86e2d12b04045b7fc9cd2ad72af004830416dc50134779ae",
         "status": "present"
       },
       "runtime": {
@@ -15425,7 +15425,7 @@
         "title": "Toggle",
         "path": "specs/inputs/toggle.md",
         "authoredStatus": "ready",
-        "sha256": "90393b5a6c6e6d34214b1c9f3d0dfad5f76adb9ce3598955ed2dee8dad92bd0b",
+        "sha256": "1df3fd65bc0dbfc47af4d526587999dad838fff5a1efcee7c5914a9a8f222fc0",
         "status": "present"
       },
       "runtime": {
@@ -16118,8 +16118,8 @@
         "id": "tree",
         "title": "Tree",
         "path": "specs/navigation/tree.md",
-        "authoredStatus": null,
-        "sha256": "e369ebbf99e9680eec429d2f18390d4e887c5e5d2a5ce6000cd3e6e0e89392b2",
+        "authoredStatus": "needs-review",
+        "sha256": "278bb9f72a55b65716eecc16f8ed6a3d02966c88dd68d0c09906502cfd03ef4e",
         "status": "present"
       },
       "runtime": {
@@ -16161,7 +16161,7 @@
           {
             "path": "specs/navigation/tree.md",
             "scope": "Inline rename and layer order in the local layout editor. Full visual and assistive-technology acceptance remain open.",
-            "sha256": "e369ebbf99e9680eec429d2f18390d4e887c5e5d2a5ce6000cd3e6e0e89392b2"
+            "sha256": "278bb9f72a55b65716eecc16f8ed6a3d02966c88dd68d0c09906502cfd03ef4e"
           },
           {
             "path": "docs/library/IMPROVEMENT-LOOP.md",

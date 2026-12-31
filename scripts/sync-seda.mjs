@@ -63,7 +63,7 @@ for(const {id,configuration} of components){
 const guide=bytes(kit+files.guide).toString()
 assert.ok(guide.includes(core.length+' основных компонента')&&guide.includes(preview.length+' предварительных компонентов'))
 for(const {name} of preview)assert.ok(guide.includes(name),name)
-if(v==='0.11.0'){
+if(/^0[.]11[.]/.test(v)){
   assert.deepEqual([core.length,preview.length],[62,12])
   const tokens=json(kit+files.tokens).$collections
   for(const [theme,rest,hover] of [['Light',20,30],['Dark',80,70]]){

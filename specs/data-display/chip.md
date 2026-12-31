@@ -229,7 +229,7 @@ Chip должен следовать [foundation/accessibility.md](../../foundat
 | `chip/remove/icon/hover` | Remove icon hover. | `content/primary` |
 | `chip/remove/icon/selected` | Remove icon on selected Chip. | `selection/solid/content` |
 | `chip/remove/surface/hover` | Remove hover surface. | `action/quiet/fill/hover` |
-| `chip/remove/surface/selectedHover` | Remove hover surface on selected Chip. | `selection/solid/fill` |
+| `chip/remove/surface/selectedHover` | Фон удаления при наведении на выбранном Chip. | `selection/solid/fill-hover` |
 | `chip/focus/ring` | Focus ring. | `focus/ring` |
 
 ### Дополнительные цветовые назначения

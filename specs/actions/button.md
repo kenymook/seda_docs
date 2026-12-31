@@ -279,14 +279,17 @@ Button следует [foundation/accessibility.md](../../foundation/accessibili
 
 ### Карта цветовых назначений
 
+Для `primary` тема подбирает один цвет подписи, связанной иконки и индикатора загрузки. В стандартной Dark белый текст остаётся на кнопке, а синий фон темнеет при наведении и ещё раз при нажатии. Внутренний край толщиной 1 px сохраняет цвет покоя, поэтому силуэт кнопки остаётся видимым на тёмной панели. Внешнее кольцо клавиатурного фокуса работает отдельно. Пример расчёта есть в [карте семантики](../../foundation/color-semantics.md).
+
 У кнопки с вариантом `text` цвет текста меняется при наведении и нажатии. Собственных состояний hover и pressed для фона у неё нет. Для `destruction` используется ветка `danger`.
 
 | Токены компонента | Исходное значение |
 |---|---|
 | `button/primary/solid/surface/default`, `button/primary/solid/surface/loading`, `button/primary/solid/border/default` | `action/primary/fill/rest` |
 | `button/primary/solid/border/loading` | `action/primary/fill/rest` |
-| `button/primary/solid/surface/hover`, `button/primary/solid/border/hover` | `action/primary/fill/hover` |
-| `button/primary/solid/surface/pressed`, `button/primary/solid/border/pressed` | `action/primary/fill/pressed` |
+| `button/primary/solid/border/hover`, `button/primary/solid/border/pressed` | `action/primary/fill/rest` |
+| `button/primary/solid/surface/hover` | `action/primary/fill/hover` |
+| `button/primary/solid/surface/pressed` | `action/primary/fill/pressed` |
 | `button/primary/solid/surface/disabled`, `button/neutral/secondary/surface/disabled`, `button/neutral/outline/surface/disabled` | `disabled/fill` |
 | `button/danger/solid/surface/disabled` | `disabled/fill` |
 | `button/primary/solid/foreground/default`, `button/primary/solid/foreground/loading`, `button/primary/solid/spinner/foreground` | `action/primary/content` |

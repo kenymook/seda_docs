@@ -95,9 +95,10 @@ Component spec в SEDA AI — это не только описание внеш
 
 | Element | Token | Usage |
 | --- | --- | --- |
-| Background | component.button.primary.bg | Фон primary variant |
-| Text | component.button.primary.text | Цвет label |
-| Radius | component.button.radius | Скругление |
+| Фон | `button/primary/solid/surface/default` | Заливка в покое |
+| Наведение | `button/primary/solid/surface/hover` | Визуально отличается от покоя |
+| Нажатие | `button/primary/solid/surface/pressed` | Визуально отличается от наведения |
+| Текст и иконка | `button/primary/solid/foreground/default` | Единый цвет для трёх активных состояний |
 
 ## Code mapping
 

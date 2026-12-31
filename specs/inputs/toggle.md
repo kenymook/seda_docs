@@ -163,8 +163,8 @@ Track центрируется относительно первой строк�
 | `toggle/track/off/hover` | Track off hover | `border/control/hover` |
 | `toggle/track/off/active` | Track off active | `border/control/hover` |
 | `toggle/track/on/default` | Track on default | `selection/solid/fill` |
-| `toggle/track/on/hover` | Track on hover | `selection/solid/fill` |
-| `toggle/track/on/active` | Track on active | `selection/solid/fill` |
+| `toggle/track/on/hover` | Включённая дорожка при наведении | `selection/solid/fill-hover` |
+| `toggle/track/on/active` | Включённая дорожка при нажатии | `selection/solid/fill-pressed` |
 | `toggle/track/disabled` | Track disabled | `disabled/fill` |
 | `toggle/thumb/default` | Thumb off | `surface/panel` |
 | `toggle/thumb/on` | Thumb on | `selection/solid/content` |
