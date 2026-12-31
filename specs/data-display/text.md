@@ -1,47 +1,57 @@
 # Text
 
-> **Category** · Data Display · **Status** · needs-review · **Owner** · Kenymook
-> **Foundation** · [Типографика](../../foundation/typography.md), [Доступность](../../foundation/accessibility.md), [Контент](../../foundation/content.md)
+> **Category** · Data Display
+> **Version** · SEDA 0.11.0
+> **Status** · needs-review
+> **Owner** · Kenymook
+> **Last reviewed** · 2026-12-31
+> **Figma** · Сопоставление компонента и переменных с макетом пока не подтверждено.
+> **Foundation** · [`typography.md`](../../foundation/typography.md), [Доступность](../../foundation/accessibility.md), [Контент](../../foundation/content.md)
 
-## Назначение и использование
+## Принципы · Key Principles
 
-Общий React primitive для типографических ролей SEDA в web/desktop приложениях. Используется для заголовков, основного/служебного текста, метрик и кода. Не заменяет Button, Link, label поля, rich-text editor или author text canvas. Текст внутри документа и chrome редактора имеют разных владельцев масштаба.
+Используйте Text для заголовков, основного текста, подписей, показателей и фрагментов кода. Интерактивные команды оформляйте через Button или Link. Для поля ввода сохраняйте связь с его подписью. В редакторе задавайте масштаб текста документа отдельно от масштаба интерфейса.
 
-## Анатомия и API
+## Анатомия · Anatomy
 
-Один native элемент с текстовым содержимым. `Text` экспортируется из `@seda-ai/ui`; CSS подключается через `@seda-ai/ui/styles.css`.
+Text из `@seda-ai/ui` создаёт один HTML-элемент. Ему передаются `ref` типа `HTMLElement`, обычные атрибуты, включая `id`, `lang`, `dir` и ARIA, а также обработчики событий. Подключите общие стили `@seda-ai/ui/styles.css`.
 
-| Prop | Контракт |
+## Варианты · Variants
+
+| Свойство | Назначение |
 |---|---|
-| `variant` | Одна из 23 ролей foundation без префикса `type/`; default `body/default`. Набор экспортирован как readonly `textVariants` |
-| `as` | `span` по умолчанию; допустимы `p`, `div`, `h1`–`h6`, `code`, `strong`, `em`, `small` |
-| Native attributes/ref | Передаются одному элементу. ref типа HTMLElement; `id`, lang, dir, ARIA, selection и native events сохраняются |
+| `variant` | Одна из 23 ролей без префикса `type/`. По умолчанию `body/default`. Полный список экспортирован как `textVariants`. |
+| `as` | По умолчанию `span`. Также доступны `p`, `div`, `h1`–`h6`, `code`, `strong`, `em`, `small`. |
 
-Визуальная роль не создаёт heading semantics. Для заголовка: `<Text as="h2" variant="heading/section">Раздел</Text>`. Уровень h1–h6 выбирается по outline, не по размеру. Пустой текст имеет обычную native семантику; отдельного loading/disabled/error состояния у текста нет. Inline emphasis оформляется семантически; display roles не используются в плотных панелях.
+Для заголовка раздела задайте и уровень, и оформление, например `<Text as="h2" variant="heading/section">Раздел</Text>`. Уровень определяйте по структуре документа. Для смыслового выделения внутри фразы используйте `strong` или `em`.
 
-## Масштаб и геометрия
+## Состояния · States
+
+У Text нет собственных состояний загрузки, ошибки или недоступности. Компонент наследует цвет от родителя. Если подпись кнопки должна менять цвет при наведении, задайте его в настройках кнопки.
+
+## Масштаб и размеры · Sizes
 
 `SedaProvider textScale={115}` задаёт абсолютный масштаб 115 %. Вложенный провайдер наследует масштаб, пока не получит своё значение. Допустимы значения от 80 до 200 %, исходное — 100 %. Размер контрола `controlSize` и роль текста независимы.
 
 Кегль и высота строки переводятся в `rem` относительно базового размера 16 px. При масштабе 100 % исходные 14 px дают `0.875rem` и отрисовываются как 21 px при корневом шрифте 24 px. Минимальный кегль для большинства ролей равен `0.75rem`. Для `body/xsmall`, `label/xsmall`, `caption/tiny` он равен `0.625rem`, а для `caption/micro` — `0.5rem`. [Правила типографики](../../foundation/typography.md) описывают масштабирование строки и трекинга.
 
-Text обнуляет собственный margin; layout gap задаёт композиция. Длинные слова переносятся, фиксированной высоты, line-clamp и ellipsis нет. Метрики используют tabular numbers. Политика переноса кода в этом primitive — безопасный перенос длинных строк; редактор кода со scroll должен иметь отдельную композицию.
+## Поведение · Behavior
 
-## Токены и исполнение
+Text обнуляет внешние отступы. Расстояния между блоками задаёт родитель. Длинные слова и строки кода переносятся без обрезки и многоточия. Для редактора кода с горизонтальной прокруткой предусмотрите отдельную область. В ролях `metric/*` цифры занимают одинаковую ширину.
 
-Существующие foundation roles сопоставлены реальным ключам tokens.json в `packages/seda-contracts/src/typography.mjs`. `heading/page|section|panel` используют `font/h1|h2|h3/strong`; display — `font/title1|title2|title3/strong`. Это исправляет устаревшие названия документации, не меняет значения токенов. Основное семейство берётся из `font/family` (сейчас Inter). Для mono используется явно документированный CSS stack: отдельного family/mono token пока нет.
+## Токены · Tokens
 
-Общий compiler выдаёт `typography.roles` с token chains; `createTypographyBindings` выдаёт CSS и provenance; `deriveTypography` — применённые метрики/минимум. Пакет строит CSS из того же compiler. D52 добавляет публичный Text в serializable registry как typography composition: `compileComposition('Text', props, {theme, textScale})` возвращает выбранные метрики и bindings этого же ядра. Типографический descriptor проверяет canonical source и совпадение public variants с foundation roles. Text scale задаётся контекстом компиляции/Provider, не новым prop Text.
+Связи с `tokens.json` заданы в `packages/seda-contracts/src/typography.mjs`. Для `heading/page`, `heading/section` и `heading/panel` берутся начертания `strong` из `font/h1`, `font/h2` и `font/h3` соответственно. Для `display/large`, `display/medium` и `display/small` используются `font/title1`, `font/title2` и `font/title3` с тем же начертанием. Основное семейство приходит из `font/family`. Для `code/*` задан список моноширинных шрифтов в CSS.
 
-Цвет остаётся `inherit` от host, без отдельной component color ветки. Empty content допускается; пустой native heading требует composition review. Внешние style/class и opaque React/HTML content остаются runtime границами. Public textVariants заморожен: потребитель не может дописать собственную роль и обойти runtime guard. [Проверки и ограничения D52](../../docs/library/TEXT-REVIEW.md).
+Компилятор возвращает цепочки ссылок в `typography.roles`. Функция `createTypographyBindings` формирует CSS и указывает происхождение значений, `deriveTypography` рассчитывает метрики с учётом минимума. В D52 вызов `compileComposition('Text', props, {theme, textScale})` применяет те же правила, что и пакет. Список `textVariants` заморожен. При неподдерживаемой роли или теге компонент выбрасывает `TypeError`. [Проверки и ограничения D52](../../docs/library/TEXT-REVIEW.md).
 
-## Доступность и acceptance
+## Доступность · Accessibility
 
-Native outline/чтение, lang/dir и выделение текста сохраняются; интерактивности и tab stop по умолчанию нет. Цвет наследуется от контекста: композиция должна подтвердить contrast, компонент сам его не гарантирует. Font scaling до200%, длинные строки, RTL, вложенные scopes, SSR/hydration, minimum и DOM/compiler parity проверяются отдельно от контраста/AT. Полная screen-reader/native desktop приёмка открыта.
+По умолчанию Text допускает выделение текста и пропускается при переходе по Tab. Проверьте порядок заголовков, отсутствие пустых заголовков, контраст унаследованного цвета на реальном фоне, длинные строки и письмо справа налево при масштабе до 200 %. Сравните разметку до и после гидратации с результатом компилятора. Полная проверка экранными дикторами, в настольных приложениях и на остальных эталонных экранах остаётся открытой.
 
-Handoff: Figma component/variables mapping пока не подтверждён. Перед статусом ready нужны visual/contrast/AT acceptance и использование в оставшихся reference screens. AI использует только перечисленные props/roles и реальные токены; неизвестный mapping помечает Needs system review. Нельзя выдавать произвольный CSS font-size за роль SEDA, скрывать ошибки уменьшением шрифта или масштабировать Canvas artwork вместе с UI chrome. Human review handoff остаётся обязательной стадией зрелости.
+При генерации интерфейса используйте только перечисленные свойства и роли. Не уменьшайте шрифт ради вместимости. Неподтверждённые соответствия помечайте `Needs system review`. Финальную визуальную проверку проводит человек.
 
-Пример независимого author scope:
+Пример независимого масштаба документа
 
 ```tsx
 <SedaProvider textScale={150}>
@@ -52,6 +62,8 @@ Handoff: Figma component/variables mapping пока не подтверждён.
 </SedaProvider>
 ```
 
-## Owner Design defaults
+## Настройки в Lab
 
-Owner defaults выбирают native role через `data-seda-text`: все 23 существующие роли сохраняются. `root` управляет fontFamily, fontSize, lineHeight, fontWeight и letterSpacing. `data-size=s/m/l/xl` наследуется от `SedaProvider.controlSize` и задаёт адрес owner recipe; сам по себе controlSize не меняет роль или её базовую typography. Публичного Text.size нет. `as`, outline и выбор текста сохраняются; textScale и минимум роли остаются частью typography contract. FontSize без lineHeight сохраняет отношение line-height выбранной роли, а не control profile.
+Выберите одну из 23 ролей по `data-seda-text`. В части `root` доступны `fontFamily`, `fontSize`, `lineHeight`, `fontWeight` и `letterSpacing`. Если изменён только `fontSize`, сохраняется отношение высоты строки к кеглю исходной роли.
+
+Атрибут `data-size` получает `s`, `m`, `l` или `xl` из `SedaProvider.controlSize` и определяет, какое правило применить. У Text нет отдельных параметров `size` и `textScale`. Продолжают действовать масштаб провайдера и минимальный кегль роли.

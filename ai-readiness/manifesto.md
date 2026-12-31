@@ -1,6 +1,6 @@
 # SEDA AI Manifesto
 
-SEDA AI — это AI-ready design system framework для продуктовых команд. Он связывает Foundation, Design Tokens, Components, UX Patterns, Documentation, Handoff, Governance, Validation и AI Layer в единую систему, которая помогает безопасно использовать AI-assisted product development.
+SEDA AI — это AI-ready design system framework для продуктовых команд. Он связывает Foundation, Design Tokens, Components, UX Patterns, Documentation, [Handoff](../ai-readiness/ai-handoff-rules.md), Governance, Validation и AI Layer в единую систему, которая помогает безопасно использовать AI-assisted product development.
 
 SEDA AI не заменяет дизайнеров, разработчиков или продуктовые команды. Он задает правила, ограничения и проверяемые контракты, внутри которых AI может ускорять аудит, генерацию черновиков, документацию, проверку соответствия правилам и подготовку Handoff без разрушения системности интерфейсов.
 

@@ -4,6 +4,8 @@
 
 Диагностический стенд использует исходные Button, IconButton, TextField, package CSS, tokens.json и portal token resolver. Его переключатели меняют props и тему для наблюдения текущего кода. Новый параметрический runtime и целевой сценарий сохранения из settings-profile.json ещё не подключены.
 
+О том, как проверяются параметры и связи с токенами, читайте в отчёте второго этапа [`phase-2.md`](phase-2.md).
+
 ## Условия
 
 | Параметр | Значение |
@@ -69,7 +71,7 @@ Button m с подписью «Сохранить», без iconLeft/iconRight:
 ## Токены и варианты
 
 - Исходный resolver загрузил tokens.json; root содержит 1166 inline custom properties.
-- text-primary меняется с #0a0a0b в Light на #ffffff в Dark.
+- Измеренный цвет text-primary в Light равен `rgb(10, 10, 11)`, в Dark — `rgb(255, 255, 255)`.
 - Фон TextField меняется с white на rgb(23, 23, 24).
 - --button-primary-surface-default и --icon-button-neutral-surface-default остаются пустыми в обеих темах.
 - Это подтверждает использование semantic/raw fallbacks без дополнительного component-token mapping в данном стенде.

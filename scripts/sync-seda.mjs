@@ -1,12 +1,11 @@
 // Run from the portal checkout. Only --write changes files, only after verifying the kit.
 import { existsSync, mkdirSync, readFileSync as read, writeFileSync as write } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import {archive,digest,lockPath,revision,revisedSpecs,sourceBytes,version as docsVersion} from './docs-revision.mjs'
 const root = resolve(import.meta.dirname, '..')
 const bytes = path => read(join(root, path))
 const json = path => JSON.parse(bytes(path))
-const digest = data => createHash('sha256').update(data).digest('hex')
 const lab = 'assets/seda-lab/'
 const release = json(lab+'release.json')
 const v = release.packageVersion
@@ -150,11 +149,31 @@ const source=sourceArg<0?root:resolve(process.argv[sourceArg+1])
 // The 62 catalogued specs include a family document. Icon uses Foundation.
 const specs=catalog.entries.map(entry=>entry.specification).filter(spec=>spec.status==='present')
 assert.equal(new Set(specs.map(spec=>spec.path)).size,catalog.counts.specifications)
+const liveDocs=new Map()
+const sourceFile=path=>{
+  const file=join(source,path)
+  return source!==root&&existsSync(file)?sourceBytes(path,read(file)):bytes(path)
+}
+const currentDocs=new Map()
 for(const {path,sha256} of specs){
   assert.match(path,/^specs\/[a-z0-9-]+\/[a-z0-9-]+\.md$/)
-  const file=join(source,path)
-  const data=existsSync(file)?read(file):bytes(path)
-  assert.equal(digest(data),sha256,path)
+  const pinned=v===docsVersion&&revisedSpecs.includes(path)?archive+path:path
+  const data=sourceFile(path)
+  currentDocs.set(path,data)
+  assert.equal(digest(pinned===path?data:bytes(pinned)),sha256,pinned)
+  liveDocs.set(pinned,sha256)
+}
+if(v===docsVersion){
+  // Check all links, document hashes, catalog identity and exact revision against the reviewed lock.
+  const expected=revision(bytes(kit+files.catalog),path=>{
+    if(!currentDocs.has(path))currentDocs.set(path,sourceFile(path))
+    return currentDocs.get(path)
+  })
+  assert.ok(bytes(lockPath).equals(expected),'Documentation revision mismatch: '+lockPath)
+  liveDocs.set(lockPath,digest(expected))
+}
+for(const [path,data] of currentDocs){
+  liveDocs.set(path,digest(data))
   if(!existsSync(join(root,path))||!bytes(path).equals(data))updates.push([path,data])
 }
 const manuals=['ai-readiness/README.md','foundation/components.md']
@@ -210,7 +229,7 @@ if(process.argv.includes('--live')){
   for(const file of manuals){
     assert.equal((await get(url+file)).toString().replaceAll('\r\n','\n'),bytes(file).toString().replaceAll('\r\n','\n'),file)
   }
-  for(const {path,sha256} of specs)assert.equal(digest(await get(url+path)),sha256,path)
+  for(const [path,sha256] of liveDocs)assert.equal(digest(await get(url+path)),sha256,path)
   assert.equal(digest(await get(url)),digest(bytes(home)),url)
   const entry=(await get(new URL(product,url))).toString()
   assert.ok(entry.includes('src="'+product+'app.js"')&&entry.includes('href="'+product+'app.css"'),'Product entry missing')

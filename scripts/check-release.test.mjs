@@ -6,10 +6,50 @@ import {readFileSync as read,writeFileSync as write,mkdirSync,mkdtempSync,rmSync
 import {join,dirname,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {runInNewContext} from 'node:vm'
+import {archive,catalogPath,digest,lockPath,pages,revisedSpecs,version as docsVersion} from './docs-revision.mjs'
 const root=resolve(import.meta.dirname,'..')
 const lock=JSON.parse(read(join(root,'scripts/seda-release-lock.json')))
 const catalog=JSON.parse(read(join(root,'assets/seda-kit',lock.version,'component-catalog.json')))
 const specs=catalog.entries.map(entry=>entry.specification).filter(spec=>spec.status==='present')
+const archived=revisedSpecs.map(path=>archive+path)
+const revisionPaths=lock.version===docsVersion?[lockPath,...pages,...archived]:[]
+function copy(dir,paths){
+  for(const path of paths){
+    const file=join(dir,path)
+    mkdirSync(dirname(file),{recursive:true})
+    copyFileSync(join(root,path),file)
+  }
+}
+test('a documentation revision preserves byte-exact originals and admits only the reviewed pages',()=>{
+  if(lock.version!==docsVersion)return
+  const dir=mkdtempSync(join(tmpdir(),'seda-docs-'))
+  try{
+    copy(dir,[catalogPath,'scripts/seda-release-lock.json','scripts/docs-revision.mjs','scripts/prepare-docs.mjs',
+      ...revisedSpecs,...pages])
+    const script=join(dir,'scripts/prepare-docs.mjs')
+    const prepare=()=>spawnSync(process.execPath,[script,root],{cwd:dir})
+    const approvals=JSON.parse(read(join(root,lockPath)))
+    assert.equal(revisedSpecs.length,10)
+    assert.equal(pages.length,17)
+    assert.deepEqual(Object.keys(approvals.files).sort(),[...revisedSpecs,...pages].sort())
+    for(const path of revisedSpecs){
+      const pinned=specs.find(s=>s.path===path)
+      const original=read(join(root,archive+path))
+      assert.equal(digest(original),pinned.sha256,path)
+      assert.equal(approvals.files[path].original.url,'https://sedalab.kenymook.ru/'+archive+path)
+      write(join(dir,path),original)
+    }
+    assert.equal(prepare().status,0)
+    assert.equal(prepare().status,0)
+    for(const path of [...revisionPaths,...revisedSpecs])assert(read(join(root,path)).equals(read(join(dir,path))),path)
+    const tampered=join(dir,archived.at(-1))
+    write(tampered,'stale')
+    assert.equal(prepare().status,1)
+    assert.equal(read(tampered,'utf8'),'stale')
+  }finally{
+    rmSync(dir,{recursive:true,force:true})
+  }
+})
 test('the public entry routes into the product and preserves legacy draft and editor links',()=>{
   const landing=read(join(root,'portal/component-lab/index.html'),'utf8')
   assert.match(landing,/<a href="\/api\/product\/">/)
@@ -38,15 +78,20 @@ test('rejects drift in a staged release and repairs only generated aliases and d
   const release='assets/seda-lab/release.json'
   const home='portal/component-lab/index.html'
   const welcome='assets/seda-lab/welcome.html',personal='assets/seda-lab/personal.html'
-  for(const path of [...Object.keys(lock.files),...specs.map(spec=>spec.path),...readdirSync(join(root,latest)).map(name=>latest+name),
-    home,release,docs,'foundation/components.md','scripts/sync-seda.mjs','scripts/seda-release-lock.json','scripts/ai-index.html','tokens.json']){
-    const file=join(dir,path)
-    mkdirSync(dirname(file),{recursive:true})
-    copyFileSync(join(root,path),file)
-  }
+  copy(dir,[...Object.keys(lock.files),...specs.map(spec=>spec.path),...readdirSync(join(root,latest)).map(name=>latest+name),
+    ...revisionPaths,'scripts/docs-revision.mjs',home,release,docs,'foundation/components.md','scripts/sync-seda.mjs',
+    'scripts/seda-release-lock.json','scripts/ai-index.html','tokens.json'])
   const script=join(dir,'scripts/sync-seda.mjs')
   const run=(...args)=>execFileSync(process.execPath,[script,...args],{cwd:dir})
   run()
+  if(revisionPaths.length){
+    const file=join(dir,lockPath)
+    const revision=JSON.parse(read(file))
+    revision.files[revisedSpecs[0]].original.url=revision.files[revisedSpecs[0]].url
+    write(file,JSON.stringify(revision,null,2)+'\n')
+    assert.equal(spawnSync(process.execPath,[script,'--write'],{cwd:dir}).status,1)
+    copy(dir,[lockPath])
+  }
   // Exercise the first upgrade even when testing from a previous Lab release.
   if(!lock.files[welcome]){
     const staged=structuredClone(lock)
@@ -65,6 +110,7 @@ test('rejects drift in a staged release and repairs only generated aliases and d
   }
   assert.equal(read(join(dir,home),'utf8'),read(join(root,home),'utf8'))
   const paths=[release,docs,latest+'llms.txt',latest+'index.html','tokens.json','assets/seda-lab/tokens.html',
+    ...(revisionPaths.length?[lockPath,archived[0],...pages]:[]),
     'specs/inputs/chat-composer.md','specs/inputs/text-field.md','specs/inputs/select.md',
     home,welcome,personal,'assets/seda-kit/'+lock.version+'/seda-kit-'+lock.version+'.zip']
   for(const path of paths){

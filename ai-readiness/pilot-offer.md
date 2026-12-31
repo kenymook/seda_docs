@@ -66,7 +66,7 @@ SEDA AI Readiness Audit — это коммерческий пилот для п
 
 ## Deliverables
 
-- SEDA AI Readiness Audit Report.
+- [SEDA AI Readiness Audit Report](../ai-readiness/audit-report-template.md).
 - Maturity score по слоям системы.
 - Risk map.
 - Quick wins.

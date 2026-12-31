@@ -1,9 +1,29 @@
 # Keep published checksums stable on Windows.
 assets/seda-kit/** -text whitespace=cr-at-eol
 assets/seda-lab/** -text whitespace=cr-at-eol
+assets/seda-docs/** -text whitespace=cr-at-eol
 portal/component-lab/index.html -text
 tokens.json -text
 scripts/ai-index.html text eol=lf
 
 # The component catalog pins the exact source bytes, including line endings.
 specs/**/*.md -text whitespace=cr-at-eol
+
+# These pages are also pinned by the 0.11.0 documentation revision.
+ai-readiness/audit-checklist.md text eol=lf
+ai-readiness/audit-report-template.md text eol=lf
+ai-readiness/manifesto.md text eol=lf
+ai-readiness/maturity-model.md text eol=lf
+ai-readiness/pilot-offer.md text eol=lf
+ai-readiness/pilots/settings-form/implementation-handoff.md text eol=lf
+ai-readiness/pilots/settings-form/phase-2.md text eol=lf
+ai-readiness/prompt-library.md text eol=lf
+ai-readiness/validation-prompts.md text eol=lf
+foundation/component-anatomy.md text eol=lf
+foundation/content.md text eol=lf
+foundation/interaction-model.md text eol=lf
+foundation/react-provider.md text eol=lf
+foundation/color-semantics.md text eol=lf
+foundation/color.md text eol=lf
+foundation/theming.md text eol=lf
+ai-readiness/pilots/settings-form/evidence.md text eol=lf

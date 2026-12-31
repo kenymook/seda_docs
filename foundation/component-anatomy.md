@@ -203,5 +203,5 @@ textfield/focus/ring
 - [ ] Decorative icons и meaningful icons различаются.
 - [ ] State ownership понятен.
 - [ ] Nested components не дублируют чужое поведение.
-- [ ] Component tokens соответствуют anatomy.
+- [ ] [Токены компонента](../foundation/tokens.md) соответствуют его анатомии.
 - [ ] Anatomy совпадает с Figma structure или осознанно отличается.

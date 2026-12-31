@@ -4,29 +4,29 @@
 > **Version** · 0.1 experimental
 > **Status** · needs-review
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-10-23
-> **Figma** · отдельный library component отсутствует; требуется system review
+> **Last reviewed** · 2026-12-31
+> **Figma** · Отдельный компонент в библиотеке отсутствует. Требуется проверка соответствия макету.
 
-## 1. Назначение
+## 1. Принципы · Key Principles
 
-SplitView — две постоянно mounted рабочие панели и управляемый разделитель. Вложение двух SplitView даёт три области editor/workspace: навигация, canvas, inspector. Container/Grid задают статическую компоновку, Sidebar — навигацию; они не предоставляют pointer capture, keyboard resize, bounds и ARIA value. Поэтому нужен отдельный общий primitive, а не частный drag handler в каждом редакторе.
+Используйте SplitView, когда пользователь регулирует границу двух рабочих областей, например списка документов и редактора. Вложите второй SplitView, чтобы добавить инспектор. Для статичной раскладки подойдут Container или Grid, для навигации — Sidebar. Состояние документа, историю и сохранение размеров ведёт приложение.
 
-Используйте для редакторов, документных/диалоговых рабочих пространств и инспекторов. Для карточек, обычной сетки или временного overlay используйте соответствующие компоненты. SplitView не владеет route, моделью объектов, undo/history или хранением приложения.
+## 2. Анатомия · Anatomy
 
-## 2. Anatomy
-
-| Часть | Роль |
+| Часть | Назначение |
 |---|---|
-| root | Grid внутри наследуемого SedaProvider; forwarded ref на HTMLDivElement |
-| primary | Region с primaryLabel; размер задаётся в CSS px |
-| separator | Focusable separator, имя primary панели/описание её размера, aria-controls primary ID |
-| secondary | Region с secondaryLabel; оставшееся место с собственным минимумом |
+| `root` | Сетка внутри SedaProvider. Ссылка `ref` указывает на `HTMLDivElement`. |
+| `primary` | Область с именем `primaryLabel` и регулируемым размером в CSS-пикселях. |
+| `separator` | Разделитель с именем и ссылкой `aria-controls` на первую область. |
+| `secondary` | Область с именем `secondaryLabel` занимает оставшееся место с учётом своего минимума. |
 
-Root и панели имеют min-width/min-height 0 и собственные scroll areas. Дочерние компоненты не размонтируются при resize, смене темы, collapse или ориентации. Родитель задаёт доступную ширину и **определённую высоту**, например контейнер height 520px.
+Родитель задаёт доступную ширину и определённую высоту, например 520 px. Корень и панели допускают сжатие до нуля и прокручивают содержимое внутри своих границ.
 
-## 3. API и новые решения
+## 3. Варианты и API · Variants
 
-Экспорт: SplitView / SplitViewProps / SplitViewResizeReason из @seda-ai/ui. Стили включены в @seda-ai/ui/styles.css. API — experimental code mapping; его нельзя выдавать за существующие Figma variants.
+При `orientation="horizontal"` панели стоят рядом и разделитель перемещается по горизонтали. При `orientation="vertical"` они располагаются друг над другом и меняется высота. Сам разделитель перпендикулярен направлению движения.
+
+Пакет `@seda-ai/ui` экспортирует `SplitView`, `SplitViewProps` и `SplitViewResizeReason`. Подключите стили `@seda-ai/ui/styles.css`.
 
 | Prop | Default | Назначение |
 |---|---|---|
@@ -43,19 +43,30 @@ Root и панели имеют min-width/min-height 0 и собственные
 | onSizeChange(size, reason) | optional | Requested размер после пользовательского действия |
 | onResizeEnd(size, reason) | optional | Последний committed rendered размер после действия |
 
-Причины: pointer, keyboard, cancel. Controlled primarySize требует onSizeChange и запрещает defaultPrimarySize. Все числа конечные и неотрицательные; steps положительные, maxSize не меньше minSize. Размер layout не является S/M/L/XL размером контрола: плотность потомков наследуется от SedaProvider независимо.
+Допустимые значения `reason` — `pointer`, `keyboard` и `cancel`. Для управляемого размера передайте `primarySize` вместе с `onSizeChange`. При этом `defaultPrimarySize` недопустим. Все числовые значения должны быть конечными и неотрицательными, шаги — положительными, `maxSize` — не меньше `minSize`.
 
-Новые props нужны для host ownership размеров, ограничений и accessibility; произвольные variants, цвета и component tokens не добавлены. Нет size:"s"/"m" у layout. Root получает обычные div attributes/style; host может перехватить событие через preventDefault. Нельзя переопределять внутренний grid template.
+## 4. Размеры и ограничения · Sizes
 
-## 4. Bounds и resize
+Размеры панелей задаются в CSS-пикселях. У SplitView нет свойства `size`. Плотность вложенных контролов наследуется от SedaProvider. Корень принимает атрибуты `div` и `style`. Сохраняйте внутреннюю сетку, чтобы размеры панелей совпадали с положением разделителя.
 
-Для доступного content extent E и разделителя 8 px:
-- available = max(0, E − 8);
-- total = max(available, minSize + secondaryMinSize);
-- upper = max(minSize, min(maxSize ?? total, total − secondaryMinSize));
-- rendered primary = clamp(requested, minSize, upper).
+Для доступной ширины или высоты `E` и разделителя в 8 px действуют следующие правила.
 
-Если места меньше суммы минимумов и divider, root имеет data-overconstrained и scroll. Минимумы не игнорируются ради зелёного screenshot. Приложение решает, когда скрывать/collapse панели или переключать layout. Пересчёт контейнера сам не вызывает callback; исходный requested размер восстанавливается при расширении. Во время drag учитывается CSS transform scale и RTL direction.
+- `available = max(0, E − 8)`
+- `total = max(available, minSize + secondaryMinSize)`
+- `upper = max(minSize, min(maxSize ?? total, total − secondaryMinSize))`
+- Размер первой панели равен `clamp(requested, minSize, upper)`.
+
+### Состояния · States
+
+При перетаскивании на корне появляется `data-resizing`. В состоянии `disabled` разделитель получает `aria-disabled` и пропускается при переходе по Tab. Если сумма минимальных размеров и ширины разделителя превышает доступное место, `data-overconstrained` отмечает нехватку пространства. Сохраняются оба минимума и включается локальная прокрутка.
+
+Смена темы, ориентации, размера и сворачивание сохраняют содержимое панелей в DOM. Приложение определяет, когда менять раскладку.
+
+### Изменение размера · Behavior
+
+Во время перетаскивания разделитель удерживает указатель за своими границами и учитывает масштаб CSS и направление письма. Отпускание завершает действие. Escape, `pointercancel` или потеря фокуса окна отменяют его и восстанавливают запрошенный до перетаскивания размер. При отключении, смене ориентации или удалении компонента захват освобождается.
+
+`onSizeChange` передаёт предложение изменить размер. Для сохранения используйте `onResizeEnd`, который сообщает фактически применённый размер. После удаления компонента этот обработчик не вызывается. Изменение размеров контейнера само по себе не вызывает обработчиков. При расширении вновь применяется запрошенный размер, если он помещается.
 
 ### Композиция редактора: боковой / нижний инспектор
 
@@ -69,9 +80,7 @@ Root и панели имеют min-width/min-height 0 и собственные
 
 Вертикальный минимум относится к самому viewport, а не сумме viewport и инструментов. Композиция измеряет chrome вокруг canvas, включая toolbars/status и их переносы, и добавляет сохранённый минимум viewport: Framer350px, Sandbox320px, Webflow/Spline240px. Если исходная область уже переполнена, учитывается scrollHeight родителя, чтобы не принять обрезанную высоту за полную. ResizeObserver обновляет этот бюджет после изменения шрифтов, отступов и контейнера. При нехватке общей высоты остаётся локальная прокрутка, а не уменьшение canvas ниже минимума.
 
-Pointer capture удерживает gesture за границами divider. Pointer up завершает действие. Escape/pointercancel/window blur отменяют drag; после изменения восстанавливается исходный requested extent, включая случай, когда контейнер его временно ограничивал. onResizeEnd сообщает фактический размер после commit, а не отклонённое предложение. При disable/смене ориентации/unmount захват очищается; поздние end callbacks после unmount игнорируются.
-
-## 5. Клавиатура и доступность
+## 5. Клавиатура и доступность · Accessibility
 
 - Tab/Shift+Tab — фокус разделителя и обычный порядок потомков.
 - ArrowLeft/Right — horizontal layout; RTL учитывает физическое направление.
@@ -81,11 +90,11 @@ Pointer capture удерживает gesture за границами divider. Po
 - Escape во время drag отменяет его.
 - Нулевая панель остаётся mounted, но visibility:hidden и aria-hidden исключают невидимый контент; если её элемент имел focus, он переводится на divider.
 
-aria-valuenow/min/max — проценты от полного логического extent панелей; aria-valuetext — CSS px. aria-controls указывает primary region. Focus ring не зависит только от hover. Вынужденный scroll при невозможных минимумах объявлен явно.
+`aria-valuenow`, `aria-valuemin` и `aria-valuemax` показывают долю от суммарного размера панелей в процентах, `aria-valuetext` — текущий размер первой панели в CSS-пикселях. При управлении клавиатурой фокус разделителя виден и без наведения.
 
 Ориентир: [W3C APG Window Splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) (прочитан 2026-10-23). APG отмечает незавершённый review самого pattern. Это ориентир для семантики и клавиатуры, не основание заявлять полную совместимость с assistive technologies. F6 pane cycling не реализован. Screen readers, touch и native desktop требуют отдельных проверок.
 
-## 6. Токены и визуальный adapter
+## 6. Токены · Tokens
 
 В SplitView разделитель опирается на общие роли. Фон берётся из `surface/panel`, линия — из `border/divider`, выделение при наведении, перетаскивании и фокусе — из `focus/ring`. В Lab доступны отступы `root` и `panel`. Ширина панелей остаётся частью раскладки.
 

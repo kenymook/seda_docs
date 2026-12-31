@@ -1,5 +1,7 @@
 # SEDA AI Validation Prompts
 
+[Стандарт документации](../ai-readiness/ai-documentation-standard.md) определяет, какие сведения нужны для проверки спецификации.
+
 Validation prompts помогают проверять качество AI-assisted и human-created артефактов в SEDA AI. Их задача — выявлять несоответствия AI-ready design system framework до того, как они попадут в разработку или production.
 
 Validation не является заменой review дизайнера, разработчика или аналитика. AI может ускорить поиск нарушений, missing states, token gaps и Handoff gaps, но итоговое решение о качестве принимает человек.

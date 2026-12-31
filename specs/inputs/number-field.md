@@ -1,53 +1,97 @@
 # Number Field
 
 > **Category** · Inputs
-> **Status** · needs-review / experimental React implementation
+> **Version** · 0.11.0
+> **Status** · needs-review / экспериментальная реализация React
 > **Owner** · Kenymook
-> **Last reviewed** · 2026-10-25 (implementation review; design/AT signoff open)
-> **Visual basis** · [TextField/Input](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=914-9795). This is not approval of a separate NumberField Figma component.
+> **Last reviewed** · 2026-12-31
+> **Figma** · Визуальная основа — [TextField/Input](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=914-9795). Отдельный макет NumberField ещё требует приёмки.
 
-## Purpose and anatomy
+## Key Principles
 
-Числовой ввод для координат, размеров и параметров плотного рабочего приложения. Реализован композицией настоящего SEDA TextField: те же label/input/affix/message, цвета, focus ring, размеры и X/Y. Новых tokens, постоянного stepper slot или отдельного визуального primitive нет. Расширение необходимо: native type=number теряет промежуточные строки вроде `-`, а обычный TextField не задаёт согласованные step/bounds/ARIA semantics.
+NumberField подходит для координат, размеров и других конечных чисел, которые удобно менять с клавиатуры. Поле сохраняет промежуточный ввод вроде `-` или `1e`. Пустая строка и разные значения нескольких объектов остаются различимыми и не превращаются в ноль.
 
-Использовать для plain finite numeric values с keyboard stepping. Для текста/идентификаторов — TextField; для CSS `auto`, units, выражений и rich property grammar — host DraftProperty; для непрерывной шкалы — Slider. NumberField не парсит CSS и не является финансовой decimal арифметикой.
+Для идентификаторов используйте [TextField](text-field.md), для непрерывной шкалы — [Slider](slider.md). Разбор `auto`, единиц CSS и выражений оставьте редактору свойств приложения, например `DraftProperty`. Для точной финансовой арифметики требуется отдельная модель.
 
-## Public API and ownership
+## Anatomy
 
-`value:string` и `onValueChange(raw:string)` обязательны: это controlled raw buffer, а не второй committed value. Поле сохраняет пустую строку, знак, неполную exponent notation и ошибочный черновик. Никогда не преобразует отсутствие числа/Mixed в ноль. Owner может отклонить intent; DOM остаётся равен value. NumberField не выполняет blur/Enter commit, save, undo или transport. Эти действия и scope identity принадлежат редактору. Отдельный числовой буфер необходим, чтобы не терять клавиатурный ввод и не создавать history entry на каждый символ.
+NumberField использует TextField с видимой подписью `label`, строковым полем, необязательными `prefix` и `suffix` и одним сообщением под полем. Сохраняются геометрия, отступы, цвета и индикатор фокуса TextField. Постоянных кнопок изменения числа нет.
 
-Обязателен непустой `label:string`. `min/max` — необязательные конечные числа, min≤max; `step` — конечное положительное число, default1. `mixed=false`, `mixedLabel='Mixed'` (потребитель локализует); Mixed действует только при пустом buffer. `size` наследует provider S/M/L/XL. Native disabled/readOnly/required/name/form/id/ref/HTML/ARIA, helper/error и prefix/suffix поддержаны. Type, role, inputMode, value/defaultValue/onChange/onInput/pattern и aria-valuenow/min/max принадлежат компоненту; придумывать эти override нельзя.
+Обязательны непустая строка `label`, текущая строка `value` и `onValueChange(raw)`. Приложение решает, принять ли предложенную строку. Если значение отклонено, в поле остаётся переданный `value`. Редактор связывает черновик с объектом, подтверждает или отменяет изменение, управляет историей и сохранением. Изменение строки само по себе не создаёт запись истории. Enter и потеря фокуса не подтверждают значение автоматически.
 
-Numeric grammar: trimmed signed decimal/exponent с точкой по умолчанию. Opt-in `decimalSeparator=","` разрешает запятую вместо точки; группировка разрядов и смешанные разделители не поддерживаются. Исходный raw draft, включая `-`, `,` и незавершённую экспоненту, не переписывается; шаги, Home и End возвращают строку с выбранным разделителем. `min`, `max` и `step` остаются числами JavaScript. В default режиме `1,5`, CSS units и выражения сохраняются как raw draft, но не становятся числом. `numericState` различает empty/mixed/incomplete/invalid/number. Typed input не округляется и не clamp-ится автоматически. Owner валидирует документ и показывает errorText при подтверждении. Известный out-of-range buffer получает aria-invalid; visual error/message остаётся собственностью owner. Поддержка других локальных форматов и разделителей групп требует отдельного API.
+```tsx
+function WidthField() {
+  const [width, setWidth] = useState("12,5")
+  return (
+    <NumberField
+      label="Ширина"
+      value={width}
+      onValueChange={setWidth}
+      decimalSeparator=","
+      min={0}
+      max={100}
+      step={0.5}
+      suffix="см"
+    />
+  )
+}
+```
 
-## States and keyboard
+В этом примере стрелка вверх изменит `12,5` на `13`. Единица измерения остаётся в `suffix` за пределами числовой строки.
 
-В Lab откройте `Design defaults → helper → Настройка состояния · NumberField`. Для S–XL типографика ошибки, предупреждения и успеха задаётся отдельно через значение или совместимый Foundation-токен. Свойства без отдельного правила продолжают использовать одноимённые правила состояния TextField. Сброс отдельного свойства возвращает это наследование.
+## Variants
 
-Части `Label` и `Input` в `Design defaults` задают собственную типографику подписи, числа и плейсхолдера для каждого размера и состояния NumberField. Клавиатурный ввод и формат числа управляются API компонента.
+По умолчанию десятичным разделителем служит точка. При `decimalSeparator=","` разрешена запятая вместо точки. Модель при разборе отбрасывает пробелы по краям, распознаёт знак, десятичные дроби и экспоненциальную запись, сохраняя исходный текст. Группировка разрядов и смешивание разделителей не поддерживаются. В обычном режиме `1,5` остаётся в черновике как ошибочная строка.
 
-- Up/Down меняют текущий числовой buffer на step, PageUp/PageDown — на10×step, с ограничением min/max. Шаг прибавляется к текущему значению, не переставляет его на чужую grid. Decimal string arithmetic сохраняет .1+.2 и representable large offsets без fixed-significance rounding.
-- При неизвестном числе Up/Down/Page не делают предположений. Home/End выбирают явный min/max, если он задан; иначе сохраняется native caret navigation. Shift/Ctrl/Meta/Alt combinations, Left/Right, selection, clipboard и обычный text editing не перехватываются.
-- onKeyDown owner выполняется первым; preventDefault отменяет внутренний step. Enter/Escape принадлежат owner. IME composition не шагает. Focus остаётся в input. Wheel не меняет значение.
-- Disabled, native fieldset и readOnly не отправляют intent. Min=max допускает постоянное значение. Если следующий JS number не представим или переполняется без конечной границы, intent отсутствует.
+Для редактирования нескольких объектов задайте `mixed` и локализованную непустую подпись `mixedLabel`, например «Разные значения». По умолчанию `mixed` выключен, `mixedLabel` равен `Mixed`. Подпись видна только при пустом значении.
 
-## Accessibility and visual mapping
+## Sizes
 
-Actual input type=text / role=spinbutton / inputMode=decimal. Visible label связан штатным TextField; helper/error IDs не дублируются, external description сохраняется. aria-valuenow только для конечного известного числа; unknown/Mixed не выдаётся за0. aria-valuemin/max из props, Mixed получает локализованный aria-valuetext. Required/error/disabled/readOnly имеют реальное поведение. Связанные основы: [WAI spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) и [ARIA numeric value](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow). Chromium keyboard checks не заменяют touch screen reader/native OS acceptance.
+`size` принимает `s`, `m`, `l` или `xl` и по умолчанию наследуется от SEDA. В Lab части `Label` и `Input` задают типографику подписи, числа и плейсхолдера для каждого размера и состояния. Для изменения типографики числа отдельно от TextField выберите размер NumberField и настройте `control`.
 
-Цвета берутся из [TextField](text-field.md). Например, фон ошибки задаётся через `text-field/surface/error`, граница — через `text-field/border/error`. Для подписи, значения и сообщения используется общий размерный профиль. Чтобы изменить типографику числа без изменения обычного поля, в Lab выберите NumberField, его размер и часть `control`.
+Параметр `iconSize` у `prefix` и `suffix` меняет размер значка. Высота учитывает обе иконки, вертикальные отступы и рамку. Текст или пустой слот из-за этой настройки не увеличивается. Без переопределения используются размеры пресета. У текстовых дополнений при заданном `fontSize` без `lineHeight` рассчитывается пропорциональный межстрочный интервал. Поле растёт вместе с содержимым. Геометрию собственных элементов в слотах контролирует приложение.
 
-Настройка `iconSize` у `prefix` и `suffix` NumberField задаёт размер самого значка. При необходимости поле увеличивается по высоте, учитывая обе иконки, вертикальные отступы и границу; текстовые affix и отсутствующие значки не увеличиваются из-за этой настройки. Без переопределения сохраняются размеры пресета. Это настройка визуальной геометрии, а не добавление кнопок stepper.
+## States
 
-## Handoff, acceptance and AI rules
+| `numericState` | Пример или условие |
+| --- | --- |
+| `empty` | Пустая строка или только пробелы |
+| `mixed` | Пустая строка при включённом `mixed` |
+| `incomplete` | Знак `-`, незавершённая экспонента `1e+` или одиночный десятичный разделитель |
+| `invalid` | `12px`, выражение или неверный для режима разделитель |
+| `number` | Конечное число. Выход за границы отдельно отмечается через `outOfRange`. |
 
-Executable contract D32 и browser-safe numeric core принадлежат packages/seda-contracts; UI build включает тот же модуль внутрь installed dist. Node validation проверяет API/числовую конфигурацию/привязки/источники. Keyboard/IME/owner refusal/FormData/focus и реальный paint доказываются в браузере отдельно. Декларации browser rules остаются not-checked в Node.
+Ввод с клавиатуры сохраняется без автоматического округления и ограничения границами. Число вне диапазона получает `aria-invalid`. При подтверждении приложение проверяет документ и задаёт `errorText` для видимой ошибки.
 
-Проверить single source bytes, decimal/large steps, partial/Mixed, bounds и неизменяемость; keyboard editing/IME/disabled/readOnly/fieldset, owner refusal, descriptions/form/ref, общий размер/темы; реальные редакторы должны сохранять commit/cancel/history/selection/save. Менять raw buffer без подтверждения документа нельзя считать сохранением. Не добавлять invented variants, formatter/parser, dragging или commit callbacks. AI отмечает gap и needs-review вместо выдуманного approved Figma состояния.
+[Правила валидации](../../packages/seda-contracts/FIELD-VALIDATION.md) выбирают одно сообщение по приоритету `errorText`, `warningText`, `successText`, `helperText`. Успех виден только для конечного числа в пределах диапазона без внешней ошибки. При отключении поля или охватывающей группы `fieldset` остаётся обычное пояснение. `disabled`, отключённая группа и `readOnly` блокируют изменение. Для демонстрации в Lab `previewInteraction` принимает `hover` или `focus`, сохраняя реальный фокус пользователя.
 
-До готовности: fresh Figma design review, locales/parsing policy, pointer stepper/scrub affordance policy, touch/target OS/AT/Firefox/WebKit acceptance. Общая цель зрелости SEDA остаётся открытой.
+## Behavior
 
+Можно задать конечные числовые границы `min` и `max`, причём `min ≤ max`. При равных границах допустимо одно число. `step` — положительное конечное число, по умолчанию 1. Независимо от разделителя все три параметра передаются числами JavaScript.
 
-Текстовые prefix/suffix наследуют принципы типографики TextField: при заданном `fontSize` без `lineHeight` вычисляется пропорциональный интервал, а поле увеличивается для содержимого. NumberField может отдельно переопределить размер; приложения отвечают за геометрию пользовательских слотов.
+- Стрелки вверх и вниз изменяют известное число на один шаг, PageUp и PageDown — на десять. Результат ограничивается заданными границами. Шаг прибавляется к текущему значению без привязки к сетке. При неизвестном числе эти клавиши сохраняют черновик.
+- Home выбирает заданный `min`, End — `max`. При отсутствии соответствующей границы клавиша перемещает каретку как обычно. Все новые значения возвращаются строкой с выбранным разделителем.
+- Сложение десятичных строк сохраняет точность для `0.1 + 0.2` и больших представимых смещений без округления до фиксированного числа значащих цифр. Если результат неотличим от текущего числа или переполняется без конечной границы, вызова `onValueChange` нет.
+- Обработчик приложения `onKeyDown` выполняется первым. `preventDefault()` отменяет встроенный шаг. Enter, Escape, стрелки влево и вправо, сочетания с Shift, Ctrl, Meta или Alt, выделение и буфер обмена сохраняют обычное поведение. Во время составного ввода шаги не выполняются. Фокус остаётся в поле. Колесо мыши число не меняет.
 
-Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).
+## Accessibility
+
+Используется `input` с `type="text"`, `role="spinbutton"` и `inputMode="decimal"`. Доступное имя связано с подписью. `aria-describedby` объединяет внешнее описание и сообщение без повторения идентификаторов. `aria-valuenow` появляется только при известном конечном числе, `aria-valuemin` и `aria-valuemax` отражают заданные границы. Для смешанного значения `aria-valuetext` получает `mixedLabel`.
+
+Поддерживаются `required`, `disabled`, `readOnly`, `name`, `form`, `id`, `ref` на поле и совместимые атрибуты HTML и ARIA. Компонент сам задаёт `type`, `role`, `inputMode` и три числовых атрибута ARIA. Их переопределение, а также `defaultValue`, `onChange`, `onInput` и `pattern` отклоняются.
+
+Подробности приведены в [описании Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) и [спецификации aria-valuenow](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow).
+
+## Tokens
+
+NumberField наследует цвета TextField. Спокойная рамка `text-field/border/default` использует `field/border/rest`, наведение `text-field/border/hover` — `field/border/hover`. Усиленные `border/control/rest` и `border/control/hover` применяются в режиме повышенной контрастности. Фон и рамку ошибки задают `text-field/surface/error` и `text-field/border/error`. При [видимом фокусе](../../foundation/accessibility.md#индикатор-фокуса) индикатор сохраняется и поверх оформления проверки.
+
+В Lab выберите `helper` и нужное состояние NumberField. Для каждого размера типографику ошибки, предупреждения и успеха можно задать значением или совместимым токеном Foundation. Свойства без отдельного правила наследуют одноимённые настройки состояния TextField. Сброс свойства восстанавливает это наследование.
+
+## Передача в разработку и проверка
+
+Контракт D32 и числовая модель находятся в `packages/seda-contracts`. Установленная UI-библиотека включает тот же модуль. Проверьте совпадение исходного модуля и включённой реализации, дробные и большие шаги, промежуточный ввод, смешанные значения, границы и неизменяемость исходных данных.
+
+Проверки Node охватывают параметры, числовую конфигурацию, привязки и источники. Для браузерных правил статус остаётся `not-checked` до отдельного прогона. В браузере проверьте клавиатуру, системный метод ввода, отключение группы, отказ приложения принять изменение, описания, `FormData`, `ref`, фокус, размеры и обе темы. В реальном редакторе проверьте подтверждение, отмену, историю, выделение и сохранение.
+
+Для AI действуют только перечисленные параметры. Отдельный форматировщик, собственный разбор строки, перетаскивание числа и обработчики подтверждения требуют согласования API. Вопросы других локалей, кнопок шага и управления указателем остаются открытыми. Проверки Chromium с клавиатурой не закрывают приёмку в Firefox, WebKit, на целевых ОС, сенсорных устройствах и со скринридерами.

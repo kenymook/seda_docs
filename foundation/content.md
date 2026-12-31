@@ -2,7 +2,7 @@
 
 > Figma: TBD
 
-Content design описывает, как SEDA UI пишет интерфейсные тексты: labels, кнопки, ошибки, подсказки, empty states, loading states, подтверждения и системные сообщения. Текст является частью UX и accessibility, а не декоративным слоем.
+Content design описывает, как SEDA UI пишет интерфейсные тексты: labels, кнопки, [ошибки и подсказки](../foundation/validation-model.md), empty states, loading states, подтверждения и системные сообщения. Текст является частью UX и accessibility, а не декоративным слоем.
 
 ---
 
