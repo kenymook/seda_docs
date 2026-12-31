@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.5.0",
-    "tokensSha256": "da6edcfd5fd17a1791a1afcd25179d9ca2cafdd1719126c4cd3dd6e5e9a9e082",
-    "inventorySha256": "da63d3eb0b779d00842ba679a08017dc67a8066a779fd2969b3dc38f3ce6c74f",
+    "packageVersion": "0.11.0",
+    "tokensSha256": "c700c743d4e25aeda0e5e2afedbf871e355de577d9c354cdfbb5abbe4eb23b66",
+    "inventorySha256": "e140816e6504b6cf6d7d86381891275784e875fb60ac2c1cde3f2f8d76026ab5",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
-      "sha256": "c70fae29f142df632553854bcc008f1a031c16d701773ab677a91fc91875034a",
-      "graphSha256": "e962ce39156e2e2b98ca7bd777a276a5c99a5569fa27fb17acff8f72f89ce6e8",
-      "inputs": 10
+      "sha256": "bfa723a6095cf6a4f58cd3d65ef06bf230bba87f0214f215ec1943dc08011787",
+      "graphSha256": "a38c291bd9bc30606d9e0d2bbbf380cfaa259e70fc49740f41fd24217208f653",
+      "inputs": 11
     },
     "stateEditorRegistry": {
       "path": "packages/seda-contracts/src/component-state-editor-registry.mjs",
@@ -28,6 +28,8 @@
     "runtimeMissing": 0,
     "visualAccepted": 0,
     "platformAccepted": 0,
+    "productConfigurationRegistrations": 12,
+    "totalConfigurationRegistrations": 74,
     "configurationRegistrations": 62,
     "stateEditorRegistrations": 12
   },
@@ -1352,7 +1354,7 @@
         "title": "Button",
         "path": "specs/actions/button.md",
         "authoredStatus": "ready",
-        "sha256": "ab1329cf666cc70880852effa870cbff4d4b4fb5d6e1808584968e96125eb1e8",
+        "sha256": "58f77f1a593a4b10d19b8fcf887dfa206987e290b72fd76d514080f11217f502",
         "status": "present"
       },
       "runtime": {
@@ -1946,7 +1948,7 @@
         "title": "Card",
         "path": "specs/data-display/card.md",
         "authoredStatus": "ready",
-        "sha256": "19cf963215d25de0c59f8996a7b143adeb38421c7befcf2a99d9b1a5f27cb1a0",
+        "sha256": "e792d09286bf88555403bccc439dd287988a2edb8770a246a9c09d93273d43ab",
         "status": "present"
       },
       "runtime": {
@@ -1956,7 +1958,7 @@
         "exports": [
           "Card"
         ],
-        "sha256": "6f255b01bf45859d0747dc4855b738dd5a1d8ff7606b832dc03f724c97e285df"
+        "sha256": "0d5dfef622868d4d0b37769bb30ae01df0837fc3146c8b0653575f52354ff96f"
       },
       "tokens": {
         "status": "own",
@@ -2911,7 +2913,7 @@
         "title": "ChatComposer",
         "path": "specs/inputs/chat-composer.md",
         "authoredStatus": null,
-        "sha256": "b3ac5dfe23cf99d0edad587848b3559334554b1753148e688e4d06af5c2128fc",
+        "sha256": "76854d55f7ce8031ef07ba5fe95e926befba99561fdded3c37b3bbd3b0631260",
         "status": "present"
       },
       "runtime": {
@@ -4124,7 +4126,7 @@
         "title": "Date Picker",
         "path": "specs/inputs/date-picker.md",
         "authoredStatus": "ready",
-        "sha256": "2e14c06263279ed35683b4c0336d8d6389f7c05f1b1642674ecea26d2b065761",
+        "sha256": "bdf5adf77308d0621822e4df349bfaacb0ff48ecc28de5899c6de29daf003870",
         "status": "present"
       },
       "runtime": {
@@ -4134,7 +4136,7 @@
         "exports": [
           "DatePicker"
         ],
-        "sha256": "9015f7e8f7b0c6c134df3ebc3ce3378c854d1fe3649a28ec2c8d73876551c771"
+        "sha256": "e943a0e9bfe2f9f9910f5b698ff5f50d1314cedeecbfd1af1ac8044cb1b54872"
       },
       "tokens": {
         "status": "own",
@@ -5392,7 +5394,7 @@
         "title": "Dropdown Menu",
         "path": "specs/overlays-layout/dropdown-menu.md",
         "authoredStatus": "ready",
-        "sha256": "7feff96fe8e3761ea4b86afd119cc931a3095825e18e44d43ca4fe256356a7b2",
+        "sha256": "ba8effa1952e4bc115bf1fb1c6a1ad403754c8e63de17ff14948632b613ef7cc",
         "status": "present"
       },
       "runtime": {
@@ -5402,7 +5404,7 @@
         "exports": [
           "DropdownMenu"
         ],
-        "sha256": "449c45ce2d286b3e86d15034d1be2fc1637a8c827ac3e79a0e338381b6f1f2aa"
+        "sha256": "babe761af6a900e311065b419bdb7875afc5d24fa625ca892d97709f49ebbc15"
       },
       "tokens": {
         "status": "own",
@@ -8922,7 +8924,7 @@
         "title": "Pagination",
         "path": "specs/navigation/pagination.md",
         "authoredStatus": "ready",
-        "sha256": "d13513fea9a8d8587730aed18af4c2d5be7046b07b087da17a76e27ed1f1db44",
+        "sha256": "db49746c190c72f6f958722f1cb2cb539f88e35272710874ef032f6ecbf8e0fd",
         "status": "present"
       },
       "runtime": {
@@ -8932,7 +8934,7 @@
         "exports": [
           "Pagination"
         ],
-        "sha256": "1cf1a6e87fe1980e511c9ee3e586140c4e85a168bdeded6447079952a7233805"
+        "sha256": "009e3a0d915dfd2c26b9e7a9a2e13d698a616af7731dc74d8c15a5d72f2866f6"
       },
       "tokens": {
         "status": "own",
@@ -10963,7 +10965,7 @@
         "title": "Select",
         "path": "specs/inputs/select.md",
         "authoredStatus": "ready",
-        "sha256": "e1e7d8708391cfbef015d41ff187a90dac798996975ed8a5fa481b8f12a73d75",
+        "sha256": "c38c41cca055f5e7e32d26edf7daf2711526e02024e73fe3fcac2ecd107e3e0b",
         "status": "present"
       },
       "runtime": {
@@ -11285,7 +11287,7 @@
         "title": "Sidebar / Navigation Menu",
         "path": "specs/navigation/sidebar.md",
         "authoredStatus": "experimental / needs-review",
-        "sha256": "0a30952991c0b818df7e6fdf943e0b2452704a22010b4e7745a4dc366b8cf31f",
+        "sha256": "36999941752254e7ac42499576a7e8ed63f6929dc0d6e6e69fa793c1838b0b2d",
         "status": "present"
       },
       "runtime": {
@@ -11295,7 +11297,7 @@
         "exports": [
           "Sidebar"
         ],
-        "sha256": "4f26750ba8385c985d72e832ea477c97fab7080836c1ea90c72e25685ae531ca"
+        "sha256": "782645372c9fb3fd4f128bfe652cace43aa1967848d478f941ea20bf70b15e66"
       },
       "tokens": {
         "status": "own",
@@ -13948,7 +13950,7 @@
         "title": "Text Area",
         "path": "specs/inputs/text-area.md",
         "authoredStatus": "experimental / web behavior verified",
-        "sha256": "b36c86d7d425d805fb98961f5d977cef4610146ace2fbf0958dfb47923170678",
+        "sha256": "b5d3e9ec1619e878d4ca7c8f1dd2c3b69033595c811dcbc55265252cec2be621",
         "status": "present"
       },
       "runtime": {
@@ -14341,7 +14343,7 @@
         "title": "Text Field",
         "path": "specs/inputs/text-field.md",
         "authoredStatus": "ready",
-        "sha256": "ee9bd4898ed255639105432dbea2dfc8ec8e29141f838c662672b3d7049a4e2f",
+        "sha256": "c293887b26bd8d254e84598b1208acc28fad9c095ba01e2a21735dc94a543a12",
         "status": "present"
       },
       "runtime": {
@@ -16128,7 +16130,7 @@
           "Tree",
           "moveTreeNodes"
         ],
-        "sha256": "e390f6ca8ca7dae31c088a04cbe81a92fe19445c39943f0a57a45016d416344e"
+        "sha256": "f3cf9888f706990330a56c44f613ed0cd6b532f547626017732d9c5af4aaf91f"
       },
       "tokens": {
         "status": "own",
@@ -16393,5 +16395,940 @@
       "scope": "Historical Lab, Files and Building browser checks; not current acceptance of all components or desktop shells.",
       "sha256": "57e0d8b6433f9bd2bc485755e199ffbb6e5da7ff3f465fe1848ad4600f871829"
     }
-  ]
+  ],
+  "product": {
+    "stage": "preview",
+    "importPath": "@seda-ai/ui/product",
+    "styles": [
+      "@seda-ai/ui/styles.css",
+      "@seda-ai/ui/product.css"
+    ],
+    "entries": [
+      {
+        "id": "combobox",
+        "name": "Combobox",
+        "group": "services",
+        "summary": "Найдите услугу и выберите значение из подсказок.",
+        "hint": "Проверьте ввод, выбор стрелками и очистку. Приложение передаёт источник вариантов и хранит идентификатор выбора.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "control",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "popup",
+              "fieldsByVariant": {
+                "*": [
+                  "paddingInline",
+                  "paddingBlock",
+                  "radius",
+                  "borderWidth",
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "option",
+              "fieldsByVariant": {
+                "*": [
+                  "paddingInline",
+                  "paddingBlock",
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "radius"
+                ]
+              }
+            },
+            {
+              "name": "hover",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "selected",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "notice",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "date-range-picker",
+        "name": "DateRangePicker",
+        "group": "services",
+        "summary": "Задайте период поездки или отчёта.",
+        "hint": "Проверьте даты начала и конца в обратном порядке. Приложение отвечает за доступность периода.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "fields",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "label",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "control",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "start",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "end",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "time-slot-picker",
+        "name": "TimeSlotPicker",
+        "group": "services",
+        "summary": "Выберите свободное время в указанном часовом поясе.",
+        "hint": "Убедитесь, что недоступный интервал нельзя выбрать. Перед записью сервер повторно проверяет время.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "option",
+              "fieldsByVariant": {
+                "*": [
+                  "paddingInline",
+                  "paddingBlock",
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "group",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "rest",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "hover",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "selected",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "label",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "timeZone",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "navigation-menu",
+        "name": "NavigationMenu",
+        "group": "navigation",
+        "summary": "Откройте раздел сайта или группу ссылок.",
+        "hint": "Проверьте переход по ссылке, клавишу Escape и возврат фокуса. Здесь используются локальные ссылки примера.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "item",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "paddingInline",
+                  "paddingBlock",
+                  "gap",
+                  "minHeight",
+                  "radius",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "popup",
+              "fieldsByVariant": {
+                "*": [
+                  "paddingInline",
+                  "paddingBlock",
+                  "radius",
+                  "borderWidth",
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "hover",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "selected",
+              "fieldsByVariant": {
+                "*": [
+                  "textRole",
+                  "surfaceRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "price",
+        "name": "Price",
+        "group": "commerce",
+        "summary": "Сравните цену товара до и после скидки.",
+        "hint": "Цена и валюта приходят из продукта. Проверьте разделители и отображение исходной суммы.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "current",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "previous",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "quantity-field",
+        "name": "QuantityField",
+        "group": "commerce",
+        "summary": "Измените количество товара в корзине.",
+        "hint": "Проверьте ввод с клавиатуры и ограничения количества. Условия продажи и остатки определяет магазин.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "control",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "actions",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "label",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "variant-picker",
+        "name": "VariantPicker",
+        "group": "commerce",
+        "summary": "Выберите доступный вариант товара.",
+        "hint": "Попробуйте выбрать распроданный вариант. Его доступность и цену сообщает магазин.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "option",
+              "fieldsByVariant": {
+                "*": [
+                  "paddingInline",
+                  "paddingBlock",
+                  "radius",
+                  "borderWidth"
+                ]
+              }
+            },
+            {
+              "name": "group",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "rest",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "hover",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "selected",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole",
+                  "borderRole"
+                ]
+              }
+            },
+            {
+              "name": "label",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "media-gallery",
+        "name": "MediaGallery",
+        "group": "commerce",
+        "summary": "Рассмотрите товар с нескольких сторон.",
+        "hint": "Проверьте выбор изображения и описания. Источники фотографий и альтернативный текст предоставляет магазин.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "viewport",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "list",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "thumbnail",
+              "fieldsByVariant": {
+                "*": [
+                  "width",
+                  "radius",
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "selected",
+              "fieldsByVariant": {
+                "*": [
+                  "borderRole",
+                  "borderWidth"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "chart",
+        "name": "Chart",
+        "group": "analytics",
+        "summary": "Сопоставьте динамику и отдельные значения.",
+        "hint": "Сверьте точки графика с доступной таблицей. Пропущенное значение отличается от нуля.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [
+            "bar",
+            "line"
+          ],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "plot",
+              "fieldsByVariant": {
+                "*": [
+                  "height",
+                  "foregroundRole"
+                ],
+                "bar": [
+                  "height",
+                  "foregroundRole"
+                ],
+                "line": [
+                  "height",
+                  "foregroundRole"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ],
+                "bar": [
+                  "gap"
+                ],
+                "line": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "title",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "bar": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "line": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "ticks",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "bar": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "line": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "description",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "bar": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ],
+                "line": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "meter",
+        "name": "Meter",
+        "group": "analytics",
+        "summary": "Проверьте использованную часть лимита.",
+        "hint": "Для хода операции используйте ProgressBar. Meter показывает измерение в заданном диапазоне.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "track",
+              "fieldsByVariant": {
+                "*": [
+                  "height",
+                  "radius",
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "fill",
+              "fieldsByVariant": {
+                "*": [
+                  "surfaceRole"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "heading",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "rating",
+        "name": "Rating",
+        "group": "analytics",
+        "summary": "Посмотрите среднюю оценку и поставьте свою.",
+        "hint": "Проверьте выбор с клавиатуры. Среднее рассчитывает приложение.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "stars",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "mark",
+              "fieldsByVariant": {
+                "*": [
+                  "foregroundRole"
+                ]
+              }
+            },
+            {
+              "name": "row",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "value",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      },
+      {
+        "id": "copy-button",
+        "name": "CopyButton",
+        "group": "analytics",
+        "summary": "Скопируйте значение из интерфейса.",
+        "hint": "Проверьте сообщение об успехе и возможность скопировать значение вручную, если браузер запретил доступ.",
+        "configuration": {
+          "status": "registered",
+          "sizeScope": "owner-design-rule",
+          "sizes": [
+            "s",
+            "m",
+            "l",
+            "xl"
+          ],
+          "variants": [],
+          "variantSizes": {},
+          "parts": [
+            {
+              "name": "control",
+              "fieldsByVariant": {
+                "*": [
+                  "radius",
+                  "borderWidth",
+                  "paddingInline",
+                  "paddingBlock"
+                ]
+              }
+            },
+            {
+              "name": "root",
+              "fieldsByVariant": {
+                "*": [
+                  "gap"
+                ]
+              }
+            },
+            {
+              "name": "status",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            },
+            {
+              "name": "error",
+              "fieldsByVariant": {
+                "*": [
+                  "fontFamily",
+                  "fontSize",
+                  "lineHeight",
+                  "fontWeight",
+                  "letterSpacing",
+                  "textRole"
+                ]
+              }
+            }
+          ],
+          "scope": "Метаданные редактора owner-design; применение, сохранение и приёмка требуют отдельной проверки."
+        }
+      }
+    ],
+    "configurationRegistrations": 12
+  }
 }

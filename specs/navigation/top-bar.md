@@ -1,6 +1,6 @@
 # Top Bar / Navbar
 
-D55: реальный API, условные defaults и исполняемый контракт (в исходниках SEDA, TOP-BAR-REVIEW.md). Регистрация контракта не заменяет fresh Figma/visual/platform review.
+D55: [реальный API, условные defaults и исполняемый контракт](../../docs/library/TOP-BAR-REVIEW.md). Регистрация контракта не заменяет fresh Figma/visual/platform review.
 
 > **Category** · Navigation
 > **Version** · 1.0

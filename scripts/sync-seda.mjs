@@ -42,7 +42,43 @@ for(const page of ['tokens.html','index.html','create.html']){
 }
 const catalog=json(kit+files.catalog)
 assert.equal(catalog.source.packageVersion,v)
-assert.equal(catalog.entries.filter(entry=>entry.runtime?.status==='exported').length,manifest.publicModules)
+assert.equal(catalog.source.tokensSha256,release.tokensSha256)
+const core=catalog.entries.filter(entry=>entry.runtime?.status==='exported')
+const preview=catalog.product.entries
+const components=[...core,...preview]
+assert.equal(core.length,manifest.publicModules)
+assert.equal(core.length,catalog.counts.publicModules)
+assert.equal(core.length,catalog.counts.configurationRegistrations)
+assert.equal(preview.length,catalog.product.configurationRegistrations)
+assert.equal(preview.length,catalog.counts.productConfigurationRegistrations)
+assert.equal(components.length,catalog.counts.totalConfigurationRegistrations)
+assert.equal(new Set(components.map(entry=>entry.id)).size,components.length)
+assert.equal(catalog.product.importPath,manifest.packageName+'/product')
+assert.equal(catalog.product.stage,'preview')
+assert.deepEqual(catalog.product.styles,['@seda-ai/ui/styles.css','@seda-ai/ui/product.css'])
+for(const path of ['./product','./product.css','./styles.css'])assert.ok(manifest.packageExports[path],path)
+for(const {id,configuration} of components){
+  assert.equal(configuration.status,'registered',id)
+  assert.ok(configuration.parts.length,id)
+}
+const guide=bytes(kit+files.guide).toString()
+assert.ok(guide.includes(core.length+' основных компонента')&&guide.includes(preview.length+' предварительных компонентов'))
+for(const {name} of preview)assert.ok(guide.includes(name),name)
+if(v==='0.11.0'){
+  assert.deepEqual([core.length,preview.length],[62,12])
+  const tokens=json(kit+files.tokens).$collections
+  for(const [theme,rest,hover] of [['Light',20,30],['Dark',80,70]]){
+    const border=tokens.semantic.$modes[theme].field.border
+    assert.equal(border.rest.$value,'{color.neutral.'+rest+'}')
+    assert.equal(border.hover.$value,'{color.neutral.'+hover+'}')
+  }
+  for(const field of ['text-field','select','text-area']){
+    const border=tokens.components.$modes['Mode 1'][field].border
+    for(const state of ['default','loading','read-only'])assert.equal(border[state].$value,'{field.border.rest}',field)
+    for(const state of ['hover','active'])assert.equal(border[state].$value,'{field.border.hover}',field)
+    assert.equal(border.focus.$value,'{field.border.focus}',field)
+  }
+}
 const benchmark=json(kit+files.benchmark)
 assert.equal(benchmark.package.version,v)
 assert.equal(benchmark.package.manifestSha256,manifest.packageManifestSha256)
@@ -50,7 +86,7 @@ assert.equal(benchmark.package.cssSha256,manifest.assets.stylesheet.sha256)
 assert.equal(benchmark.summary.planned,benchmark.summary.passedFirst)
 assert.equal(benchmark.summary.missing,0)
 assert.equal(benchmark.summary.manualEdits.total,0)
-assert.ok(bytes(kit+files.guide).includes(manifest.baseUrl+'/'+files.package))
+assert.ok(guide.includes(manifest.baseUrl+'/'+files.package))
 const sync=process.argv.includes('--write')
 const updates=[]
 // Caddy serves this file at /. Keep old browser-local deep links on the
@@ -105,11 +141,24 @@ for(const name of ['manifest.json',files.guide,files.catalog,files.tokens,files.
   const data=bytes(kit+name)
   if(!existsSync(join(root,latest+name))||!bytes(latest+name).equals(data))updates.push([latest+name,data])
 }
-const html=bytes('scripts/ai-index.html').toString().replaceAll('{{version}}',v).replaceAll('{{modules}}',String(manifest.publicModules))
+const html=bytes('scripts/ai-index.html').toString().replaceAll('{{version}}',v)
+  .replaceAll('{{modules}}',String(core.length)).replaceAll('{{productModules}}',String(preview.length))
+  .replaceAll('{{totalModules}}',String(components.length))
 if(!existsSync(join(root,latest+'index.html'))||bytes(latest+'index.html').toString()!==html)updates.push([latest+'index.html',html])
 const sourceArg=process.argv.indexOf('--source-docs')
 const source=sourceArg<0?root:resolve(process.argv[sourceArg+1])
-for(const file of ['ai-readiness/README.md','foundation/components.md']){
+// The 62 catalogued specs include a family document. Icon uses Foundation.
+const specs=catalog.entries.map(entry=>entry.specification).filter(spec=>spec.status==='present')
+assert.equal(new Set(specs.map(spec=>spec.path)).size,catalog.counts.specifications)
+for(const {path,sha256} of specs){
+  assert.match(path,/^specs\/[a-z0-9-]+\/[a-z0-9-]+\.md$/)
+  const file=join(source,path)
+  const data=existsSync(file)?read(file):bytes(path)
+  assert.equal(digest(data),sha256,path)
+  if(!existsSync(join(root,path))||!bytes(path).equals(data))updates.push([path,data])
+}
+const manuals=['ai-readiness/README.md','foundation/components.md']
+for(const file of manuals){
   const published=bytes(file).toString()
   const original=read(join(source,file),'utf8')
   const previous=original.match(/^#{2,3} (?:Подключение )?SEDA (\d+\.\d+\.\d+)/m)?.[1]
@@ -126,6 +175,12 @@ for(const file of ['ai-readiness/README.md','foundation/components.md']){
     assert(intro.includes('npm install '+manifest.baseUrl+'/'+files.package))
     assert(intro.includes('по '+benchmark.summary.planned+' экранам'), 'Review updated benchmark scope')
   }else assert(intro.includes(manifest.publicModules+' компонент'), 'Review changed module count')
+  for(const term of [components.length+' компонент',catalog.product.importPath,...catalog.product.styles]){
+    assert.ok(intro.includes(term),file+' missing '+term)
+  }
+  for(const term of ['field/border/rest','field/border/hover','ChatComposer','голос']){
+    assert.ok(intro.includes(term)&&guide.includes(term),file+' and llms.txt must cover '+term)
+  }
   for(const name of [files.guide,manifest.archive]) assert.ok(next.includes(manifest.baseUrl+'/'+name),file)
   if(source!==root&&next!==original)updates.push([file,next,source])
   const split=published.indexOf(boundary)
@@ -149,6 +204,13 @@ if(process.argv.includes('--live')){
   const site='https://seda-design-system.kenymook.chatgpt.site/'
   const url='https://sedalab.kenymook.ru/'
   assert.equal(JSON.parse(await get(url+lab+'release.json')).labBuild,release.labBuild)
+  for(const file of ['tokens.json',latest+'index.html',...['manifest.json',files.guide,files.catalog,files.tokens,files.benchmark,files.stylesheet].map(name=>latest+name)]){
+    assert.equal(digest(await get(url+file)),digest(bytes(file)),file)
+  }
+  for(const file of manuals){
+    assert.equal((await get(url+file)).toString().replaceAll('\r\n','\n'),bytes(file).toString().replaceAll('\r\n','\n'),file)
+  }
+  for(const {path,sha256} of specs)assert.equal(digest(await get(url+path)),sha256,path)
   assert.equal(digest(await get(url)),digest(bytes(home)),url)
   const entry=(await get(new URL(product,url))).toString()
   assert.ok(entry.includes('src="'+product+'app.js"')&&entry.includes('href="'+product+'app.css"'),'Product entry missing')
@@ -170,4 +232,4 @@ if(process.argv.includes('--live')){
   }
   assert.ok((await get(site)).includes('SEDA '+v+'<'))
 }
-console.log('SEDA',v,manifest.publicModules,'modules. Updated:',updates.map(([file])=>file))
+console.log('SEDA',v,core.length,'core +',preview.length,'preview =',components.length,'modules,',specs.length,'specifications. Updated:',updates.map(([file])=>file))

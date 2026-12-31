@@ -27,7 +27,7 @@ Accessible name берётся из label; required marker, action и helper н�
 
 `files` — отображаемая родителем коллекция, не управляемый native FileList. Проверка формата/размера, добавление/замена коллекции, отправка, отмена и очистка принадлежат родителю. `value` и `defaultValue` не входят в API. Повторный выбор того же файла подчиняется native input; явный reset выполняется через ref/form reset. Компонент не имитирует загрузку и не сбрасывает native input после каждого выбора.
 
-Цвета состояний исправлены через существующие semantic роли; новая component роль surface/success нужна, чтобы не использовать насыщенный status/success как фон текста. Точный handoff для Figma (в исходниках SEDA, FILEUPLOAD-VISUAL-HANDOFF.md). Статус review сохраняется до внешней визуальной/AT проверки.
+Цвета состояний исправлены через существующие semantic роли; новая component роль surface/success нужна, чтобы не использовать насыщенный status/success как фон текста. [Точный handoff для Figma](../../docs/library/FILEUPLOAD-VISUAL-HANDOFF.md). Статус review сохраняется до внешней визуальной/AT проверки.
 
 ### D47: граница исполняемой проверки
 
@@ -39,7 +39,7 @@ Accessible name берётся из label; required marker, action и helper н�
 
 Цвет действия использует отдельный component token `file-upload/action/foreground/default`, исходно связанный с semantic `link/rest`. Это новая роль для уже существующего текста `actionLabel`: общая semantic role не позволяла владельцу отдельно изменить этот текст. Canonical default визуально не меняется. В состояниях drag-over и disabled действие сохраняет общие `file-upload/foreground/drag` и `file-upload/foreground/disabled`; новый default не перекрашивает эти состояния. Дополнительные hover/active-цвета действия и новый API не вводятся. Compiler требует новый leaf с provenance вместо обязательного fallback `semanticAdapters['--text-brand']`.
 
-Источники до добавления роли проецируются в текущий source без перезаписи базы при GET: сохраняются существующие edits, revision и timestamp; первая следующая запись использует CAS и сохраняет оригинал в истории. Поддерживаются только две известные предыдущие версии источника; неизвестные версии блокируются прежней защитой. Ветки `file-upload/status/success` и `file-upload/status/error` не подтверждены как используемые renderer. Полная настройка всех цветовых частей остаётся открытой. Проверки и ограничения (в исходниках SEDA, FILEUPLOAD-REVIEW.md).
+Источники до добавления роли проецируются в текущий source без перезаписи базы при GET: сохраняются существующие edits, revision и timestamp; первая следующая запись использует CAS и сохраняет оригинал в истории. Поддерживаются только две известные предыдущие версии источника; неизвестные версии блокируются прежней защитой. Ветки `file-upload/status/success` и `file-upload/status/error` не подтверждены как используемые renderer. Полная настройка всех цветовых частей остаётся открытой. [Проверки и ограничения](../../docs/library/FILEUPLOAD-REVIEW.md).
 
 ### Что это
 

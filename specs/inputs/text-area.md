@@ -6,7 +6,7 @@
 
 ### Исполнение warning / success — D85
 
-Отключение всей группы полей подавляет валидацию Text Area наравне с собственным `disabled`. Пользователь видит пояснение из `helperText`. После включения группы поле снова показывает актуальное сообщение. Исключение первого `legend` и поведение вложенных групп описаны в контракте TextArea (в исходниках SEDA, TEXTAREA-CONTRACT.md).
+Отключение всей группы полей подавляет валидацию Text Area наравне с собственным `disabled`. Пользователь видит пояснение из `helperText`. После включения группы поле снова показывает актуальное сообщение. Исключение первого `legend` и поведение вложенных групп описаны в [контракте TextArea](../../packages/seda-contracts/TEXTAREA-CONTRACT.md).
 
 Публичный TextArea поддерживает `warningText?: ReactNode` и `successText?: ReactNode`, как TextField. Причина расширения: эти состояния уже описаны веткой `text-area`, но ранее не имели исполняемого API и редактируемых Messages в Lab. Новые токены не добавляются.
 
@@ -150,7 +150,7 @@ Figma component set: `TextArea`. Variants: 40.
 | Accessible name | Интерактивный компонент имеет видимый label или программное имя. |
 | Description | Helper, error и contextual text связываются с control программно, если они важны. |
 | Keyboard | Все действия доступны с клавиатуры в ожидаемом порядке. |
-| Focus | Focus indicator видим и не теряется при state changes. |
+| Focus | После нажатия указателем сохраняйте каретку без кольца. При вводе с клавиатуры или голосовой активации без указателя показывайте [индикатор фокуса](../../foundation/accessibility.md#индикатор-фокуса). |
 | Error | Error state передается текстом, а не только цветом. |
 | Disabled | Причина недоступности понятна из контекста или helper text. |
 
@@ -167,6 +167,8 @@ Figma component set: `TextArea`. Variants: 40.
 
 ## 8. Design Tokens
 
+Для `appearance="outlined"` при `prefers-contrast: more` библиотека усиливает рамку. Для `default`, `read-only` и `loading` используется `border/control/rest`, для `hover` и `active` — `border/control/hover`. Фокус, статусы проверки значения и недоступность сохраняют свои роли. [Правила границ](../../foundation/radius-border.md).
+
 Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`.
 
 | Token | Роль | Semantic mapping |
@@ -181,16 +183,16 @@ Figma component set: `TextArea`. Variants: 40.
 | `text-area/surface/focus` | Component token | `field/fill/rest` |
 | `text-area/surface/read-only` | Component token | `field/fill/read-only` |
 | `text-area/surface/loading` | Component token | `field/fill/rest` |
-| `text-area/border/default` | Component token | `border/control/rest` |
+| `text-area/border/default` | Component token | `field/border/rest` |
 | `text-area/border/focus` | Component token | `field/border/focus` |
 | `text-area/border/error` | Component token | `feedback/error/indicator` |
 | `text-area/border/warning` | Component token | `feedback/warning/indicator` |
 | `text-area/border/success` | Component token | `feedback/success/indicator` |
-| `text-area/border/hover` | Component token | `border/control/hover` |
+| `text-area/border/hover` | Component token | `field/border/hover` |
 | `text-area/border/disabled` | Component token | `disabled/border` |
-| `text-area/border/active` | Component token | `border/control/hover` |
-| `text-area/border/read-only` | Component token | `border/control/rest` |
-| `text-area/border/loading` | Component token | `border/control/rest` |
+| `text-area/border/active` | Component token | `field/border/hover` |
+| `text-area/border/read-only` | Component token | `field/border/rest` |
+| `text-area/border/loading` | Component token | `field/border/rest` |
 | `text-area/foreground/default` | Component token | `content/primary` |
 | `text-area/foreground/placeholder` | Component token | `field/placeholder` |
 | `text-area/foreground/disabled` | Component token | `disabled/content` |
@@ -305,9 +307,9 @@ Figma component set: `TextArea`. Variants: 40.
 
 ## Runtime implementation — 23 октября 2026
 
-Public `@seda-ai/ui` теперь содержит TextArea; D30 (в исходниках SEDA, TEXTAREA-CONTRACT.md) фиксирует API/ownership/layout и границы проверки. Source TypeScript, compiler contract и CSS используют существующую text-area ветку. Runtime additions: native rows; autoResize/maxRows; resize vertical/none; hideLabel; showCount; clearable/onClear. Default rows3, autoResize/hideLabel/showCount/clearable false; resize vertical; size наследуется от SedaProvider, standalone m. Это не подтверждение полного совпадения40 Figma variants. До фактического browser/visual review статус не ready.
+Public `@seda-ai/ui` теперь содержит TextArea; [D30](../../packages/seda-contracts/TEXTAREA-CONTRACT.md) фиксирует API/ownership/layout и границы проверки. Source TypeScript, compiler contract и CSS используют существующую text-area ветку. Runtime additions: native rows; autoResize/maxRows; resize vertical/none; hideLabel; showCount; clearable/onClear. Default rows3, autoResize/hideLabel/showCount/clearable false; resize vertical; size наследуется от SedaProvider, standalone m. Это не подтверждение полного совпадения40 Figma variants. До фактического browser/visual review статус не ready.
 
-Runtime не принимает state/filled: hover/focus/active принадлежат native interaction, disabled/readOnly — native props, error — непустому errorText; filled и counter следуют текущему value. Проверенное web поведение и ограничения описаны в review (в исходниках SEDA, TEXTAREA-REVIEW.md).
+Runtime не принимает state/filled: hover/focus/active принадлежат native interaction, disabled/readOnly — native props, error — непустому errorText; filled и counter следуют текущему value. Проверенное web поведение и ограничения описаны в [review](../../docs/library/TEXTAREA-REVIEW.md).
 
 ### Plain appearance для составной поверхности (experimental)
 
@@ -317,7 +319,7 @@ Runtime не принимает state/filled: hover/focus/active принадл�
 
 Header объединяет отдельный label и настоящий SEDA Button text. Очистка не перекрывает ввод и не входит в accessible name поля. clearLabel задаёт видимый локализованный текст; default — «Очистить». При clearable=true действие остаётся в header, а пустое/disabled/readOnly поле делает его недоступным. Controlled значение остаётся у onClear; событие не заменяется выдуманным onChange.
 
-Label/helper/counter используют эффективные размер, строку и Regular поля; header-to-control и control-to-helper — отдельные существующие интервалы 4 px. Native rows=3, ручной resize, autoResize/maxRows, reset, IME и FormData сохраняют прежнее владение. Заданная родителем style.height заполняется обычным полем; autoResize владеет высотой ввода и соблюдает maxRows. Для фиксированной области применяется resize="none". Полный source body padding, остальные Figma состояния и OS/AT остаются отдельной приёмкой. Решение и источник (в исходниках SEDA, INLINE-ACTION-CONTRACT.md).
+Label/helper/counter используют эффективные размер, строку и Regular поля; header-to-control и control-to-helper — отдельные существующие интервалы 4 px. Native rows=3, ручной resize, autoResize/maxRows, reset, IME и FormData сохраняют прежнее владение. Заданная родителем style.height заполняется обычным полем; autoResize владеет высотой ввода и соблюдает maxRows. Для фиксированной области применяется resize="none". Полный source body padding, остальные Figma состояния и OS/AT остаются отдельной приёмкой. [Решение и источник](../../packages/seda-contracts/INLINE-ACTION-CONTRACT.md).
 
 ## Проверка размеров и состояний в Lab
 

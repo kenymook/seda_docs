@@ -190,7 +190,7 @@ Figma component set: `Notification Center`. Variants: 40.
 
 ## 9. Code mapping
 
-D55 подключает исполняемый snapshot/filter/read контракт (в исходниках SEDA, NOTIFICATION-CENTER-REVIEW.md). Таблица ниже описывает реальный React API; derived display state и unread count не являются независимыми входными props.
+D55 подключает [исполняемый snapshot/filter/read контракт](../../docs/library/NOTIFICATION-CENTER-REVIEW.md). Таблица ниже описывает реальный React API; derived display state и unread count не являются независимыми входными props.
 
 Внутренние Tabs, Button и unread Badge получают эффективный `size` самого NotificationCenter. Поэтому локальный `size="s"` внутри XL SedaProvider сохраняет согласованный размер авторских controls; непрозрачные icons и другой контент приложения остаются ответственностью их владельца. Общие параметры и цветовые bindings продолжают применяться через прежний provider и токены.
 

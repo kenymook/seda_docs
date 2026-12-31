@@ -154,7 +154,7 @@ Button следует foundation rules для spacing, sizing, radius и iconogr
 | `default` | Button доступен и не взаимодействует с пользователем. | Используются default surface, border, foreground. |
 | `hover` | Pointer над Button. | Используются hover tokens, если они есть в ветке variant. |
 | `active` / `pressed` | Pointer или keyboard activation. | Используются pressed tokens. |
-| `focus` | Keyboard focus. | Используется `focus/ring`. |
+| `focus` | Фокус при управлении без нажатия указателем. | Используется `focus/ring` по [общему правилу](../../foundation/accessibility.md#индикатор-фокуса). |
 | `loading` | Async action выполняется. | Spinner видим, повторная активация заблокирована. |
 | `disabled` | Action недоступен. | Нативный disabled или `aria-disabled` по сценарию. |
 
@@ -273,7 +273,7 @@ Button следует [foundation/accessibility.md](../../foundation/accessibili
 | Foreground disabled | `button/primary/solid/foreground/disabled` | Label и icon disabled state. |
 | Foreground loading | `button/primary/solid/foreground/loading` | Label и icon loading state. |
 | Spinner foreground | `button/primary/solid/spinner/foreground` | Spinner color. |
-| Focus ring | `button/primary/solid/focus/ring` | Keyboard focus. |
+| Focus ring | `button/primary/solid/focus/ring` | Видимый фокус. |
 
 Для остальных вариантов сверяйтесь с картой ниже. Список доступных состояний зависит от ветки.
 
@@ -461,4 +461,4 @@ AI не должен:
 
 ## Исполняемая геометрия text — D35
 
-Button text использует высоту строки и Regular вместо корпуса обычного действия. Geometry, размер icon slots, gap и внутренний stroke описаны в контракте inline action (в исходниках SEDA, INLINE-ACTION-CONTRACT.md). Пустые boolean/Fragment icon slots не резервируют место; непрозрачные пользовательские React-компоненты сохраняют ответственность за собственное содержимое. Loading сохраняет фактические размеры, имя и запрет повторной активации. Primary/secondary/text входят в проверяемый compiler scope; остальные визуальные варианты требуют собственной приёмки.
+Button text использует высоту строки и Regular вместо корпуса обычного действия. Geometry, размер icon slots, gap и внутренний stroke описаны в [контракте inline action](../../packages/seda-contracts/INLINE-ACTION-CONTRACT.md). Пустые boolean/Fragment icon slots не резервируют место; непрозрачные пользовательские React-компоненты сохраняют ответственность за собственное содержимое. Loading сохраняет фактические размеры, имя и запрет повторной активации. Primary/secondary/text входят в проверяемый compiler scope; остальные визуальные варианты требуют собственной приёмки.

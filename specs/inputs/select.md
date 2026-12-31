@@ -13,9 +13,9 @@
 
 React Select требует содержательный `label`, `aria-label` или `aria-labelledby`: явно пустые значения без альтернативы отклоняются. Для программного имени приоритет имеют непустой `aria-labelledby`, затем непустой `aria-label`, затем `label`; пробельные ARIA-атрибуты не перекрывают подпись. Вызывающая сторона отвечает за существование и содержимое элементов `aria-labelledby`, а также за содержимое непрозрачных React-элементов и компонентов в `label`. Instance compiler отдельно проверяет содержимое `label` и не считает внешние ARIA-альтернативы заменой; текст непрозрачных слотов требует проверки DOM.
 
-Исполняемые readOnly/loading сохраняют DOM, фокус и значение формы, но блокируют пользовательское изменение: API, форма, клавиатура, picker и границы (в исходниках SEDA, SELECT-AVAILABILITY.md). Блокировка отправки всей формы при асинхронной загрузке остаётся у приложения.
+Исполняемые readOnly/loading сохраняют DOM, фокус и значение формы, но блокируют пользовательское изменение: [API, форма, клавиатура, picker и границы](../../packages/seda-contracts/SELECT-AVAILABILITY.md). Блокировка отправки всей формы при асинхронной загрузке остаётся у приложения.
 
-Исполняемая валидация `warningText` / `successText` дополнена к существующему `errorText`: API, приоритеты, токены, проверки и границы (в исходниках SEDA, SELECT-VALIDATION.md). Внутренний error задаёт aria-invalid; warning/success сами не ставят его и не блокируют выбор. Явный disabled подавляет validation tone.
+Исполняемая валидация `warningText` / `successText` дополнена к существующему `errorText`: [API, приоритеты, токены, проверки и границы](../../packages/seda-contracts/SELECT-VALIDATION.md). Внутренний error задаёт aria-invalid; warning/success сами не ставят его и не блокируют выбор. Явный disabled подавляет validation tone.
 
 Переданный приложением `aria-invalid` сохраняется вне props lock; `errorText` имеет приоритет. Явные disabled/readOnly/loading подавляют признак ошибки вместе с validation tone. Отключённый родительский `fieldset` также скрывает сообщение валидации и `aria-invalid`, сохраняя `helperText`. Приложение отвечает за описание внешней ошибки; true/"true"/grammar/spelling подавляют success confirmation.
 
@@ -23,7 +23,7 @@ React Select требует содержательный `label`, `aria-label` �
 
 Select — контрол выбора одного или нескольких значений из раскрывающегося списка. Он используется, когда варианты заранее известны, но их больше, чем удобно показывать через Radio или Checkbox.
 
-D34 (в исходниках SEDA, FIELD-ANATOMY.md) связывает label/helper с эффективной типографикой контрола и Regular; два интервала группы — отдельные роли по 4 px. Источник проверен read-only по Select M/XL и текстовым слоям XL. Это общее правило полей TextField/Select/NumberField; полная приёмка вариантов и popup остаётся открытой, нативный список продолжает принадлежать браузеру/ОС.
+[D34](../../packages/seda-contracts/FIELD-ANATOMY.md) связывает label/helper с эффективной типографикой контрола и Regular; два интервала группы — отдельные роли по 4 px. Источник проверен read-only по Select M/XL и текстовым слоям XL. Это общее правило полей TextField/Select/NumberField; полная приёмка вариантов и popup остаётся открытой, нативный список продолжает принадлежать браузеру/ОС.
 
 React implementation: CSS custom properties из native `style` наследуются всему составу Select — label/control/arrow/helper. Как и у TextField, обычные CSS properties сохраняют назначение самого native select. Поэтому локальные geometry/color bindings меняют рамку и связанные слоты вместе с текстом, а `size` продолжает задавать собственный preset поля.
 
@@ -137,7 +137,7 @@ Dropdown должен соответствовать ширине trigger или
 | --- | --- | --- |
 | `default` | Нет выбранного значения или есть placeholder. | Dropdown закрыт. |
 | `hover` | Pointer над trigger. | Option hover не должен менять selection. |
-| `focus` | Trigger или active option в keyboard flow. | Focus indicator видим. |
+| `focus` | Фокус на поле или активной опции при навигации. | Применяйте [правило видимого фокуса](../../foundation/accessibility.md#индикатор-фокуса). Выделение выбранной опции сохраняется и при нажатии указателем. |
 | `open` | `aria-expanded="true"`. | Dropdown видим, active option управляется клавиатурой. |
 | `filled` | Trigger показывает выбранный label или summary. | Selected options имеют selected state. |
 | `error` | Trigger показывает error styling. | Error text находится рядом с field, не внутри option list. |
@@ -210,6 +210,8 @@ Accessibility checklist:
 
 ## 8. Design Tokens
 
+При `prefers-contrast: more` библиотека усиливает рамку. Для `default`, `read-only` и `loading` используется `border/control/rest`, для `hover` и `active` — `border/control/hover`. Фокус, статусы проверки значения и недоступность сохраняют свои роли. [Правила границ](../../foundation/radius-border.md).
+
 Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`. Для Select используются component tokens из namespace `select`.
 
 | Token | Роль | Semantic mapping |
@@ -219,9 +221,9 @@ Accessibility checklist:
 | `select/surface/focus` | Фон focus. | `field/fill/rest` |
 | `select/surface/disabled` | Фон disabled. | `disabled/fill` |
 | `select/surface/error` | Фон error. | `field/fill/invalid` |
-| `select/border/default` | Граница trigger. | `border/control/rest` |
-| `select/border/hover` | Граница hover. | `border/control/hover` |
-| `select/border/active` | Граница active. | `border/control/hover` |
+| `select/border/default` | Граница trigger. | `field/border/rest` |
+| `select/border/hover` | Граница hover. | `field/border/hover` |
+| `select/border/active` | Граница active. | `field/border/hover` |
 | `select/border/focus` | Граница focus. | `field/border/focus` |
 | `select/border/error` | Граница error. | `feedback/error/indicator` |
 | `select/border/disabled` | Граница disabled. | `disabled/border` |
@@ -252,7 +254,7 @@ Accessibility checklist:
 | `select/surface/read-only` | `field/fill/read-only` |
 | `select/surface/warning` | `feedback/warning/fill` |
 | `select/surface/success` | `feedback/success/fill` |
-| `select/border/read-only`, `select/border/loading` | `border/control/rest` |
+| `select/border/read-only`, `select/border/loading` | `field/border/rest` |
 | `select/border/warning` | `feedback/warning/indicator` |
 | `select/border/success` | `feedback/success/indicator` |
 | `select/foreground/read-only`, `select/label/default` | `content/secondary` |
@@ -369,7 +371,7 @@ Handoff для Select должен включать:
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Select.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Select.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
 
 ## Проверка размеров и состояний в Lab
 

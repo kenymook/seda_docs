@@ -274,6 +274,6 @@ Figma component set: `checkbox`. Node id: `1090:16624`.
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Checkbox.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Checkbox.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
 
-У доступного unchecked control наведение использует существующие `checkbox/control/surface/hover` и `checkbox/control/border/hover`. Checked, indeterminate, error и native disabled сохраняют свои роли; `fieldset[disabled]` учитывается через `:disabled`, включая исключение первого legend. Проверка этих bindings и сохранения glyphs описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).
+У доступного unchecked control наведение использует существующие `checkbox/control/surface/hover` и `checkbox/control/border/hover`. Checked, indeterminate, error и native disabled сохраняют свои роли; `fieldset[disabled]` учитывается через `:disabled`, включая исключение первого legend. Проверка этих bindings и сохранения glyphs описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).

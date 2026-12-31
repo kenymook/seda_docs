@@ -7,7 +7,7 @@
 > **Last reviewed** · 2026-05-29
 > **Figma** · [Form](https://www.figma.com/design/Su1jWqKc9TkD1R8f7wHOQU/SEDA-AI--v0.2.0?node-id=6724-387)
 
-> **Runtime, 2026-11-03:** экспериментальный React Form — нативный `<form>` с раскладками `vertical` и `inline`; FormGroup группирует поля через `<fieldset>` и `<legend>`, FormErrorSummary выводит переданные ошибки со ссылками на поля. D48 регистрирует native layout contract и отдельные model/API audits вспомогательных exports. Валидация данных, момент объявления и фокуса, раскрытие вкладок, отправка и защита запросов принадлежат приложению. Полная приёмка не завершена; исторический статус документа `ready` не означает готовность runtime. Проверки и открытые дефекты (в исходниках SEDA, FORM-REVIEW.md).
+> **Runtime, 2026-11-03:** экспериментальный React Form — нативный `<form>` с раскладками `vertical` и `inline`; FormGroup группирует поля через `<fieldset>` и `<legend>`, FormErrorSummary выводит переданные ошибки со ссылками на поля. D48 регистрирует native layout contract и отдельные model/API audits вспомогательных exports. Валидация данных, момент объявления и фокуса, раскрытие вкладок, отправка и защита запросов принадлежат приложению. Полная приёмка не завершена; исторический статус документа `ready` не означает готовность runtime. [Проверки и открытые дефекты](../../docs/library/FORM-REVIEW.md).
 
 ---
 
@@ -211,7 +211,7 @@ Token gaps:
 
 ## 9. Code mapping
 
-React API определён в Form.types.ts (в исходниках SEDA, Form.types.ts). Таблицы Figma выше сохраняют design metadata: `state` и `size` не являются props React Form, а React default для `layout` — `vertical`, независимо от исторического Figma default `inline`.
+React API определён в [Form.types.ts](../../packages/seda-ui/src/components/Form/Form.types.ts). Таблицы Figma выше сохраняют design metadata: `state` и `size` не являются props React Form, а React default для `layout` — `vertical`, независимо от исторического Figma default `inline`.
 
 D48: `validateInstance('Form', props)` и `compileComposition('Form', props)` проверяют реальный API и разрешают общие layout gaps из foundation. Form использует layout aliases `verticalGap → Grid.lg`, `inlineGap → Grid.md`; изменение Form geometry, которое расходится с реальным владельцем CSS-переменных, отклоняется компилятором и сборкой. `validateFormGroupModel` и `validateFormErrorSummaryModel` проверяют авторские данные helpers отдельно; TypeScript audit `includeFormHelpers` читает их настоящие exports из того же модуля. Они не запускают вложенные controls или callback, не устанавливают существование DOM targets и не объявляют приложение валидным. Общие оси root Form описывают layout primitive; итоговую валидность и состояние отправки его opaque children они не моделируют.
 

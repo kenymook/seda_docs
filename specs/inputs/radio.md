@@ -268,6 +268,6 @@ Figma component set: `radio`. Node id: `1082:14510`.
 
 ## Исполняемый контракт web
 
-Контракт реализован в `packages/seda-contracts/contracts/Radio.json`. Общий compiler и runtime-проверки описаны в D25 (в исходниках SEDA, WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в отчёте Lab (в исходниках SEDA, LAB2-INTEGRATION-REPORT.md).
+Контракт реализован в `packages/seda-contracts/contracts/Radio.json`. Общий compiler и runtime-проверки описаны в [D25](../../packages/seda-contracts/WORKSPACE-CONTRACTS.md). Источник исполнения — настоящий компонент `packages/seda-ui`, а не HTML-макет. Браузерное покрытие и ограничения платформ зафиксированы в [отчёте Lab](../../portal/component-lab/pilots/settings-parametric/LAB2-INTEGRATION-REPORT.md).
 
-У доступного unchecked option наведение использует существующие `radio/control/surface/hover` и `radio/control/border/hover`. Selected, error и native disabled сохраняют свои роли; наследуемый `fieldset[disabled]` остаётся нативным. Проверка bindings, выбранного dot и круглой формы control описана в D59 (в исходниках SEDA, STATE-COLOR-BINDINGS-REVIEW.md).
+У доступного unchecked option наведение использует существующие `radio/control/surface/hover` и `radio/control/border/hover`. Selected, error и native disabled сохраняют свои роли; наследуемый `fieldset[disabled]` остаётся нативным. Проверка bindings, выбранного dot и круглой формы control описана в [D59](../../docs/library/STATE-COLOR-BINDINGS-REVIEW.md).

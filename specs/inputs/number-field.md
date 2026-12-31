@@ -50,4 +50,4 @@ Executable contract D32 и browser-safe numeric core принадлежат pack
 
 Текстовые prefix/suffix наследуют принципы типографики TextField: при заданном `fontSize` без `lineHeight` вычисляется пропорциональный интервал, а поле увеличивается для содержимого. NumberField может отдельно переопределить размер; приложения отвечают за геометрию пользовательских слотов.
 
-Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в исполняемом контракте валидации (в исходниках SEDA, FIELD-VALIDATION.md).
+Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).

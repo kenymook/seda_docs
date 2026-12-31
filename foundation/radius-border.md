@@ -66,7 +66,17 @@ Radius и border должны:
 
 - Не увеличивайте radius только ради визуальной мягкости, если компонент находится в плотной таблице или toolbar.
 - Pill-форма допустима для tags, chips, segmented controls и avatar, но не должна становиться формой всех компонентов.
-- Radius дочернего элемента должен быть меньше или равен radius родительской поверхности, если элементы соприкасаются.
+- Если вложенная кнопка повторяет контур общей поверхности, рассчитывайте её радиус по правилу ниже.
+
+### Скругление вложенных действий
+
+В [ChatComposer](../specs/inputs/chat-composer.md) размер поверхности, ширина рамки и внутренние отступы определяют форму кнопок по краям. Для одинаковых отступов внешняя и внутренняя дуги сохраняют общий центр, пока размер кнопки позволяет это сделать.
+
+`Rвнутри = min(Hкнопки / 2, max(0, Rповерхности − borderWidth − max(paddingInline, paddingBlock)))`
+
+`Hкнопки` — высота контрола выбранного размера. Для поверхности с радиусом 26 px, рамкой 1 px, отступами 8 px и кнопкой высотой 32 px результат равен 16 px. Если радиус поверхности уменьшить до 12 px, радиус кнопки составит 3 px. При радиусе 9 px и меньше он станет нулевым.
+
+Применяйте правило к действиям, которые обрамляют поле. Содержимое всплывающего меню, вложения и самостоятельные компоненты внутри слотов сохраняют свою форму.
 
 ---
 
@@ -90,15 +100,18 @@ Radius и border должны:
 
 | Роль | Токены | Использование |
 |---|---|---|
-| Default border | `border/control/rest` | Базовая граница поля |
-| Hover border | `border/control/hover` | Усиление при наведении |
-| Pressed border | `border/control/rest` | Момент нажатия |
+| Field rest | `field/border/rest` | Обычное состояние, чтение и загрузка. Light — `color/neutral/20`, Dark — `color/neutral/80` |
+| Field hover | `field/border/hover` | Наведение и нажатие. Light — `color/neutral/30`, Dark — `color/neutral/70` |
+| Control rest | `border/control/rest` | Выраженная граница контрола, например Checkbox |
+| Control hover | `border/control/hover` | Усиление границы контрола при наведении |
 | Selection | `selection/indicator` | Выбранный пункт |
 | Focused field | `field/border/focus` | Граница активного поля |
 | Status border | `feedback/error/indicator`, `feedback/warning/indicator`, `feedback/success/indicator` | Валидация и статусы |
 | Disabled border | `disabled/border` | Отключённые controls |
 
 Не используйте border/danger/* для новых validation specs. Для ошибок используйте `feedback/error/indicator`.
+
+Для TextField, Select и TextArea с `appearance="outlined"` в режиме `prefers-contrast: more` библиотека заменяет `field/border/rest` и `field/border/hover` на `border/control/rest` и `border/control/hover` соответственно. Фокус, проверка значения и недоступность сохраняют свои семантические роли. Внутри ChatComposer общую рамку рисует поверхность, поле TextArea с `appearance="plain"` остаётся без собственной рамки в обычном состоянии.
 
 ---
 
@@ -124,11 +137,12 @@ Separators отделяют группы, но не создают отдель�
 
 ## Focus Border И Focus Ring
 
-`focus/ring` является главным индикатором фокуса. Border может дополнительно усилить состояние, но не заменяет focus ring.
+`focus/ring` показывает [видимый фокус](accessibility.md#индикатор-фокуса). Нажатие указателем не включает ни кольцо, ни специальный цвет рамки `focus`. При вводе с клавиатуры или голосовой команде без нажатия указателем рамка может дополнить кольцо.
 
 | Сценарий | Правило |
 |---|---|
-| Input focus | `field/border/focus` и `focus/ring` |
+| Клик по полю | Обычная рамка или рамка наведения. При ошибке сохраняется рамка ошибки. |
+| Видимый фокус поля | `field/border/focus` и `focus/ring` |
 | Button focus | `focus/ring`; border меняется только по variant/state |
 | Error + focus | `feedback/error/indicator` сохраняется, `focus/ring` добавляется снаружи |
 | Selected + focus | Selected border сохраняется, `focus/ring` показывает текущий фокус |
@@ -142,9 +156,9 @@ Focus ring не должен обрезаться родительским `over
 
 | Состояние | Border behavior |
 |---|---|
-| `default` | `border/outline` или прозрачная граница, если variant без рамки |
-| `hover` | `border/control/hover` или без изменения, если hover передан через surface |
-| `active` | `border/control/rest` только во время нажатия |
+| `default` | `field/border/rest` у полей, в остальных случаях — по спецификации компонента |
+| `hover` | `field/border/hover` у полей, `border/control/hover` у контролов с выраженной рамкой |
+| `active` | `field/border/hover` у полей, в остальных случаях — по спецификации компонента |
 | `focus` | `focus/ring`; border меняется только если компонентный spec требует |
 | `selected` | `selection/indicator` или border/width/l, если выбранность должна быть видимой |
 | `error` | `feedback/error/indicator` + текст ошибки |

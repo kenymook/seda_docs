@@ -19,7 +19,7 @@ React TextField требует содержательный `label`, `aria-label
 
 React implementation: CSS custom properties из native `style` наследуются всем составом поля — label/control/affix/message; обычные CSS properties остаются стилями самого input. Это необходимо, чтобы вычисленные geometry/color bindings меняли рамку и связанные слоты вместе с текстом. NumberField использует этот же TextField без второй границы или слота.
 
-Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `text-field/icon/default`, `text-field/icon/active`, `text-field/icon/error`, `disabled/content`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. D34 (в исходниках SEDA, FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
+Непосредственные декоративные SEDA Icon и SVG в prefix/suffix используют роли `text-field/icon/default`, `text-field/icon/active`, `text-field/icon/error`, `disabled/content`. Focus использует `active`; error и disabled сохраняют приоритет. Текстовые приставки, произвольные изображения и самостоятельные вложенные действия не перекрашиваются правилом декоративной иконки. Search владеет своими `search/input/icon/*` ролями. [D34](../../packages/seda-contracts/FIELD-ANATOMY.md) фиксирует read-only проверку конкретных слоёв Figma: отдельная подложка affix удалена, label/helper следуют размеру поля и Regular, интервалы связаны с существующими токенами. Полная визуальная приёмка всех вариантов и состояний остаётся открытой.
 
 Настройка `iconSize` для prefix или suffix меняет размер непосредственно вложенной декоративной иконки или изображения. Если иконка присутствует, поле увеличивает минимальную высоту, чтобы она не выходила за его границы; отсутствие слота и текстовая приставка сами по себе поле не увеличивают. Настройка влияет на выбранный размер TextField и не меняет правила NumberField.
 
@@ -125,7 +125,7 @@ Figma component set: `TextField/Input`. Variants: 40.
 | --- | --- | --- |
 | `default` | Поле доступно и не находится во взаимодействии. | Показывает label, placeholder или value согласно anatomy. |
 | `hover` | Pointer над control. | Не заменяет focus и не должен быть единственным признаком affordance. |
-| `focus` | Input активен с клавиатуры, мыши или touch. | Focus ring видим, caret доступен, helper/error остается связанным. |
+| `focus` | Поле принимает ввод. | При нажатии указателем видна каретка без кольца. Клавиатура и голосовая активация без указателя показывают [индикатор фокуса](../../foundation/accessibility.md#индикатор-фокуса). Связь с подсказкой или ошибкой сохраняется. |
 | `filled` | `filled=true`, value не пустой. | Placeholder не конкурирует с введенным значением. |
 | `error` | Значение не проходит validation. | Есть error text и путь исправления. |
 | `disabled` | Поле недоступно. | Не участвует в tab order; причина ограничения понятна из контекста. |
@@ -195,6 +195,8 @@ Accessibility checklist:
 
 ## 8. Design Tokens
 
+При `prefers-contrast: more` библиотека усиливает рамку. Для `default`, `read-only` и `loading` используется `border/control/rest`, для `hover` и `active` — `border/control/hover`. Фокус, статусы проверки значения и недоступность сохраняют свои роли. [Правила границ](../../foundation/radius-border.md).
+
 Перед изменением Design Tokens сверяйте реальные component tokens в `tokens.json`. Для Text Field используются component tokens из namespace `text-field`.
 
 | Token | Роль | Semantic mapping |
@@ -204,8 +206,8 @@ Accessibility checklist:
 | `text-field/surface/focus` | Фон focus. | `field/fill/rest` |
 | `text-field/surface/disabled` | Фон disabled. | `disabled/fill` |
 | `text-field/surface/error` | Фон error. | `field/fill/invalid` |
-| `text-field/border/default` | Граница по умолчанию. | `border/control/rest` |
-| `text-field/border/hover` | Граница hover. | `border/control/hover` |
+| `text-field/border/default` | Граница по умолчанию. | `field/border/rest` |
+| `text-field/border/hover` | Граница hover. | `field/border/hover` |
 | `text-field/border/focus` | Граница focus. | `field/border/focus` |
 | `text-field/border/error` | Граница error. | `feedback/error/indicator` |
 | `text-field/border/disabled` | Граница disabled. | `disabled/border` |
@@ -233,8 +235,8 @@ Accessibility checklist:
 |---|---|
 | `text-field/border/warning` | `feedback/warning/indicator` |
 | `text-field/border/success` | `feedback/success/indicator` |
-| `text-field/border/active` | `border/control/hover` |
-| `text-field/border/read-only`, `text-field/border/loading` | `border/control/rest` |
+| `text-field/border/active` | `field/border/hover` |
+| `text-field/border/read-only`, `text-field/border/loading` | `field/border/rest` |
 | `text-field/surface/warning` | `feedback/warning/fill` |
 | `text-field/surface/success` | `feedback/success/fill` |
 | `text-field/surface/active`, `text-field/surface/loading` | `field/fill/rest` |
@@ -346,7 +348,7 @@ Handoff для Text Field должен включать:
 - Генерировать handoff без validation triggers и value contract.
 
 
-Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в исполняемом контракте валидации (в исходниках SEDA, FIELD-VALIDATION.md).
+Публичные warningText/successText, приоритеты сообщений и numeric confirmation описаны в [исполняемом контракте валидации](../../packages/seda-contracts/FIELD-VALIDATION.md).
 
 ## Проверка размеров и состояний в Lab
 

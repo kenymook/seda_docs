@@ -45,13 +45,16 @@
       <a href="https://sedalab.kenymook.ru/">Открыть Lab ↗</a>
     </header>
     <h1>Подключение SEDA</h1>
-    <p>Компоненты React ({{modules}}), типы TypeScript, токены и стили для обеих тем Lab. В архив входят инструменты CLI и MCP для ИИ-агента и примеры экранов с результатами проверок.</p>
+    <p>{{totalModules}} компонента React. В основной библиотеке {{modules}} компонента, ещё {{productModules}} доступны для предварительного использования. В архив входят типы TypeScript, токены и стили обеих тем Lab, инструменты CLI и MCP для ИИ-агента, примеры экранов и результаты проверок.</p>
     <div class="actions">
       <a class="seda-button" data-size="l" data-variant="primary" href="../{{version}}/seda-kit-{{version}}.zip" download>Скачать комплект · ZIP</a>
       <a class="seda-button" data-size="l" data-variant="secondary" href="../{{version}}/llms.txt">Инструкция для агента</a>
     </div>
     <h2>Установка в проект с React 18+</h2>
     <code class="command">npm install https://sedalab.kenymook.ru/assets/seda-kit/{{version}}/seda-ai-ui-{{version}}.tgz</code>
+    <p>Для основной библиотеки подключите <code>@seda-ai/ui/styles.css</code>. Для предварительных компонентов из <code>@seda-ai/ui/product</code> следом подключите <code>@seda-ai/ui/product.css</code>.</p>
+    <h2>Как собрать экран</h2>
+    <p>Откройте <a href="/docs-site/#foundation-components">руководство по компонентам</a> или <a href="/docs-site/#ai-readiness-README">инструкцию для ИИ</a>. В архиве найдите <code>docs/RECIPES.md</code> с примерами магазина, записи на услугу, очереди заявок и управления командой.</p>
     <h2>Файлы выпуска</h2>
     <ul>
       <li><a href="../{{version}}/seda-ai-ui-{{version}}.tgz" download><span>Пакет React с типами</span><code>@seda-ai/ui {{version}}</code></a></li>

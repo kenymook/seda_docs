@@ -11,7 +11,7 @@
 
 ## React runtime — experimental
 
-Публичный `Slider` из установленного `@seda-ai/ui` реализует horizontal single/range. D31 (в исходниках SEDA, SLIDER-CONTRACT.md) подключает исполняемый instance contract к общему компилятору и использует один числовой модуль в React/Node. Это расширение React-библиотеки по существующей spec; свежая Figma-сверка, target OS/AT/Firefox/WebKit и touch screen-reader review остаются открытыми. Для точного свободного числового ввода сохраняется TextField с владельцем черновика; Slider не парсит выражения, единицы CSS или Mixed.
+Публичный `Slider` из установленного `@seda-ai/ui` реализует horizontal single/range. [D31](../../packages/seda-contracts/SLIDER-CONTRACT.md) подключает исполняемый instance contract к общему компилятору и использует один числовой модуль в React/Node. Это расширение React-библиотеки по существующей spec; свежая Figma-сверка, target OS/AT/Firefox/WebKit и touch screen-reader review остаются открытыми. Для точного свободного числового ввода сохраняется TextField с владельцем черновика; Slider не парсит выражения, единицы CSS или Mixed.
 
 ### Исполняемый API
 

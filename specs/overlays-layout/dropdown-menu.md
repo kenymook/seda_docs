@@ -321,7 +321,8 @@ Handoff для Dropdown Menu должен включать:
 
 ### API и ownership
 
-- `triggerLabel: string` и `items: readonly MenuEntry[]` обязательны. Компонент владеет trigger Button (secondary); для icon-only нужны `iconOnly`, `triggerIcon` и текстовое имя, используется IconButton ghost для контекстных действий. Это предотвращает вложенные кнопки и потерю ARIA-связей при произвольном trigger slot.
+- `triggerLabel: string` и `items: readonly MenuEntry[]` обязательны. Для кнопки с текстом по умолчанию используется Button с `secondary`. Для `iconOnly` нужен `triggerIcon` и текстовое имя, по умолчанию используется IconButton с `ghost`.
+- `triggerVariant` принимает `secondary` или `ghost` и меняет только кнопку открытия. Для профиля передайте `triggerVariant="ghost"` и статичный `triggerIcon={<Avatar name="Анна" alt="" size="s" />}`. Ссылки и кнопки в `triggerIcon` запрещены. [Пример с аватаром и навигацией](../../docs/library/EDITOR-NAVIGATION.md).
 - `MenuAction`: уникальные `id`, текстовый `label`, обязательный исполняемый `onSelect`; optional `description`, `icon`, `disabled`, `danger`, `shortcut`.
 - `MenuGroup`: `type:"group"`, `id`, `label`, `items: readonly MenuAction[]`. `MenuSeparator`: `type:"separator"`, `id`. ID уникальны во всём дереве; вложенные группы не поддерживаются.
 - `size` наследует ближайший SedaProvider; standalone fallback m. `variant` default menu и пять существующих spec values. Данные групп/иконок/shortcuts составляют композицию; with-icons резервирует колонку иконок.

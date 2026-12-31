@@ -346,7 +346,7 @@ AI не должен:
 | X/Y/radius/textScale | В Lab к padding прибавляются общие extra inline/block; radius следует общему radius, Text — compiler roles. За пределами Lab используются documented foundation fallback и SedaProvider typography. |
 | headingLevel |2–6, default3; только content/selectable. Root as не управляет outline, поэтому заголовок имеет отдельный semantic level. |
 | titleLines, descriptionLines |1–10 строк, defaults2/3. Полный текст остаётся в доступном дереве; карточка не меняет исходные данные. |
-| media, mediaAspectRatio | Media slot требует положительного aspect ratio и резервирует frame. Alt, загрузка/ошибка контентного media принадлежат приложению; это не Avatar image loader. |
+| media, mediaAspectRatio | В версии 0.11.0 для любого видимого `media` укажите `mediaAspectRatio` — конечное положительное отношение ширины к высоте. Вариант `media` требует оба свойства. Для `clickable` оба запрещены. Приложение отвечает за альтернативный текст, загрузку и ошибку изображения. |
 | variant=clickable | Требует interactiveStrategy=whole-card и ровно href либо onClick. Native link/button содержит только текстовые title/description/metadata; rich media/children/status/actions запрещены. Для сложной карточки используйте actions-only. |
 | variant=selectable | Требует interactiveStrategy=selectable, selected и onSelectedChange. Настоящий Checkbox подписан через title. Выбор только явным control, не кликом по любой поверхности. |
 | disabled | Только interactive/selectable Card. Отключает собственный primary/selection; independent actions принадлежат владельцу. Static content не имитирует disabled surface. |

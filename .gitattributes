@@ -1,6 +1,9 @@
 # Keep published checksums stable on Windows.
-assets/seda-kit/** -text
-assets/seda-lab/** -text
+assets/seda-kit/** -text whitespace=cr-at-eol
+assets/seda-lab/** -text whitespace=cr-at-eol
 portal/component-lab/index.html -text
 tokens.json -text
 scripts/ai-index.html text eol=lf
+
+# The component catalog pins the exact source bytes, including line endings.
+specs/**/*.md -text whitespace=cr-at-eol

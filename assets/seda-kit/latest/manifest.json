@@ -1,60 +1,168 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.0",
+  "version": "0.11.0",
   "packageName": "@seda-ai/ui",
-  "packageVersion": "0.5.0",
+  "packageVersion": "0.11.0",
   "publicModules": 62,
-  "packageManifestSha256": "9ef37c52ed736309f32c46eacf91a869f7b535bd97970dcf899e82acb07c1909",
-  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.5.0",
-  "archive": "seda-kit-0.5.0.zip",
+  "packageManifestSha256": "f410d99193eda54107844e9367284fc06eb5f25af6a7639cb37a717068823d62",
+  "packageExports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/foundation/runtime.d.ts",
+      "import": "./dist/foundation/runtime.js"
+    },
+    "./styles.css": {
+      "types": "./dist/stylesheet.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./profiles.json": "./dist/profiles.json",
+    "./icons.json": "./dist/icon-catalog.json",
+    "./product": {
+      "types": "./dist/product/index.d.ts",
+      "import": "./dist/product/index.js"
+    },
+    "./product.css": {
+      "types": "./dist/stylesheet.d.ts",
+      "default": "./dist/product/product.css"
+    },
+    "./workspace": {
+      "types": "./dist/workspace/WorkspaceFrame.d.ts",
+      "import": "./dist/workspace/WorkspaceFrame.js"
+    },
+    "./workspace.css": {
+      "types": "./dist/stylesheet.d.ts",
+      "default": "./dist/workspace/workspace.css"
+    }
+  },
+  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.11.0",
+  "archive": "seda-kit-0.11.0.zip",
   "assets": {
     "package": {
-      "path": "seda-ai-ui-0.5.0.tgz",
-      "sha256": "0ac39b2b323a4ff23037cd2103289ce9dc2cd35a4377ace872f1753d23ee3168",
-      "bytes": 543453
+      "path": "seda-ai-ui-0.11.0.tgz",
+      "sha256": "2254e13288788123b4a3b371ff1b458cd9227badbd3b75f95c8bc6f405166392",
+      "bytes": 585215
     },
     "catalog": {
       "path": "component-catalog.json",
-      "sha256": "6887e0b65e57b98e2783273bddb1a74463d4c0e35fd2dc0426abe4ef29446bd7",
-      "bytes": 435679
+      "sha256": "85b66aa662b1ddcb96c3581ad24fa4040d4f855212fd8d7d63283cf132d96593",
+      "bytes": 463191
     },
     "stylesheet": {
       "path": "styles.css",
-      "sha256": "ab69764a82dba0ec9732e6a9ae8b75c71dbb463b61af5a3130620296e497b160",
-      "bytes": 536928
+      "sha256": "d73ff9306c13372fb059162222cb58af99b846acdff1c96c1b613839f06a1c4f",
+      "bytes": 552145
     },
     "tokens": {
       "path": "tokens.json",
-      "sha256": "da6edcfd5fd17a1791a1afcd25179d9ca2cafdd1719126c4cd3dd6e5e9a9e082",
-      "bytes": 259825
+      "sha256": "c700c743d4e25aeda0e5e2afedbf871e355de577d9c354cdfbb5abbe4eb23b66",
+      "bytes": 260285
     },
     "guide": {
       "path": "llms.txt",
-      "sha256": "40f91d8e57cd42fa03580ec602fa35f12711dee8552669a7ef8ddbb7ac1e7540",
-      "bytes": 17406
+      "sha256": "da0cfa99370e59e1c278a2953df7493262f0f957e249c414bdfb65784967c7e9",
+      "bytes": 31396
     },
     "benchmark": {
       "path": "benchmark.json",
-      "sha256": "e008b9916d681933881a89dcba6c60ce038796a1a5a3216c04e1400432464943",
-      "bytes": 28188
+      "sha256": "84548c5f9a6ea4fa82d5476c122f6b17345e542f381b1a900606cd1567fc3694",
+      "bytes": 28189
     }
   },
   "files": {
+    "README.md": {
+      "sha256": "6b142a9d1960b53e15c6586271ff3c2ec4a7b32c532d039b9a308a6261e52c90",
+      "bytes": 8752
+    },
     "benchmark.json": {
-      "sha256": "e008b9916d681933881a89dcba6c60ce038796a1a5a3216c04e1400432464943",
-      "bytes": 28188
+      "sha256": "84548c5f9a6ea4fa82d5476c122f6b17345e542f381b1a900606cd1567fc3694",
+      "bytes": 28189
     },
     "component-catalog.json": {
-      "sha256": "6887e0b65e57b98e2783273bddb1a74463d4c0e35fd2dc0426abe4ef29446bd7",
-      "bytes": 435679
+      "sha256": "85b66aa662b1ddcb96c3581ad24fa4040d4f855212fd8d7d63283cf132d96593",
+      "bytes": 463191
+    },
+    "docs/CANVAS.md": {
+      "sha256": "dd8e21fe4c7126f8f022aa10d8448036bfad5588536c4a3066b60035b8d1331c",
+      "bytes": 8214
+    },
+    "docs/COMPOSITION-RULES.md": {
+      "sha256": "ca714f69e3e4de7ffb09e15ba6c470a1c9c85ecea4acfe9e7c5cf91aa88fdc5e",
+      "bytes": 14190
+    },
+    "docs/EDITOR-NAVIGATION.md": {
+      "sha256": "b2a4a8eead1975a041bae1b6d7560845dbfb08f654a6db7bb1797e9c4d1eaddc",
+      "bytes": 5624
+    },
+    "docs/EDITOR.md": {
+      "sha256": "2203c63fe278a38af2884effc4e6b12a2a8f1e6df08b232903121d4aa540b690",
+      "bytes": 5877
+    },
+    "docs/INSPECTOR.md": {
+      "sha256": "9aeec7f4bd490e9c45f5d0adca2a7a23fd75e9758ef777efb8fc0554cf1ef4be",
+      "bytes": 5999
     },
     "docs/LAYOUT.md": {
-      "sha256": "d02b4a879cf9874e0664a0c2f4d4be1b400698390f9ef51d8af22521eadf0fdd",
-      "bytes": 10538
+      "sha256": "e034470cb33e7eff4f39e5dca6e6dd813f64fca3cc3d989efa0df819294c90f3",
+      "bytes": 14212
+    },
+    "docs/PRODUCT-ANALYTICS.md": {
+      "sha256": "8c4cecefcd9e07c63ca352383e2bdfa1a82a4c7819ce7bd90c7731d7a570b1eb",
+      "bytes": 12869
+    },
+    "docs/PRODUCT-COMMERCE.md": {
+      "sha256": "26aa14cb218a0da3c2afa6e81a3977a579d55a27215d46ecdb1a9c8ab7f7b1e9",
+      "bytes": 14881
+    },
+    "docs/PRODUCT-NAVIGATION.md": {
+      "sha256": "6841bfc4021815e21498ee1e4b7424e3625f6ec524563c31b5a9e64384a1e2ba",
+      "bytes": 4780
+    },
+    "docs/PRODUCT-SERVICES.md": {
+      "sha256": "e80ceaa4fb5bc88470ed4b52ff999f445c27c91ed2577c587cd34ed5ece58176",
+      "bytes": 13947
+    },
+    "docs/RECIPE-UPGRADE.md": {
+      "sha256": "35fa7c0ba9a8ce262a540d6e45363d78f65b1e9a1b61741099066573e7fafbe1",
+      "bytes": 10612
+    },
+    "docs/RECIPES.md": {
+      "sha256": "740df7e56aaf679203f2cc2f8a8ab231295d4e402b59569ca49af923bdede2ac",
+      "bytes": 8554
+    },
+    "docs/STABILIZATION.md": {
+      "sha256": "17bfeb4358b3563ae5612baff5e9f388d70b758f573188d9a6350ab834c61a1f",
+      "bytes": 14994
+    },
+    "docs/UPGRADE.md": {
+      "sha256": "590898798c29001bcdb6d747ffaefaab942b72df338f3f96f10394893a15f2c3",
+      "bytes": 3142
+    },
+    "examples/EditorExample.tsx": {
+      "sha256": "3546c95a0964347cef7fba43153b6dbc762f79c4d84a6f2a2960cffe13f3aec3",
+      "bytes": 5891
+    },
+    "examples/ProductAnalyticsDemo.tsx": {
+      "sha256": "43d5d7ee5da993a9cc34417ccc43d973156831dbb042bad882efebd5fe17dfc8",
+      "bytes": 2622
+    },
+    "examples/ProductCommerceDemo.tsx": {
+      "sha256": "e91b435783b383184fee1b3f0443576278cbe0f87c3e93bc3aa916ff99aa73f9",
+      "bytes": 5292
     },
     "examples/ProductCompositions.tsx": {
-      "sha256": "62cde0abf25dba5d01c4a916910b9cbbaf01a02227df6a27eec8b12db62b5904",
-      "bytes": 16204
+      "sha256": "bf03562e6bce927cf0375258a187dc67ba02209e711ae303e6039b7e7de5742c",
+      "bytes": 16704
+    },
+    "examples/ProductNavigationDemo.tsx": {
+      "sha256": "fb30c1035cf4948687335bf1bf55170a67d10619c3fbc277373211764596db4a",
+      "bytes": 1097
+    },
+    "examples/ProductServicesDemo.tsx": {
+      "sha256": "59476c9005849d6289e31b739c4274c3bab80db3f0d7f5ac97e0fb51a3d18761",
+      "bytes": 3015
     },
     "examples/briefs.json": {
       "sha256": "669bee4cdf066fb8e6b0922dd36c1513825dff7d362dbb8d8441682c592db009",
@@ -63,6 +171,10 @@
     "examples/compositions.json": {
       "sha256": "c14fb2a141cd366d44bdf7dbea09bd11e21dec226ae6c10cbda461454c63a33b",
       "bytes": 811
+    },
+    "examples/editor-example.css": {
+      "sha256": "8ad764b4dd86fa574de61be0c34f834c7a376be5acbc8d3a7655c2e94319e6c5",
+      "bytes": 1341
     },
     "examples/meeting-review.tsx": {
       "sha256": "e83ba055cd10e8fd30ef0c009d62cea10883aedbb09be605679900ba8a963fb3",
@@ -165,12 +277,12 @@
       "bytes": 365
     },
     "examples/workspace.tsx": {
-      "sha256": "77a487d81845dfb5181b2fa9f4e31c38c228733cba73ea25d0d4906a186ba167",
-      "bytes": 2891
+      "sha256": "cf518aa9f2b4b655722885460bbdaa23d6cfd66ed84246c18e197252c8f73111",
+      "bytes": 4979
     },
     "llms.txt": {
-      "sha256": "40f91d8e57cd42fa03580ec602fa35f12711dee8552669a7ef8ddbb7ac1e7540",
-      "bytes": 17406
+      "sha256": "da0cfa99370e59e1c278a2953df7493262f0f957e249c414bdfb65784967c7e9",
+      "bytes": 31396
     },
     "packages/seda-contracts/contracts/Accordion.json": {
       "sha256": "4d288051492524bdd38780018deddf19a08921a3eb2d1fa89d5dd52483af33e3",
@@ -201,8 +313,8 @@
       "bytes": 3328
     },
     "packages/seda-contracts/contracts/Card.json": {
-      "sha256": "d5fa1f3cce8adc84693a2f454f6221cb1c84bf566879da5c127c44b351fe4d04",
-      "bytes": 1670
+      "sha256": "6ada76a5d4f0eab44ae16fc8ef1c56313999d539cc0904702e9973324d3acb11",
+      "bytes": 1714
     },
     "packages/seda-contracts/contracts/ChatBubble.json": {
       "sha256": "cd8ecc1d71e396292748f3f76883441916da132b2073deecba19c64ab6e4b7e4",
@@ -233,8 +345,8 @@
       "bytes": 2425
     },
     "packages/seda-contracts/contracts/DatePicker.json": {
-      "sha256": "7fe855a98b7ac0436533c2fa362fdb41479f5dd40757a03af7844f585caabb9a",
-      "bytes": 6907
+      "sha256": "9c749936c0052354d2c7f67fb668904a5014131e919cf191006dd29fcf0060b7",
+      "bytes": 7020
     },
     "packages/seda-contracts/contracts/DescriptionList.json": {
       "sha256": "f2102dcd3f759b5b9f357bec18a72a73096c6ccd2d76badfb859dfc72a5d6fc4",
@@ -249,8 +361,8 @@
       "bytes": 2817
     },
     "packages/seda-contracts/contracts/DropdownMenu.json": {
-      "sha256": "63fecc684b7a2b7bdaa2949ec75fc066ae2c254a13ff8514d8fda4bc23f15b4d",
-      "bytes": 11116
+      "sha256": "5a057309e586fa147033e68e04f13b0a6f09f69d98434b5761a10a1bf98dd3e8",
+      "bytes": 11232
     },
     "packages/seda-contracts/contracts/EditableText.json": {
       "sha256": "46f012a20c9948a256ec7cba73c7578e397aa7b652fe98f4be05a6ee06a57269",
@@ -305,8 +417,8 @@
       "bytes": 6978
     },
     "packages/seda-contracts/contracts/Pagination.json": {
-      "sha256": "3ba4f4252b705dffaf8482779f170ee6269fa4eaf3a56dc842f1a679cd91d31b",
-      "bytes": 5529
+      "sha256": "422e547829946ac953b11569cc01837e25a6f67aa541d7283edcbf8b8ea87953",
+      "bytes": 5562
     },
     "packages/seda-contracts/contracts/Popover.json": {
       "sha256": "6ef688657939a3ea69e4552f7e808f6b16354133d05d1a7d5e1b2321348351e1",
@@ -337,8 +449,8 @@
       "bytes": 7231
     },
     "packages/seda-contracts/contracts/Sidebar.json": {
-      "sha256": "550621a58fb0c817edab527072d310d66848cb679b9015b924c76ea25a99d544",
-      "bytes": 1800
+      "sha256": "8c71044208618a5f927372c4ee05bd4f092d8237d8992d3aeaf6fc35a13b6662",
+      "bytes": 1848
     },
     "packages/seda-contracts/contracts/Skeleton.json": {
       "sha256": "6a75cbe79bfd9ad0604d567733c22463d5adfdeccdcd91a99b81f54c48938900",
@@ -493,16 +605,16 @@
       "bytes": 3970
     },
     "packages/seda-contracts/src/rules.mjs": {
-      "sha256": "c0c5f6952c496e5d9f22aa4302526739bbd87fb97c0c41a8991730b75d7a0d92",
-      "bytes": 64977
+      "sha256": "a1c8794025383144fe574c6f5f31e281b0c8c077f207cba24a648e2528648c77",
+      "bytes": 65490
     },
     "packages/seda-contracts/src/search-model.mjs": {
       "sha256": "6209d4fed5ec1c6037ab5c3d478c0551cb4804eb078a8371f6c1fca3c5c38abd",
       "bytes": 4804
     },
     "packages/seda-contracts/src/sidebar-model.mjs": {
-      "sha256": "9400f0eb34749d1d7a9b0803d6e5e5af73dc410cfdbb0d91a5a4ca52df89c8f9",
-      "bytes": 4045
+      "sha256": "b9acaa192cf1e976b12ee7ce0b869e5ebbf815193a05b2ac60f00b37132263d9",
+      "bytes": 4351
     },
     "packages/seda-contracts/src/slider.mjs": {
       "sha256": "9e54307a0a855b968bdb5c8a2c1ffc42beee52f8d6fea2aefdc504cc38c71653",
@@ -540,37 +652,129 @@
       "sha256": "7aba27dc7b15eebea063ffe6df8164d19dc8660d427add5fe7a03250e51ffb77",
       "bytes": 6547
     },
+    "recipes/js/BookingFlow.js": {
+      "sha256": "6d80fe30a3ee9a580ff182d467684171216c8fc849e225740a1e9191fc711676",
+      "bytes": 12046
+    },
+    "recipes/js/Queue.js": {
+      "sha256": "a4dc58af1b61018d4f5b96437c78b8602c44375d6d1ad5c15f2c6d9e65d9c5b6",
+      "bytes": 13438
+    },
+    "recipes/js/Screen.d.ts": {
+      "sha256": "2ab340f575416fdbc0f6506ea0609b1e4f2000d4df7e84ac8739a55bb2a0a513",
+      "bytes": 163
+    },
+    "recipes/js/Store.js": {
+      "sha256": "642ce44a293e223abd1718d191d243e7fe5d49c34300a5cbb3ddaf276c2338a8",
+      "bytes": 18806
+    },
+    "recipes/js/Team.js": {
+      "sha256": "6aabebe2d664ebbc03a270fc78abbffe9d5de8271b92013e15df6618dfae059b",
+      "bytes": 11790
+    },
+    "recipes/js/art.js": {
+      "sha256": "08dc69635f81645db8dbbe22a6905711059f0a50d4c3836fd277e7a3598866f1",
+      "bytes": 2163
+    },
+    "recipes/js/data.d.ts": {
+      "sha256": "27fe7579ce89ae7c88d9ab02a5d41356f4c581a07f7263bc0cc2ab57e11f0c30",
+      "bytes": 7350
+    },
+    "recipes/js/data.js": {
+      "sha256": "1eb94ade949f194b8f6fe4ec5d9460a970c703999a5f0d7cc5eade2ed8ac8c2c",
+      "bytes": 14652
+    },
+    "recipes/js/index.js": {
+      "sha256": "7c9cddebd673cb177899fb88f7d49a4fa0b6b57ee6ea1b3f6a52c4922b7c579c",
+      "bytes": 524
+    },
+    "recipes/js/recipes.css": {
+      "sha256": "c5de656148386099088d055a292ce8dd6cb1b16c1a31ba8bd6b353b7019ae10b",
+      "bytes": 2571
+    },
+    "recipes/js/shared.js": {
+      "sha256": "28435c4f145d8aab99cc7bbe3c8e50392879762d5d457ff58ba80e0c130d7b9b",
+      "bytes": 4466
+    },
+    "recipes/manifest.json": {
+      "sha256": "709d52dd2e99685fa62f20cd4cdc75e183ca34af79d821a91c73abd83b721e2c",
+      "bytes": 4449
+    },
+    "recipes/ts/BookingFlow.tsx": {
+      "sha256": "a145395f43a10e988338414519a86dda58a832557743f22e996cb429697a43c0",
+      "bytes": 9003
+    },
+    "recipes/ts/Queue.tsx": {
+      "sha256": "403b4935fae8032422c526f8071cd19965ba7cd614869ec47fdac55d812b6a9d",
+      "bytes": 10002
+    },
+    "recipes/ts/Store.tsx": {
+      "sha256": "c6d62156ecd79339482ff31a1caa0694a6fa997bf34ff61e85c79427bfde04dc",
+      "bytes": 13894
+    },
+    "recipes/ts/Team.tsx": {
+      "sha256": "f37f52d42e0461493cadaf096775d9c4278c40267fa464bf823a71889bf3769c",
+      "bytes": 8848
+    },
+    "recipes/ts/art.ts": {
+      "sha256": "5f11729968741e566be7b45910798b2ba3334ec639c182d09702b462d4bbf067",
+      "bytes": 2005
+    },
+    "recipes/ts/data.ts": {
+      "sha256": "d5afe4d446e2da51d7317931dd22e651316aa6d12e02eb8742e4d4ed000aec0a",
+      "bytes": 14930
+    },
+    "recipes/ts/index.tsx": {
+      "sha256": "bf164f4b809c4f1f9fa901ea0fdf588c76927961259bd6d1d9ca04325d6e6778",
+      "bytes": 602
+    },
+    "recipes/ts/recipes.css": {
+      "sha256": "c5de656148386099088d055a292ce8dd6cb1b16c1a31ba8bd6b353b7019ae10b",
+      "bytes": 2571
+    },
+    "recipes/ts/shared.tsx": {
+      "sha256": "e32d243f2f143a8cfa906b86323bbb2cd66d74c13acfbbdea425d7b2813aef8d",
+      "bytes": 4008
+    },
     "scripts/agent-tools/README.md": {
-      "sha256": "a710844a1ea91fd4d9b0e5f4cc145c9a5df4378c43c4f7fcc46496b4b2748f89",
-      "bytes": 5395
+      "sha256": "a908c2a8b2c60dd0bf10d7a7e23cc717d9bcd58416e1ab95a6a651ec6affb8e5",
+      "bytes": 12204
     },
     "scripts/agent-tools/api.json": {
-      "sha256": "9358dc30114222cf519b5243536cbc6a435b00bfa4bf8454b1af062108ebc716",
-      "bytes": 500790
+      "sha256": "ca6017084e0b15aea10fd1b7b1bbbae090430f5e113fd72a4229acf453783a87",
+      "bytes": 555829
+    },
+    "scripts/agent-tools/doctor.mjs": {
+      "sha256": "54433d77285d2c625de94977e5e02b7d5f5f4e04fde49b389819d909f2ebe566",
+      "bytes": 2098
     },
     "scripts/agent-tools/kit.mjs": {
-      "sha256": "b3ef80695d96e4d3e36327e7e7438ba34d7f42c445217422e3edcd2e08d3597d",
-      "bytes": 7829
+      "sha256": "1e8937548f10965663adf0748fcc01ef0e732585c9bbc5977c1f67842f7a1384",
+      "bytes": 12425
     },
     "scripts/agent-tools/mcp.mjs": {
-      "sha256": "35f26feb7705f3342201d6acdbdf9a08b21b8c21fcf3bdc3c721bfadbdf63a1f",
-      "bytes": 3391
+      "sha256": "88adf3716c9d36bd126d8f4a409c1d61a54e53f5eb29d9178dfe8bb5d236bd9f",
+      "bytes": 3690
+    },
+    "scripts/agent-tools/recipes.mjs": {
+      "sha256": "15fc7bca7dc41bfcce798fe87b74746c562c03c86a4386ff662ab351eeaab2a2",
+      "bytes": 12993
     },
     "scripts/agent-tools/seda-agent.mjs": {
-      "sha256": "2df6f74de13e32a9874157e139158774defc4ad1aea0fac5a702f609aa3df8d8",
-      "bytes": 1450
+      "sha256": "3e74e23b7ec30c3ff0e4b074f765168baa8db77470fd4fb620a183abc3265be0",
+      "bytes": 2523
     },
-    "seda-ai-ui-0.5.0.tgz": {
-      "sha256": "0ac39b2b323a4ff23037cd2103289ce9dc2cd35a4377ace872f1753d23ee3168",
-      "bytes": 543453
+    "seda-ai-ui-0.11.0.tgz": {
+      "sha256": "2254e13288788123b4a3b371ff1b458cd9227badbd3b75f95c8bc6f405166392",
+      "bytes": 585215
     },
     "styles.css": {
-      "sha256": "ab69764a82dba0ec9732e6a9ae8b75c71dbb463b61af5a3130620296e497b160",
-      "bytes": 536928
+      "sha256": "d73ff9306c13372fb059162222cb58af99b846acdff1c96c1b613839f06a1c4f",
+      "bytes": 552145
     },
     "tokens.json": {
-      "sha256": "da6edcfd5fd17a1791a1afcd25179d9ca2cafdd1719126c4cd3dd6e5e9a9e082",
-      "bytes": 259825
+      "sha256": "c700c743d4e25aeda0e5e2afedbf871e355de577d9c354cdfbb5abbe4eb23b66",
+      "bytes": 260285
     }
   }
 }

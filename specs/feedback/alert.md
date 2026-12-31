@@ -13,7 +13,7 @@
 
 Alert использует общий preset font/line/icon/radius/gap и X/Y лаборатории с естественной многострочной высотой. Все пять intents, включая AI, имеют реальные component aliases. Иконки статусов/close — исходные SVG SEDA. Action/dismiss без callback недоступны. Числовой контент 0 сохраняется. Отсутствующие slots не оставляют grid tracks.
 
-Точные aliases, SVG provenance и ограничения (в исходниках SEDA, FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
+[Точные aliases, SVG provenance и ограничения](../../docs/library/FEEDBACK-VISUAL-HANDOFF.md). Runtime адаптация не является executable instance contract или внешней визуальной/AT-приёмкой.
 
 ---
 

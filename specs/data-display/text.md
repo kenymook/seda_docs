@@ -33,7 +33,7 @@ Text обнуляет собственный margin; layout gap задаёт к�
 
 Общий compiler выдаёт `typography.roles` с token chains; `createTypographyBindings` выдаёт CSS и provenance; `deriveTypography` — применённые метрики/минимум. Пакет строит CSS из того же compiler. D52 добавляет публичный Text в serializable registry как typography composition: `compileComposition('Text', props, {theme, textScale})` возвращает выбранные метрики и bindings этого же ядра. Типографический descriptor проверяет canonical source и совпадение public variants с foundation roles. Text scale задаётся контекстом компиляции/Provider, не новым prop Text.
 
-Цвет остаётся `inherit` от host, без отдельной component color ветки. Empty content допускается; пустой native heading требует composition review. Внешние style/class и opaque React/HTML content остаются runtime границами. Public textVariants заморожен: потребитель не может дописать собственную роль и обойти runtime guard. Проверки и ограничения D52 (в исходниках SEDA, TEXT-REVIEW.md).
+Цвет остаётся `inherit` от host, без отдельной component color ветки. Empty content допускается; пустой native heading требует composition review. Внешние style/class и opaque React/HTML content остаются runtime границами. Public textVariants заморожен: потребитель не может дописать собственную роль и обойти runtime guard. [Проверки и ограничения D52](../../docs/library/TEXT-REVIEW.md).
 
 ## Доступность и acceptance
 
