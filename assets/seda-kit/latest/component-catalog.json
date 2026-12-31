@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.11.1",
+    "packageVersion": "0.12.0",
     "tokensSha256": "02c8bead3255fe034bdb79fa106206f1b641e824cded755911d7a5d058b059b0",
-    "inventorySha256": "6d0f33f0da9abad0078d009fded418040887b4b6827dbb58fb4eedb63b8761c6",
+    "inventorySha256": "3ff8277461506e3e1703252e0d4b2556b8e7d81c37725feb39684f2f19e6d0fc",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "bfa723a6095cf6a4f58cd3d65ef06bf230bba87f0214f215ec1943dc08011787",
@@ -1958,7 +1958,7 @@
         "exports": [
           "Card"
         ],
-        "sha256": "0d5dfef622868d4d0b37769bb30ae01df0837fc3146c8b0653575f52354ff96f"
+        "sha256": "833514d1a0c613526cc98ade06158fe8c0742db3de34e824cbb2232c7e75ea3a"
       },
       "tokens": {
         "status": "own",
@@ -5404,7 +5404,7 @@
         "exports": [
           "DropdownMenu"
         ],
-        "sha256": "babe761af6a900e311065b419bdb7875afc5d24fa625ca892d97709f49ebbc15"
+        "sha256": "34abba7378a1de15555b224c2759336495d6efc77df390d36d282aadf74fd910"
       },
       "tokens": {
         "status": "own",
@@ -6875,7 +6875,7 @@
           "Icon",
           "SedaIconProvider"
         ],
-        "sha256": "22ae12b5405f5257e2234e309f3b2b91819e8a9ffd1ed2bd4fcd48a1720eb085"
+        "sha256": "1242850fb3a68f6a43d05293903ceb41de0b83f443c6091c8c701d33d38bd526"
       },
       "tokens": {
         "status": "no-component-branch",
@@ -12673,7 +12673,7 @@
         "exports": [
           "Table"
         ],
-        "sha256": "afbc688d425c2e92f7f61a1420625cbd915420ea157380ee24a32660c1c2eb14"
+        "sha256": "45bf2061c98c75ece9f9d9930e215b378713cc62d5de1129812657c566f20bfc"
       },
       "tokens": {
         "status": "own",

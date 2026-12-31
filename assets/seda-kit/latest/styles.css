@@ -2235,6 +2235,30 @@ label.seda-field--text .seda-field__input {
 .seda-chip[data-selected] .seda-chip__remove:enabled:active{color:var(--selection-solid-content);background:var(--selection-solid-fill-pressed,var(--chip-remove-surface-selectedHover))}
 .seda-chip[data-selected]:not([data-disabled]) .seda-chip__main:enabled .seda-chip__control-icon{color:inherit;background:transparent}
 .seda-chip__main:is(:where([data-seda-focus=visible]) :focus,:where(:not([data-seda-focus=pointer] *)):focus-visible),.seda-chip__remove:is(:where([data-seda-focus=visible]) :focus,:where(:not([data-seda-focus=pointer] *)):focus-visible){outline:max(1px,var(--seda-stroke-focus,2px)) solid var(--chip-focus-ring);outline-offset:2px}
+@media (forced-colors:active){
+  /* Selection stays visible inside the control. Keep the outer focus ring independent. */
+  .seda-chip[data-selected],.seda-button[aria-pressed="true"]:not(:is(:where([data-seda-focus=visible]) :focus,:where(:not([data-seda-focus=pointer] *)):focus-visible)),.seda-icon-button[aria-pressed="true"]:not(:is(:where([data-seda-focus=visible]) :focus,:where(:not([data-seda-focus=pointer] *)):focus-visible)){
+    outline:2px solid Highlight;
+    outline-offset:-3px;
+  }
+  .seda-chip[data-selected] .seda-chip__label,.seda-button[aria-pressed="true"]{
+    text-decoration:underline;
+    text-underline-offset:0.14em;
+    -webkit-text-fill-color:currentColor;
+  }
+  .seda-chip[data-selected]:not([data-disabled]):has(>.seda-chip__main:enabled),
+  .seda-chip[data-selected]:not([data-disabled])>.seda-chip__main:enabled,
+  .seda-chip[data-selected]:not([data-disabled])>.seda-chip__main:enabled .seda-chip__label{
+    forced-color-adjust:none;
+    background:Highlight;
+    color:HighlightText;
+    -webkit-text-fill-color:HighlightText;
+  }
+  .seda-chip[data-selected]>.seda-chip__main:is(:where([data-seda-focus=visible]) :focus,:where(:not([data-seda-focus=pointer] *)):focus-visible){
+    outline:2px solid CanvasText;
+    outline-offset:3px;
+  }
+}
 .seda-chip button:disabled{cursor:not-allowed}.seda-chip svg{width:var(--seda-control-icon-size,var(--seda-preset-icon-size,16px));height:var(--seda-control-icon-size,var(--seda-preset-icon-size,16px));flex:none}
 
 .seda-pagination{box-sizing:border-box;display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--seda-space-xs,4px);min-width:0;max-width:100%;font-size:var(--seda-control-font-size,var(--seda-preset-font-size,.875rem));line-height:var(--seda-control-line-height,var(--seda-preset-line-height,1.25rem))}

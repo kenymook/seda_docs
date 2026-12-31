@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.11.1",
+  "version": "0.12.0",
   "packageName": "@seda-ai/ui",
-  "packageVersion": "0.11.1",
+  "packageVersion": "0.12.0",
   "publicModules": 62,
-  "packageManifestSha256": "4bd5f1c676e17d7b3162b1ae8393680cc7487227c5a24e88a11e3383546efd45",
+  "packageManifestSha256": "45898422df8f6e8463c99766b02efe7ff1d5e22624def26042ed44df774db528",
   "packageExports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -37,23 +37,23 @@
       "default": "./dist/workspace/workspace.css"
     }
   },
-  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.11.1",
-  "archive": "seda-kit-0.11.1.zip",
+  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.12.0",
+  "archive": "seda-kit-0.12.0.zip",
   "assets": {
     "package": {
-      "path": "seda-ai-ui-0.11.1.tgz",
-      "sha256": "8e9aee9ce639090b06e1c4ba9bf8270429a2de6eecdf9a560e9036c29eaa8ca1",
-      "bytes": 599553
+      "path": "seda-ai-ui-0.12.0.tgz",
+      "sha256": "d23aaa61f4bb31d02f7473806e12f92113870570a683be30f4f78077d322441a",
+      "bytes": 601198
     },
     "catalog": {
       "path": "component-catalog.json",
-      "sha256": "f1ac3be8d5a9ccec14edf3147cfef7804eee939aea66bba962d17018514c491f",
+      "sha256": "cb4db13dd9fd9affa3ed921abe13202fd1599d5bba0bef5006284786c897dc15",
       "bytes": 463289
     },
     "stylesheet": {
       "path": "styles.css",
-      "sha256": "93ee669fd874a04482648ff0275d3fcfd44c1fe980bded1ff6b33be7d351bf69",
-      "bytes": 560683
+      "sha256": "4a2e977880291e3f345767ae521397309fd71bbb5104eecfed4c46826dea3d2c",
+      "bytes": 561963
     },
     "tokens": {
       "path": "tokens.json",
@@ -62,26 +62,26 @@
     },
     "guide": {
       "path": "llms.txt",
-      "sha256": "9534918576f26875d3e9751b0a80a0ca1a601aa8c7d6da549889be44f256669b",
-      "bytes": 33173
+      "sha256": "22729dcfe0a89465c584e7d299690c9e875d1812cde216ae3efe760bbf00d132",
+      "bytes": 34438
     },
     "benchmark": {
       "path": "benchmark.json",
-      "sha256": "5599a0c064ff6d9a6a37535f2cbc71fa558369e88afdda6c30414ea78cd680ea",
+      "sha256": "2edd7b57d0dcd7309e45990d99efb66c1f647ff42f97cc0b3729d63b35036504",
       "bytes": 28189
     }
   },
   "files": {
     "README.md": {
-      "sha256": "a21d6fd31be67d98f47aa254c7344b70d17f17d9733b21ec6a6c038f11b9e5a9",
-      "bytes": 8752
+      "sha256": "686b5d393b2ad35f8ed803405bb173575bafd3eea0513aa2f23df5523486e802",
+      "bytes": 8845
     },
     "benchmark.json": {
-      "sha256": "5599a0c064ff6d9a6a37535f2cbc71fa558369e88afdda6c30414ea78cd680ea",
+      "sha256": "2edd7b57d0dcd7309e45990d99efb66c1f647ff42f97cc0b3729d63b35036504",
       "bytes": 28189
     },
     "component-catalog.json": {
-      "sha256": "f1ac3be8d5a9ccec14edf3147cfef7804eee939aea66bba962d17018514c491f",
+      "sha256": "cb4db13dd9fd9affa3ed921abe13202fd1599d5bba0bef5006284786c897dc15",
       "bytes": 463289
     },
     "docs/CANVAS.md": {
@@ -113,20 +113,24 @@
       "bytes": 14212
     },
     "docs/PRODUCT-ANALYTICS.md": {
-      "sha256": "8c4cecefcd9e07c63ca352383e2bdfa1a82a4c7819ce7bd90c7731d7a570b1eb",
+      "sha256": "e76132204e64ba77ad2ce8f74d8bb40a34738243b30ee0827504e4ab9e678594",
       "bytes": 12869
     },
+    "docs/PRODUCT-CHECKS.md": {
+      "sha256": "a42ce0fb6d8f535e1602c3001f21a011a4433b2cf74923340ff41b3de10de42e",
+      "bytes": 6585
+    },
     "docs/PRODUCT-COMMERCE.md": {
-      "sha256": "26aa14cb218a0da3c2afa6e81a3977a579d55a27215d46ecdb1a9c8ab7f7b1e9",
+      "sha256": "51f58edab62a6048340eeeb5416aa3c77122683788e23ded76d14310213c21da",
       "bytes": 14881
     },
     "docs/PRODUCT-NAVIGATION.md": {
-      "sha256": "6841bfc4021815e21498ee1e4b7424e3625f6ec524563c31b5a9e64384a1e2ba",
+      "sha256": "7addd737171f7ce81aa4e0c1dbf3edc812609d3dbb7d0b3eaee5f673a6d761d1",
       "bytes": 4780
     },
     "docs/PRODUCT-SERVICES.md": {
-      "sha256": "e80ceaa4fb5bc88470ed4b52ff999f445c27c91ed2577c587cd34ed5ece58176",
-      "bytes": 13947
+      "sha256": "f2f18dae998b05d28bfbb6eeb7ddcdcd822f0f107ad7178ad69f824b2910e2a5",
+      "bytes": 14474
     },
     "docs/RECIPE-UPGRADE.md": {
       "sha256": "35fa7c0ba9a8ce262a540d6e45363d78f65b1e9a1b61741099066573e7fafbe1",
@@ -285,8 +289,8 @@
       "bytes": 4979
     },
     "llms.txt": {
-      "sha256": "9534918576f26875d3e9751b0a80a0ca1a601aa8c7d6da549889be44f256669b",
-      "bytes": 33173
+      "sha256": "22729dcfe0a89465c584e7d299690c9e875d1812cde216ae3efe760bbf00d132",
+      "bytes": 34438
     },
     "packages/seda-contracts/contracts/Accordion.json": {
       "sha256": "4d288051492524bdd38780018deddf19a08921a3eb2d1fa89d5dd52483af33e3",
@@ -317,8 +321,8 @@
       "bytes": 3328
     },
     "packages/seda-contracts/contracts/Card.json": {
-      "sha256": "6ada76a5d4f0eab44ae16fc8ef1c56313999d539cc0904702e9973324d3acb11",
-      "bytes": 1714
+      "sha256": "f521805c95c5c841a6fcf7e0a2ef2c7a53f891706adf87e909f370bd3a66cce8",
+      "bytes": 1787
     },
     "packages/seda-contracts/contracts/ChatBubble.json": {
       "sha256": "cd8ecc1d71e396292748f3f76883441916da132b2073deecba19c64ab6e4b7e4",
@@ -609,8 +613,8 @@
       "bytes": 3970
     },
     "packages/seda-contracts/src/rules.mjs": {
-      "sha256": "a1c8794025383144fe574c6f5f31e281b0c8c077f207cba24a648e2528648c77",
-      "bytes": 65490
+      "sha256": "ef67973a8fad430f5a625c019bf927710753098673a6e37d0960504fa7d4aebe",
+      "bytes": 65805
     },
     "packages/seda-contracts/src/search-model.mjs": {
       "sha256": "6209d4fed5ec1c6037ab5c3d478c0551cb4804eb078a8371f6c1fca3c5c38abd",
@@ -625,8 +629,8 @@
       "bytes": 2521
     },
     "packages/seda-contracts/src/table-model.mjs": {
-      "sha256": "e781c266c3e5e61a9c517687745a5f4395fdab235bfbe4f41dc769d67559a840",
-      "bytes": 6417
+      "sha256": "bf1abce413cf6593d792da703ab87255aa3486a4ac8e4c5ce92e29963687dc69",
+      "bytes": 6748
     },
     "packages/seda-contracts/src/text-model.mjs": {
       "sha256": "6997d39506e6209616d6335a5a0473768a2e1308b46605663604a58b0ab61f36",
@@ -701,7 +705,7 @@
       "bytes": 4466
     },
     "recipes/manifest.json": {
-      "sha256": "a455d9d5ec964eb0fbbb7039570c3bf1e3ba0aa3016e7d6c8fd9ac94a0d5a6d6",
+      "sha256": "951f515ab8d651ce2d058d13716fad7e9397f7b5501ec10beff279dbbb663cc7",
       "bytes": 4449
     },
     "recipes/ts/BookingFlow.tsx": {
@@ -741,20 +745,20 @@
       "bytes": 4008
     },
     "scripts/agent-tools/README.md": {
-      "sha256": "981baa0d7ad4adcba9c1366926f28336a9d7e3292ed4f3f238ef900080451f1b",
+      "sha256": "112cc4d86ffeaf31099d6b2d4616513d351e7ad02689178e165c20fe33963403",
       "bytes": 12204
     },
     "scripts/agent-tools/api.json": {
-      "sha256": "56452907e289cde5b724e1062b9566bf729ec9ec28f336558423bd6323c397c7",
-      "bytes": 555829
+      "sha256": "45c11fa7d0e026878bcf2d867fe9b042a9c889c4b812de65dfe81b2e96f57e63",
+      "bytes": 556086
     },
     "scripts/agent-tools/doctor.mjs": {
       "sha256": "54433d77285d2c625de94977e5e02b7d5f5f4e04fde49b389819d909f2ebe566",
       "bytes": 2098
     },
     "scripts/agent-tools/kit.mjs": {
-      "sha256": "1e8937548f10965663adf0748fcc01ef0e732585c9bbc5977c1f67842f7a1384",
-      "bytes": 12425
+      "sha256": "14dffe467fe2c790b168b49790bb09e48a25c6e8396b4fddf9d8b518ebf2532f",
+      "bytes": 14665
     },
     "scripts/agent-tools/mcp.mjs": {
       "sha256": "88adf3716c9d36bd126d8f4a409c1d61a54e53f5eb29d9178dfe8bb5d236bd9f",
@@ -768,13 +772,13 @@
       "sha256": "3e74e23b7ec30c3ff0e4b074f765168baa8db77470fd4fb620a183abc3265be0",
       "bytes": 2523
     },
-    "seda-ai-ui-0.11.1.tgz": {
-      "sha256": "8e9aee9ce639090b06e1c4ba9bf8270429a2de6eecdf9a560e9036c29eaa8ca1",
-      "bytes": 599553
+    "seda-ai-ui-0.12.0.tgz": {
+      "sha256": "d23aaa61f4bb31d02f7473806e12f92113870570a683be30f4f78077d322441a",
+      "bytes": 601198
     },
     "styles.css": {
-      "sha256": "93ee669fd874a04482648ff0275d3fcfd44c1fe980bded1ff6b33be7d351bf69",
-      "bytes": 560683
+      "sha256": "4a2e977880291e3f345767ae521397309fd71bbb5104eecfed4c46826dea3d2c",
+      "bytes": 561963
     },
     "tokens.json": {
       "sha256": "02c8bead3255fe034bdb79fa106206f1b641e824cded755911d7a5d058b059b0",
