@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {readFileSync as read,writeFileSync as write,mkdirSync,mkdtempSync,rmSync,copyFileSync,readdirSync} from 'node:fs'
+import {readFileSync as read,writeFileSync as write,mkdirSync,mkdtempSync,rmSync,copyFileSync,readdirSync,statSync} from 'node:fs'
 import {join,dirname,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {runInNewContext} from 'node:vm'
@@ -48,6 +48,22 @@ test('a documentation revision preserves byte-exact originals and admits only th
     assert.equal(read(tampered,'utf8'),'stale')
   }finally{
     rmSync(dir,{recursive:true,force:true})
+  }
+})
+test('local links in reviewed pages resolve to published files',()=>{
+  if(lock.version!==docsVersion)return
+  for(const path of [...revisedSpecs,...pages]){
+    const text=read(join(root,path),'utf8')
+    for(const [,link] of text.matchAll(/\]\(([^()\s]+)\)/g)){
+      const target=new URL(link,'https://sedalab.kenymook.ru/'+path)
+      if(target.origin!=='https://sedalab.kenymook.ru')continue
+      const relative=decodeURIComponent(target.pathname.slice(1))
+      const file=relative===''?'portal/component-lab/index.html':relative.endsWith('/')?relative+'index.html':relative
+      const message=path+' → '+link
+      assert.match(file,/^(?:(?:foundation|specs|ai-readiness|assets)\/|portal\/component-lab\/index\.html$|tokens\.json$)/,message)
+      assert.ok(!file.includes('\\')&&!file.split('/').includes('..'),message)
+      assert.ok(statSync(join(root,file),{throwIfNoEntry:false})?.isFile(),message)
+    }
   }
 })
 test('the public entry routes into the product and preserves legacy draft and editor links',()=>{

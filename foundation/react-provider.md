@@ -60,7 +60,7 @@ Font family сохраняет источник и явно добавляет �
 
 Consumer verifier устанавливает настоящий tarball в React 18/19, выполняет SSR/hydration и измеряет профили на 1280/780/390. Проверяются вложенные scopes, явный локальный size, размеры без provider, цвета из token metadata, font fallback, focus+error, disabled precedence, indeterminate, изменение профиля во время loading и сохранение состояния. Reduced motion и forced colors имеют отдельные smoke checks.
 
-Эти проверки не заменяют Firefox/WebKit, screen reader, ручной accessibility review или проверку native desktop shell. Визуальные модели остальных компонентов и сложные рабочие приложения остаются частью [общего критерия зрелости](../docs/library/MATURITY.md).
+Эти проверки не заменяют Firefox/WebKit, screen reader, ручной accessibility review или проверку native desktop shell. Визуальные модели остальных компонентов и сложные рабочие приложения оцениваются по общим критериям зрелости из файла `docs/library/MATURITY.md` в исходниках библиотеки.
 
 
 ## Соответствие action-вариантов

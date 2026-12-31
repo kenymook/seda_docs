@@ -43,7 +43,7 @@ Text обнуляет внешние отступы. Расстояния меж
 
 Связи с `tokens.json` заданы в `packages/seda-contracts/src/typography.mjs`. Для `heading/page`, `heading/section` и `heading/panel` берутся начертания `strong` из `font/h1`, `font/h2` и `font/h3` соответственно. Для `display/large`, `display/medium` и `display/small` используются `font/title1`, `font/title2` и `font/title3` с тем же начертанием. Основное семейство приходит из `font/family`. Для `code/*` задан список моноширинных шрифтов в CSS.
 
-Компилятор возвращает цепочки ссылок в `typography.roles`. Функция `createTypographyBindings` формирует CSS и указывает происхождение значений, `deriveTypography` рассчитывает метрики с учётом минимума. В D52 вызов `compileComposition('Text', props, {theme, textScale})` применяет те же правила, что и пакет. Список `textVariants` заморожен. При неподдерживаемой роли или теге компонент выбрасывает `TypeError`. [Проверки и ограничения D52](../../docs/library/TEXT-REVIEW.md).
+Компилятор возвращает цепочки ссылок в `typography.roles`. Функция `createTypographyBindings` формирует CSS и указывает происхождение значений, `deriveTypography` рассчитывает метрики с учётом минимума. В D52 вызов `compileComposition('Text', props, {theme, textScale})` применяет те же правила, что и пакет. Список `textVariants` заморожен. При неподдерживаемой роли или теге компонент выбрасывает `TypeError`. Проверки и ограничения D52 описаны в файле `docs/library/TEXT-REVIEW.md` в исходниках библиотеки.
 
 ## Доступность · Accessibility
 

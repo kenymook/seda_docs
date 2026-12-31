@@ -2,7 +2,7 @@
 
 > Исторический результат этапа 2 на commit `4a7d3dec662a3e13f16210970f0cdfaa253a6c50`. Исправления компонентов, реализованный D16 и текущие браузерные доказательства находятся в [phase-3.md](phase-3.md).
 
-Для Button, IconButton и TextField создан пакет [@seda-ai/contracts](../../../packages/seda-contracts/README.md). Он проверяет структуру контрактов, связывает их с фактическим TypeScript API и токенами, исполняет правила пилота и формирует данные формы настроек из одной конфигурации.
+Для Button, IconButton и TextField создан пакет `@seda-ai/contracts`. Он проверяет структуру контрактов, связывает их с фактическим TypeScript API и токенами, исполняет правила пилота и формирует данные формы настроек из одной конфигурации.
 
 Основание — исходный код `354e19adc00605c422033a53ed1dd81dc33259ae` и решения первого этапа `5562631346e4fd40a9383f2e01eef1b35a64603f`. При запуске дополнительно вычисляются хэши фактически прочитанных источников.
 
@@ -26,11 +26,11 @@
 | Что меняется | Где редактировать |
 | --- | --- |
 | Значение или alias токена | [tokens.json](../../../tokens.json) |
-| Публичный React API | [packages/seda-ui/src](../../../packages/seda-ui/src); описание извлекается из исходников |
-| Пресеты, темы, геометрические роли и план токенов | [system.json](../../../packages/seda-contracts/system.json) |
-| Контракт конкретного компонента | [contracts/](../../../packages/seda-contracts/contracts) |
-| Конфигурация, recipes, layout и политика формы | [profiles/settings-form.json](../../../packages/seda-contracts/profiles/settings-form.json) |
-| Исполнение проверки или события | [rules.mjs](../../../packages/seda-contracts/src/rules.mjs), [form.mjs](../../../packages/seda-contracts/src/form.mjs) |
+| Публичный React API | `packages/seda-ui/src`; описание извлекается из исходников |
+| Пресеты, темы, геометрические роли и план токенов | `packages/seda-contracts/system.json` |
+| Контракт конкретного компонента | `packages/seda-contracts/contracts` |
+| Конфигурация, recipes, layout и политика формы | `packages/seda-contracts/profiles/settings-form.json` |
+| Исполнение проверки или события | `packages/seda-contracts/src/rules.mjs`, `packages/seda-contracts/src/form.mjs` |
 
 Прежний [settings-profile.json](settings-profile.json), [решения](decisions.md), [baseline](component-baseline.md) и [измерения](evidence.md) первого этапа остаются исторической фиксацией. Они объясняют происхождение правил. Текущее редактирование профиля выполняется в пакете контрактов; сгенерированный контекст и результаты компиляции не становятся вторыми авторскими копиями.
 
@@ -75,4 +75,4 @@ npm run audit
 
 ## Следующий этап
 
-Задачи R01–R10 из [implementation-handoff.md](implementation-handoff.md) теперь получают исполняемый вход: собрать React-адаптер формы поверх скомпилированного профиля, подключить реальные token branches к CSS, исправить геометрию и focus/loading-поведение, реализовать host-обработчики эффектов и выполнить отложенные браузерные проверки. Исходный [baseline-стенд](../../../portal/component-lab/pilots/settings-baseline/README.md) сохраняется для сравнения.
+Задачи R01–R10 из [implementation-handoff.md](implementation-handoff.md) теперь получают исполняемый вход: собрать React-адаптер формы поверх скомпилированного профиля, подключить реальные token branches к CSS, исправить геометрию и focus/loading-поведение, реализовать host-обработчики эффектов и выполнить отложенные браузерные проверки. Для сравнения сохранён [отчёт об исходных измерениях](evidence.md). Инструкция по запуску стенда находится в `portal/component-lab/pilots/settings-baseline/README.md` в исходниках.

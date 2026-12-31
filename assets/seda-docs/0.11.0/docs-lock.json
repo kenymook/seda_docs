@@ -1,6 +1,6 @@
 {
   "version": "0.11.0",
-  "revision": 1,
+  "revision": 2,
   "catalog": {
     "url": "https://sedalab.kenymook.ru/assets/seda-kit/0.11.0/component-catalog.json",
     "sha256": "85b66aa662b1ddcb96c3581ad24fa4040d4f855212fd8d7d63283cf132d96593"
@@ -8,7 +8,7 @@
   "files": {
     "specs/actions/command-bar.md": {
       "url": "https://sedalab.kenymook.ru/specs/actions/command-bar.md",
-      "sha256": "1c155a89386c674cd79424eeb3ba29792af04447fd8641bfcea067ab7818193f",
+      "sha256": "d37a4cb0ff2a8c53d300a61bab32933ccdf696bd32b479958e2b73bd5870cc66",
       "original": {
         "url": "https://sedalab.kenymook.ru/assets/seda-docs/0.11.0/specs/actions/command-bar.md",
         "sha256": "ff56ddd45983296a17ba381db8753964f2c779c86fc1aa7b8f9a277052165d19"
@@ -16,7 +16,7 @@
     },
     "specs/data-display/text.md": {
       "url": "https://sedalab.kenymook.ru/specs/data-display/text.md",
-      "sha256": "5aac3ae2d53cf7cef7e8efe5ce17a6b87ac4a4804ad38b0fe14df61f3d6e02ea",
+      "sha256": "c9cc1a894532b3cd86e2d12b04045b7fc9cd2ad72af004830416dc50134779ae",
       "original": {
         "url": "https://sedalab.kenymook.ru/assets/seda-docs/0.11.0/specs/data-display/text.md",
         "sha256": "f445e6dcc9b6aae1583f499cfc3f95c7ed30e38803abfdf4dcaf3c1779b94680"
@@ -56,7 +56,7 @@
     },
     "specs/inputs/number-field.md": {
       "url": "https://sedalab.kenymook.ru/specs/inputs/number-field.md",
-      "sha256": "c8fc3ed0f901f8bd8e22c91fdbd9d260cf192e8845a0c2093053079b6691a14c",
+      "sha256": "8b1a0814474b2202c59b8a94c4c473d2deac2bcb56dd26139f86a373c3007157",
       "original": {
         "url": "https://sedalab.kenymook.ru/assets/seda-docs/0.11.0/specs/inputs/number-field.md",
         "sha256": "daa16795ac5ce79616775ba421cc2f9b023681abe5381462dd2a472ad989cef5"
@@ -108,11 +108,11 @@
     },
     "ai-readiness/pilots/settings-form/implementation-handoff.md": {
       "url": "https://sedalab.kenymook.ru/ai-readiness/pilots/settings-form/implementation-handoff.md",
-      "sha256": "03386dee4686c58eddedb384ea187681944100b66b03e896ad78235938549a5c"
+      "sha256": "54cdde802078deb4b5e186b1fc1f2831ff7161caca4693b5fbde99f4ee729385"
     },
     "ai-readiness/pilots/settings-form/phase-2.md": {
       "url": "https://sedalab.kenymook.ru/ai-readiness/pilots/settings-form/phase-2.md",
-      "sha256": "7c66b921ef69f796832cd738bc34a1eb53dc2bb0a6f0cf309046a3ae85cadaab"
+      "sha256": "fe0afcffc7588d9d7d8713e23d7b397fd68451268d2078064a9ec20c663df545"
     },
     "ai-readiness/prompt-library.md": {
       "url": "https://sedalab.kenymook.ru/ai-readiness/prompt-library.md",
@@ -136,11 +136,11 @@
     },
     "foundation/react-provider.md": {
       "url": "https://sedalab.kenymook.ru/foundation/react-provider.md",
-      "sha256": "dfb5a86d393a0b99b609afdbdf74cd0cf65f29364b267401736b57214ed9cfd9"
+      "sha256": "a9fed419927a2403889147692c0930938029fcdd25394aa0793debe5375f848f"
     },
     "ai-readiness/pilots/settings-form/evidence.md": {
       "url": "https://sedalab.kenymook.ru/ai-readiness/pilots/settings-form/evidence.md",
-      "sha256": "064413301ad930e3e252ce6418f75ea0e862e9bb69947dccdb449a0a4eb1a0cc"
+      "sha256": "d127420d9569bfe4ed5eb915039ace3e2fd2b47529b973fc7c82a7bb00d8f7c9"
     },
     "foundation/color-semantics.md": {
       "url": "https://sedalab.kenymook.ru/foundation/color-semantics.md",

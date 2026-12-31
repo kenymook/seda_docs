@@ -90,7 +90,7 @@ Button m с подписью «Сохранить», без iconLeft/iconRight:
 
 ## Воспроизведение
 
-Инструкция и переносимые исходники: [settings-baseline](../../../portal/component-lab/pilots/settings-baseline/README.md).
+Инструкция по запуску исходного стенда находится в `portal/component-lab/pilots/settings-baseline/README.md` в репозитории библиотеки.
 
 Сырые measurements.json, screenshots, browser binaries, node_modules и dist создаются локально и исключены из Git. Этот файл содержит отобранные наблюдения для решений пилота. При последующих изменениях компонентов новое измерение должно отражать фактические source fingerprints и не представляться запуском старого reference commit.
 

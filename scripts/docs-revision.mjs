@@ -61,6 +61,6 @@ export function revision(catalogBytes,load){
     files[path]=entry
   }
   return Buffer.from(JSON.stringify({
-    version,revision:1,catalog:{url:url(catalogPath),sha256:digest(catalogBytes)},files
+    version,revision:2,catalog:{url:url(catalogPath),sha256:digest(catalogBytes)},files
   },null,2)+'\n')
 }
