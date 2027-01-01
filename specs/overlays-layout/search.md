@@ -192,14 +192,14 @@ Accessibility checklist:
 
 ## 8. Design Tokens
 
-В основе Search лежит TextField. Размеры и поведение поля задаёт TextField. Для цвета используются роли Search. Рамка по умолчанию связана с `border/control/rest`, при наведении и нажатии — с `border/control/hover`, в фокусе — с `field/border/focus`, в недоступном состоянии — с `disabled/border`.
+В основе Search лежит TextField. Размеры и поведение поля задаёт TextField. Для цвета используются роли Search. Рамка по умолчанию связана с `field/border/rest`, при наведении и нажатии — с `field/border/hover`, в фокусе — с `field/border/focus`, в недоступном состоянии — с `disabled/border`. Если совпадений нет, остаётся сообщение о результате без пустой панели. При ошибке сохраняется возможность повторить запрос.
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `search/input/border/default` | Input border. | `border/control/rest` |
+| `search/input/border/default` | Input border. | `field/border/rest` |
 | `search/input/border/focus` | Input focus border. | `field/border/focus` |
-| `search/input/border/hover` | Input hover border. | `border/control/hover` |
-| `search/input/border/active` | Input pressed border. | `border/control/hover` |
+| `search/input/border/hover` | Input hover border. | `field/border/hover` |
+| `search/input/border/active` | Input pressed border. | `field/border/hover` |
 | `search/input/border/disabled` | Input disabled border. | `disabled/border` |
 | `search/input/foreground/default` | Query text. | `content/primary` |
 | `search/input/foreground/placeholder` | Placeholder. | `field/placeholder` |

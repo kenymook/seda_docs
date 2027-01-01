@@ -242,12 +242,12 @@ Acceptance checklist:
 | `color-picker/trigger/surface/error` | Фон error state. | `field/fill/invalid` |
 | `color-picker/trigger/surface/warning` | Фон warning state. | `feedback/warning/fill` |
 | `color-picker/trigger/surface/success` | Фон success state. | `feedback/success/fill` |
-| `color-picker/trigger/border/default` | Граница trigger по умолчанию. | `border/control/rest` |
-| `color-picker/trigger/border/hover` | Граница trigger при hover. | `border/control/hover` |
-| `color-picker/trigger/border/active` | Граница active/open trigger. | `border/control/hover` |
+| `color-picker/trigger/border/default` | Граница trigger по умолчанию. | `field/border/rest` |
+| `color-picker/trigger/border/hover` | Граница trigger при hover. | `field/border/hover` |
+| `color-picker/trigger/border/active` | Граница active/open trigger. | `field/border/hover` |
 | `color-picker/trigger/border/focus` | Граница focus trigger. | `field/border/focus` |
 | `color-picker/trigger/border/disabled` | Граница disabled trigger. | `disabled/border` |
-| `color-picker/trigger/border/readOnly` | Граница read-only trigger. | `border/divider` |
+| `color-picker/trigger/border/readOnly` | Граница read-only trigger. | `field/border/rest` |
 | `color-picker/trigger/border/error` | Граница error state. | `feedback/error/indicator` |
 | `color-picker/trigger/border/warning` | Граница warning state. | `feedback/warning/indicator` |
 | `color-picker/trigger/border/success` | Граница success state. | `feedback/success/indicator` |

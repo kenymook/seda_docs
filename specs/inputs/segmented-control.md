@@ -167,7 +167,7 @@ Figma component set: `Segmented Control - Single selection`. Node id: `805:10516
 | `segmented-control/segment/icon/default` | Segment icon default | `content/icon` |
 | `segmented-control/segment/icon/selected` | Segment icon selected | `content/primary` |
 | `segmented-control/segment/icon/disabled` | Segment icon disabled | `disabled/content` |
-| `segmented-control/border/default` | Border default | `border/control/rest` |
+| `segmented-control/border/default` | Border default | `field/border/rest` |
 | `segmented-control/focus/ring` | Focus indicator | `focus/ring` |
 | `segmented-control/disabled/foreground` | Disabled foreground | `disabled/content` |
 

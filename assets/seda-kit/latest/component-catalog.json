@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.13.0",
-    "tokensSha256": "1c8304cc4f8aa472805afae809c916bd249f4d263a210f377b32238c9122b930",
-    "inventorySha256": "7a353e4bb1aa1b6870a32a9c1829d05f9b60fdb0485c4851b1ee2dce809193c8",
+    "packageVersion": "0.13.1",
+    "tokensSha256": "cf1708aa5b11371609e421d1b53176693775700f48ff5348c4b4d0fcd5f2b89f",
+    "inventorySha256": "2703303b3aa610de0975524474f94feaad7992f6139586e628a9e1b04a7b29d6",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
@@ -3471,7 +3471,7 @@
         "title": "Color Picker",
         "path": "specs/inputs/color-picker.md",
         "authoredStatus": "ready",
-        "sha256": "b7294b1777b8411f491e7460690f7913fb7926b53326d3ed6ad5ef1d93fb863f",
+        "sha256": "44e6aa0cdc63b3940a93c70531f2730a05fa8147e66944ca870796099a553571",
         "status": "present"
       },
       "runtime": {
@@ -4126,7 +4126,7 @@
         "title": "Date Picker",
         "path": "specs/inputs/date-picker.md",
         "authoredStatus": "ready",
-        "sha256": "b70e6a433768f16bf997d7fec92406be750401a60863e5b70dda680e7f5f577a",
+        "sha256": "812c107d1f8c7596491fb65f0c1f5fc542f0cd48a9961fa2fc7b02d75e401857",
         "status": "present"
       },
       "runtime": {
@@ -4136,7 +4136,7 @@
         "exports": [
           "DatePicker"
         ],
-        "sha256": "e943a0e9bfe2f9f9910f5b698ff5f50d1314cedeecbfd1af1ac8044cb1b54872"
+        "sha256": "cf28a7a3747a5e414f36b8716727a7da83ab115e7904aee0671d42539e91829c"
       },
       "tokens": {
         "status": "own",
@@ -10252,7 +10252,7 @@
         "title": "Search",
         "path": "specs/overlays-layout/search.md",
         "authoredStatus": "experimental / needs-review",
-        "sha256": "32c1386322f7885e78bdeacda29451decd146eeda9b2f5a1cbb56720f4ed53e0",
+        "sha256": "d78c0f4f5dea0c463a8852eea1c1fc99c52d3e5ee84df064c271a8ce443932e1",
         "status": "present"
       },
       "runtime": {
@@ -10262,7 +10262,7 @@
         "exports": [
           "Search"
         ],
-        "sha256": "9cd35f64c1d16542a38d12b63ba675b5bbab851aee82778d9833cb01cf05600e"
+        "sha256": "f337de11ab4d93b8114304ec5df52f806daff20a2861874c02eff3a1cafdece2"
       },
       "tokens": {
         "status": "own",
@@ -10848,7 +10848,7 @@
         "title": "Segmented Control",
         "path": "specs/inputs/segmented-control.md",
         "authoredStatus": "ready",
-        "sha256": "a02565851f3e623ab9780a4a195710c27a8dca1bc6bc70506902bf52e7cbb63a",
+        "sha256": "b813f241faa9b10e2e3fdadfef95b910769f5c2e51895220bc109a240fa6e0dc",
         "status": "present"
       },
       "runtime": {
@@ -13052,7 +13052,7 @@
         "title": "Tabs",
         "path": "specs/navigation/tabs.md",
         "authoredStatus": "ready",
-        "sha256": "1f8cc0aec8428fc32709b3dcd6637fdd978f893ab1cc1e55b5921ef8bbfed633",
+        "sha256": "1726f39e05c4ab465c3e4df8aeefacab64b77753bfb309512d823fe3eba0549e",
         "status": "present"
       },
       "runtime": {
@@ -16268,7 +16268,7 @@
         "title": "Verification Code",
         "path": "specs/inputs/verification-code.md",
         "authoredStatus": "ready",
-        "sha256": "2c5f3d3ea8cbb8c2f6df9872509e115842e78ab648178cac592e662ba8eb4a18",
+        "sha256": "0b3823c04743a87621a973b32361f71e4e5ace09e048e14191f329d25c10a5fc",
         "status": "present"
       },
       "runtime": {
