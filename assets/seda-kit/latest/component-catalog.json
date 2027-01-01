@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.14.0",
+    "packageVersion": "0.15.0",
     "tokensSha256": "cf1708aa5b11371609e421d1b53176693775700f48ff5348c4b4d0fcd5f2b89f",
-    "inventorySha256": "f2a1d64d17b31e38083bd469b1c7b06e2a01d3882e9f66ecf84b8abc3a7ff596",
+    "inventorySha256": "7562e7cb161b8822ff4cef4aec108d03c65e9e2229a82cb707a8c3ea558e4786",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
@@ -6875,7 +6875,7 @@
           "Icon",
           "SedaIconProvider"
         ],
-        "sha256": "1242850fb3a68f6a43d05293903ceb41de0b83f443c6091c8c701d33d38bd526"
+        "sha256": "3caec8e42355be376513f1346ead53e4d561d96e7beac107e897b540e332ed0c"
       },
       "tokens": {
         "status": "no-component-branch",

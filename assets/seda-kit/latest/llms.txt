@@ -1,6 +1,6 @@
-# SEDA 0.14.0 · React и TypeScript
+# SEDA 0.15.0 · React и TypeScript
 
-Для приложений без редактора начните с AI.md и docs/APP-014.md. Импортируйте @seda-ai/ui/app и @seda-ai/ui/app.css. Для снимков Lab используйте полный режим из руководства ниже.
+Для приложения начните с [AI.md](AI.md) и [одного блока](docs/BLOCKS-015.md). Выберите JSX в blocks/catalog.json или соберите свой экран из @seda-ai/ui/app. Подключите app-core.css и blocks.css. Для полного каталога используйте app.css вместо app-core.css. Проверьте решения экрана по [инструкции](docs/DECISIONS-015.md). Для снимков Lab используйте полный режим ниже.
 
 ## Плотность и иерархия
 
@@ -59,9 +59,9 @@ node ./seda-kit/scripts/agent-tools/seda-agent.mjs plan store
 Откройте README.md в корне распакованного комплекта. Для проекта с React 18 или 19 распакуйте архив в `seda-kit` рядом с package.json. Из папки приложения выполните
 
 ```sh
-npm install ./seda-kit/seda-ai-ui-0.14.0.tgz
-node ./seda-kit/scripts/agent-tools/seda-agent.mjs doctor --version 0.14.0
-node ./seda-kit/scripts/agent-tools/seda-agent.mjs list --version 0.14.0
+npm install ./seda-kit/seda-ai-ui-0.15.0.tgz
+node ./seda-kit/scripts/agent-tools/seda-agent.mjs doctor --version 0.15.0
+node ./seda-kit/scripts/agent-tools/seda-agent.mjs list --version 0.15.0
 node ./seda-kit/scripts/agent-tools/seda-agent.mjs describe WorkspaceLayout
 node ./seda-kit/scripts/agent-tools/seda-agent.mjs describe useDataBrowser
 ```
@@ -125,17 +125,17 @@ node ./seda-kit/scripts/agent-tools/seda-agent.mjs describe useDataBrowser
 
 Совместимый комплект для SEDA AI Lab. Установите React и React DOM 18+ и единственную версию @seda-ai/ui. В составе есть типы TypeScript, токены для light и dark, CSS, компоненты (62), контракты, локальные инструменты и проверенный пример.
 
-- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/seda-kit-0.14.0.zip
-- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/seda-kit-0.14.0.zip.sha256
-- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/manifest.json
-- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/component-catalog.json
-- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/tokens.json
-- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/styles.css
-- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/benchmark.json
+- Скачать всё вместе https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/seda-kit-0.15.0.zip
+- Контрольная сумма архива https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/seda-kit-0.15.0.zip.sha256
+- Версия и контрольные суммы файлов https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/manifest.json
+- Каталог экспортов и настроек https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/component-catalog.json
+- Значения токенов https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/tokens.json
+- Стили пакета https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/styles.css
+- Протокол экранов https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/benchmark.json
 
 ## Подключение по ссылке после публикации
 
-npm install https://sedalab.kenymook.ru/assets/seda-kit/0.14.0/seda-ai-ui-0.14.0.tgz
+npm install https://sedalab.kenymook.ru/assets/seda-kit/0.15.0/seda-ai-ui-0.15.0.tgz
 
 Если пакет уже установлен из ZIP, пропустите команду выше. Импортируйте CSS один раз в точке входа приложения. Скопируйте examples/members.tsx рядом с ней.
 
@@ -157,10 +157,10 @@ export default function App() {
 
 1. Сверьте packageVersion в manifest.json с установленным пакетом. Для публичного API выбирайте записи runtime.status="exported". Проверьте типы свойства по dist/index.d.ts и описанию конкретного компонента.
 2. Из распакованного комплекта выполните в Node.js 22+
-   node scripts/agent-tools/seda-agent.mjs list --version 0.14.0
+   node scripts/agent-tools/seda-agent.mjs list --version 0.15.0
    node scripts/agent-tools/seda-agent.mjs describe TextField
    echo '{"label":"Name"}' | node scripts/agent-tools/seda-agent.mjs validate TextField --props -
-3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.14.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
+3. Для MCP запустите node с абсолютным путём к scripts/agent-tools/seda-agent.mjs и аргументами mcp --version 0.15.0 через stdio. Описание параметров и пример конфигурации есть в scripts/agent-tools/README.md. Из каталога проекта CLI проверит также версию установленного пакета.
 4. По умолчанию применяется профиль general. Для пилота формы настроек добавьте --profile settings-form. Только этот профиль требует управляемый TextField по правилу D07. Непроверенные типы и обработчики проверьте через tsc и в браузере.
 5. Соберите проект и повторите проверку в обеих темах. Для панели участников проверьте фильтр по имени и роли, пустой результат, сброс и порядок клавиатуры.
 
