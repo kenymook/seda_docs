@@ -114,14 +114,14 @@
 
 ## Семантические цветовые роли
 
-[Карта семантики](color-semantics.md) содержит 72 роли в 12 группах. Выбирайте их по задаче элемента.
+[Карта семантики](color-semantics.md) содержит 74 роли в 12 группах. Выбирайте их по задаче элемента.
 
 | Задача | Как выбрать роль |
 |---|---|
 | Поле ввода | `field/fill/rest` и `field/fill/hover` задают фон поля, `field/placeholder` — подсказку внутри |
 | Действие | `action/primary/fill/rest` задаёт фон главного действия. У нажатой кнопки используется `action/primary/fill/pressed` |
 | Выбор | `selection/neutral/fill/rest` подходит навигации, `selection/tinted/fill/rest` — выбранной строке списка |
-| Граница | Для разделения секций подходит `border/divider`, для контура панели — `border/outline`. У ColorPicker, вторичной кнопки и SegmentedControl проверьте `border/control/rest`, у Select и TextField — `field/border/rest` |
+| Граница | Для разделения секций подходит `border/divider`, для контура панели — `border/outline`. Для вторичных Button и IconButton и для ButtonGroup используйте `action/secondary/border/rest`, для Select, TextField, ввода ColorPicker и SegmentedControl — `field/border/rest` |
 | Клавиатурный фокус | `focus/ring` задаёт внешнюю обводку, `field/border/focus` — обычную границу активного поля |
 | Читаемость | `content/primary` для основного текста, `content/secondary` для пояснений, `content/icon` для отдельной иконки |
 | Ссылка | `link/rest` и `link/visited` различают обычную и посещённую ссылку. В тексте сохраняйте подчёркивание |

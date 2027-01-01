@@ -288,4 +288,4 @@ Figma component set: `TimePicker`. Variants: 84.
 Owner defaults адресуют существующий native size `s/m/l/xl`. `control` управляет typography, padding, height, minWidth, radius и borderWidth; `label` и `helper` — своей typography. Настройки применяются к owning TextField anatomy без нового public API. Нативный input сохраняет `type=time`, min/max/step, local wall-clock value и обычные события. Панель браузера, scroll/combined и timezone не становятся управляемыми через Design defaults.
 
 
-В штатной теме вторичная Button, ButtonGroup со стыком, MultiSelect, DatePicker, оба поля DateRangePicker и TimePicker используют мягкие роли field/border/rest и field/border/hover. Для повышенного контраста предусмотрены border/control/rest и border/control/hover. Сохраняйте собственные роли фокуса, ошибок и отключённого состояния.
+У этого поля, у MultiSelect и у обоих полей DateRangePicker мягкую рамку задают `field/border/rest` и `field/border/hover`. Изменение `action/secondary/border/rest` у кнопок сохраняет рамку поля. При повышенном контрасте действуют `border/control/rest` и `border/control/hover`. Фокус, ошибку и недоступность проверяйте отдельно.

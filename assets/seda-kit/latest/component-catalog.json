@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.15.0",
-    "tokensSha256": "cf1708aa5b11371609e421d1b53176693775700f48ff5348c4b4d0fcd5f2b89f",
-    "inventorySha256": "7562e7cb161b8822ff4cef4aec108d03c65e9e2229a82cb707a8c3ea558e4786",
+    "packageVersion": "0.15.1",
+    "tokensSha256": "9ff7617bce3a622281f4aeff982020a399b637af3958712f7c5ff153e6de32fa",
+    "inventorySha256": "f732c6da5fdd9862bd2a634e11ea2413d9d3e8d4af86a1089f37818761e62b75",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
@@ -1354,7 +1354,7 @@
         "title": "Button",
         "path": "specs/actions/button.md",
         "authoredStatus": "ready",
-        "sha256": "9c4db1c9a119503790b56f40af31f24ac504c49f5d176e3a3a4593fdde95c02c",
+        "sha256": "940c14fd090e5c1b64517327989e1979ce1117d37712cf62f2f22b846d2204d7",
         "status": "present"
       },
       "runtime": {
@@ -1807,7 +1807,7 @@
         "title": "Button Group",
         "path": "specs/actions/button-group.md",
         "authoredStatus": "ready",
-        "sha256": "ec22d1031b9fc464e122fb777400bcfd4e6431593fb5ba98e3c2ddb87060e0a6",
+        "sha256": "4611aa8f39cc76aa298cbd5188537c0256e49d0ca41fb4f25fc6199812f04b68",
         "status": "present"
       },
       "runtime": {
@@ -4126,7 +4126,7 @@
         "title": "Date Picker",
         "path": "specs/inputs/date-picker.md",
         "authoredStatus": "ready",
-        "sha256": "812c107d1f8c7596491fb65f0c1f5fc542f0cd48a9961fa2fc7b02d75e401857",
+        "sha256": "94ed64dcffd17dccf267efd000fea9cdc2f25e19486f097ec17ae8115063cd4c",
         "status": "present"
       },
       "runtime": {
@@ -6939,7 +6939,7 @@
         "title": "Icon Button",
         "path": "specs/actions/icon-button.md",
         "authoredStatus": "ready",
-        "sha256": "d831c3ae9e25a54f05a2dc71fdbcae045ee22d6231cf18d612f7a0444135a4f7",
+        "sha256": "2c339027af659ce958b0fbc7e25d43fab4f8b0d3e50579d3f7774441283c1f6e",
         "status": "present"
       },
       "runtime": {
@@ -14668,7 +14668,7 @@
         "title": "Time Picker",
         "path": "specs/inputs/time-picker.md",
         "authoredStatus": "ready",
-        "sha256": "444ef9268b19203d591ca0ed9fc9a08830ab4cc179cdbce336b4622d75d95209",
+        "sha256": "96acf68e830c9555169246d1792b015ee7c80232b823c85205319841c2689f4c",
         "status": "present"
       },
       "runtime": {

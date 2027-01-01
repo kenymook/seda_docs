@@ -22,7 +22,7 @@
 
 Фирменный цвет, дополнительное выделение и нейтральная основа продукта меняются независимо. Переключение Light и Dark оставляет назначение компонента прежним. Например, основная кнопка ссылается на `action/primary/fill/rest` в обоих режимах.
 
-Полная [карта 72 цветовых ролей](color-semantics.md) показывает все исходные ступени и правила сочетания состояний. В `color.md` описано построение шкал, в `tokens.md` — порядок применения правок.
+Полная [карта 74 цветовых ролей](color-semantics.md) показывает все исходные ступени и правила сочетания состояний. В `color.md` описано построение шкал, в `tokens.md` — порядок применения правок.
 
 ## Как выбрать уровень настройки
 
@@ -100,8 +100,8 @@
 
 | Состояние компонента | Примеры ролей и правил |
 |---|---|
-| `default` | Обычная заливка поля `field/fill/rest`, значимая граница `border/control/rest`, основной текст `content/primary` |
-| `hover` | `field/fill/hover`, `border/control/hover` |
+| `default` | Поле использует `field/fill/rest` и `field/border/rest`, вторичная кнопка — `action/secondary/border/rest` для рамки |
+| `hover` | Поле использует `field/fill/hover` и `field/border/hover`, вторичная кнопка — `action/secondary/border/hover` для рамки |
 | `active` или `pressed` | Удержание кнопки использует `action/primary/fill/pressed` |
 | `focus` | `focus/ring` и `field/border/focus`. Если значение неверно, сохраняется граница ошибки |
 | `selected` | В Sidebar действует `selection/neutral/fill/rest`. Опция Select использует `selection/tinted/fill/rest` и `selection/indicator` |

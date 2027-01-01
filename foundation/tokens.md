@@ -63,7 +63,7 @@
 
 ### 2. Семантические роли
 
-Семантическая роль задаёт назначение, например фон приложения `surface/canvas`, цвет обычного текста `content/primary` или границу ошибки `feedback/error/indicator`. Каждый режим содержит 72 цветовые роли в 12 группах. В [карте семантики](color-semantics.md) перечислены все назначения палитры и примеры сочетания состояний.
+Семантическая роль задаёт назначение, например фон приложения `surface/canvas`, цвет обычного текста `content/primary` или границу ошибки `feedback/error/indicator`. Каждый режим содержит 74 цветовые роли в 12 группах. В [карте семантики](color-semantics.md) перечислены все назначения палитры и примеры сочетания состояний.
 
 Редактируйте общую роль, если изменение должно затронуть все связанные компоненты в выбранном режиме. Например, правка `field/fill/invalid` затронет ошибочные поля. Уведомление использует `feedback/error/fill`, а кнопка удаления — `action/destructive/fill/rest`.
 
@@ -74,7 +74,8 @@
 | Токен компонента | Исходная роль | CSS-переменная библиотеки |
 |---|---|---|
 | `button/primary/solid/surface/default` | `action/primary/fill/rest` | `--button-primary-surface-default` |
-| `select/border/default` | `border/control/rest` | `--select-border-default` |
+| `button/neutral/secondary/border/default` | `action/secondary/border/rest` | `--button-secondary-border-default` |
+| `select/border/default` | `field/border/rest` | `--select-border-default` |
 | `select/border/error` | `feedback/error/indicator` | `--select-border-error` |
 | `select/surface/error` | `field/fill/invalid` | `--select-surface-error` |
 | `table/header/surface/default` | `surface/subtle` | `--table-header-surface-default` |
@@ -158,7 +159,7 @@
 | `selection` | Постоянный выбор и индикаторы |
 | `field` | Ввод данных и фон ошибочного значения |
 | `feedback` | Сообщения, подтверждения и ошибки |
-| `focus` | Индикатор фокуса при управлении без нажатия указателем |
+| `focus` | Индикатор фокуса после Tab или Shift+Tab |
 | `disabled` | Оформление недоступного элемента |
 | `spacing` | Отступы контролов, групп и секций с учётом плотности |
 | `shape`, `stroke` | Радиус формы и толщина линии |

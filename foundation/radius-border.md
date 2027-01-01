@@ -100,6 +100,8 @@ Radius и border должны:
 
 | Роль | Токены | Использование |
 |---|---|---|
+| Secondary rest | `action/secondary/border/rest` | Рамка вторичных Button и IconButton, внешняя граница и стык ButtonGroup, загрузка Button |
+| Secondary hover | `action/secondary/border/hover` | Наведение и нажатие вторичных кнопок, наведение в ButtonGroup |
 | Field rest | `field/border/rest` | Обычное состояние, чтение и загрузка. Light — `color/neutral/20`, Dark — `color/neutral/80` |
 | Field hover | `field/border/hover` | Наведение и нажатие. Light — `color/neutral/30`, Dark — `color/neutral/70` |
 | Control rest | `border/control/rest` | Выраженная граница контрола, например Checkbox |
@@ -111,7 +113,7 @@ Radius и border должны:
 
 Не используйте border/danger/* для новых validation specs. Для ошибок используйте `feedback/error/indicator`.
 
-Для TextField, Select и TextArea с `appearance="outlined"` в режиме `prefers-contrast: more` библиотека заменяет `field/border/rest` и `field/border/hover` на `border/control/rest` и `border/control/hover` соответственно. Фокус, проверка значения и недоступность сохраняют свои семантические роли. Внутри ChatComposer общую рамку рисует поверхность, поле TextArea с `appearance="plain"` остаётся без собственной рамки в обычном состоянии.
+В режиме `prefers-contrast: more` вторичные Button и IconButton, ButtonGroup и поля TextField, Select и TextArea с `appearance="outlined"` используют `border/control/rest` и `border/control/hover`. Фокус, проверка значения и недоступность сохраняют свои семантические роли. Внутри ChatComposer общую рамку рисует поверхность, поле TextArea с `appearance="plain"` остаётся без собственной рамки в обычном состоянии.
 
 ---
 
@@ -137,7 +139,7 @@ Separators отделяют группы, но не создают отдель�
 
 ## Focus Border И Focus Ring
 
-`focus/ring` показывает [видимый фокус](accessibility.md#индикатор-фокуса). Нажатие указателем не включает ни кольцо, ни специальный цвет рамки `focus`. При вводе с клавиатуры или голосовой команде без нажатия указателем рамка может дополнить кольцо.
+`focus/ring` показывает [видимый фокус](accessibility.md#индикатор-фокуса). Только Tab или Shift+Tab включают кольцо и специальный цвет рамки `focus`. Нажатие указателем скрывает оба признака.
 
 | Сценарий | Правило |
 |---|---|
@@ -156,9 +158,9 @@ Focus ring не должен обрезаться родительским `over
 
 | Состояние | Border behavior |
 |---|---|
-| `default` | `field/border/rest` у полей, в остальных случаях — по спецификации компонента |
-| `hover` | `field/border/hover` у полей, `border/control/hover` у контролов с выраженной рамкой |
-| `active` | `field/border/hover` у полей, в остальных случаях — по спецификации компонента |
+| `default` | `field/border/rest` у полей, `action/secondary/border/rest` у вторичных кнопок, в остальных случаях — по спецификации компонента |
+| `hover` | `field/border/hover` у полей, `action/secondary/border/hover` у вторичных кнопок, `border/control/hover` у контролов с выраженной рамкой |
+| `active` | `field/border/hover` у полей, `action/secondary/border/hover` у вторичных кнопок, в остальных случаях — по спецификации компонента |
 | `focus` | `focus/ring`; border меняется только если компонентный spec требует |
 | `selected` | `selection/indicator` или border/width/l, если выбранность должна быть видимой |
 | `error` | `feedback/error/indicator` + текст ошибки |

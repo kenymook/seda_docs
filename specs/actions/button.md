@@ -286,6 +286,8 @@ Button следует [foundation/accessibility.md](../../foundation/accessibili
 
 Для `primary` тема подбирает один цвет подписи, связанной иконки и индикатора загрузки. В стандартной Dark белый текст остаётся на кнопке, а синий фон темнеет при наведении и ещё раз при нажатии. Внутренний край толщиной 1 px сохраняет цвет покоя, поэтому силуэт кнопки остаётся видимым на тёмной панели. Внешнее кольцо клавиатурного фокуса работает отдельно. Пример расчёта есть в [карте семантики](../../foundation/color-semantics.md).
 
+В варианте `secondary` рамку задают роли `action/secondary/border/rest` для покоя и загрузки и `action/secondary/border/hover` для наведения и нажатия. Изменение роли рамки поля в Lab должно сохранять цвет кнопки. У `outline` остаётся выраженная рамка.
+
 У кнопки с вариантом `text` цвет текста меняется при наведении и нажатии. Собственных состояний hover и pressed для фона у неё нет. Для `destruction` используется ветка `danger`.
 
 | Токены компонента | Исходное значение |
@@ -307,10 +309,10 @@ Button следует [foundation/accessibility.md](../../foundation/accessibili
 | `button/neutral/secondary/surface/default`, `button/neutral/secondary/surface/loading` | `action/secondary/fill/rest` |
 | `button/neutral/secondary/surface/hover` | `action/secondary/fill/hover` |
 | `button/neutral/secondary/surface/pressed` | `action/secondary/fill/pressed` |
-| `button/neutral/secondary/border/default`, `button/neutral/secondary/border/loading` | `field/border/rest` |
+| `button/neutral/secondary/border/default`, `button/neutral/secondary/border/loading` | `action/secondary/border/rest` |
 | `button/neutral/outline/border/default` | `border/control/rest` |
 | `button/neutral/outline/border/loading` | `border/control/rest` |
-| `button/neutral/secondary/border/hover`, `button/neutral/secondary/border/pressed` | `field/border/hover` |
+| `button/neutral/secondary/border/hover`, `button/neutral/secondary/border/pressed` | `action/secondary/border/hover` |
 | `button/neutral/outline/border/hover` | `border/control/hover` |
 | `button/neutral/outline/border/pressed` | `border/control/hover` |
 | `button/neutral/secondary/foreground/default`, `button/neutral/secondary/foreground/loading`, `button/neutral/secondary/spinner/foreground` | `action/secondary/content` |

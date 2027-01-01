@@ -233,6 +233,8 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 
 ### Secondary, outline, ghost, text и destruction
 
+У `secondary` те же роли рамки, что и у вторичной Button. При проверке в Lab меняйте `action/secondary/border/rest` и `action/secondary/border/hover` отдельно от рамок полей. Для выбранной кнопки сохраняйте `selection/indicator`.
+
 | Component token | Роль | Semantic token |
 |---|---|---|
 | `icon-button/neutral/surface/default` | Фон neutral default. | `action/secondary/fill/rest` |
@@ -240,7 +242,7 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 | `icon-button/neutral/surface/pressed` | Фон neutral pressed. | `action/secondary/fill/pressed` |
 | `icon-button/neutral/surface/selected` | Фон neutral selected. | `selection/neutral/fill/rest` |
 | `icon-button/neutral/foreground/default` | Иконка neutral default. | `action/secondary/content` |
-| `icon-button/neutral/border/default` | Border neutral default. | `field/border/rest` |
+| `icon-button/neutral/border/default` | Border neutral default. | `action/secondary/border/rest` |
 | `icon-button/neutral/border/selected` | Border neutral selected. | `selection/indicator` |
 | `icon-button/ghost/surface/default` | Фон ghost default. | `color/transparent` |
 | `icon-button/ghost/surface/hover` | Фон ghost hover. | `action/quiet/fill/hover` |
@@ -270,7 +272,7 @@ Icon Button intentionally mirrors Button variant naming through [Button System](
 | `icon-button/neutral/foreground/hover`, `icon-button/neutral/foreground/pressed` | `action/secondary/content` |
 | `icon-button/neutral/foreground/disabled`, `icon-button/ghost/foreground/disabled`, `icon-button/danger/foreground/disabled` | `disabled/content` |
 | `icon-button/neutral/foreground/selected`, `icon-button/ghost/foreground/pressed`, `icon-button/ghost/foreground/selected` | `content/primary` |
-| `icon-button/neutral/border/hover`, `icon-button/neutral/border/pressed` | `field/border/hover` |
+| `icon-button/neutral/border/hover`, `icon-button/neutral/border/pressed` | `action/secondary/border/hover` |
 | `icon-button/neutral/border/disabled`, `icon-button/danger/border/disabled` | `disabled/border` |
 | `icon-button/ghost/surface/disabled`, `icon-button/ghost/border/default`, `icon-button/ghost/border/hover` | `color/transparent` |
 | `icon-button/ghost/border/pressed`, `icon-button/ghost/border/disabled`, `icon-button/ghost/border/selected` | `color/transparent` |

@@ -5,11 +5,11 @@
   "mode": "attempts",
   "package": {
     "name": "@seda-ai/ui",
-    "version": "0.15.0",
+    "version": "0.15.1",
     "entrySha256": "5d1d91f52225f9ab384d8fda76b5d6811d250ac18e86431e71cd5f1de879c813",
-    "cssSha256": "e87fc9545614a77890e551ae7ac7d9e606c6e011b64785d5e14851bbd955aad3",
+    "cssSha256": "f0e481c221c0472d2139419451c0dfa77bb5b640f735de241c778875d38542b4",
     "typesSha256": "410573cc211d692e7f48be1cd98b008b20b10ac3d91842bfe972f26d698f5fce",
-    "manifestSha256": "4ba5e68b89b7d74fb5b45fd8a2f92d37855f0be2df79886454de36276d57b279"
+    "manifestSha256": "7ad04b887469865748a66d4654ce593137f174d9f0c58923c39e081682cb8ce9"
   },
   "browser": "159.0.8154.113",
   "typescript": "5.8.3",
