@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.13.1",
+    "packageVersion": "0.13.2",
     "tokensSha256": "cf1708aa5b11371609e421d1b53176693775700f48ff5348c4b4d0fcd5f2b89f",
-    "inventorySha256": "2703303b3aa610de0975524474f94feaad7992f6139586e628a9e1b04a7b29d6",
+    "inventorySha256": "cc6465876c85a26c3d20261e31071f951b34f929a96a5579e597b1486a5945a6",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
@@ -1354,7 +1354,7 @@
         "title": "Button",
         "path": "specs/actions/button.md",
         "authoredStatus": "ready",
-        "sha256": "3562b316fcc6337ff93e2346ccd5809770a0dff1e02e229d44f502f0908b403a",
+        "sha256": "9c4db1c9a119503790b56f40af31f24ac504c49f5d176e3a3a4593fdde95c02c",
         "status": "present"
       },
       "runtime": {
@@ -13950,7 +13950,7 @@
         "title": "Text Area",
         "path": "specs/inputs/text-area.md",
         "authoredStatus": "experimental / web behavior verified",
-        "sha256": "b5d3e9ec1619e878d4ca7c8f1dd2c3b69033595c811dcbc55265252cec2be621",
+        "sha256": "e48141faea07ccb9be100991461fb396ba5223c0d147011ffb46622d7fa382f1",
         "status": "present"
       },
       "runtime": {
@@ -14343,7 +14343,7 @@
         "title": "Text Field",
         "path": "specs/inputs/text-field.md",
         "authoredStatus": "ready",
-        "sha256": "c293887b26bd8d254e84598b1208acc28fad9c095ba01e2a21735dc94a543a12",
+        "sha256": "385b3088efb3c7cb86713d008e9bb09ee0934d41a8022b2a63376443b6b7ce5b",
         "status": "present"
       },
       "runtime": {

@@ -2773,7 +2773,7 @@ label.seda-field--text .seda-field__input {
   line-height: var(--seda-control-line-height, var(--seda-preset-line-height));
   font-weight: var(--seda-label-weight, 600);
 }
-/* Suppress only the UA's pointer ring. Explicit component and preview
+/* Suppress the native ring until Tab or Shift+Tab. Explicit component and preview
    indicators have higher specificity. Keep the caret and selection intact. */
 :where(.seda-provider[data-seda-focus="pointer"] :focus) {
   outline: none;

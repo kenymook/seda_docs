@@ -159,7 +159,7 @@ Button следует foundation rules для spacing, sizing, radius и iconogr
 | `default` | Button доступен и не взаимодействует с пользователем. | Используются default surface, border, foreground. |
 | `hover` | Pointer над Button. | Используются hover tokens, если они есть в ветке variant. |
 | `active` / `pressed` | Pointer или keyboard activation. | Используются pressed tokens. |
-| `focus` | Фокус при управлении без нажатия указателем. | Используется `focus/ring` по [общему правилу](../../foundation/accessibility.md#индикатор-фокуса). |
+| `focus` | Фокус после Tab или Shift+Tab. | Используется `focus/ring` по [общему правилу](../../foundation/accessibility.md#индикатор-фокуса). |
 | `loading` | Async action выполняется. | Spinner видим, повторная активация заблокирована. |
 | `disabled` | Action недоступен. | Нативный disabled или `aria-disabled` по сценарию. |
 
