@@ -1,5 +1,7 @@
 # Divider
 
+Подпись использует вес 500. Высота строки не определяет толщину линии.
+
 > **Category** · Data Display
 > **Version** · 1.0
 > **Status** · ready

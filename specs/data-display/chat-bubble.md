@@ -1,5 +1,10 @@
 # Chat Bubble
 
+### Оптические размеры · 0.13.0
+
+Обычная текстовая реплика M без вложений, переноса и потока до 80 символов включительно получает текст 14/22, поля 10 × 12 px и радиус 20 px при базовых настройках. Длинные сообщения и ответы AI сохраняют основную типографику 16/24. Правило не зависит от ширины окна и не требует измерений DOM.
+
+
 **D103 · Owner defaults (experimental).** Owner scopes адресуются appearance bubble/neutral/plain; sender и delivery/streaming остаются props. Доступны message flow/surface spacing, собственные author/source/text/timestamp/status/code/file Typography и actions/reactions spacing. Radius/border скрыты для plain. Вложенные Avatar/Button/Link/медиа сохраняют свои recipes и lifecycle. Сохранение использует отдельный CAS-документ component-design. Полная visual/platform/AT приёмка не заявляется.
 
 Настройка `text` применяется к plain text и body-тексту rich content: SEDA Text с ролью `body/*`, обычным абзацам и спискам. Heading, code/file slots и вложенные SEDA-компоненты сохраняют собственные правила. Вложенный Provider ограничивает область owner-настроек. Классы `seda-*` зарезервированы для анатомии библиотеки; consumer использует собственное пространство имён.

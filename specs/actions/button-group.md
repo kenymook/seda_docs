@@ -226,10 +226,10 @@ Button Group использует тот же размерный словарь,
 |---|---|---|
 | `button-group/surface/default` | Фон контейнера группы. | `color/transparent` |
 | `button-group/surface/disabled` | Фон disabled группы. | `color/transparent` |
-| `button-group/border/default` | Внешняя граница группы. | `border/control/rest` |
-| `button-group/border/hover` | Граница item или группы при hover. | `border/control/hover` |
+| `button-group/border/default` | Внешняя граница группы. | `field/border/rest` |
+| `button-group/border/hover` | Граница item или группы при hover. | `field/border/hover` |
 | `button-group/border/disabled` | Disabled border. | `disabled/border` |
-| `button-group/divider/default` | Разделитель между items. | `border/control/rest` |
+| `button-group/divider/default` | Разделитель между items. | `field/border/rest` |
 | `button-group/divider/disabled` | Disabled divider. | `disabled/border` |
 
 ### Item surface and content
@@ -385,3 +385,6 @@ Owner Design управляет `root`: отступы, gap и радиус об
 ## Проверка размеров и состояний в Lab
 
 На узкой панели горизонтальная группа сохраняет ширину подписей и прокручивается внутри своих границ. Проверьте доступ к последней кнопке с клавиатуры и отсутствие перекрытия соседних действий.
+
+
+В штатной теме вторичная Button, ButtonGroup со стыком, MultiSelect, DatePicker, оба поля DateRangePicker и TimePicker используют мягкие роли field/border/rest и field/border/hover. Для повышенного контраста предусмотрены border/control/rest и border/control/hover. Сохраняйте собственные роли фокуса, ошибок и отключённого состояния.

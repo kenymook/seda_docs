@@ -224,9 +224,9 @@ Accessibility checklist:
 
 | Token | Роль | Semantic mapping |
 | --- | --- | --- |
-| `date-picker/border/default` | Trigger border. | `border/control/rest` |
+| `date-picker/border/default` | Trigger border. | `field/border/rest` |
 | `date-picker/border/focus` | Trigger focus border. | `field/border/focus` |
-| `date-picker/border/hover` | Trigger hover border. | `border/control/hover` |
+| `date-picker/border/hover` | Trigger hover border. | `field/border/hover` |
 | `date-picker/border/error` | Trigger error border. | `feedback/error/indicator` |
 | `date-picker/border/disabled` | Trigger disabled border. | `disabled/border` |
 | `date-picker/calendar/surface` | Calendar panel surface. | `surface/raised` |
@@ -252,9 +252,9 @@ Accessibility checklist:
 
 | Токены компонента | Исходное значение |
 |---|---|
-| `date-picker/border/active` | `border/control/hover` |
-| `date-picker/border/read-only` | `border/divider` |
-| `date-picker/border/loading` | `border/control/rest` |
+| `date-picker/border/active` | `field/border/hover` |
+| `date-picker/border/read-only` | `field/border/rest` |
+| `date-picker/border/loading` | `field/border/rest` |
 | `date-picker/border/warning` | `feedback/warning/indicator` |
 | `date-picker/border/success` | `feedback/success/indicator` |
 | `date-picker/calendar/nav/icon/hover`, `date-picker/day/foreground/default`, `date-picker/day/foreground/today` | `content/primary` |
@@ -381,3 +381,6 @@ Handoff для Date Picker должен включать:
 ## Owner Design defaults
 
 Owner defaults адресуют native size `s/m/l/xl` и реальные режимы `picker=native/calendar`. Обе формы поля поддерживают `control` typography/padding/height/minWidth/radius/borderWidth, а также label/helper typography. Calendar дополнительно предоставляет собственные trigger/glyph, panel/header/title/body, navigation/monthHeading/navButton/navIcon, weekday/day. Отсутствующие в native режиме calendar parts скрыты. Размер panel публикуется через реальный Popover.size и совпадает с DatePicker.size; day geometry согласована с calendar grid. Portal наследует baseline реального Provider и owner rules; per-instance date color aliases сохраняются отдельно от геометрии поля. Календарь браузера остаётся native UI и не получает вымышленные owner parts. Границы дат, native validation, controlled callbacks и focus/keyboard semantics сохраняются.
+
+
+В штатной теме вторичная Button, ButtonGroup со стыком, MultiSelect, DatePicker, оба поля DateRangePicker и TimePicker используют мягкие роли field/border/rest и field/border/hover. Для повышенного контраста предусмотрены border/control/rest и border/control/hover. Сохраняйте собственные роли фокуса, ошибок и отключённого состояния.

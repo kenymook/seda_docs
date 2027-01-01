@@ -1,5 +1,10 @@
 # Button
 
+### Оптические размеры · 0.13.0
+
+Для M с одной иконкой 16 px поля по умолчанию составляют 8 px у знака и 10 px у текста, зазор 6 px. При переносе знака на другой край поля меняются местами. Высота 32 px. Основное действие сохраняет вес 600, вторичное и контурное получают 500. Текстовый вариант и отдельная IconButton сохраняют свой ритм.
+
+
 > **Category** · Actions
 > **Version** · 1.0
 > **Status** · ready
@@ -302,9 +307,11 @@ Button следует [foundation/accessibility.md](../../foundation/accessibili
 | `button/neutral/secondary/surface/default`, `button/neutral/secondary/surface/loading` | `action/secondary/fill/rest` |
 | `button/neutral/secondary/surface/hover` | `action/secondary/fill/hover` |
 | `button/neutral/secondary/surface/pressed` | `action/secondary/fill/pressed` |
-| `button/neutral/secondary/border/default`, `button/neutral/secondary/border/loading`, `button/neutral/outline/border/default` | `border/control/rest` |
+| `button/neutral/secondary/border/default`, `button/neutral/secondary/border/loading` | `field/border/rest` |
+| `button/neutral/outline/border/default` | `border/control/rest` |
 | `button/neutral/outline/border/loading` | `border/control/rest` |
-| `button/neutral/secondary/border/hover`, `button/neutral/secondary/border/pressed`, `button/neutral/outline/border/hover` | `border/control/hover` |
+| `button/neutral/secondary/border/hover`, `button/neutral/secondary/border/pressed` | `field/border/hover` |
+| `button/neutral/outline/border/hover` | `border/control/hover` |
 | `button/neutral/outline/border/pressed` | `border/control/hover` |
 | `button/neutral/secondary/foreground/default`, `button/neutral/secondary/foreground/loading`, `button/neutral/secondary/spinner/foreground` | `action/secondary/content` |
 | `button/neutral/ghost/surface/default`, `button/neutral/ghost/surface/disabled`, `button/neutral/ghost/surface/loading` | `color/transparent` |

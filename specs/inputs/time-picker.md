@@ -164,13 +164,13 @@ Figma component set: `TimePicker`. Variants: 84.
 | `time-picker/surface/error` | Component token | `field/fill/invalid` |
 | `time-picker/surface/warning` | Component token | `feedback/warning/fill` |
 | `time-picker/surface/success` | Component token | `feedback/success/fill` |
-| `time-picker/border/default` | Component token | `border/control/rest` |
-| `time-picker/border/hover` | Component token | `border/control/hover` |
-| `time-picker/border/active` | Component token | `border/control/hover` |
+| `time-picker/border/default` | Component token | `field/border/rest` |
+| `time-picker/border/hover` | Component token | `field/border/hover` |
+| `time-picker/border/active` | Component token | `field/border/hover` |
 | `time-picker/border/focus` | Component token | `field/border/focus` |
 | `time-picker/border/disabled` | Component token | `disabled/border` |
-| `time-picker/border/read-only` | Component token | `border/divider` |
-| `time-picker/border/loading` | Component token | `border/control/rest` |
+| `time-picker/border/read-only` | Component token | `field/border/rest` |
+| `time-picker/border/loading` | Component token | `field/border/rest` |
 | `time-picker/border/error` | Component token | `feedback/error/indicator` |
 | `time-picker/border/warning` | Component token | `feedback/warning/indicator` |
 | `time-picker/border/success` | Component token | `feedback/success/indicator` |
@@ -286,3 +286,6 @@ Figma component set: `TimePicker`. Variants: 84.
 ## Owner Design defaults
 
 Owner defaults адресуют существующий native size `s/m/l/xl`. `control` управляет typography, padding, height, minWidth, radius и borderWidth; `label` и `helper` — своей typography. Настройки применяются к owning TextField anatomy без нового public API. Нативный input сохраняет `type=time`, min/max/step, local wall-clock value и обычные события. Панель браузера, scroll/combined и timezone не становятся управляемыми через Design defaults.
+
+
+В штатной теме вторичная Button, ButtonGroup со стыком, MultiSelect, DatePicker, оба поля DateRangePicker и TimePicker используют мягкие роли field/border/rest и field/border/hover. Для повышенного контраста предусмотрены border/control/rest и border/control/hover. Сохраняйте собственные роли фокуса, ошибок и отключённого состояния.

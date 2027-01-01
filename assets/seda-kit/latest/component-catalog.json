@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.12.0",
-    "tokensSha256": "02c8bead3255fe034bdb79fa106206f1b641e824cded755911d7a5d058b059b0",
-    "inventorySha256": "3ff8277461506e3e1703252e0d4b2556b8e7d81c37725feb39684f2f19e6d0fc",
+    "packageVersion": "0.13.0",
+    "tokensSha256": "1c8304cc4f8aa472805afae809c916bd249f4d263a210f377b32238c9122b930",
+    "inventorySha256": "7a353e4bb1aa1b6870a32a9c1829d05f9b60fdb0485c4851b1ee2dce809193c8",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
-      "sha256": "bfa723a6095cf6a4f58cd3d65ef06bf230bba87f0214f215ec1943dc08011787",
-      "graphSha256": "a38c291bd9bc30606d9e0d2bbbf380cfaa259e70fc49740f41fd24217208f653",
+      "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
+      "graphSha256": "e40e2646709cfd3eb81de17f6880c6af6a5a1fe4f465842eebc2a79307e226e2",
       "inputs": 11
     },
     "stateEditorRegistry": {
@@ -1034,7 +1034,7 @@
         "title": "Badge",
         "path": "specs/data-display/badge.md",
         "authoredStatus": "review",
-        "sha256": "cc3e90c67465afb1a7ec7b699a0fa58870e6d2da014e9180e144a5b43430de2f",
+        "sha256": "72cb4f3ff08f8dfd702bac4a085591d15046e4e78206325ab217f05fdf6aefeb",
         "status": "present"
       },
       "runtime": {
@@ -1354,7 +1354,7 @@
         "title": "Button",
         "path": "specs/actions/button.md",
         "authoredStatus": "ready",
-        "sha256": "bb9c64b706318b5d1cf47c6e225de71e8c867d70be5ab3147caf9b802866008e",
+        "sha256": "3562b316fcc6337ff93e2346ccd5809770a0dff1e02e229d44f502f0908b403a",
         "status": "present"
       },
       "runtime": {
@@ -1807,7 +1807,7 @@
         "title": "Button Group",
         "path": "specs/actions/button-group.md",
         "authoredStatus": "ready",
-        "sha256": "6a6514177297ad86c1719b966ab5373fc44c6dc837752a371691ffaa51ec181d",
+        "sha256": "ec22d1031b9fc464e122fb777400bcfd4e6431593fb5ba98e3c2ddb87060e0a6",
         "status": "present"
       },
       "runtime": {
@@ -2383,7 +2383,7 @@
         "title": "Chat Bubble",
         "path": "specs/data-display/chat-bubble.md",
         "authoredStatus": "needs-review (runtime experimental)",
-        "sha256": "33a440453d578156267d811c8d9a0e3c409bad6c843609bd4e97719caabb9543",
+        "sha256": "a1a62fc6a3947bafb172c0b3f480d41eeacf7eb6b7ad875c0a533d6052720805",
         "status": "present"
       },
       "runtime": {
@@ -2393,7 +2393,7 @@
         "exports": [
           "ChatBubble"
         ],
-        "sha256": "7822473581f594e993eeaea18d8d47da2403ef3f6cc891232b6c1e28aef7dc92"
+        "sha256": "4a49ef558bf1a2c1603b673854b6f831de8a1946f7b8141c6f0df6770f1d0b47"
       },
       "tokens": {
         "status": "own",
@@ -4126,7 +4126,7 @@
         "title": "Date Picker",
         "path": "specs/inputs/date-picker.md",
         "authoredStatus": "ready",
-        "sha256": "bdf5adf77308d0621822e4df349bfaacb0ff48ecc28de5899c6de29daf003870",
+        "sha256": "b70e6a433768f16bf997d7fec92406be750401a60863e5b70dda680e7f5f577a",
         "status": "present"
       },
       "runtime": {
@@ -4793,7 +4793,7 @@
         "title": "Divider",
         "path": "specs/data-display/divider.md",
         "authoredStatus": "ready",
-        "sha256": "6347e784d391a20cab782532fba75a95c8b4c955d4ff26606ac498db06c707e7",
+        "sha256": "002f98d756e4c479c27eed407d67c31e29f490e68bab778a143262dcaa8968ee",
         "status": "present"
       },
       "runtime": {
@@ -6939,7 +6939,7 @@
         "title": "Icon Button",
         "path": "specs/actions/icon-button.md",
         "authoredStatus": "ready",
-        "sha256": "7625ba53a9caeadad55ad0b645d60fc1b3739e661917e5ed37eac5f236b12ef6",
+        "sha256": "d831c3ae9e25a54f05a2dc71fdbcae045ee22d6231cf18d612f7a0444135a4f7",
         "status": "present"
       },
       "runtime": {
@@ -13405,7 +13405,7 @@
         "title": "Tag",
         "path": "specs/data-display/tag.md",
         "authoredStatus": "review",
-        "sha256": "9d0b62871df8884269fc1f8ec718cc2891b5620560616dadd358c05e9677bf4a",
+        "sha256": "8b7e75948a15187b93b12ebd5d8e57d715f46625dda00791f50650b5b8d5c73e",
         "status": "present"
       },
       "runtime": {
@@ -14668,7 +14668,7 @@
         "title": "Time Picker",
         "path": "specs/inputs/time-picker.md",
         "authoredStatus": "ready",
-        "sha256": "ee78be89afcf1fef019d3532dcdddd589878d7c2ed097eb7108b1b9f5518b710",
+        "sha256": "444ef9268b19203d591ca0ed9fc9a08830ab4cc179cdbce336b4622d75d95209",
         "status": "present"
       },
       "runtime": {
