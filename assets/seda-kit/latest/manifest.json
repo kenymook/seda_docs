@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.13.2",
+  "version": "0.14.0",
   "packageName": "@seda-ai/ui",
-  "packageVersion": "0.13.2",
+  "packageVersion": "0.14.0",
   "publicModules": 62,
-  "packageManifestSha256": "f0d53acd4bcd8fe50f8c631b2d41621def045453e99684c2da4d01abf24953a2",
+  "packageManifestSha256": "1b544991f09f3659bd0ea3545e0d3688934f1ddae7045b2986beed4c5df5182f",
   "packageExports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -35,19 +35,31 @@
     "./workspace.css": {
       "types": "./dist/stylesheet.d.ts",
       "default": "./dist/workspace/workspace.css"
+    },
+    "./app": {
+      "types": "./dist/app/index.d.ts",
+      "import": "./dist/app/index.js"
+    },
+    "./app.css": {
+      "types": "./dist/stylesheet.d.ts",
+      "default": "./dist/app/app.css"
+    },
+    "./audit": {
+      "types": "./dist/app/audit.d.ts",
+      "import": "./dist/app/audit.js"
     }
   },
-  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.13.2",
-  "archive": "seda-kit-0.13.2.zip",
+  "baseUrl": "https://sedalab.kenymook.ru/assets/seda-kit/0.14.0",
+  "archive": "seda-kit-0.14.0.zip",
   "assets": {
     "package": {
-      "path": "seda-ai-ui-0.13.2.tgz",
-      "sha256": "3127463ed71a1ee01dcad2bc98fc41e796c9c0af13c89b0c320170fcccc5129b",
-      "bytes": 605954
+      "path": "seda-ai-ui-0.14.0.tgz",
+      "sha256": "abd1128deaa1e67a80a8bb1ab5bb0e85a5901c73e34661d26519c7552742b7c1",
+      "bytes": 679756
     },
     "catalog": {
       "path": "component-catalog.json",
-      "sha256": "b8775605f4d4e2e878fd8856758fa828096151858d5e804ea62fe2d2066d112b",
+      "sha256": "ba99f07be97c4bea5557d30f61e25271bc4e65f294597fd61ee0dd12f635aab1",
       "bytes": 463289
     },
     "stylesheet": {
@@ -62,27 +74,39 @@
     },
     "guide": {
       "path": "llms.txt",
-      "sha256": "0e1d51a778ec7b0958317af6815b73820bccece2b8d8e9802515b7fd272e5d0a",
-      "bytes": 41120
+      "sha256": "e3be53959c8efe058d117a4141099d9d7f37be2b026da837b906b7c54c9de845",
+      "bytes": 41397
     },
     "benchmark": {
       "path": "benchmark.json",
-      "sha256": "4a3a8814e2d523d129bb2739831000cba05e229a6caa607acd23387870667bbe",
+      "sha256": "fe42bb6309dba4962310229bf8da670b4a0b8917860921e4b9f23074cb6516d7",
       "bytes": 28189
     }
   },
   "files": {
+    "AI.md": {
+      "sha256": "3a9a37fcad331ea9dfeeff2bfb1b351bb7f0cd1169aebcb9253ae7ab50379048",
+      "bytes": 3410
+    },
     "README.md": {
-      "sha256": "61a2a6a182d108725ef75ad5db8238479e3d0677af82b8d0ad46555101af4a66",
-      "bytes": 9131
+      "sha256": "4a4ed79e3087746decbb97c7f78899f1cc7cc3fa5cb6899b4f40a3c2c8665a2f",
+      "bytes": 9408
     },
     "benchmark.json": {
-      "sha256": "4a3a8814e2d523d129bb2739831000cba05e229a6caa607acd23387870667bbe",
+      "sha256": "fe42bb6309dba4962310229bf8da670b4a0b8917860921e4b9f23074cb6516d7",
       "bytes": 28189
     },
     "component-catalog.json": {
-      "sha256": "b8775605f4d4e2e878fd8856758fa828096151858d5e804ea62fe2d2066d112b",
+      "sha256": "ba99f07be97c4bea5557d30f61e25271bc4e65f294597fd61ee0dd12f635aab1",
       "bytes": 463289
+    },
+    "docs/APP-014.md": {
+      "sha256": "65299feffd635ab8f415073fc1310e74b2bd327b321350efac24d947061f5d55",
+      "bytes": 4311
+    },
+    "docs/BENCHMARK.md": {
+      "sha256": "7db084864f155c6a880d677df19f2a81c795dfe4c74dbd009a99e09d50146e50",
+      "bytes": 2777
     },
     "docs/CANVAS.md": {
       "sha256": "dd8e21fe4c7126f8f022aa10d8448036bfad5588536c4a3066b60035b8d1331c",
@@ -289,8 +313,8 @@
       "bytes": 4979
     },
     "llms.txt": {
-      "sha256": "0e1d51a778ec7b0958317af6815b73820bccece2b8d8e9802515b7fd272e5d0a",
-      "bytes": 41120
+      "sha256": "e3be53959c8efe058d117a4141099d9d7f37be2b026da837b906b7c54c9de845",
+      "bytes": 41397
     },
     "packages/seda-contracts/contracts/Accordion.json": {
       "sha256": "4d288051492524bdd38780018deddf19a08921a3eb2d1fa89d5dd52483af33e3",
@@ -705,7 +729,7 @@
       "bytes": 4466
     },
     "recipes/manifest.json": {
-      "sha256": "f866f6264a3e26231c0a841123bb0211712e6e4fca399cfdec025697d2753ebd",
+      "sha256": "8a786a07bbf404d66d68e6a0c59432f8a8ae9a5100c33ce4a03ff44e6cb1e062",
       "bytes": 4449
     },
     "recipes/ts/BookingFlow.tsx": {
@@ -745,11 +769,11 @@
       "bytes": 4008
     },
     "scripts/agent-tools/README.md": {
-      "sha256": "6535fb9d0d3b46f244f64e7c7dd8d29089b3bc214396ec9bf7e01acdb8eddf21",
+      "sha256": "b14fc8528d9d96f238aa72192e279f29fe2209bb9a352e1b9c5705a3b9f3de87",
       "bytes": 12204
     },
     "scripts/agent-tools/api.json": {
-      "sha256": "b10e89aacc1738cfb3d6c462d5bfa9d3dc296a0bb1d848076688abcaeab4be43",
+      "sha256": "0693c0dc2e502254063113ca1f8f573386807a2b70e24f91d43ba20602dbf21f",
       "bytes": 556086
     },
     "scripts/agent-tools/doctor.mjs": {
@@ -772,9 +796,9 @@
       "sha256": "3e74e23b7ec30c3ff0e4b074f765168baa8db77470fd4fb620a183abc3265be0",
       "bytes": 2523
     },
-    "seda-ai-ui-0.13.2.tgz": {
-      "sha256": "3127463ed71a1ee01dcad2bc98fc41e796c9c0af13c89b0c320170fcccc5129b",
-      "bytes": 605954
+    "seda-ai-ui-0.14.0.tgz": {
+      "sha256": "abd1128deaa1e67a80a8bb1ab5bb0e85a5901c73e34661d26519c7552742b7c1",
+      "bytes": 679756
     },
     "styles.css": {
       "sha256": "09a3da19708bfeeaa1f589d436d2bb17d015bac45a5bbfd4b0d7240cfd18e776",

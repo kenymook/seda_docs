@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "scope": "Source coverage. Registration, historical spec status and recorded evidence do not confer acceptance.",
   "source": {
-    "packageVersion": "0.13.2",
+    "packageVersion": "0.14.0",
     "tokensSha256": "cf1708aa5b11371609e421d1b53176693775700f48ff5348c4b4d0fcd5f2b89f",
-    "inventorySha256": "cc6465876c85a26c3d20261e31071f951b34f929a96a5579e597b1486a5945a6",
+    "inventorySha256": "f2a1d64d17b31e38083bd469b1c7b06e2a01d3882e9f66ecf84b8abc3a7ff596",
     "configurationRegistry": {
       "path": "packages/seda-contracts/src/component-design.mjs",
       "sha256": "0e0dfc7832a838d579cafca036e202a37ffe3a8439fa71403c6749e64d947c4c",
